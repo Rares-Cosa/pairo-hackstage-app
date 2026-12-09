@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S10 · Brutalist — Rafaelo Art</title>
+<style>
+/* S10 · BRUTALIST — ca la Yale School of Art sau Are.na: fonturile implicite ale browserului, linkuri albastre subliniate,
+   tabele cu chenar, poze brute cu numele fișierului, nimic ascuns, nicio mișcare. Onest până la asprime. */
+:root{--ink:#000;--link:#0000EE;--hl:#FFF200}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:19px/1.45 "Times New Roman",Times,serif}
+img{display:block;max-width:100%}
+a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+a:hover{background:var(--ink);color:#fff;text-decoration:none}
+mark{background:var(--hl);color:inherit}
+.top{border-bottom:3px solid var(--ink);padding:10px 12px;font:900 clamp(18px,2.4vw,34px)/1.05 Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.wrap{display:grid;grid-template-columns:280px 1fr}
+aside{border-right:1px solid var(--ink);padding:14px 12px;font:15px/1.5 "Courier New",Courier,monospace}
+aside ol{padding-left:20px;margin:8px 0 18px}
+aside img{width:160px;margin-bottom:14px}
+main{padding:14px 18px 40px;min-width:0}
+h1{font-size:clamp(44px,6vw,92px);line-height:.95;margin:4px 0 18px;font-weight:400}
+h2{font:700 24px/1.1 Arial,Helvetica,sans-serif;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:10px;margin:36px 0 12px}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid var(--ink);padding:8px;vertical-align:top;text-align:left}
+th{font:700 13px Arial,Helvetica,sans-serif;text-transform:uppercase;background:#eee}
+td img{width:120px}
+.fig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fig p{font:13px "Courier New",monospace;margin:4px 0 0}
+.fig img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--ink)}
+.btn{display:inline-block;border:2px solid var(--ink);padding:10px 16px;color:var(--ink);text-decoration:none;font:700 16px Arial,Helvetica,sans-serif;text-transform:uppercase;margin-top:12px}
+.btn:hover{background:var(--hl);color:var(--ink)}
+footer{border-top:3px solid var(--ink);padding:10px 12px;font:14px "Courier New",monospace}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--ink)}.fig{grid-template-columns:1fr}td img{width:72px}}
+</style>
+<body><div id="app"></div>
+<script src="date.js"></script>
+<script>
+const R = RA, I = IMG
+app.innerHTML = `
+<div class="top">${R.legal} — canvas factory — Bacău, Romania — est. ${R.since}</div>
+<div class="wrap">
+<aside><img src="${I("logo")}" alt="Rafaelo Artist">
+ <b>Contents</b><ol><li><a href="#p">Products</a></li><li><a href="#f">Factory</a></li><li><a href="#t">Terms</a></li><li><a href="#c">Contact</a></li></ol>
+ <b>Facts</b><br>Since: ${R.since}<br>SRL: ${R.srl}<br>People: ~30<br>Lines: 6<br><br>
+ <b>Samples</b><br><a href="#c">Free. Ask here.</a><br><br>Last updated:<br>27.10.2026</aside>
+<main>
+ <h1>We make canvas.<br><mark>Nothing else.</mark></h1>
+ <p>Stretched canvas, stretcher bars and canvas on rolls, made in our own factory in Bacău, Romania. For art-supply chains, distributors and private label. No resellers in between.</p>
+ <h2 id="p">1. Products</h2>
+ <table><tr><th>#</th><th>Product</th><th>Range</th><th>Photo</th></tr>
+ ${R.lines.map((l, i) => `<tr><td>${i + 1}</td><td><a href="#">${l.n}</a><br>${l.f}</td><td>${l.s}</td><td><img src="${I(l.p === "m-cotton" ? "rolls" : l.p)}" alt=""></td></tr>`).join("")}</table>
+ <h2 id="f">2. Factory</h2>
+ <div class="fig">${R.steps.slice(0, 3).map((s) => `<figure style="margin:0"><img src="${I(s.img)}" alt=""><p>${s.img}.webp — ${s.n.toLowerCase()}</p></figure>`).join("")}</div>
+ <p>${R.steps.map((s) => s.d).join(" ")}</p>
+ <h2 id="t">3. Terms</h2>
+ <ol>${R.terms.map(([k, v]) => `<li><b>${k}:</b> ${v}</li>`).join("")}</ol>
+ <h2 id="c">4. Contact</h2>
+ <p>Write to us. A person in Bacău answers.</p><a class="btn" href="#">${R.cta} →</a>
+</main></div>
+<footer>© ${R.legal}. Set in your browser's default fonts. No animation was used on this page.</footer>`
+</script>

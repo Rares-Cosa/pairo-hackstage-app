@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S03 · Grilă elvețiană — Rafaelo Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* S03 · GRILĂ ELVEȚIANĂ — 12 coloane vizibile, aliniere la stânga, grotesc mare, un singur roșu, tabele și cifre. */
+:root{--bg:#FFFFFF;--ink:#0A0A0A;--red:#E30613;--mute:#666666;--col:#EFEFEF;--m:32px;--g:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Inter Tight",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.g12{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);padding:0 var(--m)}
+.cols{position:relative}
+.cols::before{content:"";position:absolute;inset:0 var(--m);pointer-events:none;z-index:0;
+ background:repeating-linear-gradient(90deg,transparent 0,transparent calc((100% - 11 * var(--g)) / 12),var(--col) calc((100% - 11 * var(--g)) / 12),var(--col) calc((100% - 11 * var(--g)) / 12 + 1px),transparent calc((100% - 11 * var(--g)) / 12 + 1px),transparent calc((100% - 11 * var(--g)) / 12 + var(--g)))}
+.cols>*{position:relative;z-index:1}
+header{border-bottom:1px solid var(--ink)}
+header .g12{height:64px;align-items:center}
+header img{height:38px;width:auto;grid-column:1/3}
+header nav{grid-column:6/12;display:flex;gap:28px;font-weight:500}
+header .cta{grid-column:12/13;justify-self:end;color:var(--red);font-weight:700}
+.hero{padding:40px 0 56px;border-bottom:1px solid var(--ink)}
+.blk{grid-column:1/4;aspect-ratio:1;background:var(--red);color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.blk b{font-size:clamp(64px,8vw,128px);line-height:.8;font-weight:700;letter-spacing:-.05em}
+.hero h1{grid-column:4/13;font-size:clamp(72px,12.4vw,196px);line-height:.84;font-weight:700;letter-spacing:-.055em;align-self:end}
+.facts{grid-column:4/13;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g);margin-top:36px}
+.facts div{border-top:1px solid var(--ink);padding-top:10px}
+.facts p{font-size:17px;margin-top:6px}
+.sec{padding:72px 0;border-bottom:1px solid var(--ink)}
+.sec h2{grid-column:1/4;font-size:32px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.sec .lab{grid-column:1/4;margin-top:12px;color:var(--mute)}
+table{grid-column:4/13;border-collapse:collapse;width:100%}
+td,th{border-top:1px solid var(--ink);padding:14px 0;text-align:left;vertical-align:baseline}
+th{font-weight:500}
+tr:last-child td{border-bottom:1px solid var(--ink)}
+td.n{width:64px;color:var(--red)}td.l{font-size:26px;font-weight:500;letter-spacing:-.02em}td.r{color:var(--mute)}
+tr:hover td.l{color:var(--red)}
+.ph{grid-column:span 4}.ph img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(1) contrast(1.05)}
+.ph:hover img{filter:none}
+.ph p{margin-top:8px}
+.nums{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g)}
+.nums div{border-top:4px solid var(--ink);padding-top:12px}
+.nums b{display:block;font-size:clamp(64px,8vw,120px);line-height:.9;font-weight:700;letter-spacing:-.05em}
+.nums div:first-child b{color:var(--red)}
+.prof{grid-column:4/13;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g)}
+.prof div{border-top:1px solid var(--ink);padding-top:12px}
+.prof img{height:96px;width:auto;object-fit:contain;margin:16px 0}
+.prof b{font-size:22px;font-weight:500}
+.end{padding:72px 0}
+.end h2{grid-column:1/9;font-size:clamp(48px,6vw,96px);line-height:.9;font-weight:700;letter-spacing:-.05em}
+.end a{grid-column:10/13;align-self:end;justify-self:end;background:var(--red);color:#fff;font-weight:700;padding:18px 22px}
+footer{border-top:4px solid var(--red);padding:20px 0 40px}
+footer .g12 div{grid-column:span 3}
+.mo .ln{transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.2,1)}.mo .in .ln,.mo .ln.in{transform:none}
+.mo .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.mo .rv.in{opacity:1;transform:none}
+.mob{display:none}
+@media (max-width:860px){
+ :root{--m:16px}.g12{grid-template-columns:repeat(4,1fr)}
+ header nav{display:none}header img{grid-column:1/3}header .cta{grid-column:4/5}
+ .blk{grid-column:1/3}.hero h1{grid-column:1/5;margin-top:20px}.facts{grid-column:1/5;grid-template-columns:1fr}
+ .sec h2,.sec .lab{grid-column:1/5}table,.prof{grid-column:1/5;margin-top:24px}.prof{grid-template-columns:1fr 1fr}
+ .ph{grid-column:1/5;margin-bottom:20px}.nums{grid-template-columns:1fr 1fr}.end h2{grid-column:1/5}.end a{grid-column:1/5;justify-self:start;margin-top:20px}
+ footer .g12 div{grid-column:1/5;margin-bottom:12px}
+}
+</style>
+<body><div id="app"></div>
+<script src="date.js"></script>
+<script>
+const R = RA, I = IMG
+app.innerHTML = `
+<header><div class="g12"><img src="${I("logo")}" alt="Rafaelo Artist"><nav>${R.nav.map((n) => `<a>${n}</a>`).join("")}</nav><a class="cta">Samples →</a></div></header>
+<section class="hero cols"><div class="g12">
+ <div class="blk rv"><span class="mono">Rafaelo Artist</span><b>RA</b><span class="mono">Bacău · Est. ${R.since}</span></div>
+ <h1 class="rv">Canvas,<br>bars,<br>rolls.</h1>
+ <div class="facts">
+  <div class="rv"><span class="mono">01 — What</span><p>Stretched canvas, stretcher bars and canvas on rolls, made in our own factory.</p></div>
+  <div class="rv"><span class="mono">02 — Where</span><p>Bacău, Romania. Making canvas since ${R.since}; RAFAELO ART SRL since ${R.srl}.</p></div>
+  <div class="rv"><span class="mono">03 — For whom</span><p>Art-supply chains, distributors and private-label buyers.</p></div>
+ </div>
+</div></section>
+<section class="sec cols"><div class="g12">
+ <h2 class="rv">Index</h2><p class="lab mono rv">Six product lines</p>
+ <table class="rv"><tr><th class="mono">No.</th><th class="mono">Line</th><th class="mono">Range</th></tr>
+ ${R.lines.map((l, i) => `<tr><td class="n mono">0${i + 1}</td><td class="l">${l.n}</td><td class="r">${l.s}</td></tr>`).join("")}</table>
+</div></section>
+<section class="sec cols"><div class="g12">
+ ${["bars", "rolls", "back"].map((k, i) => `<figure class="ph rv"><img src="${I(k)}" alt=""><p class="mono">Fig. 0${i + 1} — ${R.steps[[0, 1, 3][i]].n}</p></figure>`).join("")}
+</div></section>
+<section class="sec cols"><div class="g12"><div class="nums">
+ <div class="rv"><b>${R.since}</b><span class="mono">Making canvas since</span></div>
+ <div class="rv"><b>${R.srl}</b><span class="mono">RAFAELO ART SRL</span></div>
+ <div class="rv"><b>30</b><span class="mono">People</span></div>
+ <div class="rv"><b>6</b><span class="mono">Product lines</span></div>
+</div></div></section>
+<section class="sec cols"><div class="g12">
+ <h2 class="rv">Profiles</h2><p class="lab mono rv">Fir and pine, finger-jointed</p>
+ <div class="prof">${R.profiles.map((p) => `<div class="rv"><span class="mono">${p.g}</span><img src="${I(p.d)}" alt=""><b>${p.n}</b><p class="mono" style="color:var(--mute)">Max ${p.max}</p></div>`).join("")}</div>
+</div></section>
+<section class="end cols"><div class="g12"><h2 class="rv">Free samples.<br>Clear terms.</h2><a class="rv">${R.cta} →</a></div></section>
+<footer><div class="g12">
+ <div><span class="mono">Company</span><p>${R.legal}<br>${R.city}</p></div>
+ <div><span class="mono">First order</span><p>50% before production,<br>50% on arrival</p></div>
+ <div><span class="mono">Labelling</span><p>EAN on every box<br>and every pallet</p></div>
+ <div><span class="mono">Transport</span><p>Arranged by us,<br>or by you</p></div>
+</div></footer>`
+</script>
+<script src="motion.js"></script>

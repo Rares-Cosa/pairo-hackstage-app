@@ -1,0 +1,487 @@
+<!-- ================= E · TIPOGRAFIE ================= -->
+<section id="e">
+  <div class="sec-head">
+    <h2><span>E</span> · Tipografie</h2>
+    <p class="sec-note">Două familii + una monospațiată. Contrastul face treaba, nu numărul de fonturi.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">TYP-01</span><h3>Neo-grotesc de sistem</h3><span class="aka">Inter, Helvetica Neue</span></div>
+      <p class="def">Corpul portant al oricărei interfețe dense: apertură largă, forme neutre, funcționează de la 11px la 72px. Nu adaugă voce — și tocmai de asta e potrivit pentru text care se citește, nu se admiră.</p>
+      <div class="demo"><div class="ty">
+        <span class="big">Aa Rg 0123</span>
+        <span class="body">Interfața trebuie să dispară din calea informației. Un grotesc neutru face exact asta.</span>
+        <span class="lab">x-height mare · apertură largă</span>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Rol</dt><dd>body, UI, tabele</dd></div>
+        <div><dt>Corp</dt><dd>14–16px body · 1.5 line-height</dd></div>
+        <div><dt>Atenție</dt><dd>e default-ul tuturor → zero identitate singur</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">TYP-02</span><h3>Grotesc cu caracter</h3><span class="aka">Space Grotesk, Archivo</span></div>
+      <p class="def">Derivat dintr-un monospațiat, păstrează ciudățenii controlate (terminații tăiate, „g" cu un singur etaj). Semnalează „tehnic" pe titluri fără să coste lizibilitate. Perechea potrivită pentru un body calm.</p>
+      <div class="demo"><div class="ty">
+        <span class="big" style="font-family:'Space Grotesk',var(--f-display)">Precizie<br>măsurabilă</span>
+        <span class="lab">display only · nu la corp mic</span>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Rol</dt><dd>display, H1–H2, eyebrow</dd></div>
+        <div><dt>Tracking</dt><dd>−0.02 la −0.04em pe titluri</dd></div>
+        <div><dt>Regulă</dt><dd>caracter la titlu, calm la text</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">TYP-03</span><h3>Monospace ca semnal</h3><span class="aka">JetBrains Mono, IBM Plex Mono</span></div>
+      <p class="def">Monospațiatul a devenit semnul vizual pentru „tehnic, numeric, structurat intenționat". Nu îl folosi pentru paragrafe — folosește-l pentru coduri, ID-uri, unități, etichete și orice se aliniază pe coloană.</p>
+      <div class="demo"><div class="ty">
+        <span class="mn">AWB 3041882291</span>
+        <span class="mn">SKU PNZ-CNV-40x50</span>
+        <span class="mn">2 660,00 RON · 21% TVA</span>
+        <span class="lab">tot ce se aliniază pe coloană</span>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Rol</dt><dd>date, coduri, etichete, cod</dd></div>
+        <div><dt>Corp</dt><dd>10–13px, tracking +0.02em</dd></div>
+        <div><dt>Nu pentru</dt><dd>paragrafe de citit</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">TYP-04</span><h3>Font variabil</h3><span class="aka">o axă, nu cinci fișiere</span></div>
+      <p class="def">Un singur fișier acoperă tot spectrul de greutate — și uneori și axe de mărime optică sau sans↔mono. În 2026 e tehnologie matură: subsetează și nu mai livra cinci greutăți statice.</p>
+      <div class="demo"><div class="ty" style="gap:2px">
+        <span class="big" style="font-weight:200;font-size:26px">Weight 200</span>
+        <span class="big" style="font-weight:400;font-size:26px">Weight 400</span>
+        <span class="big" style="font-weight:600;font-size:26px">Weight 600</span>
+        <span class="big" style="font-weight:900;font-size:26px">Weight 900</span>
+        <span class="lab">un fișier · patru roluri</span>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Axe utile</dt><dd>wght, opsz, wdth</dd></div>
+        <div><dt>Livrare</dt><dd>self-hosted + subset, nu CDN</dd></div>
+        <div><dt>Câștig</dt><dd>1 request în loc de 5</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">TYP-05</span><h3>Scală modulară</h3><span class="aka">raport fix, nu mărimi ad-hoc</span></div>
+      <p class="def">Fiecare treaptă e pasul anterior × un raport constant (1.200 minor third pentru UI dense, 1.333 pentru pagini editoriale). Rezultatul: ierarhie care se simte intenționată, nu improvizată la fiecare ecran.</p>
+      <div class="demo"><div class="ty" style="gap:3px">
+        <span class="scaleline" style="font-size:31px">31 <em>×1.25</em></span>
+        <span class="scaleline" style="font-size:25px">25 <em>×1.25</em></span>
+        <span class="scaleline" style="font-size:20px">20 <em>×1.25</em></span>
+        <span class="scaleline" style="font-size:16px">16 <em>bază</em></span>
+        <span class="scaleline" style="font-size:13px">13 <em>÷1.25</em></span>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Raport</dt><dd>1.200 UI · 1.250 mixt · 1.333 editorial</dd></div>
+        <div><dt>Trepte</dt><dd>6–8, nu 15</dd></div>
+        <div><dt>Regulă</dt><dd>nicio mărime în afara scalei</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">TYP-06</span><h3>Tipografie fluidă</h3><span class="aka">clamp(min, vw, max)</span></div>
+      <p class="def">Titlul se interpolează între o limită inferioară și una superioară în funcție de lățimea ecranului — fără breakpoint-uri și fără salt brusc. Limita superioară e obligatorie, altfel titlul devine ilizibil pe monitor lat.</p>
+      <div class="demo"><div class="ty">
+        <span class="big" style="font-size:clamp(20px,5.5vw,44px)">Redimensionează fereastra</span>
+        <span class="lab mono">clamp(20px, 5.5vw, 44px)</span>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Formulă</dt><dd>clamp(min, calc(a + b·vw), max)</dd></div>
+        <div><dt>Obligatoriu</dt><dd>plafon superior, mereu</dd></div>
+        <div><dt>Nu pentru</dt><dd>body text (rămâne fix)</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">TYP-07</span><h3>Etichetă majusculă</h3><span class="aka">eyebrow · tracking larg</span></div>
+      <p class="def">Majuscule mici cu tracking 0.10–0.18em și culoare stinsă. Marchează secțiuni și categorii fără să concureze cu titlul. Regula fixă: majusculele au nevoie de tracking pozitiv, minusculele de tracking negativ.</p>
+      <div class="demo"><div class="ty">
+        <span class="lab">Fișă de referință · rev 2.0</span>
+        <span class="big" style="font-size:24px">Titlul propriu-zis</span>
+        <span class="lab" style="letter-spacing:0;color:var(--signal)">FĂRĂ TRACKING — SE ÎNGHESUIE</span>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Tracking</dt><dd>+0.10 la +0.18em</dd></div>
+        <div><dt>Corp</dt><dd>9–11px, greutate 400–500</dd></div>
+        <div><dt>Lungime</dt><dd>max ~40 caractere</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">TYP-08</span><h3>Cifre tabulare</h3><span class="aka">font-variant-numeric</span></div>
+      <p class="def">Cifrele proporționale au lățimi diferite — într-o coloană, virgulele danseză și ochiul nu mai poate compara. Tabulare peste tot unde cifrele se aliniază vertical sau se actualizează în loc.</p>
+      <div class="demo"><div class="ty"><div class="numcmp">
+        <span class="col"><span class="lab">proporțional</span><span class="prop">1 118,40</span><span class="prop">99,00</span><span class="prop">2 660,00</span></span>
+        <span class="col"><span class="lab" style="color:var(--ok)">tabular ✓</span><span class="tab">1 118,40</span><span class="tab">99,00</span><span class="tab">2 660,00</span></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Unde</dt><dd>tabele, KPI, contoare, prețuri</dd></div>
+        <div><dt>Bonus</dt><dd>slashed-zero pe coduri</dd></div>
+        <div><dt>Excepție</dt><dd>text curent → proporțional</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">TYP-09</span><h3>Măsura</h3><span class="aka">45–75 caractere pe rând</span></div>
+      <p class="def">Sub 45 de caractere ochiul sare prea des; peste 75 pierde începutul rândului următor. Se fixează cu <code class="mono">max-width</code> în unități <code class="mono">ch</code>, nu în pixeli — se adaptează singur la corpul de literă.</p>
+      <div class="demo"><div class="ty">
+        <span class="measure ok">Măsură corectă, în jur de 60 de caractere pe rând. Ochiul găsește ușor începutul rândului următor și ritmul de citire rămâne constant.</span>
+        <span class="measure bad">Măsură prea lungă: la peste 90 de caractere pe rând, ochiul pierde poziția la întoarcerea de linie și cititorul reia involuntar rândul deja parcurs, ceea ce încetinește tot.</span>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Țintă</dt><dd>60ch · interval 45–75</dd></div>
+        <div><dt>Unitate</dt><dd>ch, nu px</dd></div>
+        <div><dt>Line-height</dt><dd>crește cu măsura</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">TYP-10</span><h3>Perechea display + body</h3><span class="aka">contrast, nu competiție</span></div>
+      <p class="def">Un titlu cu caracter și un corp calm. Dacă ambele familii încearcă să fie interesante, se anulează reciproc. Testul: acoperă titlul — textul rămâne lizibil? Acoperă textul — titlul mai are personalitate?</p>
+      <div class="demo"><div class="ty">
+        <span class="big" style="font-size:23px">Șasiu fabricat<br>în România</span>
+        <span class="body">Rama e asamblată local din lemn de rășinoase uscat în cuptor, iar pânza vine pe rolă din Italia.</span>
+        <span class="lab">display 800 + body 400 · 2 familii, 3 roluri</span>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Maxim</dt><dd>2 familii + 1 mono</dd></div>
+        <div><dt>Contrast</dt><dd>greutate ȘI corp, nu doar unul</dd></div>
+        <div><dt>Test</dt><dd>acoperă-l pe unul — celălalt ține?</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= F · CULOARE ================= -->
+<section id="f">
+  <div class="sec-head">
+    <h2><span>F</span> · Culoare &amp; token-uri</h2>
+    <p class="sec-note">Culoarea nu se alege, se derivă. Token semantic deasupra, valori brute dedesubt.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">COL-01</span><h3>OKLCH</h3><span class="aka">luminozitate perceptuală</span></div>
+      <p class="def">În HSL, două culori cu aceeași „lightness" arată complet diferit ca strălucire. În OKLCH, aceeași valoare L arată la fel de luminos pentru ochi — deci contrastul devine previzibil prin construcție, nu prin verificare manuală.</p>
+      <div class="demo"><div class="demo-body" style="display:flex;flex-direction:column;gap:8px">
+        <span class="lab mono" style="font-size:9px;letter-spacing:.12em;color:var(--ink-3)">HSL 50% — strălucire inegală</span>
+        <span class="ramp" style="height:26px"><i style="background:hsl(220 80% 50%)"></i><i style="background:hsl(120 80% 50%)"></i><i style="background:hsl(60 80% 50%)"></i><i style="background:hsl(0 80% 50%)"></i></span>
+        <span class="lab mono" style="font-size:9px;letter-spacing:.12em;color:var(--ok)">OKLCH L=0.62 — egal ✓</span>
+        <span class="ramp" style="height:26px"><i style="background:oklch(.62 .16 250)"></i><i style="background:oklch(.62 .16 150)"></i><i style="background:oklch(.62 .16 90)"></i><i style="background:oklch(.62 .16 25)"></i></span>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Suport</dt><dd>toate browserele evergreen</dd></div>
+        <div><dt>Câștig</dt><dd>dark mode fără verificare per componentă</dd></div>
+        <div><dt>Atenție</dt><dd>croma se limitează la gamut</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">COL-02</span><h3>Token semantic</h3><span class="aka">două straturi</span></div>
+      <p class="def">Stratul de jos are valori (<code class="mono">blue-600</code>), stratul de sus are intenții (<code class="mono">--accent</code>, <code class="mono">--surface</code>, <code class="mono">--critical</code>). Componentele consumă doar intenții — așa poți schimba tema fără să atingi o singură componentă.</p>
+      <div class="demo"><div class="demo-body"><div class="stackk">
+        <div style="color:var(--ink-3)">brand-blue-600 &nbsp;<span style="color:var(--accent)">#14507E</span></div>
+        <div>↓ mapat la</div>
+        <div style="color:var(--accent)">--accent &nbsp;→ &nbsp;buton primar, link, focus</div>
+        <div style="color:var(--ink-3)">componenta nu știe ce culoare e</div>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Regulă</dt><dd>componenta nu vede niciodată un hex</dd></div>
+        <div><dt>Nivele</dt><dd>raw → semantic → component (opțional)</dd></div>
+        <div><dt>Câștig</dt><dd>temă nouă = 1 fișier</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">COL-03</span><h3>Rampă derivată</h3><span class="aka">color-mix() · croma limitată</span></div>
+      <p class="def">Nu alege 10 nuanțe cu ochiul. Pornește de la o culoare de bază și derivă treptele amestecând cu alb/negru la pași egali de luminozitate. Rezultatul e o rampă care rămâne coerentă când schimbi baza.</p>
+      <div class="demo"><div class="demo-body"><div class="swatches">
+        <span class="sw" style="background:oklch(.96 .02 250)"></span>
+        <span class="sw" style="background:oklch(.88 .05 250)"></span>
+        <span class="sw" style="background:oklch(.75 .10 250)"></span>
+        <span class="sw" style="background:oklch(.62 .14 250)"></span>
+        <span class="sw" style="background:oklch(.50 .13 250)"></span>
+        <span class="sw" style="background:oklch(.40 .11 250)"></span>
+        <span class="sw" style="background:oklch(.32 .09 250)"></span>
+        <span class="sw" style="background:oklch(.25 .07 250)"></span>
+        <span class="sw" style="background:oklch(.19 .05 250)"></span>
+        <span class="sw" style="background:oklch(.14 .03 250)"></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Pas</dt><dd>L constant, croma în clopot</dd></div>
+        <div><dt>Trepte</dt><dd>10 e suficient; 50–950 e inflaţie</dd></div>
+        <div><dt>Unelte</dt><dd>color-mix() nativ, fără build</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">COL-04</span><h3>Elevație tonală</h3><span class="aka">straturi, nu umbre</span></div>
+      <p class="def">În registrul industrial, adâncimea se exprimă prin ton și prin linie de 1px, nu prin umbră difuză. Trei niveluri de suprafață sunt suficiente pentru orice ecran: fond, card, card ridicat.</p>
+      <div class="demo"><div class="demo-body"><div class="stackk" style="gap:0">
+        <div style="background:var(--paper)">L0 · fond de pagină</div>
+        <div style="background:var(--surface)">L1 · card / panou</div>
+        <div style="background:var(--surface-2)">L2 · ridicat / selectat</div>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Nivele</dt><dd>3, maxim 4</dd></div>
+        <div><dt>Delta</dt><dd>3–6% luminozitate între ele</dd></div>
+        <div><dt>Dark</dt><dd>urcă în luminozitate, nu coboară</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">COL-05</span><h3>Raportul 60 / 30 / 10</h3><span class="aka">bugetul de culoare</span></div>
+      <p class="def">60% neutru dominant, 30% suprafețe secundare, 10% accent. Dacă accentul depășește 10%, încetează să mai fie accent — și dispare exact indicația pe care vrei să o vadă omul.</p>
+      <div class="demo"><div class="demo-body"><span class="ratiobar">
+        <i style="flex:6;background:var(--ink-3)">60 NEUTRU</i>
+        <i style="flex:3;background:var(--ink-2)">30 SUPRAF.</i>
+        <i style="flex:1;background:var(--accent)">10</i>
+      </span></div></div>
+      <dl class="spec">
+        <div><dt>Test</dt><dd>fă screenshot, mijește ochii</dd></div>
+        <div><dt>Accent</dt><dd>o singură familie de nuanță</dd></div>
+        <div><dt>Semnal</dt><dd>semantica nu intră în cei 10%</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">COL-06</span><h3>Culoare semantică</h3><span class="aka">separată de brand</span></div>
+      <p class="def">Succes, avertizare, critic și informativ sunt un set independent de accentul de brand. Dacă accentul tău e verde, verdele nu mai poate însemna „ok" — trebuie să alegi altă familie pentru una dintre roluri.</p>
+      <div class="demo"><div class="demo-body stage"><div class="semrow" style="justify-content:center">
+        <span class="pill p-ok">Livrat</span>
+        <span class="pill p-w">În tranzit</span>
+        <span class="pill p-cr">Refuzat</span>
+        <span class="pill p-acc">Informativ</span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Set</dt><dd>ok / warn / critical / info</dd></div>
+        <div><dt>Regulă</dt><dd>fiecare are și o formă sau un text</dd></div>
+        <div><dt>Coliziune</dt><dd>brand ≠ nicio culoare semantică</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">COL-07</span><h3>Dark mode ca set</h3><span class="aka">nu inversare</span></div>
+      <p class="def">Inversarea naivă produce alb pur pe negru pur — orbitor și cu halou. Tema închisă se proiectează separat: fond aproape-negru cu bias de nuanță, text 88–92% alb, accent mai deschis și mai puțin saturat ca pe alb.</p>
+      <div class="demo"><div class="demo-body"><div class="cchk">
+        <span style="background:#0D0F12;color:#E7E5DE;border:1px solid #2A2F36">Corect: #E7E5DE pe #0D0F12 <b class="mono" style="color:#5CA6E8">✓</b></span>
+        <span style="background:#000;color:#FFF;border:1px solid #333">Naiv: #FFFFFF pe #000000 <b class="mono" style="color:#E27A6A">halou</b></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Text</dt><dd>88–92% alb, nu 100%</dd></div>
+        <div><dt>Accent</dt><dd>+15% luminozitate față de light</dd></div>
+        <div><dt>Umbre</dt><dd>nu funcționează → folosește ton</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">COL-08</span><h3>Contrast verificat</h3><span class="aka">4.5:1 text · 3:1 UI</span></div>
+      <p class="def">Se verifică pe ambele teme, nu doar pe cea în care ai desenat. Textul mic are nevoie de 4.5:1, textul mare și componentele de interfață (borduri de input, iconuri funcționale) de 3:1.</p>
+      <div class="demo"><div class="demo-body"><div class="cchk">
+        <span style="background:var(--surface);color:var(--ink)">Text principal <b>12.4:1 ✓</b></span>
+        <span style="background:var(--surface);color:var(--ink-2)">Text secundar <b>6.1:1 ✓</b></span>
+        <span style="background:var(--surface);color:var(--ink-3)">Etichetă stinsă <b style="color:var(--warn)">3.4:1 — doar &gt;18px</b></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Praguri</dt><dd>4.5:1 corp · 3:1 mare &amp; UI</dd></div>
+        <div><dt>Focus ring</dt><dd>3:1 față de fond ȘI de componentă</dd></div>
+        <div><dt>Când</dt><dd>la fiecare token nou, nu la final</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">COL-09</span><h3>Neutru cu bias</h3><span class="aka">gri ales, nu moștenit</span></div>
+      <p class="def">Un gri perfect neutru (#808080) citește ca „nu s-a gândit nimeni la asta". Un gri împins ușor spre nuanța accentului sau spre cald citește ca decizie. Diferența e sub 3% croma și se vede imediat.</p>
+      <div class="demo"><div class="demo-body"><div class="cchk">
+        <span style="background:#EDEBE4;color:#15171B">Cald · #EDEBE4 <b class="mono">hârtie de desen</b></span>
+        <span style="background:#E9EBED;color:#15171B">Rece · #E9EBED <b class="mono">oțel / laborator</b></span>
+        <span style="background:#EBEBEB;color:#15171B">Neutru pur <b class="mono" style="color:var(--ink-3)">nedecis</b></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Bias</dt><dd>2–5% croma spre accent sau cald</dd></div>
+        <div><dt>Coerență</dt><dd>același bias pe toată scara</dd></div>
+        <div><dt>Test</dt><dd>lângă alb pur se vede nuanța</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">COL-10</span><h3>Preferințe de sistem</h3><span class="aka">contrast, motion, forced-colors</span></div>
+      <p class="def">Sistemul de operare spune deja ce vrea omul: <code class="mono">prefers-color-scheme</code>, <code class="mono">prefers-contrast</code>, <code class="mono">prefers-reduced-motion</code>, <code class="mono">forced-colors</code>. Trei stări la temă, nu două — implicit înseamnă „sistem", fără marcaj.</p>
+      <div class="demo"><div class="demo-body"><div class="stackk">
+        <div>:root <span style="color:var(--ink-3)">→ paletă light completă</span></div>
+        <div>@media (prefers-color-scheme: dark)<br><span style="color:var(--ink-3)">&nbsp;&nbsp;:root:not([data-theme="light"])</span></div>
+        <div>:root[data-theme="dark"] <span style="color:var(--ink-3)">→ toggle explicit</span></div>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Stări</dt><dd>light · dark · sistem (nemarcat)</dd></div>
+        <div><dt>Capcană</dt><dd>culoare definită doar în @media</dd></div>
+        <div><dt>Obligatoriu</dt><dd>body cu background explicit</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= G · GRILĂ & LAYOUT ================= -->
+<section id="g">
+  <div class="sec-head">
+    <h2><span>G</span> · Grilă &amp; layout</h2>
+    <p class="sec-note">Componenta reacționează la spațiul ei, nu la fereastră. Asta schimbă tot.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">LAY-01</span><h3>Grilă de 12 + baseline 8</h3><span class="aka">fundația</span></div>
+      <p class="def">Douăsprezece coloane se împart la 2, 3, 4 și 6 — acoperă orice compoziție. Spațierea verticală merge pe multipli de 8px, cu 4px doar pentru micro-ajustări. Fără excepții, altfel grila nu mai înseamnă nimic.</p>
+      <div class="demo"><div class="demo-body"><div class="gridlines"><i></i><i class="b"></i></div></div></div>
+      <dl class="spec">
+        <div><dt>Coloane</dt><dd>12 · gutter 24px</dd></div>
+        <div><dt>Vertical</dt><dd>pas 8px (4px micro)</dd></div>
+        <div><dt>Regulă</dt><dd>orice valoare e multiplu de 4</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">LAY-02</span><h3>Subgrid</h3><span class="aka">aliniere prin nesting</span></div>
+      <p class="def">Elementele dintr-un card se aliniază la pistele grilei părinte, nu la propriul conținut. Într-o galerie de carduri, toate titlurile, imaginile și butoanele stau pe aceeași linie chiar dacă textul are lungimi diferite.</p>
+      <div class="demo"><div class="demo-body"><div class="lay" style="grid-template-columns:1fr 1fr 1fr">
+        <b style="min-height:34px">Titlu scurt</b><b style="min-height:34px">Titlu mai lung pe două rânduri</b><b style="min-height:34px">Mediu</b>
+        <b class="acc">Acțiune</b><b class="acc">Acțiune</b><b class="acc">Acțiune</b>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Sintaxă</dt><dd>grid-template-rows: subgrid</dd></div>
+        <div><dt>Suport</dt><dd>toate browserele majore</dd></div>
+        <div><dt>Alternativa</dt><dd>înălțimi fixe = fragil</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">LAY-03</span><h3>Container queries</h3><span class="aka">componenta se auto-măsoară</span></div>
+      <p class="def">Aceeași componentă devine o coloană într-un sidebar îngust și trei coloane în conținutul principal — fără JavaScript și fără să știe ceva despre viewport. Sfârșitul componentelor care se strică la mutare.</p>
+      <div class="demo"><div class="demo-body" style="display:flex;gap:6px">
+        <div style="flex:0 0 78px"><span class="lab mono" style="font-size:8px;color:var(--ink-3)">SIDEBAR</span><div class="lay" style="grid-template-columns:1fr"><b>KPI</b><b>KPI</b></div></div>
+        <div style="flex:1"><span class="lab mono" style="font-size:8px;color:var(--ink-3)">MAIN</span><div class="lay" style="grid-template-columns:1fr 1fr 1fr"><b>KPI</b><b>KPI</b><b>KPI</b></div></div>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Sintaxă</dt><dd>container-type: inline-size</dd></div>
+        <div><dt>Plus</dt><dd>style queries pe token-uri</dd></div>
+        <div><dt>Înlocuiește</dt><dd>majoritatea media queries</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">LAY-04</span><h3>Application shell</h3><span class="aka">rail + topbar + content</span></div>
+      <p class="def">Cadrul fix al unei aplicații de lucru: șină de navigare la stânga (icoane + etichete), bară de context sus, zona de conținut care se schimbă. Doar conținutul se re-randează — navigarea nu clipește niciodată.</p>
+      <div class="demo"><div class="demo-body"><div class="lay lay-shell">
+        <b style="grid-row:span 2">RAIL</b><b>TOPBAR</b><b class="acc">CONȚINUT</b>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Rail</dt><dd>56px colapsat / 220px extins</dd></div>
+        <div><dt>Persistență</dt><dd>starea colapsat se ține minte</dd></div>
+        <div><dt>Mobil</dt><dd>rail → bară jos sau drawer</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">LAY-05</span><h3>Split master–detail</h3><span class="aka">listă + panou</span></div>
+      <p class="def">Lista la stânga, detaliul la dreapta, ambele scrollabile independent. Userul parcurge zeci de înregistrări fără să piardă poziția în listă. Sub ~900px devine navigare în două ecrane cu buton de întoarcere.</p>
+      <div class="demo"><div class="demo-body"><div class="lay lay-split">
+        <b>LISTĂ<br>scroll propriu</b><b class="acc">DETALIU<br>scroll propriu</b>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Raport</dt><dd>1 : 1.4 până la 1 : 2</dd></div>
+        <div><dt>Prag</dt><dd>&lt;900px → două ecrane</dd></div>
+        <div><dt>Obligatoriu</dt><dd>↑↓ navighează lista</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">LAY-06</span><h3>Șină lipită</h3><span class="aka">sticky index</span></div>
+      <p class="def">Un index lateral sau superior care rămâne vizibil și marchează secțiunea curentă. Pe documente lungi, e diferența dintre „știu unde sunt" și scroll orb. Atenție: <code class="mono">overflow</code> pe un strămoș rupe sticky.</p>
+      <div class="demo"><div class="demo-body" style="display:flex;gap:6px;height:104px">
+        <div style="flex:0 0 66px;display:flex;flex-direction:column;gap:3px;font-family:var(--f-mono);font-size:9px">
+          <span style="border-left:2px solid var(--accent);padding-left:6px;color:var(--accent)">A · Design</span>
+          <span style="border-left:2px solid var(--rule);padding-left:6px;color:var(--ink-3)">B · Icoane</span>
+          <span style="border-left:2px solid var(--rule);padding-left:6px;color:var(--ink-3)">C · Motion</span>
+        </div>
+        <div style="flex:1;overflow:auto;font-size:11px;color:var(--ink-3);line-height:1.5">Conținutul curge, indexul rămâne. Secțiunea activă se marchează cu IntersectionObserver, nu cu un listener de scroll.</div>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Activ</dt><dd>IntersectionObserver, nu onscroll</dd></div>
+        <div><dt>Capcană</dt><dd>overflow pe ancestor = sticky mort</dd></div>
+        <div><dt>Offset</dt><dd>scroll-margin-top pe ținte</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">LAY-07</span><h3>Compartimentare hairline</h3><span class="aka">gap 1px pe fond de linie</span></div>
+      <p class="def">Containerul primește culoarea liniei, celulele primesc culoarea suprafeței, gap-ul e 1px. Rezultă o grilă de compartimente cu linii perfect continue, fără borduri duble și fără colțuri care nu se închid.</p>
+      <div class="demo"><div class="demo-body"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule-hard);border:1px solid var(--rule-hard)">
+        <span style="background:var(--surface);height:32px"></span><span style="background:var(--surface)"></span><span style="background:var(--surface)"></span>
+        <span style="background:var(--surface);height:32px"></span><span style="background:var(--accent)"></span><span style="background:var(--surface)"></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Trucul</dt><dd>background pe container = linia</dd></div>
+        <div><dt>Bonus</dt><dd>zero border-collapse, zero dublură</dd></div>
+        <div><dt>Atenție</dt><dd>rând incomplet → bandă vizibilă</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">LAY-08</span><h3>Full-bleed vs măsură</h3><span class="aka">două lățimi, un flux</span></div>
+      <p class="def">Textul stă pe o coloană îngustă de citit; tabelele, graficele și imaginile ies pe toată lățimea. Se face cu o grilă cu trei piste, unde conținutul lat cere <code class="mono">grid-column: full</code> — nu cu margini negative.</p>
+      <div class="demo"><div class="demo-body" style="display:flex;flex-direction:column;gap:5px;align-items:center">
+        <span style="width:62%;height:9px;background:var(--rule)"></span>
+        <span style="width:62%;height:9px;background:var(--rule)"></span>
+        <span style="width:100%;height:26px;background:var(--accent);display:grid;place-items:center;font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;color:var(--accent-ink)">TABEL / GRAFIC — FULL BLEED</span>
+        <span style="width:62%;height:9px;background:var(--rule)"></span>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Piste</dt><dd>[full-start] [content] [full-end]</dd></div>
+        <div><dt>Text</dt><dd>≤ 70ch, mereu</dd></div>
+        <div><dt>Nu cu</dt><dd>margin: 0 -40px</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-demo="dens2">
+      <div class="unit-head"><span class="code">LAY-09</span><h3>Densitate comutabilă</h3><span class="aka">compact / confort</span></div>
+      <p class="def">Același ecran, două regimuri: operatorul care lucrează 8 ore vrea 40 de rânduri vizibile, cel care verifică o dată pe zi vrea aer. Se implementează prin token de spațiere, nu prin componente duplicate.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Comută regimul</span><button class="run" id="dens2">Compact</button></div>
+        <div class="demo-body"><div class="denswitch" id="denslist">
+          <span>#1042 · Cluj · 184,00</span><span>#1043 · Iași · 329,50</span><span>#1044 · Brașov · 284,00</span><span>#1045 · Sibiu · 119,50</span>
+        </div></div>
+      </div>
+      <dl class="spec">
+        <div><dt>Token</dt><dd>--row-pad: 6px | 1px</dd></div>
+        <div><dt>Persistență</dt><dd>per user, nu per sesiune</dd></div>
+        <div><dt>Interzis</dt><dd>două componente paralele</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">LAY-10</span><h3>Layout intrinsec</h3><span class="aka">auto-fit + minmax, zero breakpoint</span></div>
+      <p class="def">Grila decide singură câte coloane încap, în funcție de o lățime minimă pe care o declari o dată. Nu mai scrii patru breakpoint-uri — și layout-ul funcționează și la lățimi la care nu te-ai gândit.</p>
+      <div class="demo"><div class="demo-body"><div class="intrinsic">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div><span class="lab mono" style="display:block;margin-top:6px;font-size:8.5px;letter-spacing:.1em;color:var(--ink-3)">repeat(auto-fit, minmax(56px, 1fr)) — redimensionează fereastra</span></div></div>
+      <dl class="spec">
+        <div><dt>Formulă</dt><dd>auto-fit + minmax(min, 1fr)</dd></div>
+        <div><dt>auto-fill</dt><dd>păstrează piste goale; auto-fit le colapsează</dd></div>
+        <div><dt>Câștig</dt><dd>0 media queries pentru galerii</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>

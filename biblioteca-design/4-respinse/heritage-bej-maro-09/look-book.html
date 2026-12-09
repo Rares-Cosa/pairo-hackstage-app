@@ -1,0 +1,844 @@
+<title>Rafaelo Look Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&family=DM+Mono:wght@400;500&family=Figtree:wght@400..700&family=Hanken+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Young+Serif&display=swap">
+<style>
+  :root {
+    --b-bg: #f2f2ef;
+    --b-surface: #ffffff;
+    --b-ink: #16181c;
+    --b-sub: #50555e;
+    --b-line: #dcdbd5;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-io: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --b-bg: #0f1013;
+      --b-surface: #17191d;
+      --b-ink: #eceef0;
+      --b-sub: #a7acb4;
+      --b-line: #2a2d33;
+    }
+  }
+  :root[data-theme="dark"] {
+    --b-bg: #0f1013;
+    --b-surface: #17191d;
+    --b-ink: #eceef0;
+    --b-sub: #a7acb4;
+    --b-line: #2a2d33;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--b-bg);
+    color: var(--b-ink);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .kicker {
+    font: 500 12px/1.2 "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--b-sub);
+    margin: 0;
+  }
+
+  /* ---------- board chrome ---------- */
+  .board-head { padding: 56px 0 12px; }
+  .board-head h1 {
+    font-size: clamp(30px, 4.2vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 12px 0 14px;
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+  .board-head .lead { max-width: 64ch; color: var(--b-sub); font-size: 17px; margin: 0; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .jump a {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 42px; padding: 0 18px; border-radius: 999px;
+    border: 1px solid var(--b-line); background: var(--b-surface);
+    color: var(--b-ink); text-decoration: none; font-weight: 600; font-size: 14px;
+    transition: border-color 160ms var(--ease);
+  }
+  .jump a:hover { border-color: var(--b-ink); }
+  .jump i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.35); }
+  .note { margin: 14px 0 0; font-size: 13px; color: var(--b-sub); }
+
+  .direction { padding: 44px 0 8px; scroll-margin-top: 12px; }
+  .dir-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: end; margin-bottom: 18px; }
+  .dir-head h2 { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 8px 0 8px; }
+  .dir-head p.story { margin: 0; color: var(--b-sub); max-width: 66ch; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .facts li {
+    font: 12px/1 "IBM Plex Mono", ui-monospace, monospace;
+    padding: 8px 11px; border-radius: 999px;
+    background: var(--b-surface); border: 1px solid var(--b-line); color: var(--b-sub);
+  }
+  .facts b { color: var(--b-ink); font-weight: 500; }
+  .replay {
+    min-height: 42px; padding: 0 18px; border-radius: 999px;
+    border: 1px solid var(--b-line); background: var(--b-surface); color: var(--b-ink);
+    font: 600 14px/1 system-ui, sans-serif; cursor: pointer;
+  }
+  .replay:hover { border-color: var(--b-ink); }
+  .replay:focus-visible, .jump a:focus-visible { outline: 2px solid var(--b-ink); outline-offset: 3px; }
+
+  /* ---------- direction tokens ---------- */
+  .d-vitrine {
+    --ground: radial-gradient(120% 95% at 82% 8%, #1b2785 0%, #0e1545 46%, #090d2b 100%);
+    --ground-solid: #0b1030;
+    --ink: #f3eee4;
+    --sub: rgba(243, 238, 228, 0.74);
+    --accent: #e0bd74;
+    --btn-bg: #e0bd74;
+    --btn-ink: #0b1030;
+    --btn-glow: rgba(224, 189, 116, 0.55);
+    --glass-bg: rgba(255, 255, 255, 0.07);
+    --glass-line: rgba(255, 255, 255, 0.17);
+    --glass-hi: rgba(255, 255, 255, 0.14);
+    --glass-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.65);
+    --frame: #e0bd74;
+    --r: 26px;
+    --r-stage: 34px;
+    --f-display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+    --f-em: "Libre Caslon Text", Georgia, serif;
+    --f-body: "Figtree", system-ui, sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --display-weight: 400;
+    --display-tracking: -0.005em;
+    --em-style: italic;
+    --em-weight: 400;
+  }
+  .d-atelier {
+    --ground: linear-gradient(170deg, #f5f3ee 0%, #efece6 60%, #e9e6df 100%);
+    --ground-solid: #f0eee9;
+    --ink: #1b2330;
+    --sub: #525b69;
+    --accent: #8f5a31;
+    --btn-bg: #23457a;
+    --btn-ink: #ffffff;
+    --btn-glow: rgba(35, 69, 122, 0.5);
+    --glass-bg: rgba(255, 255, 255, 0.52);
+    --glass-line: rgba(255, 255, 255, 0.92);
+    --glass-hi: rgba(255, 255, 255, 0.95);
+    --glass-shadow: 0 24px 50px -28px rgba(27, 35, 48, 0.38), 0 0 0 1px rgba(27, 35, 48, 0.06);
+    --frame: #8f5a31;
+    --r: 22px;
+    --r-stage: 30px;
+    --f-display: "Brygada 1918", Georgia, serif;
+    --f-em: "Brygada 1918", Georgia, serif;
+    --f-body: "Hanken Grotesk", system-ui, sans-serif;
+    --f-mono: "DM Mono", ui-monospace, Menlo, monospace;
+    --display-weight: 600;
+    --display-tracking: -0.02em;
+    --em-style: italic;
+    --em-weight: 500;
+  }
+  .d-timber {
+    --ground: linear-gradient(160deg, #0e1c16 0%, #173327 55%, #22463a 100%);
+    --ground-solid: #10211a;
+    --ink: #eef0e6;
+    --sub: rgba(238, 240, 230, 0.72);
+    --accent: #de9460;
+    --btn-bg: #ede6d6;
+    --btn-ink: #10211a;
+    --btn-glow: rgba(237, 230, 214, 0.35);
+    --glass-bg: rgba(231, 240, 226, 0.08);
+    --glass-line: rgba(231, 240, 226, 0.2);
+    --glass-hi: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+    --frame: #de9460;
+    --r: 30px;
+    --r-stage: 40px;
+    --f-display: "Young Serif", Georgia, serif;
+    --f-em: "Young Serif", Georgia, serif;
+    --f-body: "Instrument Sans", system-ui, sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --display-weight: 400;
+    --display-tracking: -0.015em;
+    --em-style: normal;
+    --em-weight: 400;
+  }
+
+  /* ---------- stage (mini homepage) ---------- */
+  .stage {
+    position: relative; isolation: isolate; overflow: hidden;
+    border-radius: var(--r-stage);
+    background: var(--ground); color: var(--ink);
+    font-family: var(--f-body);
+    padding: clamp(12px, 2vw, 20px);
+  }
+  .scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .glow { position: absolute; aspect-ratio: 1; border-radius: 50%; filter: blur(64px); will-change: transform; }
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-line);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
+  }
+
+  .s-nav { display: flex; align-items: center; gap: 14px; padding: 7px 7px 7px 10px; border-radius: 999px; }
+  .s-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; white-space: nowrap; font-size: 15px; }
+  .mark {
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--accent); color: var(--accent);
+    font: var(--display-weight) 19px/1 var(--f-display);
+  }
+  .s-logo small { font: 500 10px/1 var(--f-mono); letter-spacing: 0.2em; color: var(--accent); margin-left: 3px; }
+  .s-links { display: flex; gap: 2px; margin-left: 6px; }
+  .s-links span { padding: 9px 13px; border-radius: 999px; font-size: 14px; color: var(--sub); white-space: nowrap; }
+  .s-links span.on { background: var(--glass-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--glass-line); }
+  .s-lang { margin-left: auto; display: flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--glass-line); font: 12px/1 var(--f-mono); }
+  .s-lang span { padding: 7px 9px; border-radius: 999px; color: var(--sub); }
+  .s-lang span.on { background: var(--ink); color: var(--ground-solid); }
+
+  .btn {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 24px; border-radius: 999px;
+    font: 600 15px/1 var(--f-body); text-decoration: none; white-space: nowrap;
+    transition: transform 280ms var(--ease), box-shadow 280ms var(--ease);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .btn-primary { background: var(--btn-bg); color: var(--btn-ink); box-shadow: 0 12px 26px -12px var(--btn-glow); }
+  .btn-primary::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+    transform: translateX(-120%); transition: transform 800ms var(--ease);
+  }
+  .btn-primary:hover::after { transform: translateX(120%); }
+  .btn-glass {
+    background: var(--glass-bg); color: var(--ink); border: 1px solid var(--glass-line);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .btn.sm { min-height: 40px; padding: 0 18px; font-size: 14px; }
+
+  .s-hero {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 60px); align-items: center;
+    padding: clamp(32px, 5vw, 70px) clamp(8px, 2.6vw, 38px) clamp(26px, 4vw, 48px);
+  }
+  .s-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; margin: 0;
+    font: 500 11.5px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sub);
+    padding: 9px 14px; border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass-bg);
+  }
+  .s-eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .s-title {
+    font-family: var(--f-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking);
+    font-size: clamp(36px, 4.7vw, 66px); line-height: 1.06; margin: 22px 0 20px; text-wrap: balance;
+  }
+  .s-title em { font-family: var(--f-em); font-style: var(--em-style); font-weight: var(--em-weight); color: var(--accent); }
+  .s-lead { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.6; color: var(--sub); max-width: 46ch; margin: 0; }
+  .s-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+
+  .s-art { position: relative; isolation: isolate; perspective: 900px; padding: 6% 4% 4%; }
+  .art-wrap {
+    transform: translate3d(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 8px), 0) rotateY(calc(var(--mx, 0) * 5deg)) rotateX(calc(var(--my, 0) * -4deg));
+    transition: transform 600ms var(--ease);
+  }
+  .art { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 38px rgba(0, 0, 0, 0.35)); overflow: visible; }
+  .art .fabric { transform-box: fill-box; transform-origin: 50% 50%; }
+  .art .wrinkle { fill: none; stroke: #d8cfbb; stroke-width: 3; opacity: 0; }
+  .art .frame { fill: none; stroke: var(--frame); stroke-width: 2.5; stroke-dasharray: 1200; }
+  .art .gild { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 100; }
+  .play .art .frame { animation: draw 950ms var(--ease-io) both; }
+  .play .art .fabric { animation: tension 950ms 320ms var(--ease) both; }
+  .play .art .wrinkle { animation: wrinkle 950ms 320ms var(--ease) both; }
+  .play .art .gild { animation: draw-short 900ms 950ms var(--ease) both; }
+  @keyframes draw { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
+  @keyframes draw-short { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @keyframes tension { from { transform: scale(0.92) skewX(2.5deg); opacity: 0.6; } to { transform: none; opacity: 1; } }
+  @keyframes wrinkle { from { opacity: 1; } to { opacity: 0; } }
+
+  .spec-glass {
+    position: absolute; left: -2%; bottom: 2%; min-width: 212px;
+    padding: 14px 16px; border-radius: calc(var(--r) - 8px);
+    /* stă peste pânza albă: nuanța fundalului păstrează textul lizibil */
+    background: color-mix(in srgb, var(--ground-solid) 72%, transparent);
+    transform: translate3d(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -12px), 0);
+    transition: transform 600ms var(--ease);
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sg-top { margin: 0 0 10px; font: 500 11px/1 var(--f-mono); letter-spacing: 0.16em; color: var(--accent); }
+  .spec-glass dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 18px; margin: 0; font: 13px/1.3 var(--f-mono); }
+  .spec-glass dt { color: var(--sub); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; padding-top: 2px; }
+  .spec-glass dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+  .s-proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: var(--r); margin: 0 clamp(0px, 1vw, 8px); }
+  .s-proof div { padding: 18px 22px; display: flex; flex-direction: column-reverse; gap: 4px; }
+  .s-proof div + div { border-left: 1px solid var(--glass-line); }
+  .s-proof strong {
+    font-family: var(--f-display); font-weight: var(--display-weight);
+    font-size: clamp(24px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+  }
+  .s-proof span { font-size: 13px; color: var(--sub); }
+
+  .s-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px clamp(0px, 1vw, 8px) clamp(4px, 1vw, 8px); }
+  .s-card { border-radius: var(--r); padding: 12px 12px 20px; transition: transform 380ms var(--ease); }
+  .s-card:hover { transform: translateY(-6px); }
+  .sw {
+    position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: calc(var(--r) - 8px);
+    background-color: var(--b);
+    background-image:
+      repeating-linear-gradient(0deg, var(--t) 0 1px, transparent 1px var(--s)),
+      repeating-linear-gradient(90deg, var(--t) 0 1px, transparent 1px var(--s));
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), inset -10px -10px 0 -4px var(--edge);
+  }
+  .sw::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+    transform: translateX(-100%); transition: transform 1s var(--ease);
+  }
+  .s-card:hover .sw::after { transform: translateX(100%); }
+  .s-card-name { margin: 16px 8px 8px; font: 500 11px/1 var(--f-mono); letter-spacing: 0.18em; color: var(--accent); }
+  .s-card-title { margin: 0 8px; font-family: var(--f-display); font-weight: var(--display-weight); font-size: 20px; line-height: 1.22; text-wrap: balance; }
+  .s-card-meta { margin: 14px 8px 0; font: 12px/1.3 var(--f-mono); color: var(--sub); }
+
+  /* ---------- per-direction scenes & signature pieces ---------- */
+  .d-vitrine .g1 { width: 52%; left: 48%; top: -24%; background: #3446e8; opacity: 0.6; animation: drift-a 19s ease-in-out infinite alternate; }
+  .d-vitrine .g2 { width: 36%; left: -8%; top: 46%; background: #9b3558; opacity: 0.45; animation: drift-b 23s ease-in-out infinite alternate; }
+  .d-vitrine .g3 { width: 24%; left: 66%; top: 62%; background: #c99546; opacity: 0.32; animation: drift-c 17s ease-in-out infinite alternate; }
+  .d-atelier .g1 { width: 48%; left: 56%; top: -22%; background: #d9a877; opacity: 0.5; animation: drift-a 21s ease-in-out infinite alternate; }
+  .d-atelier .g2 { width: 40%; left: -10%; top: 50%; background: #89a6d6; opacity: 0.4; animation: drift-b 25s ease-in-out infinite alternate; }
+  .d-timber .g1 { width: 44%; left: 58%; top: -18%; background: #c9804a; opacity: 0.34; animation: drift-a 20s ease-in-out infinite alternate; }
+  .d-timber .g2 { width: 46%; left: -12%; top: 46%; background: #6e9c7e; opacity: 0.32; animation: drift-b 24s ease-in-out infinite alternate; }
+  @keyframes drift-a { to { transform: translate(-12%, 10%) scale(1.08); } }
+  @keyframes drift-b { to { transform: translate(14%, -8%) scale(0.94); } }
+  @keyframes drift-c { to { transform: translate(-18%, -12%) scale(1.12); } }
+
+  .weave {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(27, 35, 48, 0.035) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(90deg, rgba(27, 35, 48, 0.035) 0 1px, transparent 1px 7px);
+  }
+  .grain { position: absolute; left: -10%; top: -5%; width: 120%; height: 110%; animation: grain 30s ease-in-out infinite alternate; }
+  .grain path { fill: none; stroke: rgba(231, 240, 226, 0.09); stroke-width: 1.4; }
+  @keyframes grain { to { transform: translateX(-6%); } }
+
+  .seal {
+    position: absolute; right: 0; top: 0; width: clamp(92px, 11vw, 128px); aspect-ratio: 1; border-radius: 50%;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    transform: translate3d(calc(var(--mx, 0) * -12px), calc(var(--my, 0) * -9px), 0);
+    transition: transform 600ms var(--ease);
+  }
+  .seal svg { display: block; width: 100%; height: 100%; }
+  .seal-ring { transform-origin: 60px 60px; animation: spin 48s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .tag-hang {
+    position: absolute; right: 6%; top: 0;
+    transform: translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -6px), 0);
+    transition: transform 600ms var(--ease);
+  }
+  .tag {
+    position: relative; margin-top: 30px; transform-origin: 50% -30px;
+    animation: swing 5.5s ease-in-out infinite alternate;
+    padding: 24px 18px 14px; border-radius: 14px 14px 20px 20px; min-width: 150px;
+    font: 12px/1.4 var(--f-mono); color: var(--sub);
+  }
+  .tag::before { content: ""; position: absolute; left: 50%; top: -30px; height: 38px; border-left: 1.5px solid var(--accent); }
+  .tag-hole { position: absolute; left: 50%; top: 8px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; border: 1.5px solid var(--accent); background: var(--ground-solid); }
+  .tag b { display: block; font: 600 21px/1.1 var(--f-display); color: var(--ink); margin-bottom: 4px; }
+  @keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(3deg); } }
+  .ruler-strip {
+    height: 14px; margin: 14px 8% 0 4%; opacity: 0.75;
+    background:
+      linear-gradient(var(--accent), var(--accent)) 0 0 / 100% 1.5px no-repeat,
+      repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 10px) 0 0 / 100% 6px no-repeat,
+      repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 50px) 0 0 / 100% 13px no-repeat;
+  }
+
+  .rings { position: absolute; left: 50%; top: 50%; width: 118%; aspect-ratio: 1; translate: -50% -50%; z-index: -1; animation: breathe 14s ease-in-out infinite alternate; }
+  .rings ellipse { fill: none; stroke: rgba(169, 193, 160, 0.22); stroke-width: 0.8; }
+  @keyframes breathe { to { transform: scale(1.05) rotate(8deg); } }
+  .badge-round {
+    position: absolute; right: 2%; top: 0; width: 122px; aspect-ratio: 1; border-radius: 50%;
+    display: grid; place-content: center; text-align: center; padding: 16px;
+    font: 11px/1.35 var(--f-mono); letter-spacing: 0.04em; color: var(--sub);
+    transform: translate3d(calc(var(--mx, 0) * -12px), calc(var(--my, 0) * -9px), 0);
+    transition: transform 600ms var(--ease);
+  }
+  .badge-round b { display: block; font: 400 30px/1 var(--f-display); color: var(--accent); margin-bottom: 4px; letter-spacing: 0; }
+  .d-timber .s-title em { position: relative; display: inline-block; }
+  .swash { position: absolute; left: -2%; bottom: -0.1em; width: 104%; height: 0.3em; overflow: visible; }
+  .swash path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 130; }
+  .play .swash path { animation: draw-swash 900ms 650ms var(--ease) both; }
+  @keyframes draw-swash { from { stroke-dashoffset: 130; } to { stroke-dashoffset: 0; } }
+
+  /* ---------- specimen ---------- */
+  .specimen {
+    position: relative; isolation: isolate; overflow: hidden;
+    margin-top: 12px; border-radius: var(--r-stage);
+    background: var(--ground); color: var(--ink); font-family: var(--f-body);
+    padding: clamp(20px, 3vw, 36px);
+    display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px);
+  }
+  .spec-h { margin: 0 0 16px; font: 500 11px/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sub); }
+  .palette { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .palette li { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; }
+  .palette .chip { grid-row: span 2; width: 40px; height: 40px; border-radius: 13px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.35); }
+  .palette b { font-weight: 600; font-size: 14px; line-height: 1.2; }
+  .palette code { font: 12px/1.3 var(--f-mono); color: var(--sub); }
+  .type-aa { margin: 0; font: var(--display-weight) 80px/1 var(--f-display); letter-spacing: var(--display-tracking); }
+  .type-aa em { font-family: var(--f-em); font-style: var(--em-style); color: var(--accent); }
+  .type-line { margin: 12px 0 0; font: var(--display-weight) 27px/1.2 var(--f-display); letter-spacing: var(--display-tracking); }
+  .type-meta { margin: 6px 0 0; font: 12px/1.4 var(--f-mono); color: var(--sub); }
+  .type-body { margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: var(--sub); max-width: 52ch; }
+  .type-mono { margin: 14px 0 0; font: 13px/1.4 var(--f-mono); }
+  .comp { display: grid; gap: 16px; align-content: start; }
+  .comp .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { font: 12px/1 var(--f-mono); padding: 9px 12px; border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass-bg); font-variant-numeric: tabular-nums; }
+  .chips span.bar { box-shadow: inset 0 -2px 0 var(--accent); }
+  .field { display: grid; gap: 7px; }
+  .field label { font-size: 13px; font-weight: 600; }
+  .field input {
+    min-height: 48px; border-radius: 16px; border: 1px solid var(--glass-line); background: var(--glass-bg);
+    color: var(--ink); padding: 0 16px; font: 15px var(--f-body);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .field input::placeholder { color: var(--sub); }
+  .field input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- compare & pick ---------- */
+  .compare { padding: 56px 0 8px; }
+  .compare h2, .pick h2 { font-size: 30px; letter-spacing: -0.015em; margin: 8px 0 18px; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--b-line); border-radius: 22px; background: var(--b-surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 820px; font-size: 14px; }
+  caption { text-align: left; }
+  th, td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--b-line); }
+  thead th { font: 500 12px/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--b-sub); }
+  thead th span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 8px; vertical-align: 0; }
+  tbody th { font-weight: 600; white-space: nowrap; color: var(--b-sub); }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  .pick {
+    margin: 28px 0 80px; padding: clamp(22px, 3vw, 34px); border-radius: 26px;
+    background: var(--b-surface); border: 1px solid var(--b-line); scroll-margin-top: 12px;
+  }
+  .pick h2 { margin-top: 6px; }
+  .pick p { margin: 0 0 12px; max-width: 72ch; }
+  .pick p:last-child { margin-bottom: 0; color: var(--b-sub); }
+
+  @media (max-width: 920px) {
+    .s-hero { grid-template-columns: 1fr; }
+    .s-links { display: none; }
+    .s-cards { grid-template-columns: 1fr; }
+    .s-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .s-proof div:nth-child(3) { border-left: 0; }
+    .s-proof div:nth-child(n + 3) { border-top: 1px solid var(--glass-line); }
+    .specimen { grid-template-columns: 1fr; }
+    .dir-head { grid-template-columns: 1fr; }
+    .dir-head .replay { justify-self: start; }
+  }
+  @media (max-width: 560px) {
+    .s-nav .btn { display: none; }
+    .spec-glass { left: 0; min-width: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage *, .stage *::before, .stage *::after, .specimen *, .specimen *::after { animation: none !important; transition: none !important; }
+    .art .wrinkle { opacity: 0; }
+  }
+</style>
+
+<header class="wrap board-head">
+  <p class="kicker">Rafaelo ARTIST · presentation site</p>
+  <h1>Three premium looks for the site. Pick one.</h1>
+  <p class="lead">Same pages, same texts, same structure. What changes is the type, colour, corners, glass and motion. Each direction is built on your brief (premium, rounded, glassy, with heritage) and tells a different heritage story.</p>
+  <ul class="jump">
+    <li><a href="#vitrine"><i style="--c:#0b1030"></i>A · Vitrine</a></li>
+    <li><a href="#atelier"><i style="--c:#f0eee9"></i>B · Atelier</a></li>
+    <li><a href="#timber"><i style="--c:#173327"></i>C · Timber</a></li>
+    <li><a href="#pick">Compare and choose</a></li>
+  </ul>
+  <p class="note">Move the pointer over a stage for depth. The canvas animation plays again when a direction scrolls into view.</p>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== A · VITRINE ===================== -->
+  <section class="direction" id="vitrine" aria-labelledby="h-vitrine">
+    <div class="dir-head">
+      <div>
+        <p class="kicker">Direction A</p>
+        <h2 id="h-vitrine">Vitrine</h2>
+        <p class="story">Art-history heritage: ultramarine, once the most precious pigment, gold leaf and the glass case of a gallery. The canvas is shown like an object in a museum vitrine.</p>
+        <ul class="facts">
+          <li>Headings <b>Libre Caslon Display</b></li>
+          <li>Body <b>Figtree</b></li>
+          <li>Corners <b>26 px · pills</b></li>
+          <li>Glass <b>smoked, over drifting pigment light</b></li>
+        </ul>
+      </div>
+      <button type="button" class="replay" data-replay="stage-a">Replay motion</button>
+    </div>
+
+    <div class="stage d-vitrine play" id="stage-a">
+      <div class="scene" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span></div>
+      <nav class="s-nav glass" aria-label="Example navigation">
+        <span class="s-logo"><span class="mark">R</span><span>Rafaelo<small>ARTIST</small></span></span>
+        <span class="s-links"><span class="on">Stretched canvas</span><span>Private label</span><span>For distributors</span><span>Factory</span></span>
+        <span class="s-lang"><span class="on">EN</span><span>DE</span><span>RO</span></span>
+        <a class="btn btn-primary sm" href="#pick">Request samples</a>
+      </nav>
+      <div class="s-hero">
+        <div>
+          <p class="s-eyebrow">Stretched canvas factory · Bacău, Romania</p>
+          <h3 class="s-title">Stretched canvas, <em>made</em> in our factory in Romania</h3>
+          <p class="s-lead">Five canvas lines on six stretcher bar profiles, from small studies to 200 × 300 cm, for art shops, distributors and brands across Europe.</p>
+          <div class="s-actions"><a class="btn btn-primary" href="#pick">Request samples</a><a class="btn btn-glass" href="#pick">See the range</a></div>
+        </div>
+        <div class="s-art">
+          <div class="art-wrap">
+            <svg class="art" viewBox="0 0 430 330" role="img" aria-label="A stretched canvas on a wooden frame, framed by gilded corners">
+              <defs>
+                <pattern id="wv-a" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f7f4ec"/><path d="M0 3.5h7M3.5 0v7" stroke="#e4ddcc" stroke-width="1"/></pattern>
+                <linearGradient id="sh-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              </defs>
+              <path d="M370 30l22 16v250l-22-16z" fill="#b98a55"/>
+              <path d="M40 280l22 16h330l-22-16z" fill="#7b5733"/>
+              <g class="fabric"><rect x="40" y="30" width="330" height="250" rx="4" fill="url(#wv-a)"/><rect x="40" y="30" width="330" height="250" rx="4" fill="url(#sh-a)"/></g>
+              <path class="wrinkle" d="M72 88q60 26 130 6t140 18M64 168q90 30 180 0t120 8M90 240q80-22 170 6"/>
+              <rect class="frame" x="40" y="30" width="330" height="250" rx="4"/>
+              <path class="gild" d="M24 60V14h44"/><path class="gild" d="M364 14h44v46"/><path class="gild" d="M24 270v42h44"/><path class="gild" d="M408 270v42h-44"/>
+            </svg>
+          </div>
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="seal-path" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+              <circle cx="60" cy="60" r="57" fill="rgba(11,16,48,.35)" stroke="#e0bd74" stroke-width="1"/>
+              <circle cx="60" cy="60" r="31" fill="none" stroke="rgba(224,189,116,.5)" stroke-width="0.8"/>
+              <g class="seal-ring"><text font-size="9.4" letter-spacing="1.7" fill="#e0bd74" font-family="IBM Plex Mono, monospace"><textPath href="#seal-path">RAFAELO ARTIST · BACĂU · EST. MMX · </textPath></text></g>
+              <text x="60" y="71" text-anchor="middle" font-size="32" fill="#f3eee4" font-family="Libre Caslon Display, Georgia, serif">R</text>
+            </svg>
+          </div>
+          <div class="spec-glass glass">
+            <p class="sg-top">PROFESSIONAL</p>
+            <dl><dt>Profile</dt><dd>2 × 4 cm</dd><dt>Size</dt><dd>50 × 70 cm</dd><dt>Fabric</dt><dd>Cotton</dd></dl>
+          </div>
+        </div>
+      </div>
+      <div class="s-proof glass">
+        <div><strong>5</strong><span>canvas lines</span></div>
+        <div><strong>6</strong><span>stretcher bar profiles</span></div>
+        <div><strong>440</strong><span>standard sizes</span></div>
+        <div><strong>200 × 300</strong><span>largest size, cm</span></div>
+      </div>
+      <div class="s-cards">
+        <article class="s-card glass"><div class="sw" style="--b:#f6f3ec;--t:#e2dbc9;--s:6px;--edge:#b98a55"></div><p class="s-card-name">STUDIO</p><p class="s-card-title">The everyday canvas for studies, classes and workshops</p><p class="s-card-meta">Cotton · 124 standard sizes</p></article>
+        <article class="s-card glass"><div class="sw" style="--b:#f8f6f0;--t:#e5dfd1;--s:5px;--edge:#b98a55"></div><p class="s-card-name">PROFESSIONAL</p><p class="s-card-title">Cotton canvas for finished work, from small to very large</p><p class="s-card-meta">Cotton · 137 standard sizes</p></article>
+        <article class="s-card glass"><div class="sw" style="--b:#eee7d6;--t:#d6c8aa;--s:8px;--edge:#b98a55"></div><p class="s-card-name">LINEN</p><p class="s-card-title">Linen canvas for work that has to last</p><p class="s-card-meta">Linen · 372 standard sizes</p></article>
+      </div>
+    </div>
+
+    <div class="specimen d-vitrine">
+      <div>
+        <p class="spec-h">Palette</p>
+        <ul class="palette">
+          <li><span class="chip" style="--c:#0b1030"></span><b>Lapis night</b><code>#0B1030 · ground</code></li>
+          <li><span class="chip" style="--c:#3446e8"></span><b>Ultramarine</b><code>#3446E8 · light, links</code></li>
+          <li><span class="chip" style="--c:#e0bd74"></span><b>Gold leaf</b><code>#E0BD74 · buttons, details</code></li>
+          <li><span class="chip" style="--c:#f3eee4"></span><b>Bone</b><code>#F3EEE4 · text</code></li>
+          <li><span class="chip" style="--c:#9b3558"></span><b>Madder</b><code>#9B3558 · depth only</code></li>
+        </ul>
+      </div>
+      <div>
+        <p class="spec-h">Type</p>
+        <p class="type-aa">Aa <em>Aa</em></p>
+        <p class="type-line">Pânză pe șasiu · Keilrahmen</p>
+        <p class="type-meta">Libre Caslon Display + Caslon Text italic · 18th-century English Caslon lineage</p>
+        <p class="type-body">Figtree for reading. Every stretcher bar is profiled, cut and assembled in our workshop in Bacău before the canvas goes on.</p>
+        <p class="type-mono">IBM Plex Mono · 2 × 4 cm · 50 × 70 · 380 g/m²</p>
+      </div>
+      <div class="comp">
+        <p class="spec-h">Components</p>
+        <div class="row"><a class="btn btn-primary" href="#pick">Request samples</a><a class="btn btn-glass" href="#pick">See the range</a></div>
+        <div class="chips"><span>30 × 40</span><span>50 × 70</span><span class="bar">70 × 100</span><span class="bar">100 × 150</span></div>
+        <div class="field"><label for="in-a">Business email</label><input id="in-a" type="email" placeholder="name@company.com"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== B · ATELIER ===================== -->
+  <section class="direction" id="atelier" aria-labelledby="h-atelier">
+    <div class="dir-head">
+      <div>
+        <p class="kicker">Direction B</p>
+        <h2 id="h-atelier">Atelier</h2>
+        <p class="story">Workshop heritage: daylight on gesso, oak, Prussian blue ink, the maker's tag hanging from the frame and the carpenter's ruler. Frosted white glass, like a studio window.</p>
+        <ul class="facts">
+          <li>Headings <b>Brygada 1918</b></li>
+          <li>Body <b>Hanken Grotesk</b></li>
+          <li>Corners <b>22 px · pills</b></li>
+          <li>Glass <b>frosted white, over soft daylight</b></li>
+        </ul>
+      </div>
+      <button type="button" class="replay" data-replay="stage-b">Replay motion</button>
+    </div>
+
+    <div class="stage d-atelier play" id="stage-b">
+      <div class="scene" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="weave"></span></div>
+      <nav class="s-nav glass" aria-label="Example navigation">
+        <span class="s-logo"><span class="mark">R</span><span>Rafaelo<small>ARTIST</small></span></span>
+        <span class="s-links"><span class="on">Stretched canvas</span><span>Private label</span><span>For distributors</span><span>Factory</span></span>
+        <span class="s-lang"><span class="on">EN</span><span>DE</span><span>RO</span></span>
+        <a class="btn btn-primary sm" href="#pick">Request samples</a>
+      </nav>
+      <div class="s-hero">
+        <div>
+          <p class="s-eyebrow">Stretched canvas factory · Bacău, Romania</p>
+          <h3 class="s-title">Stretched canvas, <em>made</em> in our factory in Romania</h3>
+          <p class="s-lead">Five canvas lines on six stretcher bar profiles, from small studies to 200 × 300 cm, for art shops, distributors and brands across Europe.</p>
+          <div class="s-actions"><a class="btn btn-primary" href="#pick">Request samples</a><a class="btn btn-glass" href="#pick">See the range</a></div>
+        </div>
+        <div class="s-art">
+          <div class="art-wrap">
+            <svg class="art" viewBox="0 0 430 330" role="img" aria-label="A stretched canvas on a wooden frame">
+              <defs>
+                <pattern id="wv-b" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#fbfaf6"/><path d="M0 3.5h7M3.5 0v7" stroke="#e7e2d6" stroke-width="1"/></pattern>
+                <linearGradient id="sh-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              </defs>
+              <path d="M370 30l22 16v250l-22-16z" fill="#c08a57"/>
+              <path d="M40 280l22 16h330l-22-16z" fill="#8e5e35"/>
+              <g class="fabric"><rect x="40" y="30" width="330" height="250" rx="4" fill="url(#wv-b)"/><rect x="40" y="30" width="330" height="250" rx="4" fill="url(#sh-b)"/></g>
+              <path class="wrinkle" d="M72 88q60 26 130 6t140 18M64 168q90 30 180 0t120 8M90 240q80-22 170 6"/>
+              <rect class="frame" x="40" y="30" width="330" height="250" rx="4"/>
+            </svg>
+            <div class="ruler-strip" aria-hidden="true"></div>
+          </div>
+          <div class="tag-hang" aria-hidden="true">
+            <div class="tag glass"><span class="tag-hole"></span><b>50 × 70</b>PROFESSIONAL<br>Made in Bacău, RO</div>
+          </div>
+          <div class="spec-glass glass">
+            <p class="sg-top">PROFESSIONAL</p>
+            <dl><dt>Profile</dt><dd>2 × 4 cm</dd><dt>Size</dt><dd>50 × 70 cm</dd><dt>Fabric</dt><dd>Cotton</dd></dl>
+          </div>
+        </div>
+      </div>
+      <div class="s-proof glass">
+        <div><strong>5</strong><span>canvas lines</span></div>
+        <div><strong>6</strong><span>stretcher bar profiles</span></div>
+        <div><strong>440</strong><span>standard sizes</span></div>
+        <div><strong>200 × 300</strong><span>largest size, cm</span></div>
+      </div>
+      <div class="s-cards">
+        <article class="s-card glass"><div class="sw" style="--b:#f6f3ec;--t:#e2dbc9;--s:6px;--edge:#c08a57"></div><p class="s-card-name">STUDIO</p><p class="s-card-title">The everyday canvas for studies, classes and workshops</p><p class="s-card-meta">Cotton · 124 standard sizes</p></article>
+        <article class="s-card glass"><div class="sw" style="--b:#f8f6f0;--t:#e5dfd1;--s:5px;--edge:#c08a57"></div><p class="s-card-name">PROFESSIONAL</p><p class="s-card-title">Cotton canvas for finished work, from small to very large</p><p class="s-card-meta">Cotton · 137 standard sizes</p></article>
+        <article class="s-card glass"><div class="sw" style="--b:#eee7d6;--t:#d6c8aa;--s:8px;--edge:#c08a57"></div><p class="s-card-name">LINEN</p><p class="s-card-title">Linen canvas for work that has to last</p><p class="s-card-meta">Linen · 372 standard sizes</p></article>
+      </div>
+    </div>
+
+    <div class="specimen d-atelier">
+      <div>
+        <p class="spec-h">Palette</p>
+        <ul class="palette">
+          <li><span class="chip" style="--c:#f0eee9"></span><b>Gesso</b><code>#F0EEE9 · ground</code></li>
+          <li><span class="chip" style="--c:#1b2330"></span><b>Ink</b><code>#1B2330 · text</code></li>
+          <li><span class="chip" style="--c:#23457a"></span><b>Prussian blue</b><code>#23457A · buttons, links</code></li>
+          <li><span class="chip" style="--c:#8f5a31"></span><b>Oak</b><code>#8F5A31 · details, ruler</code></li>
+          <li><span class="chip" style="--c:rgba(255,255,255,.55)"></span><b>Frosted glass</b><code>#FFFFFF at 52% · panels</code></li>
+        </ul>
+      </div>
+      <div>
+        <p class="spec-h">Type</p>
+        <p class="type-aa">Aa <em>Aa</em></p>
+        <p class="type-line">Pânză pe șasiu · Keilrahmen</p>
+        <p class="type-meta">Brygada 1918, roman + italic · revival of a 1918 typeface</p>
+        <p class="type-body">Hanken Grotesk for reading. Every stretcher bar is profiled, cut and assembled in our workshop in Bacău before the canvas goes on.</p>
+        <p class="type-mono">DM Mono · 2 × 4 cm · 50 × 70 · 380 g/m²</p>
+      </div>
+      <div class="comp">
+        <p class="spec-h">Components</p>
+        <div class="row"><a class="btn btn-primary" href="#pick">Request samples</a><a class="btn btn-glass" href="#pick">See the range</a></div>
+        <div class="chips"><span>30 × 40</span><span>50 × 70</span><span class="bar">70 × 100</span><span class="bar">100 × 150</span></div>
+        <div class="field"><label for="in-b">Business email</label><input id="in-b" type="email" placeholder="name@company.com"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== C · TIMBER ===================== -->
+  <section class="direction" id="timber" aria-labelledby="h-timber">
+    <div class="dir-head">
+      <div>
+        <p class="kicker">Direction C</p>
+        <h2 id="h-timber">Timber</h2>
+        <p class="story">Material heritage: the wood the frames start as. Deep spruce green, growth rings for age, a slow flowing grain, linen-white buttons and copper details. Tinted glass, like looking through a forest.</p>
+        <ul class="facts">
+          <li>Headings <b>Young Serif</b></li>
+          <li>Body <b>Instrument Sans</b></li>
+          <li>Corners <b>30 px · pills</b></li>
+          <li>Glass <b>green-tinted, over moving grain</b></li>
+        </ul>
+      </div>
+      <button type="button" class="replay" data-replay="stage-c">Replay motion</button>
+    </div>
+
+    <div class="stage d-timber play" id="stage-c">
+      <div class="scene" aria-hidden="true">
+        <span class="glow g1"></span><span class="glow g2"></span>
+        <svg class="grain" viewBox="0 0 1200 800" preserveAspectRatio="none">
+          <path vector-effect="non-scaling-stroke" d="M-40 90C180 40 380 150 620 100S1020 60 1240 120"/>
+          <path vector-effect="non-scaling-stroke" d="M-40 210C200 160 400 270 640 215S1040 175 1240 235"/>
+          <path vector-effect="non-scaling-stroke" d="M-40 340C160 300 420 390 660 335S1000 300 1240 360"/>
+          <path vector-effect="non-scaling-stroke" d="M-40 470C220 420 440 520 680 470S1060 430 1240 490"/>
+          <path vector-effect="non-scaling-stroke" d="M-40 600C180 560 400 650 640 600S1020 560 1240 620"/>
+          <path vector-effect="non-scaling-stroke" d="M-40 730C200 690 420 780 660 730S1040 690 1240 750"/>
+        </svg>
+      </div>
+      <nav class="s-nav glass" aria-label="Example navigation">
+        <span class="s-logo"><span class="mark">R</span><span>Rafaelo<small>ARTIST</small></span></span>
+        <span class="s-links"><span class="on">Stretched canvas</span><span>Private label</span><span>For distributors</span><span>Factory</span></span>
+        <span class="s-lang"><span class="on">EN</span><span>DE</span><span>RO</span></span>
+        <a class="btn btn-primary sm" href="#pick">Request samples</a>
+      </nav>
+      <div class="s-hero">
+        <div>
+          <p class="s-eyebrow">Stretched canvas factory · Bacău, Romania</p>
+          <h3 class="s-title">Stretched canvas, <em>made<svg class="swash" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C30 2 60 13 118 5"/></svg></em> in our factory in Romania</h3>
+          <p class="s-lead">Five canvas lines on six stretcher bar profiles, from small studies to 200 × 300 cm, for art shops, distributors and brands across Europe.</p>
+          <div class="s-actions"><a class="btn btn-primary" href="#pick">Request samples</a><a class="btn btn-glass" href="#pick">See the range</a></div>
+        </div>
+        <div class="s-art">
+          <svg class="rings" viewBox="0 0 200 200" aria-hidden="true">
+            <ellipse cx="100" cy="100" rx="14" ry="12"/><ellipse cx="101" cy="99" rx="26" ry="23"/><ellipse cx="99" cy="101" rx="39" ry="35"/>
+            <ellipse cx="102" cy="100" rx="52" ry="47"/><ellipse cx="100" cy="102" rx="66" ry="60"/><ellipse cx="98" cy="100" rx="80" ry="73"/>
+            <ellipse cx="101" cy="99" rx="94" ry="86"/>
+          </svg>
+          <div class="art-wrap">
+            <svg class="art" viewBox="0 0 430 330" role="img" aria-label="A stretched canvas on a wooden frame">
+              <defs>
+                <pattern id="wv-c" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f5f1e6"/><path d="M0 3.5h7M3.5 0v7" stroke="#e2dac6" stroke-width="1"/></pattern>
+                <linearGradient id="sh-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              </defs>
+              <path d="M370 30l22 16v250l-22-16z" fill="#c9925c"/>
+              <path d="M40 280l22 16h330l-22-16z" fill="#8a5f37"/>
+              <g class="fabric"><rect x="40" y="30" width="330" height="250" rx="4" fill="url(#wv-c)"/><rect x="40" y="30" width="330" height="250" rx="4" fill="url(#sh-c)"/></g>
+              <path class="wrinkle" d="M72 88q60 26 130 6t140 18M64 168q90 30 180 0t120 8M90 240q80-22 170 6"/>
+              <rect class="frame" x="40" y="30" width="330" height="250" rx="4"/>
+            </svg>
+          </div>
+          <div class="badge-round glass" aria-hidden="true"><b>6</b>bar profiles, made in Bacău</div>
+          <div class="spec-glass glass">
+            <p class="sg-top">PROFESSIONAL</p>
+            <dl><dt>Profile</dt><dd>2 × 4 cm</dd><dt>Size</dt><dd>50 × 70 cm</dd><dt>Fabric</dt><dd>Cotton</dd></dl>
+          </div>
+        </div>
+      </div>
+      <div class="s-proof glass">
+        <div><strong>5</strong><span>canvas lines</span></div>
+        <div><strong>6</strong><span>stretcher bar profiles</span></div>
+        <div><strong>440</strong><span>standard sizes</span></div>
+        <div><strong>200 × 300</strong><span>largest size, cm</span></div>
+      </div>
+      <div class="s-cards">
+        <article class="s-card glass"><div class="sw" style="--b:#f6f3ec;--t:#e2dbc9;--s:6px;--edge:#c9925c"></div><p class="s-card-name">STUDIO</p><p class="s-card-title">The everyday canvas for studies, classes and workshops</p><p class="s-card-meta">Cotton · 124 standard sizes</p></article>
+        <article class="s-card glass"><div class="sw" style="--b:#f8f6f0;--t:#e5dfd1;--s:5px;--edge:#c9925c"></div><p class="s-card-name">PROFESSIONAL</p><p class="s-card-title">Cotton canvas for finished work, from small to very large</p><p class="s-card-meta">Cotton · 137 standard sizes</p></article>
+        <article class="s-card glass"><div class="sw" style="--b:#eee7d6;--t:#d6c8aa;--s:8px;--edge:#c9925c"></div><p class="s-card-name">LINEN</p><p class="s-card-title">Linen canvas for work that has to last</p><p class="s-card-meta">Linen · 372 standard sizes</p></article>
+      </div>
+    </div>
+
+    <div class="specimen d-timber">
+      <div>
+        <p class="spec-h">Palette</p>
+        <ul class="palette">
+          <li><span class="chip" style="--c:#10211a"></span><b>Spruce night</b><code>#10211A · ground</code></li>
+          <li><span class="chip" style="--c:#22463a"></span><b>Forest</b><code>#22463A · depth</code></li>
+          <li><span class="chip" style="--c:#ede6d6"></span><b>Linen</b><code>#EDE6D6 · buttons, text</code></li>
+          <li><span class="chip" style="--c:#de9460"></span><b>Copper</b><code>#DE9460 · details</code></li>
+          <li><span class="chip" style="--c:#a9c1a0"></span><b>Sage</b><code>#A9C1A0 · rings, grain</code></li>
+        </ul>
+      </div>
+      <div>
+        <p class="spec-h">Type</p>
+        <p class="type-aa">Aa <em>Aa</em></p>
+        <p class="type-line">Pânză pe șasiu · Keilrahmen</p>
+        <p class="type-meta">Young Serif · sturdy old-style serif, one weight</p>
+        <p class="type-body">Instrument Sans for reading. Every stretcher bar is profiled, cut and assembled in our workshop in Bacău before the canvas goes on.</p>
+        <p class="type-mono">IBM Plex Mono · 2 × 4 cm · 50 × 70 · 380 g/m²</p>
+      </div>
+      <div class="comp">
+        <p class="spec-h">Components</p>
+        <div class="row"><a class="btn btn-primary" href="#pick">Request samples</a><a class="btn btn-glass" href="#pick">See the range</a></div>
+        <div class="chips"><span>30 × 40</span><span>50 × 70</span><span class="bar">70 × 100</span><span class="bar">100 × 150</span></div>
+        <div class="field"><label for="in-c">Business email</label><input id="in-c" type="email" placeholder="name@company.com"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMPARE ===================== -->
+  <section class="compare" aria-labelledby="h-compare">
+    <p class="kicker">Side by side</p>
+    <h2 id="h-compare">How the three differ</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Design directions compared</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col"><span style="--c:#0b1030"></span>A · Vitrine</th><th scope="col"><span style="--c:#f0eee9"></span>B · Atelier</th><th scope="col"><span style="--c:#173327"></span>C · Timber</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Heritage story</th><td>Art history: pigment, gold leaf, the gallery case</td><td>The workshop: daylight, oak, the maker's tag and ruler</td><td>The material: wood, grain, growth rings</td></tr>
+          <tr><th scope="row">Headings / body</th><td>Libre Caslon Display / Figtree</td><td>Brygada 1918 / Hanken Grotesk</td><td>Young Serif / Instrument Sans</td></tr>
+          <tr><th scope="row">Ground</th><td>Dark lapis blue</td><td>Light gesso</td><td>Dark spruce green</td></tr>
+          <tr><th scope="row">Glass</th><td>Smoked, over drifting coloured light</td><td>Frosted white, over soft daylight</td><td>Green-tinted, over moving grain</td></tr>
+          <tr><th scope="row">Signature motion</th><td>Canvas stretches, gilded corners draw in, seal turns</td><td>Canvas stretches, tag swings on its string</td><td>Canvas stretches, rings breathe, underline draws</td></tr>
+          <tr><th scope="row">Strongest at</th><td>Brand presence, ad landing pages; white canvas stands out most</td><td>Long catalogue pages, size tables and forms; reads like a print catalogue</td><td>Warmth and personality; tells the factory and wood story</td></tr>
+          <tr><th scope="row">Watch out</th><td>Size tables and the form need a light surface to stay easy to read</td><td>The quietest; real factory photos have to bring the drama</td><td>Green reads less “art supply”; copper must stay small</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pick" id="pick" aria-labelledby="h-pick">
+    <p class="kicker">Your call</p>
+    <h2 id="h-pick">My recommendation: A · Vitrine, with B's light glass for dense pages</h2>
+    <p>Vitrine continues the ultramarine already in the brand plan, makes white canvas look most valuable, and stands apart from the white catalogue look common in this category. Catalogue-heavy parts (size lists, comparison tables, the contact form) would sit on Atelier-style frosted light panels, so buyers can read them comfortably.</p>
+    <p>Reply with A, B or C, or a mix such as “A colours with B fonts”, and I rebuild the site in that direction. Before launch: the “Est. MMX” seal uses 2010 from the trade register (J04/973/2010), so confirm that is the year you want to show.</p>
+  </section>
+</main>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function replay(stage) {
+      if (!stage || reduce.matches) return;
+      stage.classList.remove("play");
+      void stage.offsetWidth;
+      stage.classList.add("play");
+    }
+    document.querySelectorAll("[data-replay]").forEach(function (btn) {
+      btn.addEventListener("click", function () { replay(document.getElementById(btn.getAttribute("data-replay"))); });
+    });
+
+    var stages = document.querySelectorAll(".stage");
+    if ("IntersectionObserver" in window) {
+      var seen = new WeakSet();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting || seen.has(entry.target)) return;
+          seen.add(entry.target);
+          if (performance.now() > 1800) replay(entry.target);
+        });
+      }, { threshold: 0.35 });
+      stages.forEach(function (s) { io.observe(s); });
+    }
+
+    stages.forEach(function (stage) {
+      stage.addEventListener("pointermove", function (e) {
+        if (reduce.matches || e.pointerType !== "mouse") return;
+        var r = stage.getBoundingClientRect();
+        stage.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+        stage.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+      });
+      stage.addEventListener("pointerleave", function () {
+        stage.style.removeProperty("--mx");
+        stage.style.removeProperty("--my");
+      });
+    });
+  })();
+</script>

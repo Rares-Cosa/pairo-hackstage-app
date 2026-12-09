@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S15 · Risograf — Rafaelo Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* S15 · AFIȘ RISOGRAF — ca un afiș tipărit în 3 culori: roz fluorescent, albastru, galben; fotografii în duoton, puncte de raster,
+   culori ușor decalate (ca la tipar). Ca la Risotto / HATO. Vorbește artiștilor; mai puțin cumpărătorului corporate. */
+:root{--paper:#FFFFFF;--ink:#1A1A1A;--p:#FF48B0;--b:#0078BF;--y:#FFE800;--pt:#E5228F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 "Space Mono",monospace;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.A{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
+.mis{text-shadow:4px 3px 0 var(--p)}
+header{display:flex;align-items:center;gap:24px;padding:14px 24px;border-bottom:3px solid var(--ink)}
+header img{height:40px;width:auto}header nav{display:flex;gap:20px;font-weight:700;text-transform:uppercase;font-size:13px}header .sp{flex:1}
+header .cta{background:var(--y);border:3px solid var(--ink);padding:8px 14px;font-weight:700;text-transform:uppercase;font-size:13px}
+.duo{position:relative;overflow:hidden;background:var(--c,var(--p))}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(1.08);mix-blend-mode:multiply}
+.duo::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(26,26,26,.35) 1.1px,transparent 1.7px);background-size:6px 6px;mix-blend-mode:multiply}
+.hero{display:grid;grid-template-columns:7fr 5fr;border-bottom:3px solid var(--ink)}
+.hero .t{padding:28px 24px 24px;border-right:3px solid var(--ink)}
+.stack{font-size:clamp(84px,13.6vw,212px)}
+.stack span{display:block}.stack span:nth-child(1){color:var(--b)}.stack span:nth-child(2){color:var(--pt);text-shadow:5px 4px 0 var(--b)}.stack span:nth-child(3){color:var(--ink)}
+.hero .meta{display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-weight:700;text-transform:uppercase;font-size:13px}
+.hero .duo{--c:var(--y);min-height:540px}
+.hero .duo .tag{position:absolute;left:18px;bottom:18px;z-index:2;background:var(--p);color:var(--ink);padding:8px 12px;font-weight:700;text-transform:uppercase;font-size:13px;border:3px solid var(--ink)}
+.mo .duo img{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s steps(14)}.mo .in .duo img,.mo .duo.in img{clip-path:inset(0)}
+.posters{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:3px solid var(--ink)}
+.po{border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:16px;display:grid;gap:12px}
+.po:nth-child(3n){border-right:0}
+.po .duo{aspect-ratio:4/5}
+.po h3{font-size:clamp(34px,3.4vw,52px)}
+.po p{text-transform:uppercase;font-weight:700;font-size:12px}
+.zine{display:grid;grid-template-columns:5fr 7fr;background:var(--y);border-bottom:3px solid var(--ink)}
+.zine h2{font-size:clamp(56px,7vw,110px);padding:28px 24px;border-right:3px solid var(--ink)}
+.zine ol{list-style:none;padding:28px 24px;display:grid;gap:14px;counter-reset:z}
+.zine li{counter-increment:z;display:grid;grid-template-columns:48px 1fr;gap:10px}
+.zine li::before{content:counter(z,decimal-leading-zero);font:400 28px/1 Anton,sans-serif;color:var(--b)}
+.zine b{text-transform:uppercase}
+.end{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:28px 24px;background:var(--p)}
+.end h2{font-size:clamp(64px,9vw,150px);color:var(--ink);text-shadow:5px 4px 0 var(--y)}
+.end a{background:var(--paper);border:3px solid var(--ink);padding:14px 20px;font-weight:700;text-transform:uppercase}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 24px 30px;font-weight:700;text-transform:uppercase;font-size:12px}
+.mo .rv{opacity:0;transition:opacity .4s steps(4)}.mo .rv.in{opacity:1}
+.mob{display:none}
+@media (max-width:860px){header nav,header .cta{display:none}.mob{display:block;font-weight:700}
+ .hero,.zine{grid-template-columns:1fr}.hero .t,.zine h2{border-right:0;border-bottom:3px solid var(--ink)}.hero .duo{min-height:360px}
+ .posters{grid-template-columns:1fr 1fr}.po:nth-child(3n){border-right:3px solid var(--ink)}.po:nth-child(2n){border-right:0}.end{grid-template-columns:1fr}}
+</style>
+<body><div id="app"></div>
+<script src="date.js"></script>
+<script>
+const R = RA, I = IMG
+const COL = ["var(--p)", "var(--y)", "var(--b)", "var(--y)", "var(--p)", "var(--b)"]
+app.innerHTML = `
+<header><img src="${I("logo")}" alt="Rafaelo Artist"><nav>${R.nav.map((n) => `<a>${n}</a>`).join("")}</nav><span class="sp"></span><a class="cta">Free samples</a><span class="mob">Menu</span></header>
+<section class="hero"><div class="t rv"><h1 class="A stack"><span>Canvas.</span><span>Bars.</span><span>Rolls.</span></h1>
+ <div class="meta"><span>Made in Bacău, RO</span><span>Est. ${R.since}</span><span>~30 people</span></div></div>
+ <div class="duo rv"><img src="${I("stack")}" alt="Stretched canvas in the factory"><span class="tag">Fig. 1 — stretched by hand</span></div></section>
+<section class="posters">${R.lines.map((l, i) => `<a class="po rv"><div class="duo" style="--c:${COL[i]}"><img src="${I(l.img === "p-pads" ? "m-cotton2" : l.img === "p-round" ? "m-linen" : l.img === "p-frame" ? "m-twill" : l.img)}" alt=""></div><h3 class="A ${i % 2 ? "" : "mis"}">${l.n}</h3><p>${l.s}</p></a>`).join("")}</section>
+<section class="zine"><h2 class="A">The<br>small<br>print,<br>big.</h2><ol>${R.terms.map(([k, v]) => `<li class="rv"><span><b>${k}.</b> ${v}</span></li>`).join("")}</ol></section>
+<section class="end"><h2 class="A">Feel the<br>weave.</h2><a>${R.cta} →</a></section>
+<footer><span>${R.legal}</span><span>3 colours · 1 factory · ${R.city}</span></footer>`
+</script>
+<script src="motion.js"></script>

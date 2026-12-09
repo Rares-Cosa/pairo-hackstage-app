@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pontaj</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ecran de asteptare -->
+  <main id="idle" class="idle">
+    <header class="topbar">
+      <div class="place" id="place">Secție producție</div>
+      <div class="status" id="status"><span class="dot"></span><span class="status-text">Conectat</span></div>
+    </header>
+
+    <section class="hero">
+      <div class="clock" id="clock">00:00</div>
+      <div class="date" id="date"></div>
+      <div class="holiday" id="holiday" hidden></div>
+    </section>
+
+    <footer class="prompt">
+      <div class="pill">
+        <svg class="card" viewBox="0 0 64 44" aria-hidden="true"><rect x="2" y="2" width="60" height="40" rx="7"/><path d="M12 30h18M12 22h10"/><path class="nfc" d="M44 15a9 9 0 0 1 0 14M49 11a15 15 0 0 1 0 22"/></svg>
+        <span>Apropiați cardul de cititor</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Rezultatul scanarii -->
+  <section id="result" class="result" hidden>
+    <canvas id="confetti"></canvas>
+    <div class="result-inner">
+      <div class="orb"><div class="anim" id="anim"></div></div>
+      <div class="chip" id="chip"></div>
+      <h1 class="greeting" id="greeting"></h1>
+      <div class="name" id="name"></div>
+      <p class="message" id="message"></p>
+      <p class="extra" id="extra"></p>
+    </div>
+    <div class="progress"><span id="progress"></span></div>
+  </section>
+
+  <div id="reading" class="reading" hidden><span class="spinner"></span>Se înregistrează…</div>
+  <div id="fps" class="fps" hidden></div>
+
+  <div id="demo-help" class="demo-help" hidden>DEMO · 1 intrare · 2 ieșire · 3 zi de naștere · 8 ieșire zi de naștere · 4 card necunoscut · 5 fără internet · 6 scanare dublă · 7 eroare</div>
+
+  <script src="config.js"></script>
+  <script src="messages.js"></script>
+  <script src="animations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafaelo Art · Material viu</title>
+<meta name="description" content="Rafaelo Art, Bacău: stretched canvas and stretcher bars, made in Romania. Direction V3, the canvas itself as the interface.">
+<link rel="icon" href="data:,">
+<script src="kit/motion.js"></script>
+<script src="kit/continut.js"></script>
+<script src="kit/profile.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400..700&display=swap">
+<style>
+/* V3 · Material viu — pânza e interfața. Tokens: alb neutru, cerneală, portocaliu semnal (CTA, activ), ultramarin (doar linii și grafică). */
+:root{
+  color-scheme:light;
+  --paper:#FFFFFF;--ink:#111214;--ink-2:#2E3138;--ink-3:#5C5F66;--line:rgba(17,18,20,.16);--line-2:rgba(17,18,20,.08);
+  --tint:#F3F4F6;--signal:#FF5A00;--signal-2:#FF7424;--ultra:#2B3DF5;--ultra-2:#7B88FF;--night:#111214;--night-2:#1C1E23;--on-night:#FFFFFF;--on-night-2:#B4B8C0;--stage:#E9ECF1;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
+  --gut:48px;--max:1344px;--hdr:72px;--fold:12px;--sec:var(--s10);
+  --f-d:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --f-t:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.16,.84,.26,1);--ease-io:cubic-bezier(.65,.05,.25,1);
+  --fold-clip:polygon(0 0,calc(100% - var(--fold)) 0,100% var(--fold),100% 100%,0 100%);
+}
+@media (max-width:1199px){:root{--gut:32px;--sec:var(--s9)}}
+@media (max-width:809px){:root{--gut:16px;--hdr:60px;--sec:var(--s8);--fold:10px}}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-t);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,canvas{display:block}
+img{max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+p,h1,h2,h3,dl,dd,ol,ul,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--ultra);outline-offset:3px}
+.night :focus-visible{outline-color:var(--signal)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 14px;font:600 15px/1 var(--f-t);text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:100%;max-width:calc(var(--max) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
+
+/* ===== tipografie ===== */
+.d1{font-family:var(--f-d);font-weight:820;font-stretch:66%;font-size:clamp(44px,6.8vw,112px);line-height:.9;letter-spacing:-.012em;word-spacing:.14em;color:var(--ink);text-wrap:balance}
+.d2{font-family:var(--f-d);font-weight:780;font-stretch:100%;font-size:clamp(38px,5.4vw,86px);line-height:.94;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.d2--s{font-size:clamp(34px,4.1vw,62px)}
+.d3{font-family:var(--f-d);font-weight:740;font-stretch:88%;font-size:clamp(21px,1.75vw,26px);line-height:1.12;letter-spacing:-.006em}
+.label{font-family:var(--f-d);font-weight:640;font-stretch:86%;font-size:12.5px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--ink-2)}
+.idx{color:var(--ultra);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.night .idx{color:var(--signal)}
+.kw{display:inline-block;white-space:nowrap;vertical-align:top}
+
+/* ===== butoane ===== */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 22px 0 24px;font:650 16px/1 var(--f-t);letter-spacing:-.005em;text-decoration:none;color:var(--ink);border:0;cursor:pointer;white-space:nowrap;
+  background:linear-gradient(225deg,transparent calc(var(--fold) * .7071),var(--signal) calc(var(--fold) * .7071 + .5px));transition:transform .25s var(--ease)}
+.btn:hover{background:linear-gradient(225deg,transparent calc(var(--fold) * .7071),var(--signal-2) calc(var(--fold) * .7071 + .5px))}
+.btn:active{transform:translateY(1px)}
+.btn .ar{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover .ar{transform:translateX(3px)}
+.btn--ghost{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:#fff}
+.lnk{display:inline-flex;align-items:center;gap:8px;font:650 16px/1.3 var(--f-t);color:var(--ink);text-decoration:none;background:linear-gradient(var(--ultra),var(--ultra)) 0 100%/0 1.5px no-repeat;padding-bottom:3px;transition:background-size .45s var(--ease)}
+.lnk:hover{background-size:100% 1.5px}
+.night .lnk{color:#fff}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid rgba(17,18,20,.3);background:#fff;font:550 14px/1 var(--f-t);color:var(--ink);cursor:pointer;transition:background-color .2s,border-color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--signal);border-color:var(--signal)}
+.chip .n{font-variant-numeric:tabular-nums;color:var(--ink-3);font-size:12.5px}
+.chip[aria-pressed="true"] .n{color:var(--ink)}
+.chip:disabled{cursor:default;opacity:1;color:var(--ink-3);border-style:dashed}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border:1px solid var(--ink);background:#fff;font:600 14px/1.15 var(--f-t);color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s;text-align:center}
+.add:hover{background:var(--tint)}
+.add[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* ===== grafică: semne de înregistrare, cusături, țesătură ===== */
+.reg{position:absolute;width:40px;height:40px;color:var(--ultra);pointer-events:none}
+.reg svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.25}
+.stitch{display:block;width:100%;height:14px;color:var(--ultra);overflow:hidden}
+.fx-mo .stitch-wrap:not(.is-in) .stitch{clip-path:inset(0 100% 0 0)}
+.stitch-wrap .stitch{transition:clip-path 1.4s var(--ease-io)}
+.weave{display:block;width:100%;height:18px}
+.weave-wrap.big .weave{height:56px}
+.fx-mo .weave-wrap:not(.is-in) .weave{clip-path:inset(0 100% 0 0)}
+.weave-wrap .weave{transition:clip-path 1.6s var(--ease-io)}
+
+.media{position:relative;overflow:hidden;clip-path:var(--fold-clip);background:var(--tint)}
+.media>img{width:100%;height:100%;object-fit:cover}
+.gl-slot{position:absolute;inset:0;pointer-events:none;z-index:1}
+canvas.gl{position:absolute;left:0;top:0;width:100%;height:100%}
+
+/* reveal (RAFX.reveal) */
+[data-rv]{transition:opacity .8s var(--ease),transform 1s var(--ease)}
+.fx-mo [data-rv]:not(.is-in){opacity:0;transform:translateY(28px)}
+.fx-mo [data-rv="clip"]:not(.is-in){opacity:1;transform:none}
+.fx-mo [data-rv="clip"]:not(.is-in)>img{clip-path:inset(0 0 100% 0)}
+[data-rv="clip"]>img{transition:clip-path 1.15s var(--ease-io),transform 1.1s var(--ease)}
+
+/* ===== antet ===== */
+.hdr{position:sticky;top:0;z-index:60;height:var(--hdr);background:#fff;border-bottom:1px solid var(--line-2)}
+.hdr-in{height:100%;display:flex;align-items:center;gap:var(--s5)}
+.logo{display:block;flex:none;height:46px;aspect-ratio:809/472}
+.logo img{height:100%;width:100%;object-fit:contain}
+.nav{display:flex;align-items:center;gap:2px;margin-left:var(--s5)}
+.nav-i{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;font:550 15px/1 var(--f-t);color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;position:relative}
+.nav-i::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:1.5px;background:var(--ultra);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.nav-i:hover::after,.nav-i[aria-expanded="true"]::after{transform:scaleX(1)}
+.nav-i .chev{width:12px;height:12px;transition:transform .3s var(--ease)}
+.nav-i[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.hdr-cta{margin-left:auto;min-height:46px;padding:0 14px 0 20px;font-size:15px}
+.hdr-cta-s{display:none}
+.badge{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;background:var(--ink);color:#fff;font:700 12.5px/1 var(--f-t);font-variant-numeric:tabular-nums}
+.menu-btn{display:none;height:44px;padding:0 14px;border:1px solid var(--ink);background:#fff;font:600 15px/1 var(--f-t);cursor:pointer}
+.menu-btn .mb-close{display:none}
+.menu-btn[aria-expanded="true"] .mb-open{display:none}
+.menu-btn[aria-expanded="true"] .mb-close{display:inline}
+.hdr-thread{position:absolute;left:0;right:0;bottom:-2px;height:3px;pointer-events:none}
+.hdr-thread i{display:block;height:100%;background:var(--ultra);box-shadow:0 0 10px rgba(43,61,245,.55);transform-origin:0 50%;transform:scaleX(0)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(17,18,20,.25)}
+.mega-in{padding-top:var(--s5);padding-bottom:var(--s6);display:grid;gap:var(--s5)}
+.mega-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s4)}
+.mega-t{display:grid;gap:12px;text-decoration:none;color:var(--ink)}
+.mega-m{aspect-ratio:1;background:#fff;border:1px solid var(--line-2)}
+.mega-m img{width:100%;height:100%;object-fit:contain;padding:6px}
+.mega-m img.cv{object-fit:cover;padding:0}
+.fx-mo .mega-m img{opacity:0;transition:opacity .35s}
+.fx-mo .mega-m img.ok{opacity:1}
+.mega-t b{display:block;font:700 16px/1.25 var(--f-d);font-stretch:90%}
+.mega-t span.sp{display:block;font-size:14px;line-height:1.4;color:var(--ink-3);margin-top:4px}
+.mega-t:hover b{text-decoration:underline;text-decoration-color:var(--ultra);text-underline-offset:4px}
+.mnav{position:fixed;left:0;right:0;top:var(--hdr);bottom:0;z-index:59;background:#fff;overflow:auto;overscroll-behavior:contain}
+.mnav-in{padding:var(--s5) var(--gut) var(--s7);display:grid;gap:var(--s4)}
+.mnav ul{display:grid}
+.mnav li a{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line-2);text-decoration:none;color:var(--ink)}
+.mnav li a b{font:720 20px/1.2 var(--f-d);font-stretch:92%}
+.mnav li a span{font-size:15px;color:var(--ink-3)}
+.mnav .label{margin-top:var(--s5)}
+.mnav .btn{margin-top:var(--s5);width:100%}
+
+/* ===== hero ===== */
+.hero{position:relative;height:calc(100svh - var(--hdr));min-height:620px;max-height:1000px;overflow:hidden;background:#E7E6E3;isolation:isolate}
+.hero-media{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+.hero-img{position:absolute;left:0;top:0;max-width:none;width:var(--hw,100%);height:var(--hh,100%);object-fit:cover;transform:translate(var(--hx,0px),var(--hy,0px)) scaleX(var(--hf,1));transform-origin:50% 50%}
+.hud{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hud .reg.tl{left:calc(var(--gut) - 20px);top:16px}.hud .reg.tr{right:calc(var(--gut) - 20px);top:16px}
+.hud .reg.bl{left:calc(var(--gut) - 20px);bottom:16px}.hud .reg.br{right:calc(var(--gut) - 20px);bottom:16px}
+.split{position:absolute;top:0;bottom:0;left:var(--split,70%);width:0;border-left:2px solid var(--ultra);box-shadow:0 0 14px 1px rgba(43,61,245,.55);transition:left .9s var(--ease-io)}
+.split::before{content:"";position:absolute;top:0;bottom:0;left:0;width:9px;background:repeating-linear-gradient(180deg,var(--ultra) 0 2px,transparent 2px 24px)}
+.split::after{content:"";position:absolute;top:0;bottom:0;left:0;width:5px;background:repeating-linear-gradient(180deg,var(--ultra) 0 1.5px,transparent 1.5px 8px);opacity:.7}
+/* deschiderea, primul timp (doar CSS, o singură dată, din prima desenare): linia de scanare ultramarin coboară peste pânza reală (ca un scaner plat),
+   lasă în urmă grila de măsurare (care apoi se stinge) și riglele de pe margini; al doilea timp, perpendicular, e scanarea de relief din WebGL */
+.scan{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.scan .beam{position:absolute;inset:0;transform:translate3d(0,-100%,0);
+  background:linear-gradient(180deg,rgba(43,61,245,0) calc(100% - 260px),rgba(43,61,245,.12) calc(100% - 80px),rgba(43,61,245,.34) calc(100% - 5px),#fff calc(100% - 5px),#fff calc(100% - 3px),var(--ultra) calc(100% - 3px))}
+.scan .beam::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:linear-gradient(180deg,rgba(43,61,245,.55),rgba(43,61,245,0))}
+.scan .beam::before{content:"SCAN";position:absolute;bottom:0;right:calc(var(--gut) + 64px);transform:translateY(100%);background:var(--ultra);color:#fff;font:700 11px/1 var(--f-d);font-stretch:90%;letter-spacing:.16em;padding:6px 8px}
+/* grila se dezvăluie în spatele liniei prin două translații opuse (doar transform, pe compozitor — fără clip-path animat) */
+.scan .hgw{position:absolute;inset:0;overflow:hidden}
+.scan .hgrid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(43,61,245,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(43,61,245,.55) 2px,transparent 2px),linear-gradient(rgba(43,61,245,.24) 1px,transparent 1px),linear-gradient(90deg,rgba(43,61,245,.24) 1px,transparent 1px);
+  background-size:192px 192px,192px 192px,32px 32px,32px 32px;background-position:-1px -1px}
+.rul{position:absolute;pointer-events:none;color:var(--ultra);transform-origin:0 0}
+.rul.t,.rul.b{left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 128px) 0 0/100% 16px no-repeat,repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 16px) 0 0/100% 7px no-repeat}
+.rul.t{top:0}
+.rul.b{bottom:0;background-position:0 100%,0 100%}
+.rul.l,.rul.r{display:none;top:0;bottom:0;width:14px;background:repeating-linear-gradient(180deg,currentColor 0 2px,transparent 2px 96px) 0 0/14px 100% no-repeat,repeating-linear-gradient(180deg,currentColor 0 2px,transparent 2px 12px) 0 0/6px 100% no-repeat}
+.rul.l{left:0}
+.rul.r{right:0;background-position:100% 0,100% 0}
+/* pornește când poza reală din hero e desenată (clasa img-ok), ca scanarea să treacă peste pânză, nu peste fondul gol */
+.fx-mo .hero:not(.img-ok) .scan .rul{transform:scaleX(0)}
+.fx-mo .img-ok .scan .beam{animation:scanX 1.4s cubic-bezier(.5,.05,.35,1) .1s 1 both,scanOut .3s ease 1.5s 1 forwards}
+.fx-mo .scan .hgw{transform:translate3d(0,-100%,0)}
+.fx-mo .img-ok .scan .hgw{animation:scanX 1.4s cubic-bezier(.5,.05,.35,1) .1s 1 both,scanOut 1.1s ease 1.7s 1 forwards}
+.fx-mo .scan .hgrid{transform:translate3d(0,100%,0)}
+.fx-mo .img-ok .scan .hgrid{animation:scanX 1.4s cubic-bezier(.5,.05,.35,1) .1s 1 both}
+.fx-mo .img-ok .scan .rul{animation:rulX 1.5s cubic-bezier(.5,.05,.35,1) .1s 1 both}
+@keyframes scanX{to{transform:translate3d(0,0,0)}}
+
+@keyframes rulX{from{transform:scaleX(0)}to{transform:none}}
+@keyframes rulY{from{transform:scaleY(0)}to{transform:none}}
+@keyframes scanOut{to{opacity:0}}
+.fx-still .scan .beam,.fx-still .scan .hgw{display:none}
+.fx-mo .hero .hud .split,.fx-mo .hero .hud .reg{animation:hudIn .5s ease 1 both}
+.fx-mo .hero .hud .reg.tl,.fx-mo .hero .hud .reg.bl{animation-delay:.15s}
+.fx-mo .hero .hud .split{animation-delay:1s}
+.fx-mo .hero .hud .reg.tr,.fx-mo .hero .hud .reg.br{animation-delay:1.45s}
+@keyframes hudIn{from{opacity:0}to{opacity:1}}
+.split-tags{position:absolute;z-index:1;top:22px;left:0;transform:translateX(-50%);display:flex;white-space:nowrap}
+.split-tags span{display:flex;align-items:center;gap:6px;background:#fff;color:var(--ink);font:650 11.5px/1 var(--f-d);font-stretch:88%;letter-spacing:.14em;text-transform:uppercase;padding:8px 10px}
+.split-tags span+span{border-left:1px solid var(--ultra)}
+.lamp{position:absolute;left:0;top:0;width:240px;height:240px;margin:-120px 0 0 -120px;color:var(--ultra);transform:translate(-400px,-400px);opacity:0;transition:opacity .6s}
+.lamp.on{opacity:1}
+.lamp>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6}
+.lgrid{overflow:visible}
+.lgrid line{stroke:var(--ultra);stroke-width:1.7;opacity:.92;transition:transform .75s cubic-bezier(.2,1.35,.35,1),opacity .4s}
+.lgrid line.w{stroke:#fff;stroke-width:3.2;opacity:.55}
+.lgrid.off line{opacity:0;transition:opacity .25s}
+.lens-tag{position:absolute;left:0;top:0;display:grid;gap:4px;justify-items:start;transform:translate(-400px,-400px);opacity:0;transition:opacity .4s}
+.lens-tag.on{opacity:1}
+.lens-tag span{display:block;white-space:nowrap}
+.lens-tag.flip{justify-items:end}
+.lens-data{background:var(--ink);color:#fff;font:600 12.5px/1 var(--f-t);padding:7px 9px;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .45s var(--ease)}
+.lens-tag.snap .lens-data{opacity:1;transform:none}
+@media (min-width:810px) and (max-width:1199px){.lamp{width:194px;height:194px;margin:-97px 0 0 -97px}}
+@media (max-width:809px){.lamp{width:162px;height:162px;margin:-81px 0 0 -81px}}
+.hero-in{position:relative;z-index:3;height:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s5);align-items:end;padding-top:var(--s8);padding-bottom:var(--s7);pointer-events:none}
+.hero-copy{grid-column:1/span 7;display:grid;gap:var(--s5);justify-items:start;padding-right:var(--s6);pointer-events:auto}
+.hero-copy .d1{max-width:12.5em}
+.hero-copy .lead{max-width:31em;color:var(--ink)}
+.hero-copy .label{color:var(--ink-2)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s2)}
+/* fișa din hero = panou de instrument (cerneală + linie ultramarin luminos), cu un cadran al greutății: cele 10 pânze din bibliotecă pe scara g/m² */
+.hero-spec{grid-column:9/span 4;background:var(--ink);color:#fff;padding:var(--s5);display:grid;gap:var(--s4);pointer-events:auto;clip-path:var(--fold-clip);box-shadow:inset 0 3px 0 var(--ultra-2)}
+.hero-spec :focus-visible{outline-color:var(--ultra-2)}
+.hero-spec .label{color:var(--on-night-2)}
+.hs-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hs-name{font:800 34px/1 var(--f-d);font-stretch:84%;letter-spacing:-.01em;color:#fff}
+.hs-meta{font-size:14.5px;line-height:1.45;color:var(--on-night-2);margin-top:6px}
+.hs-chips{display:flex;flex-wrap:wrap;gap:6px}
+.hs-chips .chip{min-height:34px;padding:0 10px;font-size:13px;background:transparent;color:#fff;border-color:rgba(255,255,255,.34)}
+.hs-chips .chip:hover{border-color:#fff}
+.hs-chips .chip[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.hs-meter{display:grid;gap:8px}
+.hs-meter .label{display:flex;justify-content:space-between;gap:8px}
+.hs-track{position:relative;height:30px;border-bottom:2px solid rgba(255,255,255,.28)}
+.hs-track i{position:absolute;bottom:0;width:2px;height:12px;margin-left:-1px;background:var(--ultra-2);opacity:.75}
+.hs-track b{position:absolute;bottom:-2px;width:4px;height:30px;margin-left:-2px;background:var(--signal);box-shadow:0 0 14px rgba(255,90,0,.7);transition:left .8s var(--ease-io)}
+.hs-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;border-top:1px solid rgba(255,255,255,.16);padding-top:12px}
+.hs-row dt{font:650 11px/1.3 var(--f-d);font-stretch:88%;letter-spacing:.12em;text-transform:uppercase;color:var(--on-night-2)}
+.hs-row dd{font-size:15px;line-height:1.35;font-weight:550}
+.hero-spec .add{background:#fff;border-color:#fff;color:var(--ink)}
+.hero-spec .add:hover{background:var(--tint)}
+.hero-spec .add[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.hero-hint{position:absolute;right:calc(var(--gut) + 30px);top:64px;z-index:3;display:flex;align-items:center;gap:8px;background:var(--ink);padding:8px 12px;font:600 12.5px/1 var(--f-t);color:#fff;opacity:0;transition:opacity .5s}
+.hero.gl-on .hero-hint{opacity:1}
+.fx-still .hero-hint{display:none}
+/* eticheta frontului de scanare WebGL (doar în deschidere): numele pânzei din kit, purtat de front */
+.scan-tag{position:absolute;left:0;top:132px;z-index:2;opacity:0;transition:opacity .25s;will-change:transform}
+.scan-tag.on{opacity:1}
+.scan-tag span{display:flex;align-items:center;gap:8px;transform:translateX(calc(-100% - 10px));white-space:nowrap;background:var(--ultra);color:#fff;font:700 12px/1 var(--f-d);font-stretch:88%;letter-spacing:.14em;text-transform:uppercase;padding:7px 9px}
+.scan-tag i{display:block;width:7px;height:7px;background:#fff}
+@media (max-width:809px){.scan-tag{top:104px}}
+.hud-link{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transition:opacity .35s}
+.hud-link.on{opacity:1}
+.hud-link path{fill:none;stroke:var(--ultra);stroke-width:2}
+.hud-link circle{fill:#fff;stroke:var(--ultra);stroke-width:2}
+.zoomr{background:#fff;color:var(--ink);font:700 12px/1 var(--f-d);font-stretch:86%;letter-spacing:.08em;padding:6px 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:809px){.hud-link{display:none}}
+.hero-hint svg{width:16px;height:16px;color:var(--ultra-2);fill:none;stroke:currentColor;stroke-width:1.5}
+.hint-touch{display:none}
+
+/* ===== călătoria (puteri ale lui zece) ===== */
+.jr{position:relative;background:#fff}
+.jr-sticky{position:relative;height:220vh}
+/* scena călătoriei = cerneală cu grilă ultramarin; poza-obiect stă într-un „pod de lumină” alb (aceeași elipsă ca în WebGL) */
+.jr-stage{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));min-height:560px;overflow:hidden;background-color:var(--ink);
+  background-image:radial-gradient(var(--plrx,420px) var(--plry,420px) at var(--plx,40%) var(--ply,50%),#fff 0,#fff 67%,rgba(255,255,255,0) 100%),linear-gradient(rgba(123,136,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(123,136,255,.2) 1px,transparent 1px);
+  background-size:auto,48px 48px,48px 48px;background-position:0 0,-1px -1px,-1px -1px}
+.jr-layer{position:absolute;left:0;top:0;max-width:none;transform-origin:50% 50%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease)}
+.jr-layer.ct{mix-blend-mode:multiply}
+.jr-layer.on{opacity:1}
+.jr-ui{position:absolute;inset:0;z-index:3;pointer-events:none}
+.jr-ui .reg.tl{left:calc(var(--gut) - 20px);top:16px}.jr-ui .reg.tr{right:calc(var(--gut) - 20px);top:16px}
+.jr-ui .reg.bl{left:calc(var(--gut) - 20px);bottom:16px}.jr-ui .reg.br{right:calc(var(--gut) - 20px);bottom:16px}
+.jr-caps{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);width:min(390px,33vw);background:rgba(17,18,20,.92);color:#fff;padding:var(--s3) var(--s5) var(--s4);pointer-events:auto;clip-path:var(--fold-clip);box-shadow:inset 0 3px 0 var(--ultra-2)}
+.jr-caps .label{padding:10px 0 12px;color:var(--on-night-2)}
+.jr-caps ol{display:grid}
+.jr-cap{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 12px;padding:12px 0 13px;border-top:1px solid rgba(255,255,255,.14);color:#9A9EA6;transition:color .35s}
+.jr-cap::before{content:"";position:absolute;left:-24px;top:-1px;bottom:0;width:4px;background:var(--signal);transform:scaleY(0);transform-origin:50% 0;transition:transform .45s var(--ease)}
+.jr-cap.on{color:#fff}
+.jr-cap.on::before{transform:scaleY(1)}
+.jr-cap .sc{grid-row:span 2;font:700 14px/1.35 var(--f-d);font-stretch:84%;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--ultra-2)}
+.jr-cap b{font:720 18px/1.2 var(--f-d);font-stretch:92%}
+.jr-cap p{font-size:14.5px;line-height:1.45}
+.jr-plate{position:absolute;left:var(--gut);bottom:var(--s7);background:rgba(17,18,20,.92);color:#fff;padding:var(--s4) var(--s5) var(--s4);pointer-events:none;width:min(340px,30vw);clip-path:var(--fold-clip);box-shadow:inset 0 3px 0 var(--ultra-2)}
+.jr-no{display:block;font:700 12.5px/1 var(--f-d);font-stretch:86%;letter-spacing:.14em;color:var(--ultra-2);font-variant-numeric:tabular-nums;margin-bottom:8px}
+.jr-big{display:block;font-family:var(--f-d);font-weight:820;font-stretch:100%;font-size:clamp(46px,5vw,80px);line-height:.95;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.jr-ruler{display:block;width:100%;height:30px;margin-top:12px;color:var(--ultra-2);overflow:hidden}
+.jr-ruler path{fill:none;stroke:currentColor;stroke-width:2}
+.jr-seq{display:none;padding:var(--sec) 0;background:var(--ink);color:#fff}
+.jr-seq ol{display:grid;gap:var(--s7)}
+.jr-seq li{display:grid;gap:var(--s4)}
+.jr-seq .media{aspect-ratio:4/5}
+.jr-seq .media>img{transform-origin:var(--fo,50% 50%)}
+.jr-seq .media.ct{background-color:var(--ink);background-image:radial-gradient(ellipse 96% 84% at 50% 56%,#fff 0,#fff 60%,rgba(255,255,255,0) 100%),linear-gradient(rgba(123,136,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(123,136,255,.2) 1px,transparent 1px);background-size:auto,32px 32px,32px 32px}
+.jr-seq .media.ct>div::after{content:"";position:absolute;left:18%;right:18%;bottom:9%;height:7%;background:radial-gradient(closest-side,rgba(17,18,20,.28),rgba(17,18,20,0));z-index:-1}
+.jr-seq .media.ct img{mix-blend-mode:multiply}
+.jr-seq .sc{font:700 13px/1 var(--f-d);font-stretch:86%;letter-spacing:.14em;color:var(--ultra-2);font-variant-numeric:tabular-nums}
+.jr-seq b{display:block;font:720 20px/1.2 var(--f-d);font-stretch:92%;margin:6px 0 4px}
+.jr-seq p{color:var(--on-night-2)}
+.jr-seq :focus-visible{outline-color:var(--ultra-2)}
+@media (max-width:809px){.jr-sticky{display:none}.jr-seq{display:block}}
+.fx-still .jr-sticky{display:none}
+.fx-still .jr-seq{display:block}
+@media (min-width:810px){.fx-still .jr-seq ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s5)}}
+
+/* ===== secțiuni ===== */
+.sec{position:relative;padding:var(--sec) 0}
+/* câmp tehnic pe secțiunile albe: grila de măsură a scanării din hero (ultramarin slab), sub titlu, care se stinge spre jos */
+.sec:not(.night)::before{content:"";position:absolute;left:0;right:0;top:0;height:min(760px,72%);pointer-events:none;
+  background-image:linear-gradient(rgba(43,61,245,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(43,61,245,.1) 1px,transparent 1px),linear-gradient(rgba(43,61,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(43,61,245,.05) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px;background-position:center 0;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.55) 45%,transparent 100%)}
+.sec>.wrap{position:relative}
+.shead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s5);row-gap:var(--s5);align-items:end;margin-bottom:var(--s7)}
+.shead-l{grid-column:1/span 7;display:grid;gap:var(--s4)}
+.shead-r{grid-column:9/span 4;display:grid;gap:var(--s4);justify-items:start;color:var(--ink-2);padding-bottom:6px}
+.shead .label{display:flex;gap:12px;align-items:center}
+/* indexul secțiunii = plăcuță ultramarin plină (pe benzile închise: ultramarin luminos cu cerneală) */
+.shead .label .idx,.anat-copy .label .idx,.figs .label .idx,.final-card .label .idx{display:inline-grid;place-items:center;min-width:40px;height:26px;padding:0 8px;background:var(--ultra);color:#fff;font-weight:760;letter-spacing:.06em}
+.bp .shead .label .idx,.figs .label .idx{background:var(--ultra-2);color:var(--ink)}
+.shead .stitch-wrap{grid-column:1/-1;margin-top:var(--s3)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;background:var(--tint);font:550 14px/1.2 var(--f-t);color:var(--ink)}
+.tag svg{width:16px;height:16px;flex:none;color:var(--ultra);fill:none;stroke:currentColor;stroke-width:1.5}
+.tag b{font-weight:700}
+
+/* bibliotecă */
+/* filtrele = consolă de instrument (cerneală), cu indicatorul de 10 fire luminos */
+.lib-bar{display:grid;grid-template-columns:auto auto 1fr;gap:var(--s5) var(--s7);align-items:end;margin-bottom:var(--s6);background:var(--ink);color:#fff;padding:var(--s5) var(--s5) var(--s5);clip-path:var(--fold-clip);box-shadow:inset 0 3px 0 var(--ultra-2)}
+.lib-bar :focus-visible{outline-color:var(--ultra-2);outline-offset:2px}
+.lib-bar .label{color:var(--on-night-2)}
+.lib-bar .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.34)}
+.lib-bar .chip:hover{border-color:#fff}
+.lib-bar .chip .n{color:var(--on-night-2)}
+.lib-bar .chip[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.lib-bar .chip[aria-pressed="true"] .n{color:var(--ink)}
+.lib-bar .chip:disabled{color:#9A9EA6;border-color:rgba(255,255,255,.2)}
+.fgroup{display:grid;gap:10px}
+.fgroup .chips{display:flex;flex-wrap:wrap;gap:6px}
+.lib-count{justify-self:end;display:grid;gap:10px;justify-items:end;text-align:right}
+.lib-count p{font:650 15px/1.2 var(--f-t);font-variant-numeric:tabular-nums;color:#fff}
+.gauge{display:flex;gap:4px}
+.gauge i{display:block;width:14px;height:28px;background:#23262D;border:1px solid rgba(255,255,255,.16);transition:background-color .35s,border-color .35s,box-shadow .35s}
+.gauge i.on{background:var(--ultra-2);border-color:var(--ultra-2);box-shadow:0 0 12px rgba(123,136,255,.75)}
+.lib-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s6) var(--s4)}
+.card{display:grid;grid-template-rows:auto 1fr;gap:var(--s4);min-width:0}
+.card-m{aspect-ratio:4/5}
+.card-m>img{position:absolute;inset:0}
+.card-m>img{transform:scaleX(-1)}
+.card-m.rot>img{left:-12.5%;top:10%;width:125%;height:80%;max-width:none;transform:scaleX(-1) rotate(-90deg)}
+/* scanare la hover: linie de scanare + grila de fire + colțare (o singură trecere, apoi stă) */
+.scanfx{position:absolute;inset:0;z-index:2;pointer-events:none}
+.scanfx .sl{position:absolute;inset:0;opacity:0}
+.scanfx .sl::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ultra);box-shadow:0 0 16px 3px rgba(43,61,245,.55)}
+.scanfx .sl::after{content:"";position:absolute;left:0;right:0;top:-46px;height:46px;background:linear-gradient(180deg,rgba(43,61,245,0),rgba(43,61,245,.16))}
+.scanfx .tg{position:absolute;inset:0;opacity:0;transition:opacity .5s;background-image:linear-gradient(rgba(43,61,245,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(43,61,245,.5) 1px,transparent 1px);background-size:12px 12px;
+  -webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.15));mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.15))}
+.scanfx .brk{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);overflow:visible;fill:none;stroke:var(--ultra);stroke-width:3;opacity:0;transform:scale(1.06);transition:opacity .3s,transform .5s var(--ease)}
+/* la intrarea în ecran fiecare poză e „scanată” o dată (linie + grilă), apoi colțarele rămân; la hover scanarea se reia */
+.card.is-in .scanfx .brk,.line.is-in .scanfx .brk,.fx-still .scanfx .brk{opacity:1;transform:none;transition-delay:.9s}
+.card-m:hover .scanfx .brk,.line:hover .scanfx .brk{transform:scale(.96);transition-delay:0s}
+.card-m:hover .scanfx .tg{opacity:.55}
+.fx-mo .card.is-in:not(.sc-done) .scanfx .sl,.fx-mo .line.is-in:not(.sc-done) .scanfx .sl{animation:scanY 1.15s var(--ease-io) .2s 1 both}
+.fx-mo .card.is-in:not(.sc-done) .scanfx .tg{animation:tgFlash 1.4s ease .2s 1 backwards}
+.fx-mo .card-m:hover .scanfx .sl,.fx-mo .line:hover .scanfx .sl{animation:scanY2 1.05s var(--ease-io) 1 both}
+@keyframes scanY{0%{opacity:0;transform:translateY(0)}10%{opacity:1}86%{opacity:1}100%{opacity:0;transform:translateY(100%)}}
+@keyframes scanY2{0%{opacity:0;transform:translateY(0)}10%{opacity:1}86%{opacity:1}100%{opacity:0;transform:translateY(100%)}}
+@keyframes tgFlash{0%{opacity:0}35%{opacity:.6}100%{opacity:0}}
+.card .d3 a{color:inherit;text-decoration:none}
+.card .d3 a:hover{text-decoration:underline;text-decoration-color:var(--ultra);text-underline-offset:4px;text-decoration-thickness:2px}
+.card-m .fib{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:#fff;padding:6px 8px;font:650 11.5px/1 var(--f-d);font-stretch:90%;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.card-m .fib svg{width:12px;height:12px;color:var(--ultra)}
+.card-m .rp{position:absolute;left:50%;bottom:10px;z-index:2;transform:translateX(-50%);display:flex;white-space:nowrap;font:650 10.5px/1 var(--f-d);font-stretch:88%;letter-spacing:.12em;text-transform:uppercase}
+.card-m .rp span{background:#fff;padding:5px 7px;color:var(--ink)}
+.card-m .rp span+span{border-left:1px solid var(--ultra)}
+.card-b{display:flex;flex-direction:column;gap:10px}
+.card-b .add{margin-top:auto}
+.card-b .d3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card-meta{font-size:14.5px;line-height:1.4;color:var(--ink-3)}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;line-height:1.35;border-top:1px solid var(--line-2);padding-top:10px}
+.spec dt{font:650 11px/1.35 var(--f-d);font-stretch:88%;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
+.spec dd{color:var(--ink);font-weight:520}
+
+/* linii */
+.lines-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s7) var(--s5)}
+.line{display:grid;gap:var(--s4);align-content:start;text-decoration:none;color:var(--ink)}
+.line-m{aspect-ratio:1;background:#fff;border:1px solid var(--line-2)}
+.line-m>img{transition:transform 1.1s var(--ease)}
+.line-m.ct>img{object-fit:contain;padding:8%}
+.line:hover .line-m>img{transform:scale(1.035)}
+.line-h{display:flex;align-items:baseline;gap:14px}
+.line-h .ar{margin-left:auto;width:22px;height:22px;color:var(--ink);transition:transform .35s var(--ease)}
+.line:hover .line-h .ar{transform:translateX(4px)}
+.line .spec{grid-template-columns:repeat(2,auto minmax(0,1fr))}
+.line:hover .d3{text-decoration:underline;text-decoration-color:var(--ultra);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.lines-foot{margin-top:var(--s7)}
+/* liniile pe bandă de cerneală: plăcile foto rămân albe (poze de produs pe alb), textul alb, diviziunile ultramarin luminos */
+.night.lines-band{background-image:radial-gradient(60% 50% at 85% 0%,rgba(43,61,245,.22),rgba(43,61,245,0))}
+.night .d2,.night .d3{color:#fff}
+.night .shead-r{color:var(--on-night-2)}
+.night .stitch{color:var(--ultra-2)}
+.night .shead .label .idx{background:var(--ultra-2);color:var(--ink)}
+.lines-band .line{color:#fff}
+.lines-band .line-m{border-color:rgba(255,255,255,.2)}
+.lines-band .line-h .ar{color:#fff}
+.lines-band .line-h .idx{color:var(--ultra-2)}
+.lines-band .spec{border-top-color:rgba(255,255,255,.16)}
+.lines-band .spec dt{color:var(--on-night-2)}
+.lines-band .spec dd{color:#fff}
+.lines-band :focus-visible{outline-color:var(--ultra-2)}
+
+/* anatomie */
+.anat{position:relative}
+.anat-pin{height:200vh;position:relative}
+.anat-stage{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));min-height:620px;display:flex;align-items:center}
+.anat-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s5);align-items:center}
+.anat-fig{grid-column:1/span 7;position:relative;aspect-ratio:4/3}
+.anat-fig .media{position:absolute;inset:0}
+.anat-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--ax,50%) var(--ay,50%),rgba(17,18,20,0) 0,rgba(17,18,20,0) 16%,rgba(17,18,20,.5) 34%);opacity:0;transition:opacity .6s}
+.anat.spot .anat-shade{opacity:1}
+.anat-svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible;pointer-events:none}
+.anat-svg .cl{fill:none;stroke:var(--ultra);stroke-width:1.5}
+.anat-svg .dot{fill:#fff;stroke:var(--ultra);stroke-width:2}
+.anat-mk{position:absolute;z-index:3;width:30px;height:30px;margin:-15px 0 0 -15px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--ultra);font:700 13px/1 var(--f-d);color:var(--ink);transition:background-color .3s,color .3s,transform .4s var(--ease);cursor:pointer;padding:0}
+.anat-mk.on{background:var(--ultra);color:#fff;transform:scale(1.15)}
+.loupe{position:absolute;z-index:3;right:-28px;bottom:-28px;width:clamp(160px,15vw,230px);aspect-ratio:1;border-radius:50%;border:3px solid var(--ultra);background-color:#fff;background-repeat:no-repeat;box-shadow:0 0 0 6px #fff,0 0 22px 6px rgba(43,61,245,.35),0 24px 50px -20px rgba(17,18,20,.45);transition:background-position .7s var(--ease-io);pointer-events:none}
+.anat-cap{display:none}
+.loupe-line{position:absolute;z-index:2;left:0;top:0;height:1.5px;background:var(--ultra);transform-origin:0 50%;transition:transform .7s var(--ease-io);pointer-events:none}
+.anat-copy{grid-column:9/span 4;display:grid;gap:var(--s5)}
+.anat-hint{display:inline-flex;align-items:center;gap:8px;font:600 14px/1.2 var(--f-t);color:var(--ink-2)}
+.anat-hint svg{width:16px;height:16px;color:var(--ultra);fill:none;stroke:currentColor;stroke-width:1.5}
+.parts{display:grid;border-top:1px solid var(--line)}
+.part{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 10px;padding:14px 0 15px;border-bottom:1px solid var(--line-2);color:var(--ink-3);cursor:pointer;text-align:left;background:none;border-left:0;border-right:0;border-top:0;width:100%;position:relative}
+.part::before{content:"";position:absolute;left:-16px;top:0;bottom:0;width:3px;background:var(--signal);transform:scaleY(0);transform-origin:50% 0;transition:transform .45s var(--ease)}
+.part .n{grid-row:span 2;font:700 14px/1.4 var(--f-d);color:var(--ultra);font-variant-numeric:tabular-nums}
+.part b{font:720 19px/1.25 var(--f-d);font-stretch:92%;color:inherit}
+.part span{font-size:15px;line-height:1.45}
+.part.on{color:var(--ink)}
+.part.on::before{transform:scaleY(1)}
+@media (min-width:810px){.fx-still .anat-pin{height:auto}.fx-still .anat-stage{position:relative;top:0;height:auto;min-height:0;padding:var(--sec) 0}}
+
+/* profile: bandă „blueprint” (cerneală + ultramarin luminos) */
+.bp{background-color:var(--night);color:#fff;
+  background-image:linear-gradient(rgba(123,136,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(123,136,255,.10) 1px,transparent 1px),linear-gradient(rgba(123,136,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(123,136,255,.045) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px;background-position:-1px -1px}
+.bp .d2,.bp .d3{color:#fff}
+.bp .shead-r{color:var(--on-night-2)}
+.bp .idx{color:var(--ultra-2)}
+.bp .stitch{color:var(--ultra-2)}
+.bp .tag{background:#23262D;color:#fff}
+.bp .tag svg{color:var(--ultra-2)}
+.prof-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s5);row-gap:var(--s6);align-items:start}
+.prof-stage{grid-column:1/span 5;position:sticky;top:calc(var(--hdr) + 24px);display:grid;gap:var(--s5);background:#15171C;border:1px solid rgba(123,136,255,.35);box-shadow:0 0 60px -20px rgba(43,61,245,.55) inset;padding:var(--s5) var(--s5) var(--s5)}
+.prof-big svg{width:100%;height:auto}
+.prof-big.fresh .rp-label,.prof-big.fresh .rp-dim{animation:hudIn .45s ease 1 both}
+.prof-sel{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);border-top:1px solid rgba(255,255,255,.16);padding-top:var(--s4)}
+.prof-sel .d3{font-size:clamp(26px,2.4vw,36px);font-stretch:80%}
+.prof-sel p{color:var(--on-night-2);font-size:14.5px}
+.prof-max{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s5);align-items:end}
+.prof-max svg{width:120px;height:auto;overflow:visible}
+.prof-max rect{fill:none;stroke:var(--ultra-2);stroke-width:1.4;vector-effect:non-scaling-stroke;transition:stroke .3s,fill .3s,stroke-width .3s}
+.prof-max rect.on{stroke:var(--signal);stroke-width:2.5;fill:rgba(255,90,0,.16)}
+.prof-max .mx{font:800 clamp(28px,2.6vw,40px)/1 var(--f-d);font-stretch:80%;font-variant-numeric:tabular-nums}
+.ruler1{display:flex;align-items:center;gap:10px;font:600 12.5px/1 var(--f-t);color:var(--on-night-2)}
+.ruler1 i{display:block;height:8px;border:2px solid var(--ultra-2);border-top:0}
+.prof-list{grid-column:7/span 6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.pcard{display:grid;gap:10px;align-content:start;padding:var(--s4) var(--s4) var(--s4);border:1px solid rgba(255,255,255,.18);background:#17191E;color:#fff;cursor:pointer;text-align:left;transition:border-color .25s,box-shadow .25s;position:relative}
+.pcard:hover{border-color:rgba(255,255,255,.7)}
+.pcard[aria-pressed="true"]{border-color:var(--ultra-2);box-shadow:inset 0 0 0 1px var(--ultra-2),0 0 30px -8px rgba(123,136,255,.75)}
+.pcard[aria-pressed="true"]::after{content:"";position:absolute;right:-1px;top:-1px;width:0;height:0;border-style:solid;border-width:0 16px 16px 0;border-color:transparent var(--signal) transparent transparent}
+.pcard svg{width:100%;height:auto}
+.pcard .d3{font-size:20px;font-stretch:84%}
+.grade{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:4px 8px;background:rgba(255,255,255,.1);font:650 11.5px/1.2 var(--f-d);font-stretch:90%;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.grade i{display:block;width:7px;height:7px;background:var(--ultra-2)}
+.grade.eco i{background:transparent;border:1.5px solid var(--ultra-2)}
+.pcard .mxs{font-size:14px;color:var(--on-night-2)}
+
+/* role */
+.rolls-top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--s5)}
+.rt{width:100%;border-collapse:collapse;font-size:15.5px}
+.rt th{font:650 11.5px/1.3 var(--f-d);font-stretch:88%;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:0 12px 12px 0;border-bottom:1.5px solid var(--ink)}
+.rt td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.rt tbody tr{transition:background-color .25s}
+.rt tbody tr:hover{background:var(--tint)}
+.rn{display:flex;align-items:center;gap:14px;min-width:0}
+.rn .sw{flex:none;width:44px;height:44px;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%)}
+.rn b{font:720 18px/1.2 var(--f-d);font-stretch:90%}
+.rn small{display:block;font-size:13px;color:var(--ink-3)}
+.wd{display:flex;align-items:center;gap:14px}
+.wd .chips{display:flex;gap:6px}
+.wd .w{display:inline-block;padding:4px 8px;border:1px solid var(--line);font:600 13.5px/1.2 var(--f-t);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* lățimea rolei, la scară (0–210 cm), umplută cu țesătura reală grunduită; se „derulează” o dată la intrare */
+.spool{position:relative;display:grid;gap:6px;flex:1 1 220px;min-width:180px;max-width:320px;padding:4px 0 4px 10px;border-left:3px solid var(--ink)}
+.spool::before{content:"";position:absolute;left:10px;right:0;top:50%;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 8px)}
+.spool i{position:relative;display:block;height:20px;width:calc(var(--w) * 100%);background-color:#DADCE0;box-shadow:inset 0 0 0 1px rgba(17,18,20,.2);clip-path:inset(0 0 0 0);transition:clip-path 1.25s var(--ease-io)}
+.spool i::before{content:"";position:absolute;left:0;top:-2px;bottom:-2px;width:7px;background:linear-gradient(90deg,#8C8F96,#D8DADF 45%,#7A7D84)}
+.spool i::after{content:"";position:absolute;right:0;top:-3px;bottom:-3px;width:3px;background:var(--ultra);box-shadow:0 0 8px rgba(43,61,245,.6)}
+.fx-mo .rt tr[data-rv]:not(.is-in) .spool i{clip-path:inset(0 100% 0 0)}
+.rolls-foot{margin-top:var(--s6)}
+
+/* cifre */
+.night{background:var(--night);color:var(--on-night)}
+.night .label{color:var(--on-night-2)}
+.figs{padding:var(--s9) 0}
+.figs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.fig{display:grid;gap:var(--s3);padding:var(--s5) var(--s5) var(--s5) var(--s6);border-left:1px solid rgba(255,255,255,.18);position:relative}
+.fig:first-child{border-left:0;padding-left:0}
+.fig{overflow:hidden}
+.fig::after{content:"";position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;opacity:0;transform:translate3d(0,-100%,0);
+  background:linear-gradient(180deg,rgba(123,136,255,0) 0,rgba(123,136,255,0) calc(100% - 120px),rgba(123,136,255,.16) calc(100% - 3px),var(--ultra-2) calc(100% - 3px))}
+.fx-mo .fig.is-in::after{animation:figScan 1.2s var(--ease-io) .2s 1 both}
+@keyframes figScan{0%{opacity:0;transform:translate3d(0,-100%,0)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translate3d(0,0,0)}}
+.fig .num{font-family:var(--f-d);font-weight:820;font-size:clamp(72px,10.5vw,168px);line-height:.85;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.fig .num .tl{color:var(--signal)}
+.fig p{font-size:16px;color:var(--on-night-2)}
+.figs .label{margin-bottom:var(--s6)}
+.figs .weave{color:rgba(255,255,255,.3)}
+.figs .weave-wrap{margin-bottom:var(--s6)}
+
+/* fabrică */
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s5)}
+.step{display:grid;gap:var(--s4);align-content:start;position:relative;z-index:1}
+.step .media{aspect-ratio:3/4}
+.step .media.crop>img{transform:scale(1.45);transform-origin:var(--o,50% 50%)}
+.step .n{display:inline-grid;place-items:center;width:52px;height:52px;background:#fff;border:2.5px solid var(--ultra);font:760 16px/1 var(--f-d);color:var(--ink);font-variant-numeric:tabular-nums;transition:background-color .4s,color .4s,box-shadow .5s}
+.step .n.lit{background:var(--ultra);color:#fff;box-shadow:0 0 0 6px rgba(43,61,245,.14),0 0 22px rgba(43,61,245,.55)}
+.step b{display:block;font:740 21px/1.15 var(--f-d);font-stretch:90%}
+.step p{font-size:15.5px;line-height:1.5;color:var(--ink-2);margin-top:6px}
+.steps-thread{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible}
+.steps-thread path{fill:none;stroke:var(--ultra);stroke-width:3;stroke-linecap:round}
+.steps-thread path.bed{stroke:var(--line);stroke-width:3;stroke-dasharray:2 7;stroke-dashoffset:0}
+.fx-still .steps-thread path{stroke-dasharray:none}
+.fx-still .steps-thread path.bed{stroke-dasharray:2 7}
+
+/* termeni */
+/* termenii: rigla de sus (cerneală + diviziuni ultramarin) și pictogramele pe plăcuțe ultramarin */
+.terms-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink);padding-top:10px}
+.terms-grid::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,var(--ultra) 0 2px,transparent 2px 96px) 0 0/100% 10px no-repeat,repeating-linear-gradient(90deg,var(--ultra) 0 2px,transparent 2px 16px) 0 0/100% 5px no-repeat;transform-origin:0 0;transition:transform 1.3s var(--ease-io)}
+.fx-mo .terms-grid:not(.is-in)::before{transform:scaleX(0)}
+.tcol{padding:var(--s5) var(--s5) var(--s5) 0;display:grid;align-content:start;gap:var(--s4)}
+.tcol+.tcol{padding-left:var(--s5);border-left:1px solid var(--line)}
+.tcol-h{display:flex;align-items:center;gap:12px}
+.tcol-h svg{width:44px;height:44px;padding:8px;flex:none;background:var(--ultra);color:#fff;fill:none;stroke:currentColor;stroke-width:1.6;box-shadow:0 0 18px -4px rgba(43,61,245,.6)}
+.tcol dl{display:grid}
+.tcol dl div{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line-2)}
+.tcol dt{font:720 17px/1.25 var(--f-d);font-stretch:94%}
+.tcol dd{font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+
+/* final */
+.final{position:relative;overflow:hidden;background:#E9E9E6;min-height:min(86vh,780px);display:flex;align-items:center;isolation:isolate}
+.final-m{position:absolute;inset:0}
+.final-m>img{width:100%;height:100%;object-fit:cover}
+.final .hud{z-index:2}
+.final-in{position:relative;z-index:3;padding-top:var(--s9);padding-bottom:var(--s9)}
+.final-card{max-width:760px;display:grid;gap:var(--s5);justify-items:start}
+.final-card .lead{max-width:30em}
+.slist{display:grid;gap:10px;background:#fff;padding:var(--s4) var(--s5);min-width:min(100%,460px);clip-path:var(--fold-clip)}
+.slist ul{display:flex;flex-wrap:wrap;gap:6px}
+.slist li{display:inline-flex;align-items:center;gap:2px;background:var(--tint);padding:0 0 0 10px;font:550 14px/1 var(--f-t)}
+.slist li button{width:32px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.slist li button svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.8;fill:none}
+.slist li button:hover{background:var(--line-2)}
+
+/* subsol */
+.ftr{padding:var(--s9) 0 var(--s6)}
+.ftr-grid{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr));gap:var(--s6)}
+.ftr .logo{height:64px}
+.ftr h3{font:650 12px/1.3 var(--f-d);font-stretch:88%;letter-spacing:.14em;text-transform:uppercase;color:var(--on-night-2);margin-bottom:var(--s4)}
+.ftr ul{display:grid;gap:10px}
+.ftr a{color:#fff;text-decoration:none;font-size:15.5px}
+.ftr a:hover{text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:4px}
+.ftr .ct p{color:var(--on-night-2);font-size:15.5px;margin-bottom:10px}
+.ftr-legal{margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s4);font-size:13.5px;color:var(--on-night-2)}
+.ftr .weave{color:rgba(255,255,255,.3);margin-bottom:var(--s8)}
+
+/* zbor „fir” spre listă */
+.fly{position:fixed;inset:0;z-index:80;pointer-events:none;width:100%;height:100%;overflow:visible}
+.fly path{fill:none;stroke:var(--ultra);stroke-width:1.6}
+
+/* ===== tabletă ===== */
+@media (max-width:1199px){
+  .nav-i{padding:0 10px}
+  .mega-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .shead-l{grid-column:1/-1}.shead-r{grid-column:1/span 9}
+  .lib-bar{grid-template-columns:1fr 1fr;}
+  .lib-count{grid-column:1/-1;justify-self:start;justify-items:start;text-align:left;grid-auto-flow:column;align-items:center}
+  .lib-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lines-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .anat-fig{grid-column:1/span 7}.anat-copy{grid-column:8/span 5}
+  .prof-stage{grid-column:1/span 6}.prof-list{grid-column:7/span 6;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--s7)}
+  .step:nth-child(even){margin-top:0}
+  .ftr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ftr-brand{grid-column:1/-1}
+  .hero-spec{grid-column:8/span 5;margin-left:24px}
+  .jr-caps{width:min(360px,38vw)}
+  .jr-plate{width:min(300px,32vw)}
+}
+/* ===== telefon ===== */
+@media (max-width:809px){
+  .logo{height:36px}
+  .nav{display:none}
+  .hdr-in{gap:10px}
+  .hdr-cta{min-height:44px;padding:0 10px 0 14px;font-size:15px;gap:8px}
+  .hdr-cta-l{display:none}.hdr-cta-s{display:inline}
+  .menu-btn{display:block}
+  .mega{display:none!important}
+  .hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;background:#fff;overflow:visible}
+  .hero-in{display:contents}
+  .hero-media{order:1;position:relative;inset:auto;height:min(58svh,520px);min-height:400px;margin:0}
+  .hero-copy{order:2;position:relative;z-index:4;margin:-76px var(--s6) 0 0;padding:var(--s5) var(--s4) var(--s4) var(--gut);gap:var(--s4);background:#fff;clip-path:var(--fold-clip)}
+  .hero-copy::before{content:"";position:absolute;left:0;top:0;width:56px;height:4px;background:var(--signal)}
+  .hero-copy .d1{font-size:clamp(40px,11.6vw,52px);line-height:.92}
+  .hero-ctas{display:grid;grid-template-columns:1fr;width:100%;gap:10px}
+  .hero-ctas .btn{width:100%}
+  .hero-spec{order:3;margin:var(--s4) var(--gut) 0;padding:var(--s4)}
+  .hero-hint{top:56px;bottom:auto;right:auto;left:12px}
+  .scan .beam::before{right:24px}
+  .scan .hgrid{background-size:128px 128px,128px 128px,32px 32px,32px 32px}
+  .rul.t,.rul.b{display:none}
+  .rul.l,.rul.r{display:block}
+  .fx-mo .img-ok .scan .rul{animation-name:rulY}
+  .fx-mo .hero:not(.img-ok) .scan .rul{transform:scaleY(0)}
+  .hint-mouse{display:none}.hint-touch{display:inline}
+  .hud .reg.bl,.hud .reg.br{display:none}
+  .hud .reg.tl{left:-4px;top:-4px}.hud .reg.tr{right:-4px;top:-4px}
+  .split-tags{top:12px}
+  .sec{padding:var(--sec) 0}
+  .shead{margin-bottom:var(--s6)}
+  .shead-r{grid-column:1/-1}
+  .lib-bar{grid-template-columns:1fr;gap:var(--s4)}
+  .gauge i{width:10px;height:18px}
+  .lib-grid{grid-template-columns:1fr;gap:var(--s4)}
+  .card{grid-template-columns:38% minmax(0,1fr);gap:var(--s4);align-items:start;padding-bottom:var(--s4);border-bottom:1px solid var(--line-2)}
+  .card-m .rp{display:none}
+  .card-b .d3{font-size:20px}
+  .lines-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s3)}
+  .line .spec{grid-template-columns:auto minmax(0,1fr)}
+  .line .spec .x34{display:none}
+  .line .d3{font-size:19px}
+  .line-h .ar{display:none}
+  .anat-pin{height:auto}
+  .anat-stage{position:relative;top:0;height:auto;min-height:0;display:block;padding:var(--sec) 0}
+  .anat-grid{display:flex;flex-direction:column;gap:var(--s6)}
+  .anat-copy{order:-1;gap:var(--s4)}
+  .anat-fig{width:100%}
+  .anat-hint{display:none}
+  .loupe,.loupe-line{display:none}
+  .anat-mk{width:34px;height:34px;margin:-17px 0 0 -17px}
+  .anat-cap{display:grid;gap:4px;margin-top:calc(-1 * var(--s6) + 8px);padding:var(--s4);background:var(--ink);color:#fff;min-height:104px;align-content:start}
+  .anat-cap b{font:720 19px/1.2 var(--f-d);font-stretch:92%}
+  .anat-cap span{font-size:15px;line-height:1.45;color:var(--on-night-2)}
+  .prof-grid{display:flex;flex-direction:column}
+  .prof-stage{position:relative;top:0;width:100%;padding:var(--s4)}
+  .prof-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);width:100%}
+  .pcard{padding:var(--s3)}
+  .pcard .d3{font-size:18px}
+  .prof-max{grid-template-columns:90px minmax(0,1fr)}
+  .prof-max svg{width:90px}
+  .rt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .rt,.rt tbody,.rt tr,.rt td{display:block;width:100%}
+  .rt tbody{display:grid;gap:var(--s3)}
+  .rt tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:var(--s4);border:1px solid var(--line)}
+  .rt td{padding:0;border:0}
+  .rt td.c1,.rt td.c4{grid-column:1/-1}
+  .rt td[data-l]::before{content:attr(data-l);display:block;font:650 10.5px/1.3 var(--f-d);font-stretch:88%;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+  .wd{flex-wrap:wrap;gap:10px}
+  .spool{flex-basis:100%;max-width:none}
+  .figs-grid{grid-template-columns:1fr}
+  .fig{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:var(--s5) 0}
+  .fig:first-child{border-top:0}
+  .fig .num{font-size:clamp(64px,22vw,96px)}
+  .steps{grid-template-columns:1fr;gap:var(--s6);padding-left:60px}
+  .step{grid-template-columns:1fr}
+  .step .n{position:absolute;left:-60px;top:0;width:44px;height:44px}
+  .step .media{aspect-ratio:4/5;width:100%}
+  .terms-grid{grid-template-columns:1fr}
+  .tcol,.tcol+.tcol{padding:var(--s5) 0;border-left:0}
+  .tcol+.tcol{border-top:1px solid var(--line)}
+  .final{min-height:0;display:block;background:#fff}
+  .final-m{position:relative;inset:auto;height:220px;margin:0 var(--gut);clip-path:var(--fold-clip)}
+  .final-in{padding-top:var(--s6);padding-bottom:var(--s8)}
+  .final .hud{display:none}
+  .slist{padding:var(--s4);background:var(--tint)}
+  .ftr-grid{grid-template-columns:1fr 1fr;gap:var(--s6) var(--s5)}
+  .ftr-legal{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
+.fx-still *,.fx-still *::before,.fx-still *::after{transition-duration:0s!important}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* V3 · Material viu — randarea paginii din window.RA (kit/continut.js). Fiecare secțiune = o funcție (→ o componentă React la portare). */
+(function () {
+"use strict";
+var RA = window.RA, FX = window.RAFX;
+var V3 = (window.V3 = {});
+function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function fill(t, o) { return String(t).replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
+V3.esc = esc; V3.fill = fill;
+
+var I = {
+  ar: '<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  reg: '<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><path d="M11 0v22M0 11h22"/><circle cx="11" cy="11" r="1.6" fill="currentColor" stroke="none"/></svg>',
+  weave: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 3h12M0 9h12M3 0v12M9 0v12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>',
+  light: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 .8v2.4M8 12.8v2.4M.8 8h2.4M12.8 8h2.4M2.9 2.9l1.7 1.7M11.4 11.4l1.7 1.7M2.9 13.1l1.7-1.7M11.4 4.6l1.7-1.7"/></svg>',
+  down: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v13M3 9l5 5 5-5"/></svg>',
+  ruler: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5.5h14v5H1zM4 5.5V8M7 5.5v3.2M10 5.5V8M13 5.5v3.2"/></svg>',
+  layers: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l6.2 3.1L8 8 1.8 4.9zM1.8 8.1L8 11.2l6.2-3.1M1.8 11.1L8 14.2l6.2-3.1"/></svg>',
+  wood: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 4.5h14v7H1zM6 4.5l2.2 3.5L6 11.5M10 4.5l2.2 3.5-2.2 3.5"/></svg>',
+  x: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg>',
+  lamp: '<svg viewBox="0 0 240 240" aria-hidden="true"><path d="M226.0 120.0L238.0 120.0M225.6 129.2L228.6 129.5M224.4 138.4L227.3 138.9M222.4 147.4L228.2 149.0M219.6 156.3L222.4 157.3M216.1 164.8L218.8 166.1M211.8 173.0L217.0 176.0M206.8 180.8L209.3 182.5M201.2 188.1L203.5 190.1M195.0 195.0L203.4 203.4M188.1 201.2L190.1 203.5M180.8 206.8L182.5 209.3M173.0 211.8L176.0 217.0M164.8 216.1L166.1 218.8M156.3 219.6L157.3 222.4M147.4 222.4L149.0 228.2M138.4 224.4L138.9 227.3M129.2 225.6L129.5 228.6M120.0 226.0L120.0 238.0M110.8 225.6L110.5 228.6M101.6 224.4L101.1 227.3M92.6 222.4L91.0 228.2M83.7 219.6L82.7 222.4M75.2 216.1L73.9 218.8M67.0 211.8L64.0 217.0M59.2 206.8L57.5 209.3M51.9 201.2L49.9 203.5M45.0 195.0L36.6 203.4M38.8 188.1L36.5 190.1M33.2 180.8L30.7 182.5M28.2 173.0L23.0 176.0M23.9 164.8L21.2 166.1M20.4 156.3L17.6 157.3M17.6 147.4L11.8 149.0M15.6 138.4L12.7 138.9M14.4 129.2L11.4 129.5M14.0 120.0L2.0 120.0M14.4 110.8L11.4 110.5M15.6 101.6L12.7 101.1M17.6 92.6L11.8 91.0M20.4 83.7L17.6 82.7M23.9 75.2L21.2 73.9M28.2 67.0L23.0 64.0M33.2 59.2L30.7 57.5M38.8 51.9L36.5 49.9M45.0 45.0L36.6 36.6M51.9 38.8L49.9 36.5M59.2 33.2L57.5 30.7M67.0 28.2L64.0 23.0M75.2 23.9L73.9 21.2M83.7 20.4L82.7 17.6M92.6 17.6L91.0 11.8M101.6 15.6L101.1 12.7M110.8 14.4L110.5 11.4M120.0 14.0L120.0 2.0M129.2 14.4L129.5 11.4M138.4 15.6L138.9 12.7M147.4 17.6L149.0 11.8M156.3 20.4L157.3 17.6M164.8 23.9L166.1 21.2M173.0 28.2L176.0 23.0M180.8 33.2L182.5 30.7M188.1 38.8L190.1 36.5M195.0 45.0L203.4 36.6M201.2 51.9L203.5 49.9M206.8 59.2L209.3 57.5M211.8 67.0L217.0 64.0M216.1 75.2L218.8 73.9M219.6 83.7L222.4 82.7M222.4 92.6L228.2 91.0M224.4 101.6L227.3 101.1M225.6 110.8L228.6 110.5"/><path d="M120 0v10M120 230v10M0 120h10M230 120h10" stroke-width="1.6"/></svg>',
+  doc: '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 3h10l5 5v17H7z"/><path d="M17 3v5h5M10.5 13h8M10.5 17h8M10.5 21h5"/></svg>',
+  rings: '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="10.5" cy="14" r="6.5"/><circle cx="17.5" cy="14" r="6.5"/></svg>',
+  box: '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 9l10-5 10 5v11l-10 5-10-5z"/><path d="M4 9l10 5 10-5M14 14v11"/></svg>'
+};
+V3.I = I;
+function regs() { return ["tl", "tr", "bl", "br"].map(function (c) { return '<span class="reg ' + c + '">' + I.reg + "</span>"; }).join(""); }
+var wvN = 0;
+// modelul de țesătură (pânză simplă: peste / sub); big = câmp grafic mare (2 rânduri, celule de 28 px)
+function weave(big) {
+  var id = "wv" + (++wvN), k = big ? 1.75 : 1, c = 16 * k, u = big ? "#5B69FA" : "#2B3DF5";
+  var r = function (x, y, w, h, f) { return '<rect x="' + x * k + '" y="' + y * k + '" width="' + w * k + '" height="' + h * k + '" rx="' + 2.5 * k + '" fill="' + f + '"/>'; };
+  return '<div class="weave-wrap' + (big ? " big" : "") + '" data-wv><svg class="weave" aria-hidden="true" focusable="false"><defs><pattern id="' + id + '" width="' + c + '" height="' + c + '" patternUnits="userSpaceOnUse">' +
+    r(.5, 1.5, 7, 5, "currentColor") + r(9.5, .5, 5, 7, u) + r(1.5, 8.5, 5, 7, u) + r(8.5, 9.5, 7, 5, "currentColor") +
+    '</pattern></defs><rect width="100%" height="' + (big ? c * 2 : c) + '" fill="url(#' + id + ')"/></svg></div>';
+}
+// cusătura de sub titluri: fir (2,5 px) + punct (Ø 4 px), cu un nod la început; desenată o dată (decupaj)
+function stitch() {
+  var id = "st" + (++wvN);
+  return '<div class="stitch-wrap" data-st><svg class="stitch" aria-hidden="true" focusable="false"><defs><pattern id="' + id + '" width="26" height="14" patternUnits="userSpaceOnUse">' +
+    '<path d="M4 7h13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="21.5" cy="7" r="2.1" fill="currentColor"/></pattern></defs>' +
+    '<rect x="16" y="0" width="100%" height="14" fill="url(#' + id + ')"/><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>';
+}
+// scanarea de pe poze (hover): linia de scanare, grila de fire (opțional) și colțarele
+function scanfx(grid) {
+  return '<span class="scanfx" aria-hidden="true"><i class="sl"></i>' + (grid ? '<i class="tg"></i>' : "") +
+    '<svg class="brk" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path vector-effect="non-scaling-stroke" d="M0 16V0h16M84 0h16v16M100 84v16H84M16 100H0V84"/></svg></span>';
+}
+function pad2(n) { return String(n).padStart(2, "0"); }
+function im(key, o) {
+  o = o || {};
+  var d = RA.images[key], sm = o.sm && d.sm;
+  var w = sm ? 1024 : d.w, h = sm ? Math.round(1024 * d.h / d.w) : d.h;
+  return '<img src="' + (sm ? RA.img(key, "sm") : RA.img(key)) + '" width="' + w + '" height="' + h + '" alt="' + esc(o.alt != null ? o.alt : d.alt) + '"' +
+    (o.cls ? ' class="' + o.cls + '"' : "") + (o.id ? ' id="' + o.id + '"' : "") + (o.lazy === false ? "" : ' loading="lazy"') + ' decoding="async"' +
+    (o.pri ? ' fetchpriority="high"' : "") + (o.style ? ' style="' + o.style + '"' : "") + ">";
+}
+V3.im = im;
+function shead(n, label, h2, right, cls) {
+  return '<div class="shead">' +
+    '<div class="shead-l"><p class="label" data-rv><span class="idx">' + n + "</span>" + (label ? "<span>" + esc(label) + "</span>" : "") + "</p>" +
+    '<h2 class="d2 ' + (cls || "") + '" data-kin>' + esc(h2) + "</h2></div>" +
+    (right ? '<div class="shead-r" data-rv data-rv-delay="120">' + right + "</div>" : "") + stitch() + "</div>";
+}
+var lineImg = {}; RA.lines.items.forEach(function (l) { lineImg[l.slug] = l.img; });
+
+/* ---------- date derivate (fără fapte noi) ---------- */
+// poziția liniei crud | grunduit în macro-urile verticale (măsurată pe poze, nu e un fapt afișat)
+var SPLIT = { "macro-linen-380": 0.49, "macro-linen-430": 0.467, "macro-cotton-fine-410": 0.508, "macro-pure-cotton-310": 0.54, "macro-pure-cotton-300": 0.481, "macro-extra-fine-200": 0.515 };
+V3.SPLIT = SPLIT;
+var bySlug = {}; RA.library.items.forEach(function (it) { bySlug[it.slug] = it; });
+V3.bySlug = bySlug;
+V3.HERO = ["linen-380", "linen-430", "cotton-fine-410", "pure-cotton-310"];
+V3.heroItem = bySlug[V3.HERO[0]];
+function meta(it) { return fill(RA.library.itemMeta, { gsm: it.gsm, fibre: it.fibre }); }
+V3.meta = meta;
+var lead2 = RA.hero.lead.split(". ").slice(1).join(". ");
+// călătoria: 5 trepte numite (fără unități de măsură); „main” = poza de produs a pânzei din hero (ca pe site)
+V3.JR = [
+  { n: RA.library.fibreLabel, d: function () { return V3.heroItem.name + " · " + meta(V3.heroItem); }, key: "macro" },
+  { n: "Weave", d: function () { return "Primer: " + RA.library.primer; }, key: "macro" },
+  { n: "Canvas", d: function () { return V3.heroItem.descriptor; }, key: "main" },
+  { n: "Stack", d: function () { return RA.factory.steps[3].d; }, key: RA.factory.steps[3].img, alt: RA.factory.steps[3].alt },
+  { n: RA.nav.links[0].label, d: function () { return lead2; }, key: RA.factory.steps[4].img, alt: RA.factory.steps[4].alt }
+];
+V3.jrKey = function (j) { return j.key === "macro" ? V3.heroItem.macro : j.key === "main" ? V3.heroItem.main : j.key; };
+V3.PARTS_XY = [[0.585, 0.47], [0.225, 0.3], [0.205, 0.475], [0.376, 0.456]];
+
+/* ---------- antet ---------- */
+function header() {
+  var n = RA.nav, t = n.products.tiles;
+  var go = { Factory: "factory", Contact: "ftr" };
+  return '<a class="skip" href="#main">Skip to content</a>' +
+  '<header class="hdr" id="hdr"><div class="wrap hdr-in">' +
+    '<a class="logo" href="#" data-go="top" aria-label="' + esc(RA.brand.homeLabel) + '">' + im("logo", { lazy: false, pri: true, alt: RA.brand.logoAlt }) + "</a>" +
+    '<nav class="nav" aria-label="Main"><button class="nav-i" type="button" id="prodBtn" aria-expanded="false" aria-controls="mega">' + esc(n.products.label) + I.chev + "</button>" +
+      '<div class="mega" id="mega" hidden><div class="wrap mega-in"><ul class="mega-grid">' +
+        t.map(function (x) {
+          var k = x.line === "stretched-canvas" ? "product-studio-250" : lineImg[x.line], cv = RA.images[k].fit === "cover";
+          return '<li><a class="mega-t" href="#" data-go="lines"><span class="mega-m media">' + im(k, { alt: "", sm: !!RA.images[k].sm, cls: cv ? "cv" : "" }) + '</span><span><b>' + esc(x.title) + '</b><span class="sp">' + esc(x.spec) + "</span></span></a></li>";
+        }).join("") +
+      '</ul><a class="lnk" href="#" data-go="lines">' + esc(n.products.all.label) + "</a></div></div>" +
+      n.links.map(function (l) { return '<a class="nav-i" href="#" data-go="' + (go[l.label] || "ftr") + '">' + esc(l.label) + "</a>"; }).join("") + "</nav>" +
+    '<a class="btn hdr-cta" href="#" data-go="final"><span class="hdr-cta-l">' + esc(n.cta.label) + '</span><span class="hdr-cta-s">' + esc(n.mobile.cta) + '</span><span class="badge" data-count>0</span></a>' +
+    '<button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mnav"><span class="mb-open">' + esc(n.mobile.menu) + '</span><span class="mb-close">' + esc(n.mobile.close) + "</span></button>" +
+  "</div>" +
+  '<div class="hdr-thread" aria-hidden="true"><i id="thread"></i></div>' +
+  "</header>" +
+  '<div class="mnav" id="mnav" hidden><div class="mnav-in">' +
+    '<p class="label">' + esc(n.mobile.productsHeading) + "</p><ul>" +
+      t.map(function (x) { return '<li><a href="#" data-go="lines"><b>' + esc(x.title) + "</b><span>" + esc(x.spec) + "</span></a></li>"; }).join("") + "</ul>" +
+    '<p class="label">' + esc(n.mobile.companyHeading) + "</p><ul>" +
+      n.links.map(function (l) { return '<li><a href="#" data-go="' + (go[l.label] || "ftr") + '"><b>' + esc(l.label) + "</b></a></li>"; }).join("") + "</ul>" +
+    '<a class="btn" href="#" data-go="final">' + esc(n.cta.label) + I.ar + "</a>" +
+  "</div></div>";
+}
+
+/* ---------- hero ---------- */
+function heroSpec(it) {
+  return '<div class="hs-top"><p class="hs-name" id="hsName">' + esc(it.name) + '</p><span class="label">' + esc(it.fibreGroup) + "</span></div>" +
+    '<p class="hs-meta" id="hsMeta">' + esc(meta(it)) + "</p>" +
+    '<dl class="hs-row"><div><dt>Texture</dt><dd id="hsTex">' + esc(it.texture) + '</dd></div><div><dt>Profile</dt><dd id="hsStd">' + esc(it.std) + "</dd></div></dl>";
+}
+var GS = RA.library.items.map(function (x) { return x.gsm; }), GMIN = Math.min.apply(null, GS), GMAX = Math.max.apply(null, GS);
+function gPct(g) { return (4 + 92 * (g - GMIN) / (GMAX - GMIN)).toFixed(2); }
+V3.gPct = gPct;
+function hero() {
+  var h = RA.hero, it = V3.heroItem, key = it.macro;
+  return '<section class="hero" id="top" aria-labelledby="h1">' +
+    '<div class="hero-media" id="heroMedia">' +
+      im(key, { id: "heroImg", cls: "hero-img", lazy: false, pri: true, sm: FX.phone }) +
+      '<div class="scan" aria-hidden="true"><b class="hgw"><b class="hgrid"></b></b><i class="rul t"></i><i class="rul b"></i><i class="rul l"></i><i class="rul r"></i><i class="beam"></i></div>' +
+      '<div class="gl-slot" id="heroSlot"></div>' +
+      '<div class="hud" aria-hidden="true">' + regs() +
+        '<div class="split" id="heroSplit"><div class="split-tags"><span>&larr; Primed</span><span>Raw &rarr;</span></div></div>' +
+        '<svg class="hud-link" id="hudLink"><path d=""/><circle r="4.5" cx="-20" cy="-20"/></svg>' +
+        '<div class="lamp" id="lamp">' + I.lamp +
+          '<svg class="lgrid off" id="lgrid" viewBox="0 0 240 240" focusable="false"><defs><clipPath id="lgClip"><circle cx="120" cy="120" r="101"/></clipPath></defs><g clip-path="url(#lgClip)" id="lgG"></g></svg>' +
+        "</div>" +
+        '<div class="scan-tag" id="scanTag"><span><i></i><b id="scanName">' + esc(it.name) + '</b></span></div>' +
+        '<div class="lens-tag" id="lensTag"><span class="zoomr" id="zoomr"></span><span class="lens-data" id="lensData"></span></div>' +
+      "</div>" +
+      '<p class="hero-hint" aria-hidden="true">' + I.light + '<span class="hint-mouse">Light follows the cursor</span><span class="hint-touch">Drag to move the light</span></p>' +
+    "</div>" +
+    '<div class="wrap hero-in">' +
+      '<div class="hero-copy">' +
+        '<p class="label">' + esc(h.eyebrow) + "</p>" +
+        '<h1 class="d1" id="h1">' + esc(h.h1) + "</h1>" +
+        '<p class="lead">' + esc(h.lead) + "</p>" +
+        '<div class="hero-ctas">' +
+          '<a class="btn" href="#" data-go="final">' + esc(h.ctas[0].label) + I.ar + "</a>" +
+          '<a class="btn btn--ghost" href="#" data-go="lines">' + esc(h.ctas[1].label) + "</a>" +
+        "</div>" +
+      "</div>" +
+      '<div class="hero-spec" id="heroSpec">' +
+        '<div class="hs-chips" role="group" aria-label="' + esc(RA.library.h2) + '">' +
+          V3.HERO.map(function (s, i) { return '<button class="chip" type="button" data-hero="' + s + '" aria-pressed="' + (i === 0) + '">' + esc(bySlug[s].name) + "</button>"; }).join("") +
+        "</div>" +
+        '<div id="hsBody">' + heroSpec(it) + "</div>" +
+        // cadranul greutății: fiecare pânză din bibliotecă e o liniuță pe scara g/m² (de la cea mai ușoară la cea mai grea), pânza aleasă e marcată
+        '<div class="hs-meter" aria-hidden="true"><p class="label"><span>' + esc(RA.library.weightLabel) + "</span><span>" + GMIN + "–" + GMAX + ' g/m²</span></p><div class="hs-track">' +
+          RA.library.items.map(function (x) { return '<i style="left:' + gPct(x.gsm) + '%"></i>'; }).join("") + '<b id="hsMark" style="left:' + gPct(it.gsm) + '%"></b></div></div>' +
+        '<button class="add" type="button" data-sample="' + it.slug + '" aria-pressed="false" id="hsAdd">' + esc(RA.library.add) + "</button>" +
+      "</div>" +
+    "</div>" +
+  "</section>";
+}
+V3.heroSpec = heroSpec;
+
+/* ---------- călătoria: de la fibră la fabrică ---------- */
+// poza-obiect (contain) într-o cutie 4:5: mărită în jurul centrului produsului (trim), ca produsul să ocupe ~75% din cutie
+V3.ctFit = function (k) {
+  var d = RA.images[k], t = d.trim || [0, 0, 1, 1], sc = Math.min(1 / d.w, 1.25 / d.h), dw = d.w * sc, dh = d.h * sc, ox = (1 - dw) / 2, oy = (1.25 - dh) / 2;
+  var cx = ox + (t[0] + t[2]) / 2 * dw, cy = oy + (t[1] + t[3]) / 2 * dh, kk = Math.min(0.78 / ((t[2] - t[0]) * dw), 0.875 / ((t[3] - t[1]) * dh));
+  return { o: (cx * 100).toFixed(1) + "% " + (cy / 1.25 * 100).toFixed(1) + "%", t: "translate(" + ((0.5 - cx) * 100).toFixed(1) + "%," + ((0.7 - cy) / 1.25 * 100).toFixed(1) + "%) scale(" + kk.toFixed(3) + ")" };
+};
+function journey() {
+  var J = V3.JR;
+  var altOf = function (j) { return j.alt || RA.images[V3.jrKey(j)].alt; };
+  var ctOf = function (k) { return RA.images[k].fit === "contain"; };
+  return '<section class="jr" id="journey" aria-label="From fibre to factory">' +
+    '<div class="jr-sticky" id="jrSticky"><div class="jr-stage" id="jrStage">' +
+      J.map(function (j, i) { var k = V3.jrKey(j); return im(k, { cls: "jr-layer" + (ctOf(k) ? " ct" : "") + (i === 0 ? " on" : ""), alt: altOf(j), id: "jrL" + i }); }).join("") +
+      '<div class="gl-slot" id="jrSlot"></div>' +
+      '<div class="jr-ui">' + regs().replace(/class="reg/g, 'aria-hidden="true" class="reg') +
+        '<div class="jr-plate" id="jrPlate" aria-hidden="true"><span class="jr-no" id="jrNo">01 / 05</span><span class="jr-big" id="jrBig">' + esc(J[0].n) + '</span>' +
+          '<svg class="jr-ruler" viewBox="0 0 300 30" preserveAspectRatio="none" focusable="false"><path id="jrR0" vector-effect="non-scaling-stroke" d=""/><path id="jrR1" vector-effect="non-scaling-stroke" d=""/></svg></div>' +
+        '<div class="jr-caps"><p class="label">From fibre to factory</p><ol id="jrCaps">' +
+          J.map(function (j, i) { return '<li class="jr-cap' + (i === 0 ? " on" : "") + '"><span class="sc">' + pad2(i + 1) + "</span><b>" + esc(j.n) + '</b><p data-jd="' + i + '">' + esc(j.d()) + "</p></li>"; }).join("") +
+        "</ol></div>" +
+      "</div>" +
+    "</div></div>" +
+    '<div class="jr-seq"><div class="wrap"><ol>' +
+      J.map(function (j, i) {
+        var k = V3.jrKey(j), ct = ctOf(k);
+        var st = "width:100%;height:100%;object-fit:" + (ct ? "contain" : "cover");
+        if (i === 0) st += ";transform:scale(-1.6,1.6);transform-origin:61.5% 50%";   // fibra: țesătura grunduită, oglindită ca în hero
+        else if (i === 1) st += ";transform:scaleX(-1)";
+        if (ct) { var cf = V3.ctFit(k); st += ";transform-origin:" + cf.o + ";transform:" + cf.t; }
+        return '<li data-rv><div class="media' + (ct ? " ct" : "") + '"><div data-rv="clip" style="position:absolute;inset:0">' +
+          im(k, { alt: altOf(j), sm: !!RA.images[k].sm, style: st, id: "jrS" + i }) +
+          '</div></div><div><span class="sc">' + pad2(i + 1) + " / 05</span><b>" + esc(j.n) + '</b><p data-jd="' + i + '">' + esc(j.d()) + "</p></div></li>";
+      }).join("") +
+    "</ol></div></div>" +
+  "</section>";
+}
+
+/* ---------- biblioteca de pânze ---------- */
+function library() {
+  var L = RA.library;
+  var chipsF = L.fibres.map(function (f, i) { return '<button class="chip" type="button" data-fib="' + esc(f) + '" aria-pressed="' + (i === 0) + '">' + esc(f) + ' <span class="n">0</span></button>'; }).join("");
+  var chipsW = L.weights.map(function (w, i) { return '<button class="chip" type="button" data-wt="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(w.label) + ' <span class="n">0</span></button>'; }).join("");
+  var cards = L.items.map(function (it, i) {
+    var rot = it.split === "tb";
+    return '<article class="card" data-slug="' + it.slug + '" data-rv data-rv-delay="' + (i % 5) * 70 + '">' +
+      '<div class="card-m media' + (rot ? " rot" : "") + '" data-lens="' + it.slug + '">' + im(it.macro, { sm: true }) +
+        '<div class="gl-slot"></div>' + scanfx(true) +
+        '<span class="fib">' + I.weave + esc(it.fibreGroup) + "</span>" +
+        '<span class="rp" aria-hidden="true"><span>Primed</span><span>Raw</span></span>' +
+      "</div>" +
+      '<div class="card-b"><h3 class="d3"><a href="#" data-path="' + esc(it.path) + '">' + esc(it.name) + "</a></h3>" +
+        '<p class="card-meta">' + esc(meta(it)) + "</p>" +
+        '<dl class="spec"><dt>Texture</dt><dd>' + esc(it.texture) + "</dd><dt>Profile</dt><dd>" + esc(it.std) + "</dd></dl>" +
+        '<button class="add" type="button" data-sample="' + it.slug + '" aria-pressed="false">' + esc(L.add) + "</button>" +
+      "</div></article>";
+  }).join("");
+  return '<section class="sec" id="library"><div class="wrap">' +
+    shead("01", L.eyebrow, L.h2, '<p>' + esc(L.text) + "</p>") +
+    '<div class="lib-bar">' +
+      '<div class="fgroup"><p class="label" id="fibL">' + esc(L.fibreLabel) + '</p><div class="chips" role="group" aria-label="' + esc(L.fibreAria) + '">' + chipsF + "</div></div>" +
+      '<div class="fgroup"><p class="label" id="wtL">' + esc(L.weightLabel) + '</p><div class="chips" role="group" aria-label="' + esc(L.weightAria) + '">' + chipsW + "</div></div>" +
+      '<div class="lib-count"><div class="gauge" id="gauge" aria-hidden="true">' + L.items.map(function () { return '<i class="on"></i>'; }).join("") + '</div><p id="shown" aria-live="polite">' + esc(fill(L.shown, { n: L.items.length, total: L.items.length })) + "</p></div>" +
+    "</div>" +
+    '<div class="lib-grid" id="libGrid">' + cards + "</div>" +
+  "</div></section>";
+}
+
+/* ---------- liniile ---------- */
+function lines() {
+  var L = RA.lines;
+  return '<section class="sec night lines-band" id="lines"><div class="wrap">' +
+    shead("02", null, L.h2, '<a class="lnk" href="#">' + esc(L.all.label) + "</a>") +
+    '<div class="lines-grid">' +
+      L.items.map(function (l, i) {
+        var d = RA.images[l.img], ct = d.fit === "contain";
+        return '<a class="line" href="#" data-rv data-rv-delay="' + (i % 3) * 90 + '">' +
+          '<div class="line-m media' + (ct ? " ct" : "") + '">' + im(l.img, { sm: !!d.sm }) + scanfx(false) + "</div>" +
+          '<div class="line-h"><span class="label idx">' + String(i + 1).padStart(2, "0") + '</span><h3 class="d3">' + esc(l.name) + "</h3>" + I.ar + "</div>" +
+          '<dl class="spec">' + l.facts.map(function (f, k) { return '<dt' + (k > 1 ? ' class="x34"' : "") + ">" + esc(f[0]) + "</dt><dd" + (k > 1 ? ' class="x34"' : "") + ">" + esc(f[1]) + "</dd>"; }).join("") + "</dl>" +
+        "</a>";
+      }).join("") +
+    "</div>" +
+  "</div></section>";
+}
+
+/* ---------- anatomia ---------- */
+function anatomy() {
+  var A = RA.anatomy, k = "step-the-back";
+  return '<section class="anat" id="anatomy" aria-labelledby="anatH"><div class="anat-pin" id="anatPin"><div class="anat-stage"><div class="wrap anat-grid">' +
+    '<figure class="anat-fig" id="anatFig">' +
+      '<div class="media">' + im(k, { sm: true, alt: RA.factory.steps[3].alt }) + '<div class="anat-shade" aria-hidden="true"></div></div>' +
+      '<svg class="anat-svg" id="anatSvg" aria-hidden="true"></svg>' +
+      A.parts.map(function (p, i) { var xy = V3.PARTS_XY[i]; return '<button class="anat-mk' + (i === 0 ? " on" : "") + '" type="button" data-part="' + i + '" style="left:' + xy[0] * 100 + "%;top:" + xy[1] * 100 + '%" aria-label="' + esc(p.t) + '">' + (i + 1) + "</button>"; }).join("") +
+      '<div class="loupe-line" id="loupeLine" aria-hidden="true"></div><div class="loupe" id="loupe" aria-hidden="true"></div>' +
+    "</figure>" +
+    '<p class="anat-cap" id="anatCap" aria-live="polite"><b>' + esc(A.parts[0].t) + "</b><span>" + esc(A.parts[0].d) + "</span></p>" +
+    '<div class="anat-copy">' +
+      '<p class="label"><span class="idx">03</span></p>' +
+      '<h2 class="d2 d2--s" id="anatH" data-kin>' + esc(A.h2) + "</h2>" +
+      '<p class="anat-hint">' + I.down + esc(A.hint) + "</p>" +
+      '<ol class="parts">' + A.parts.map(function (p, i) { return '<li><button class="part' + (i === 0 ? " on" : "") + '" type="button" data-part="' + i + '"><span class="n">' + String(i + 1).padStart(2, "0") + "</span><b>" + esc(p.t) + "</b><span>" + esc(p.d) + "</span></button></li>"; }).join("") + "</ol>" +
+    "</div>" +
+  "</div></div></div></section>";
+}
+
+/* ---------- profilele ---------- */
+// pe banda „blueprint”: contur deschis, lemn hașurat închis, pânza în ultramarin luminos (filtru de strălucire SVG)
+var PSTY = { stroke: "#E8EDF2", accent: "#7B88FF", muted: "rgba(232,237,242,.6)", text: "#E8EDF2", font: "Inter, Arial, sans-serif", fontWeight: 600, strokeWidth: 2, canvasWidth: 5 };
+function hatch(id) {
+  return '<defs><pattern id="' + id + '" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#1C1F27"/><path d="M0 0v10" stroke="#9AA4FF" stroke-opacity=".22" stroke-width="2"/></pattern>' +
+    '<filter id="' + id + 'g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+}
+function profSvg(name, id, o) {
+  var s = RAPROFILE.svg(name, Object.assign({}, PSTY, { fill: "url(#" + id + ")" }, o || {}));
+  return s.replace(/^(<svg[^>]*>)/, "$1" + hatch(id)).replace('class="rp-canvas"', 'class="rp-canvas" filter="url(#' + id + 'g)"');
+}
+V3.profSvg = profSvg;
+function dimsOf(s) { return String(s).replace(/cm/, "").split("×").map(function (x) { return parseFloat(x); }); }
+V3.dimsOf = dimsOf;
+function profiles() {
+  var P = RA.profiles, sel = 2, it = P.items[sel];
+  var maxes = []; P.items.forEach(function (p) { if (maxes.indexOf(p.max) < 0) maxes.push(p.max); });
+  var rects = maxes.map(function (m) { var d = dimsOf(m); return '<rect data-max="' + esc(m) + '" x="0" y="' + (300 - d[1]) + '" width="' + d[0] + '" height="' + d[1] + '"' + (m === it.max ? ' class="on"' : "") + "/>"; }).join("");
+  return '<section class="sec night bp" id="profiles"><div class="wrap">' +
+    shead("04", null, P.h2, '<p>' + esc(P.intro) + '</p><div class="badges"><span class="tag">' + I.wood + esc(P.wood) + '</span></div><a class="lnk" href="#">' + esc(RA.lines.items[1].name) + "&nbsp;" + "&rarr;</a>") +
+    '<div class="prof-grid">' +
+      '<div class="prof-stage" data-rv>' +
+        '<div class="prof-big" id="profBig">' + profSvg(it.name, "hxB", { fontSize: 22, label: "Cross-section of the " + it.name + " stretcher bar, drawn to scale" }) + "</div>" +
+        '<div class="ruler1" aria-hidden="true"><i id="cm1"></i><span>1 cm</span></div>' +
+        '<div class="prof-sel"><div><p class="label">' + esc(P.h2) + '</p><p class="d3" id="profName">' + esc(it.name) + '</p></div><p id="profGrade">' + esc(it.grade) + "</p></div>" +
+        '<div class="prof-max"><svg viewBox="-4 -4 202 308" id="profMax" aria-hidden="true">' + rects + '</svg><div><p class="label">' + esc(P.items[0].label.split("·")[1].trim().split(" ")[0] + " " + P.items[0].label.split("·")[1].trim().split(" ")[1]) + '</p><p class="mx" id="profMx">' + esc(it.max) + "</p></div></div>" +
+      "</div>" +
+      '<div class="prof-list" role="group" aria-label="' + esc(P.h2) + '">' +
+        P.items.map(function (p, i) {
+          return '<button class="pcard" type="button" data-prof="' + i + '" aria-pressed="' + (i === sel) + '" data-rv data-rv-delay="' + (i % 3) * 80 + '">' +
+            profSvg(p.name, "hx" + i, { fontSize: 34, decorative: true }) +
+            '<span class="d3">' + esc(p.name) + "</span>" +
+            '<span class="grade' + (p.grade === "Economy" ? " eco" : "") + '"><i></i>' + esc(p.grade) + "</span>" +
+            '<span class="mxs">' + esc(p.label.split("·")[1].trim()) + "</span>" +
+          "</button>";
+        }).join("") +
+      "</div>" +
+    "</div>" +
+  "</div></section>";
+}
+
+/* ---------- rolele ---------- */
+function rolls() {
+  var R = RA.rolls, h = R.head;
+  var bySl = {}; RA.library.items.forEach(function (it) { bySl[it.macro] = it; });
+  return '<section class="sec" id="rolls"><div class="wrap">' +
+    shead("05", null, R.h2, '<p>' + esc(R.intro) + '</p><div class="badges"><span class="tag">' + I.ruler + RA.lines.items[2].facts[3][0] + " <b>" + esc(R.length) + '</b></span><span class="tag">' + I.layers + esc(R.primer) + "</span></div>") +
+    '<table class="rt"><thead><tr><th scope="col">' + esc(h[0]) + '</th><th scope="col">' + esc(h[1]) + '</th><th scope="col">' + esc(h[2]) + '</th><th scope="col">' + esc(h[3]) + "</th></tr></thead><tbody>" +
+      R.items.map(function (r) {
+        // bara fiecărei lățimi, la scară (210 cm = toată lungimea), umplută cu fața grunduită reală a pânzei
+        var it = bySl[r.macro], pos = it && it.split === "tb" ? "50% 100%" : "100% 50%";
+        var spool = '<div class="spool" aria-hidden="true">' + r.widths.map(function (w, i) {
+          return '<i data-bg="' + RA.img(r.macro, "sm") + '" style="--w:' + (w / 210).toFixed(4) + ";background-size:100% 100%,900px auto;background-repeat:no-repeat;background-position:0 0," + pos + ";transition-delay:" + (150 + i * 180) + 'ms"></i>';
+        }).join("") + "</div>";
+        return '<tr data-rv>' +
+          '<td class="c1"><div class="rn"><span class="sw media">' + im(r.macro, { sm: true, alt: "" }) + "</span><span><b>" + esc(r.name) + "</b><small>" + esc(r.texture) + "</small></span></div></td>" +
+          '<td data-l="' + esc(h[1]) + '">' + esc(r.fibre) + "</td>" +
+          '<td data-l="' + esc(h[2]) + '"><span style="font-variant-numeric:tabular-nums">' + r.gsm + " g/m²</span></td>" +
+          '<td class="c4" data-l="' + esc(h[3]) + '"><div class="wd"><span class="chips">' + r.widths.map(function (w) { return '<span class="w">' + w + "&nbsp;cm</span>"; }).join("") + "</span>" + spool + "</div></td>" +
+        "</tr>";
+      }).join("") +
+    "</tbody></table>" +
+    '<div class="rolls-foot"><a class="lnk" href="#">' + esc(R.all.label) + "</a></div>" +
+  "</div></section>";
+}
+
+/* ---------- cifre ---------- */
+function figures() {
+  var F = RA.figures;
+  return '<section class="night figs" id="figures" aria-label="' + esc(F.label) + '"><div class="wrap">' + weave(true) +
+    '<p class="label"><span class="idx">06</span> ' + esc(F.label) + "</p>" +
+    '<div class="figs-grid">' + F.items.map(function (f, i) {
+      return '<div class="fig" data-rv data-rv-delay="' + i * 100 + '"><span class="num" data-to="' + f.value + '" data-from="' + f.from + '" data-pre="' + esc(f.prefix) + '">' + (f.prefix ? '<span class="tl">' + esc(f.prefix) + "</span>" : "") + '<span class="v">' + f.value + "</span></span><p>" + esc(f.label) + "</p></div>";
+    }).join("") + "</div>" +
+  "</div></section>";
+}
+
+/* ---------- fabrica ---------- */
+var FIMG = [null, null, null, "x-keys", null];
+var CROP = ["50% 92%", "30% 50%", "40% 70%", null, null];
+function factory() {
+  var F = RA.factory;
+  return '<section class="sec" id="factory"><div class="wrap">' +
+    shead("07", null, F.h2, '<a class="lnk" href="#">' + esc(F.link.label) + "</a>") +
+    '<ol class="steps" id="steps"><svg class="steps-thread" id="stepsThread" aria-hidden="true"><path d=""/></svg>' +
+      F.steps.map(function (s, i) {
+        // pasul 04: pozele cu pene (reale), fiindcă spatele pânzei apare deja în anatomie și în călătorie; pașii 01–03: decupaje de detaliu
+        var k = FIMG[i] || s.img, d = RA.images[k], alt = FIMG[i] ? d.alt : s.alt;
+        return '<li class="step"><span class="n">' + esc(s.n) + '</span><div class="media' + (CROP[i] ? " crop" : "") + '" data-rv="clip" data-rv-delay="' + i * 80 + '"' + (CROP[i] ? ' style="--o:' + CROP[i] + '"' : "") + ">" +
+          im(k, { sm: !!d.sm, alt: alt }) + "</div><div><b>" + esc(s.t) + "</b><p>" + esc(s.d) + "</p></div></li>";
+      }).join("") +
+    "</ol>" +
+  "</div></section>";
+}
+
+/* ---------- termeni ---------- */
+function terms() {
+  var T = RA.terms, ic = [I.doc, I.rings, I.box];
+  return '<section class="sec" id="terms"><div class="wrap">' +
+    shead("08", T.tag, T.h2, "") +
+    '<div class="terms-grid" data-st>' + T.cols.map(function (c, i) {
+      return '<div class="tcol" data-rv data-rv-delay="' + i * 90 + '"><div class="tcol-h">' + ic[i] + '<h3 class="d3">' + esc(c.t) + "</h3></div><dl>" +
+        c.items.map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl></div>";
+    }).join("") + "</div>" +
+  "</div></section>";
+}
+
+/* ---------- final ---------- */
+function final() {
+  var F = RA.final;
+  return '<section class="final" id="final" aria-labelledby="finalH">' +
+    '<div class="final-m" id="finalMedia">' + im("x-primed", { sm: FX.phone, alt: RA.images["x-primed"].alt }) + '<div class="gl-slot" id="finalSlot"></div><div class="hud" aria-hidden="true">' + regs() + "</div></div>" +
+    '<div class="wrap final-in"><div class="final-card">' +
+      '<p class="label"><span class="idx">09</span> ' + esc(F.eyebrow) + "</p>" +
+      '<h2 class="d2" id="finalH" data-kin>' + esc(F.h2) + "</h2>" +
+      '<p class="lead">' + esc(F.text) + "</p>" +
+      '<div class="slist" id="slist" hidden><p class="label">' + esc(RA.library.added.replace(/^✓\s*In\s*/, "").replace(/^y/, "Y")) + ' <span id="slistN"></span></p><ul id="slistUl"></ul></div>' +
+      '<a class="btn" href="#">' + esc(F.cta.label) + I.ar + "</a>" +
+    "</div></div>" +
+  "</section>";
+}
+
+/* ---------- subsol ---------- */
+function footer() {
+  var F = RA.footer, c = F.contact;
+  return '<footer class="night ftr" id="ftr"><div class="wrap">' + weave() +
+    '<div class="ftr-grid">' +
+      '<div class="ftr-brand"><a class="logo" href="#" data-go="top" aria-label="' + esc(RA.brand.homeLabel) + '">' + im("logo", { alt: RA.brand.logoAlt }) + "</a></div>" +
+      F.cols.map(function (col) { return "<div><h3>" + esc(col.title) + "</h3><ul>" + col.links.map(function (l) { return '<li><a href="#">' + esc(l.label) + "</a></li>"; }).join("") + "</ul></div>"; }).join("") +
+      '<div class="ct"><h3>' + esc(c.title) + "</h3>" + c.lines.map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("") + "<ul>" + c.links.map(function (l) { return '<li><a href="#">' + esc(l.label) + "</a></li>"; }).join("") + "</ul></div>" +
+    "</div>" +
+    '<div class="ftr-legal"><p>' + esc(F.legal) + "</p><p>" + esc(RA.brand.name) + " · " + esc(RA.brand.city) + "</p></div>" +
+  "</div></footer>";
+}
+
+// randarea în doi pași: întâi antetul, hero-ul și călătoria (prima desenare nu mai așteaptă 16 ecrane de layout), apoi restul secțiunilor
+// în sarcina următoare (V3.rest, chemat din scriptul de efecte). În Framer secțiunile vin deja randate pe server.
+document.getElementById("app").outerHTML = header() + '<main id="main">' + hero() + journey() + '<div id="v3rest"></div></main><div id="v3foot"></div>';
+V3.rest = function () {
+  var r = document.getElementById("v3rest"), f = document.getElementById("v3foot"); if (!r) return false;
+  r.outerHTML = library() + lines() + anatomy() + profiles() + rolls() + figures() + factory() + terms() + final();
+  f.outerHTML = footer();
+  return true;
+};
+
+/* ---------- așezarea pozei din hero (aceeași geometrie pentru <img> și pentru WebGL), înainte de prima desenare ---------- */
+V3.heroLayout = function (W, H, key, phone) {
+  var d = RA.images[key], ar = d.h / d.w, su = 1 - SPLIT[key];
+  // grunduitul alb domină (≈70% din lățime); crudul rămâne o fâșie la dreapta
+  var xs = phone ? W * 0.66 : W * (W < 1200 ? 0.68 : 0.7);
+  var dw = Math.max(xs / su, (W - xs) / (1 - su), H / ar, phone ? 560 : 0);
+  var dh = dw * ar;
+  return { dw: dw, dh: dh, ox: xs - su * dw, oy: (H - dh) * 0.45, xs: xs, flip: true };
+};
+V3.placeHero = function (key) {
+  var m = document.getElementById("heroMedia"); if (!m) return null;
+  var W = m.clientWidth, H = m.clientHeight, L = V3.heroLayout(W, H, key || V3.heroItem.macro, FX.phone);
+  m.style.setProperty("--hw", L.dw.toFixed(1) + "px"); m.style.setProperty("--hh", L.dh.toFixed(1) + "px");
+  m.style.setProperty("--hx", L.ox.toFixed(1) + "px"); m.style.setProperty("--hy", L.oy.toFixed(1) + "px"); m.style.setProperty("--hf", "-1");
+  m.style.setProperty("--split", L.xs.toFixed(1) + "px");
+  L.W = W; L.H = H; V3.heroL = L; return L;
+};
+V3.placeHero();
+})();
+</script>
+<script>
+/* V3 · efecte. Fiecare efect = init(el) → destroy(), ca să intre direct într-un useEffect la portarea în Framer.
+   Reguli: nimic înainte de „load” pentru WebGL; un singur context WebGL (o singură pânză <canvas> mutată între gazde);
+   cadre cerute doar cât timp ceva chiar se mișcă (Ticker), plasă de siguranță 4,5 s; still = stare finală, fără mișcare. */
+(function () {
+"use strict";
+var RA = window.RA, FX = window.RAFX, V3 = window.V3;
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var clamp = FX.clamp, lerp = FX.lerp, STILL = FX.still, NS = "http://www.w3.org/2000/svg";
+var now = function () { return performance.now(); };
+var sstep = function (a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+var DESK = function () { return !FX.phone; };
+var DBG = {};
+
+/* ================= Ticker: un singur rAF, doar cât timp o animație finită cere cadre ================= */
+var TK = (function () {
+  var fns = new Set(), raf = 0, last = 0, kick = 0;
+  function tick(t) {
+    raf = 0;
+    var dt = last ? Math.min(100, t - last) : 16.7; last = t;
+    if (now() - kick > 4500) { fns.forEach(function (f) { try { f(1e6, t); } catch (e) {} }); fns.clear(); last = 0; return; }
+    fns.forEach(function (f) { var more = false; try { more = f(dt, t); } catch (e) { console.warn(e); } if (!more) fns.delete(f); });
+    if (fns.size && !document.hidden) raf = requestAnimationFrame(tick); else last = 0;
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && fns.size && !raf) { last = 0; kick = now(); raf = requestAnimationFrame(tick); } });
+  return {
+    run: function (f) { if (STILL) { try { f(0, now()); } catch (e) {} return; } kick = now(); fns.add(f); if (!raf && !document.hidden) raf = requestAnimationFrame(tick); },
+    stop: function (f) { fns.delete(f); }
+  };
+})();
+
+/* ================= WebGL: shadere ================= */
+var VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+// Reluminare: normală din luminanța pozei (Sobel), lumină razantă punctuală, unde de „tensiune” care se sting, tranziție între două pânze.
+// Lupa: mărire plată ×1,4, accentuare (unsharp) din aceleași 8 eșantioane Sobel, pânza crudă rămâne mată (luciu ×0,3), luminile plafonate;
+// „sticla” e doar pe margine: refracție + franjă cromatică subțire. La intensitate 0 iese exact poza.
+var FS_RELIGHT = [
+"precision highp float;",
+"uniform sampler2D uT0;uniform sampler2D uT1;uniform vec4 uM0;uniform vec2 uO0;uniform vec4 uM1;uniform vec2 uO1;",
+"uniform vec2 uBuf;uniform float uS;uniform vec2 uRes;uniform vec3 uL;uniform float uInt;uniform float uMix;uniform vec2 uMixC;",
+"uniform vec4 uR0;uniform vec4 uR1;uniform vec4 uR2;uniform float uRelief;uniform float uStep;uniform float uExp;uniform float uGain;uniform float uSpec;uniform float uPool;uniform float uFall;uniform vec3 uLens;uniform float uZoom;uniform float uSharp;",
+"uniform vec4 uBl;uniform vec2 uBD;",
+"float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}",
+"vec3 a0(vec2 p){return texture2D(uT0,vec2(dot(uM0.xy,p),dot(uM0.zw,p))+uO0).rgb;}",
+"vec3 a1(vec2 p){return texture2D(uT1,vec2(dot(uM1.xy,p),dot(uM1.zw,p))+uO1).rgb;}",
+"vec3 s0(vec2 p,float h){float a=lum(a0(p+vec2(-h,-h))),b=lum(a0(p+vec2(0.,-h))),c=lum(a0(p+vec2(h,-h))),d=lum(a0(p+vec2(-h,0.))),f=lum(a0(p+vec2(h,0.))),g=lum(a0(p+vec2(-h,h))),i=lum(a0(p+vec2(0.,h))),j=lum(a0(p+vec2(h,h)));return vec3(vec2((c+2.*f+j)-(a+2.*d+g),(g+2.*i+j)-(a+2.*b+c))/(8.*h),(a+b+c+d+f+g+i+j)*.125);}",
+"vec3 s1(vec2 p,float h){float a=lum(a1(p+vec2(-h,-h))),b=lum(a1(p+vec2(0.,-h))),c=lum(a1(p+vec2(h,-h))),d=lum(a1(p+vec2(-h,0.))),f=lum(a1(p+vec2(h,0.))),g=lum(a1(p+vec2(-h,h))),i=lum(a1(p+vec2(0.,h))),j=lum(a1(p+vec2(h,h)));return vec3(vec2((c+2.*f+j)-(a+2.*d+g),(g+2.*i+j)-(a+2.*b+c))/(8.*h),(a+b+c+d+f+g+i+j)*.125);}",
+"void rip(vec4 R,vec2 px,inout vec2 rg){if(R.w<=0.)return;vec2 d=px-R.xy;float r=length(d)+.001;float x=r-R.z*540.;float env=R.w*exp(-R.z*1.9)*exp(-x*x/9800.);rg+=cos(x*.09)*.09*env*(d/r);}",
+"void main(){",
+" vec2 px=vec2(gl_FragCoord.x,uBuf.y-gl_FragCoord.y)*uS;",
+" vec2 rg=vec2(0.);rip(uR0,px,rg);rip(uR1,px,rg);rip(uR2,px,rg);",
+" float dL=length(px-uLens.xy);float inL=0.;float rim=0.;vec2 q0=px;",
+" if(uLens.z>0.){inL=1.-smoothstep(uLens.z-1.,uLens.z+1.,dL);rim=smoothstep(uLens.z*.84,uLens.z,dL)*inL;float zz=uZoom*(1.-.3*rim*rim);q0=mix(px,uLens.xy+(px-uLens.xy)/zz,inL);}",
+" vec2 p=q0-rg*12.;",
+" float hs=uStep/(1.+inL*(uZoom-1.));",
+" vec3 c=a0(p);vec3 sg=vec3(0.,0.,lum(c));",
+" if(uInt>0.||uBl.z>0.)sg=s0(p,hs);",
+" float edge=0.;",
+" if(uMix>0.){vec3 c1=a1(p);float field=length(px-uMixC)/length(uRes)*.992+(1.-lum(c1))*.008;float e=uMix*1.06-.03;float m=1.-smoothstep(e-.006,e+.006,field);",
+"  vec3 q=vec3(0.,0.,lum(c1));if(uInt>0.||uBl.z>0.)q=s1(p,hs);c=mix(c,c1,m);sg=mix(sg,q,m);edge=(1.-smoothstep(.0007,.0022,abs(field-e)))*step(uMix,.999);}",
+" c+=(lum(c)-sg.z)*uSharp*(1.+inL*.6)*uInt;",
+" vec3 N=normalize(vec3(-sg.xy*uRelief-rg*2.4,1.));",
+" vec3 Lp=mix(uL,vec3(uLens.xy+vec2(-.9,-.75)*uLens.z,uLens.z*.55),inL);",
+" vec3 Ld=normalize(vec3(Lp.xy-p,Lp.z));",
+" float rel=max(dot(N,Ld),0.)-Ld.z;",
+" vec2 dl=(uL.xy-px)/max(uRes.x,uRes.y);float pool=exp(-dot(dl,dl)*uFall);",
+" vec3 Hh=normalize(Ld+vec3(0.,0.,1.));float l=lum(c);",
+" float sk=mix(1.,mix(.3,1.,step(.7,l)),inL);",
+" float sp=pow(max(dot(N,Hh),0.),48.)*(.04+.16*smoothstep(.7,.9,l))*(1.-Ld.z*.7)*uSpec*sk;",
+" float sh=(1.+rel*uGain*(1.-inL*.3))*mix(uPool,1.045,pool);",
+" vec3 lit=c*sh*uExp+sp*pool;",
+" lit=mix(lit,min(lit,vec3(.97)),inL);",
+" vec3 col=mix(c,lit,uInt);",
+// scanarea de relief (deschiderea): un front ultramarin traversează pânza. În fața lui pânza e puțin stinsă; imediat în spatele lui, o bandă
+// „cianotipie”: relieful real al firelor (din aceeași normală Sobel) desenat ultramarin pe alb, cu grila de măsură; în urma benzii, poza reală
+// sub o lumină razantă puternică (umbre adânci între fire), care se stinge spre repaus. uBl = (poziția frontului, lățimea benzii, anvelopa, stingerea).
+" if(uBl.z>0.){float bd=dot(px,uBD)-uBl.x;float W1=uBl.y;float W2=W1*1.8;",
+"  vec3 Lb=normalize(vec3(-uBD*.97,.16));vec3 Nb=normalize(vec3(-sg.xy*uRelief*2.4,1.));float rb=max(dot(Nb,Lb),0.)-Lb.z;",
+// pânză mată: umbrele adânci, luminile plafonate (×1,2), luciu doar pe grundul alb — crudul nu devine „auriu”
+"  vec3 lb=c*clamp(1.02+rb*2.9,.36,1.2)+pow(max(dot(Nb,normalize(Lb+vec3(0.,0.,1.))),0.),36.)*.2*smoothstep(.6,.82,lum(c));",
+"  float rk=(1.-smoothstep(-W1*1.05,-W1*.7,bd))*exp(-pow(min(bd+W1,0.)/W2,2.));col=mix(col,lb,rk*uBl.z);",
+"  float xr=(1.-smoothstep(-2.,.5,bd))*smoothstep(-W1*1.05,-W1*.7,bd);",
+"  float tt=clamp(.42-rb*3.4,0.,1.);vec3 cy=mix(vec3(.99,.992,1.),vec3(.169,.239,.961),pow(tt,1.15));",
+"  vec2 gq=abs(fract((px+.5)/32.)-.5)*32.;float gg=1.-smoothstep(.5,1.4,16.-max(gq.x,gq.y));vec2 gq2=abs(fract((px+.5)/128.)-.5)*128.;float gG=1.-smoothstep(.6,1.8,64.-max(gq2.x,gq2.y));",
+"  cy=mix(cy,vec3(.169,.239,.961),max(gg*.22,gG*.5));col=mix(col,cy,xr*uBl.z);",
+"  col*=1.-uBl.w*smoothstep(0.,W1*.6,bd)*uBl.z;",
+"  float ln=1.-smoothstep(1.,2.6,abs(bd));col=mix(col,vec3(.169,.239,.961),ln*uBl.z);",
+"  float gl2=exp(-bd*bd/(W1*W1*.035))*step(0.,bd);col=mix(col,vec3(.42,.48,1.),gl2*.28*uBl.z);}",
+" if(uLens.z>0.){",
+"  vec2 dir=(px-uLens.xy)/max(dL,1.);",
+"  if(rim>0.){float cr=a0(p+dir*3.).r*sh*uExp;float cb=a0(p-dir*3.).b*sh*uExp;col.r=mix(col.r,cr,rim*uInt);col.b=mix(col.b,cb,rim*uInt);col+=rim*rim*.05*uInt;}",
+"  float ring=1.-smoothstep(.7,2.,abs(dL-uLens.z));float sh2=smoothstep(uLens.z+26.,uLens.z,dL)*(1.-inL);col*=1.-.18*sh2*uInt;col=mix(col,vec3(.169,.239,.961),ring*uInt);",
+" }",
+" col=mix(col,vec3(.169,.239,.961),edge*.85);",
+" gl_FragColor=vec4(col,1.);",
+"}"].join("\n");
+// Trecerea între trepte = aceeași scanare de relief ca în hero: un front ultramarin curat traversează scena; imediat în spatele lui poza care
+// intră apare întâi ca „cianotipie” (relieful ei real, ultramarin pe alb, cu grila de măsură), apoi ca poza reală. Nicio poză nu e deformată.
+// Pozele-obiect (contain) stau pe o scenă de cerneală cu grilă ultramarin, într-un „pod de lumină” alb (elipsa acoperă tot produsul, deci produsul
+// rămâne exact ca în poză), cu umbră de podea moale (opac pe alb = multiplicare; decupaj = alfa).
+var FS_WIPE = [
+"precision highp float;",
+"uniform sampler2D uA;uniform sampler2D uB;uniform vec4 uMA;uniform vec2 uOA;uniform vec4 uMB;uniform vec2 uOB;",
+"uniform float uCA;uniform float uCB;uniform vec4 uFA;uniform vec4 uFB;uniform vec4 uPA;uniform vec4 uPB;uniform vec3 uStage;uniform vec2 uBuf;uniform float uS;uniform vec2 uRes;uniform float uT;uniform vec2 uDir;",
+"float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}",
+"vec3 stage(vec2 p,vec4 F,vec4 Q){vec2 g=abs(fract(p/48.)-.5)*48.;float ln=1.-smoothstep(0.,1.1,24.-max(g.x,g.y));vec3 c=mix(uStage,vec3(.482,.533,1.),ln*.2);",
+" if(Q.z>0.){vec2 d=(p-Q.xy)/Q.zw;c=mix(c,vec3(1.),1.-smoothstep(1.,1.5,length(d)));}",
+" if(F.z>0.){vec2 d=(p-F.xy)/F.zw;c*=1.-exp(-dot(d,d)*1.8)*.3;}return c;}",
+"vec3 sm(sampler2D t,vec4 M,vec2 O,float ct,vec4 F,vec4 Q,vec2 p){vec2 uv=vec2(dot(M.xy,p),dot(M.zw,p))+O;vec4 c=texture2D(t,uv);",
+" if(ct<.5)return c.rgb;",
+" float ins=step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);vec3 s=stage(p,F,Q);",
+" if(ct<1.5)return mix(s,s*c.rgb,ins);",
+" return mix(s,c.rgb,c.a*ins);}",
+"void main(){",
+" vec2 px=vec2(gl_FragCoord.x,uBuf.y-gl_FragCoord.y)*uS;",
+" if(uT<=0.){gl_FragColor=vec4(sm(uA,uMA,uOA,uCA,uFA,uPA,px),1.);return;}",
+" if(uT>=1.){gl_FragColor=vec4(sm(uB,uMB,uOB,uCB,uFB,uPB,px),1.);return;}",
+" vec2 gd=uDir/uRes;float kp=1./length(gd);vec2 tv=normalize(gd);",
+" float f=dot(px/uRes-.5,uDir)+.5;float bw=.17;float e=uT*(1.+bw+.03)-.015;float dp=(e-f)*kp;float W=bw*kp;",
+" vec3 a=sm(uA,uMA,uOA,uCA,uFA,uPA,px);vec3 b=sm(uB,uMB,uOB,uCB,uFB,uPB,px);",
+" float xr=(1.-smoothstep(W*.55,W,dp))*step(0.,dp);",
+" if(xr>0.){float h=1.5;",
+"  float l0=lum(sm(uB,uMB,uOB,uCB,uFB,uPB,px+vec2(h,0.))),l1=lum(sm(uB,uMB,uOB,uCB,uFB,uPB,px-vec2(h,0.))),l2=lum(sm(uB,uMB,uOB,uCB,uFB,uPB,px+vec2(0.,h))),l3=lum(sm(uB,uMB,uOB,uCB,uFB,uPB,px-vec2(0.,h)));",
+"  vec3 N=normalize(vec3(-(l0-l1)*2.,-(l2-l3)*2.,1.));vec3 Lb=normalize(vec3(-tv*.97,.16));float rb=max(dot(N,Lb),0.)-Lb.z;",
+"  float tt=clamp(.42-rb*3.4,0.,1.);vec3 cy=mix(vec3(.99,.992,1.),vec3(.169,.239,.961),pow(tt,1.15));",
+"  vec2 gq=abs(fract((px+.5)/32.)-.5)*32.;float gg=1.-smoothstep(.5,1.4,16.-max(gq.x,gq.y));cy=mix(cy,vec3(.169,.239,.961),gg*.22);",
+"  b=mix(b,cy,xr);}",
+" vec3 col=mix(a*(1.-.14*exp(min(dp,0.)/(W*.6))),b,smoothstep(-.8,.8,dp));",
+" col=mix(col,vec3(.169,.239,.961),1.-smoothstep(1.,2.6,abs(dp)));",
+" col=mix(col,vec3(.42,.48,1.),exp(-dp*dp/(W*W*.035))*step(dp,0.)*.3);",
+" gl_FragColor=vec4(col,1.);",
+"}"].join("\n");
+
+/* ================= hărți ecran → textură ================= */
+// așezare „absolută” (aceeași ca pentru <img>): dw/dh = mărimea afișată, ox/oy = colțul, flip = oglindit pe orizontală
+function mapAbs(l) { return l.flip ? { m: [-1 / l.dw, 0, 0, 1 / l.dh], o: [1 + l.ox / l.dw, -l.oy / l.dh] } : { m: [1 / l.dw, 0, 0, 1 / l.dh], o: [-l.ox / l.dw, -l.oy / l.dh] }; }
+// object-fit: cover într-o cutie W×H; rot = poza rotită -90°; flip = oglindită pe ecran (ca în CSS: scaleX(-1) după rotire)
+function mapFit(W, H, iw, ih, rot, flip) {
+  var ew = rot ? H : W, eh = rot ? W : H;
+  var s = Math.max(ew / iw, eh / ih), dw = iw * s, dh = ih * s;
+  var u0 = -((ew - dw) / 2) / dw, v0 = -((eh - dh) / 2) / dh, us = ew / dw, vs = eh / dh;
+  var r = rot ? { m: [0, -us / H, vs / W, 0], o: [u0 + us, v0] } : { m: [us / W, 0, 0, vs / H], o: [u0, v0] };
+  if (flip) r = { m: [-r.m[0], r.m[1], -r.m[2], r.m[3]], o: [r.o[0] + r.m[0] * W, r.o[1] + r.m[2] * W] };
+  return r;
+}
+// scenă: cover/contain cu zoom în jurul unui punct al pozei
+function layStage(W, H, iw, ih, o) {
+  var aw = o.aw || W;
+  var s0 = o.fit === "cover" ? Math.max(W / iw, H / ih) : Math.min(aw / iw, H / ih) * (o.inset || 1);
+  var s = s0 * (o.zoom || 1), dw = iw * s, dh = ih * s;
+  var fx = o.flip ? 1 - o.fx : o.fx;
+  var ox = (o.cx != null ? o.cx : W / 2) - fx * dw, oy = (o.cy != null ? o.cy : H / 2) - o.fy * dh;
+  if (o.fit === "cover") { ox = clamp(ox, W - dw, 0); oy = clamp(oy, H - dh, 0); }
+  return { dw: dw, dh: dh, ox: ox, oy: oy, flip: !!o.flip };
+}
+function placeImg(el, l) {
+  el.style.width = l.dw.toFixed(1) + "px"; el.style.height = l.dh.toFixed(1) + "px";
+  el.style.transform = "translate(" + l.ox.toFixed(1) + "px," + l.oy.toFixed(1) + "px)" + (l.flip ? " scaleX(-1)" : "");
+}
+
+/* ================= GLM: un singur context, o singură pânză, mutată între gazde ================= */
+var GLM = (function () {
+  var cv = null, gl = null, ver = 1, broken = false, P = {}, tex = new Map(), cur = null, manual = null, hosts = [], io = null, ro = null;
+  var W = 1, H = 1;
+  // compilare fără blocare (KHR_parallel_shader_compile): programul e gata când GPU-ul termină; până atunci rămâne poza statică
+  var pending = {};
+  function compile(name, fs) {
+    if (P[name] || pending[name]) return;
+    pending[name] = true;
+    var mk = function (t, src) { var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+    var v = mk(gl.VERTEX_SHADER, VS), f = mk(gl.FRAGMENT_SHADER, fs);
+    var p = gl.createProgram(); gl.attachShader(p, v); gl.attachShader(p, f); gl.bindAttribLocation(p, 0, "p"); gl.linkProgram(p);
+    var ext = gl.getExtension("KHR_parallel_shader_compile");
+    var done = function () {
+      if (broken || !gl) return;
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.warn(gl.getShaderInfoLog(f) || gl.getProgramInfoLog(p)); broken = true; attach(null); return; }
+      var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+      for (var i = 0; i < n; i++) { var a = gl.getActiveUniform(p, i); u[a.name.replace(/\[0\]$/, "")] = gl.getUniformLocation(p, a.name); }
+      P[name] = { p: p, u: u }; pick();
+    };
+    if (ext) (function poll() { if (broken || !gl) return; if (gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) done(); else setTimeout(poll, 40); })();
+    else done();
+  }
+  function init() {
+    if (gl) return true; if (broken || STILL) return false;
+    cv = document.createElement("canvas"); cv.className = "gl"; cv.setAttribute("aria-hidden", "true");
+    var o = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: "low-power" };
+    try { gl = cv.getContext("webgl2", o); if (!gl) { ver = 1; gl = cv.getContext("webgl", o); } else ver = 2; } catch (e) { gl = null; }
+    if (!gl) { broken = true; return false; }
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); broken = true; attach(null); });
+    ro = new ResizeObserver(function () { if (cur) { size(); draw(); } });
+    (function watchDpr() {
+      try { var mq = matchMedia("(resolution: " + (window.devicePixelRatio || 1) + "dppx)"); mq.addEventListener("change", function h() { mq.removeEventListener("change", h); if (cur) { size(); draw(); } watchDpr(); }); } catch (e) {}
+    })();
+    io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var h = e.target.__glh; if (h) h.area = e.isIntersecting ? e.intersectionRect.width * e.intersectionRect.height : 0; });
+      pick();
+    }, { threshold: [0, 0.05, 0.15, 0.25, 0.35, 0.45, 0.6, 0.75, 0.9, 1] });
+    compile("relight", FS_RELIGHT);
+    return true;
+  }
+  // cheia texturii = atributul src (se schimbă imediat la schimbarea pozei; currentSrc rămâne pe poza veche până se încarcă cea nouă)
+  function keyOf(img) { return img.src || img.currentSrc; }
+  function texOf(img, pin, mip, src) {
+    if (!gl) return null;
+    var key = keyOf(img), t = tex.get(key);
+    if (t) { t.used = now(); if (pin) t.pin = true; return t; }
+    if (!img.complete || !img.naturalWidth) return null;
+    var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src || img); } catch (e) { gl.deleteTexture(tx); return null; }
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    if (ver === 2 && mip) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+    else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    t = { tx: tx, w: img.naturalWidth, h: img.naturalHeight, key: key, used: now(), pin: !!pin };
+    tex.set(key, t);
+    if (tex.size > 10) {
+      var arr = []; tex.forEach(function (x) { if (!x.pin) arr.push(x); }); arr.sort(function (a, b) { return a.used - b.used; });
+      while (tex.size > 10 && arr.length) { var x = arr.shift(); if (now() - x.used < 2000) break; gl.deleteTexture(x.tx); tex.delete(x.key); }
+    }
+    return t;
+  }
+  // aceeași textură, dar poza se decodează în afara firului principal (createImageBitmap): urcarea nu mai e o sarcină lungă de decodare
+  var pendingTex = {};
+  function texAsync(img, pin, mip) {
+    if (!gl) return Promise.resolve(null);
+    var key = keyOf(img), t = tex.get(key);
+    if (t) { t.used = now(); if (pin) t.pin = true; return Promise.resolve(t); }
+    if (pendingTex[key]) return pendingTex[key];
+    var ready = img.complete && img.naturalWidth ? Promise.resolve() : new Promise(function (res) { img.addEventListener("load", res, { once: true }); img.addEventListener("error", res, { once: true }); });
+    var pr = ready.then(function () {
+      if (!img.naturalWidth || broken || !gl || keyOf(img) !== key) return null;
+      if (!window.createImageBitmap) return texOf(img, pin, mip);
+      return createImageBitmap(img, { premultiplyAlpha: "none", colorSpaceConversion: "default", imageOrientation: "none" }).then(function (bm) {
+        var r = broken || !gl ? null : texOf(img, pin, mip, bm); try { bm.close(); } catch (e) {} return r;
+      }, function () { return texOf(img, pin, mip); });
+    }).then(function (r) { delete pendingTex[key]; return r; }, function () { delete pendingTex[key]; return null; });
+    pendingTex[key] = pr; return pr;
+  }
+  function size() {
+    var s = cur.slot; W = Math.max(1, s.offsetWidth); H = Math.max(1, s.offsetHeight);
+    var d = FX.dpr(1.5), bw = Math.max(1, Math.round(W * d)), bh = Math.max(1, Math.round(H * d));
+    if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+    if (cur.scene.layout) cur.scene.layout(W, H);
+  }
+  function draw() { if (!cur || !gl || broken) return; gl.viewport(0, 0, cv.width, cv.height); cur.scene.draw(gl, P, W, H, cv.width, cv.height); }
+  function frame(dt) { if (!cur || broken) return false; var more = cur.scene.update ? cur.scene.update(dt) : false; draw(); return more; }
+  function attach(h) {
+    if (h === cur) return;
+    if (cur && cur.scene.detach) cur.scene.detach();
+    if (cv && cv.parentNode) cv.parentNode.removeChild(cv);
+    if (ro) ro.disconnect();
+    cur = h || null;
+    if (!cur || broken) return;
+    cur.slot.appendChild(cv); ro.observe(cur.slot);
+    size(); if (cur.scene.attach) cur.scene.attach(); draw();
+    TK.run(frame);
+  }
+  // histerezis: gazda curentă rămâne până scade sub 25% din ecran sau până o alta trece de 60% (fără „salturi” la jumătatea hero-ului)
+  function ok(h) { return h.scene.ready() && P.relight && (!h.scene.needs || P[h.scene.needs]); }
+  function pick() {
+    if (!gl || broken) return;
+    if (manual) { attach(P.relight ? manual : null); return; }
+    var VA = Math.max(1, window.innerWidth * window.innerHeight), best = null, ba = 0;
+    hosts.forEach(function (h) { if (h.area > ba && ok(h)) { ba = h.area; best = h; } });
+    if (cur && best !== cur && hosts.indexOf(cur) >= 0 && ok(cur) && cur.area > 0) {
+      if (cur.area / VA >= 0.25 && (!best || best.area / VA <= 0.6)) return;
+    }
+    attach(best);
+  }
+  return {
+    init: init, tex: texOf, texAsync: texAsync, has: function (img) { return tex.has(keyOf(img)); }, get ok() { return !!gl && !broken; }, get gl() { return gl; },
+    want: function (name) { if (gl && !broken) compile(name, name === "wipe" ? FS_WIPE : FS_RELIGHT); },
+    get ready() { return !!P.relight; },
+    host: function (h) { if (!gl) return function () {}; h.area = 0; h.el.__glh = h; hosts.push(h); io.observe(h.el); return function () { io.unobserve(h.el); hosts.splice(hosts.indexOf(h), 1); if (cur === h) attach(null); }; },
+    lens: function (h) { manual = h; pick(); },
+    is: function (scene) { return !!cur && cur.scene === scene; },
+    refresh: pick,
+    invalidate: function (scene) { if (cur && (!scene || cur.scene === scene)) TK.run(frame); },
+    drawNow: function (scene) { if (cur && cur.scene === scene) draw(); },
+    frame: frame
+  };
+})();
+V3.GLM = GLM;
+
+/* ================= scena „reluminare” (hero, lupa din bibliotecă, finalul) ================= */
+function relightDraw(s, gl, P) {
+  var p = P.relight, u = p.u, W = s.W, H = s.H;
+  gl.useProgram(p.p);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.t0.tx); s.t0.used = now(); gl.uniform1i(u.uT0, 0);
+  var t1 = s.t1 || s.t0; gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t1.tx); gl.uniform1i(u.uT1, 1);
+  var m1 = s.m1 || s.m0;
+  gl.uniform4fv(u.uM0, s.m0.m); gl.uniform2fv(u.uO0, s.m0.o); gl.uniform4fv(u.uM1, m1.m); gl.uniform2fv(u.uO1, m1.o);
+  gl.uniform2f(u.uBuf, s.bw, s.bh); gl.uniform1f(u.uS, W / s.bw); gl.uniform2f(u.uRes, W, H);
+  gl.uniform3f(u.uL, s.L.x, s.L.y, s.L.z); gl.uniform1f(u.uInt, s.int); gl.uniform1f(u.uMix, s.mix); gl.uniform2f(u.uMixC, s.mixC[0], s.mixC[1]);
+  for (var i = 0; i < 3; i++) { var r = s.rips[i]; gl.uniform4f(u["uR" + i], r ? r.x : 0, r ? r.y : 0, r ? r.age : 0, r ? r.amp : 0); }
+  gl.uniform1f(u.uRelief, s.relief); gl.uniform1f(u.uStep, s.step); gl.uniform1f(u.uExp, s.exp); gl.uniform1f(u.uGain, s.gain); gl.uniform1f(u.uSpec, s.spec); gl.uniform1f(u.uPool, s.pool); gl.uniform1f(u.uFall, s.fall); gl.uniform1f(u.uSharp, s.sharp);
+  gl.uniform3f(u.uLens, s.L.x, s.L.y, s.lensR * s.int * s.lensK); gl.uniform1f(u.uZoom, s.lensZ);
+  gl.uniform4f(u.uBl, s.bl[0], s.bl[1], s.bl[2], s.bl[3]); gl.uniform2f(u.uBD, s.bd[0], s.bd[1]);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+function Relight(o) {
+  var s = {
+    t0: null, t1: null, m0: null, m1: null, mix: 0, mixC: [0, 0], int: 0, intT: 1, rips: [], sweep: null, mixA: null, blade: null, bl: [0, 1, 0, 0], bd: [1, 0],
+    L: { x: 0, y: 0, z: 300 }, LT: { x: 0, y: 0, z: 300 },
+    relief: o.relief || 2.4, step: o.step || 1, exp: o.exp || 1.02, gain: o.gain || 1.2, spec: o.spec != null ? o.spec : 0.45, pool: o.pool || 0.94, fall: o.fall || 3.2, sharp: o.sharp != null ? o.sharp : 0.5,
+    lensR: o.lensR || 0, lensZ: o.lensZ || 1.4, lensK: 1, lensKT: 1,
+    W: 1, H: 1, bw: 1, bh: 1, moved: false, settled: false,
+    ready: function () { return !!s.t0; },
+    layout: function (W, H) {
+      s.W = W; s.H = H;
+      s.m0 = o.map(W, H, s.t0, s.k0); if (s.t1) s.m1 = o.map(W, H, s.t1, s.k1);
+      if (!s.moved && o.rest) { var r = o.rest(W, H); if (!s.sweep) { s.L.x = s.LT.x = r.x; s.L.y = s.LT.y = r.y; } s.L.z = s.LT.z = r.z; }
+    },
+    draw: function (gl, P, W, H, bw, bh) { s.bw = bw; s.bh = bh; if (!s.m0) s.layout(W, H); relightDraw(s, gl, P); if (o.onDraw) o.onDraw(s); },
+    update: function (dt) {
+      var more = false, k = 1 - Math.exp(-dt / 110), fin = dt >= 1e5;
+      if (s.blade) {
+        // lama de lumină: viteză aproape constantă (sinus), intră și iese moale; onPos anunță poziția (undă, apariția lupei)
+        var B = s.blade; if (!B.t0) B.t0 = now();
+        var qb = fin ? 1 : Math.min(1, (now() - B.t0) / B.dur), eb = 0.5 - 0.5 * Math.cos(Math.PI * qb), env = sstep(0, 0.08, qb) * (1 - sstep(0.9, 1, qb));
+        var pos = lerp(B.from, B.to, eb);
+        s.bl = [pos, B.w, env, (B.dim || 0) * sstep(0, 0.22, qb)]; s.bd = B.dir;
+        if (B.onPos) B.onPos(pos, qb);
+        if (qb < 1) more = true; else { s.blade = null; s.bl = [0, 1, 0, 0]; if (B.done) B.done(); s.settled = false; more = true; }
+      }
+      if (s.sweep) {
+        var sw = s.sweep; if (!sw.t0) sw.t0 = now();
+        var q = fin ? 1 : Math.min(1, (now() - sw.t0) / sw.dur), e = FX.ease.inOut(q), r = o.rest(s.W, s.H), a = sw.from;
+        s.L.x = s.LT.x = lerp(a.x, r.x, e); s.L.y = s.LT.y = lerp(a.y, r.y, e) + (sw.arc || 0) * Math.sin(q * Math.PI) * s.H; s.L.z = s.LT.z = lerp(a.z, r.z, sstep(0.55, 1, q));
+        s.int = s.intT = sstep(0, 0.22, q);
+        if (sw.drama) {
+          // „dramă”: la mijlocul măturării umbre adânci între fire și cameră întunecată în jurul luminii, apoi revine la repaus
+          var D = sw.drama, dr = Math.sin(Math.PI * Math.min(1, q * 1.06));
+          s.relief = lerp(D.r0.relief, D.relief, dr); s.gain = lerp(D.r0.gain, D.gain, dr); s.pool = lerp(D.r0.pool, D.pool, dr); s.fall = lerp(D.r0.fall, D.fall, dr);
+        }
+        if (sw.rip && q > sw.rip.at && !sw.rip.done) { sw.rip.done = true; s.ripple(sw.rip.x, sw.rip.y, sw.rip.amp); }
+        if (q < 1) more = true;
+        else { if (sw.drama) { var R0 = sw.drama.r0; s.relief = R0.relief; s.gain = R0.gain; s.pool = R0.pool; s.fall = R0.fall; } s.sweep = null; s.settled = false; more = true; }
+      } else {
+        ["x", "y", "z"].forEach(function (c) { var d = s.LT[c] - s.L[c]; if (Math.abs(d) > 0.35 && !fin) { s.L[c] += d * k; more = true; } else s.L[c] = s.LT[c]; });
+        var di = s.intT - s.int;
+        if (Math.abs(di) > 0.004 && !fin) { s.int += di * (1 - Math.exp(-dt / 240)); more = true; } else { s.int = s.intT; if (s.intT === 0 && s.onOff) { var f = s.onOff; s.onOff = null; setTimeout(f, 0); } }
+      }
+      if (o.onUpdate) o.onUpdate(s);
+      var dk = s.lensKT - s.lensK;
+      if (Math.abs(dk) > 0.01 && !fin) { s.lensK += dk * (1 - Math.exp(-dt / 140)); more = true; } else s.lensK = s.lensKT;
+      for (var i = s.rips.length - 1; i >= 0; i--) { s.rips[i].age += fin ? 9 : dt / 1000; if (s.rips[i].age > 2.3) s.rips.splice(i, 1); }
+      if (s.rips.length) more = true;
+      if (s.mixA) {
+        s.mixA.t += fin ? 1e6 : dt; var m = Math.min(1, s.mixA.t / s.mixA.dur); s.mix = FX.ease.inOut(m);
+        if (m < 1) more = true; else { s.t0 = s.t1; s.k0 = s.k1; s.m0 = s.m1; s.t1 = null; s.m1 = null; s.mix = 0; var cb = s.mixA.done; s.mixA = null; if (cb) cb(); }
+      }
+      if (!more && !s.settled) { s.settled = true; if (o.onSettle) setTimeout(function () { o.onSettle(s); }, 0); }
+      return more;
+    },
+    ripple: function (x, y, amp) { s.rips.push({ x: x, y: y, age: 0, amp: amp }); if (s.rips.length > 3) s.rips.shift(); },
+    look: function (x, y) { s.moved = true; s.LT.x = x; s.LT.y = y; if (o.onMove) o.onMove(s); s.settled = false; },
+    attach: function () { s.settled = false; if (o.onAttach) o.onAttach(s); },
+    detach: function () { if (o.onDetach) o.onDetach(s); }
+  };
+  return s;
+}
+
+/* viteza cursorului → undă de tensiune (doar mișcări rapide) */
+function speedRipple(s) {
+  var lx = 0, ly = 0, lt = 0, lastR = 0;
+  return function (x, y) {
+    var t = now(), dt = t - lt;
+    if (lt && dt > 0 && dt < 80) {
+      var v = Math.hypot(x - lx, y - ly) / dt;
+      if (v > 1.5 && t - lastR > 240) { lastR = t; s.ripple(x, y, clamp((v - 1.2) / 2.6, 0.3, 1)); }
+    }
+    lx = x; ly = y; lt = t;
+  };
+}
+
+/* perioada firelor dintr-un profil de luminanță (autocorelație) + faza (mijlocul golului dintre fire) */
+function period(p) {
+  var n = p.length, m = new Float32Array(n), i, j, w = 7;
+  for (i = 0; i < n; i++) { var sum = 0, c = 0; for (j = Math.max(0, i - w); j <= Math.min(n - 1, i + w); j++) { sum += p[j]; c++; } m[i] = p[i] - sum / c; }
+  var e0 = 0; for (i = 0; i < n; i++) e0 += m[i] * m[i]; if (e0 <= 0) return null;
+  var ac = [], top = Math.min(60, Math.floor(n / 2));
+  for (var lag = 3; lag <= top + 1; lag++) { var s = 0; for (i = 0; i + lag < n; i++) s += m[i] * m[i + lag]; ac[lag] = s / e0 * (n / (n - lag)); }
+  var P = 0; for (lag = 5; lag <= top; lag++) if (ac[lag] > ac[lag - 1] && ac[lag] >= ac[lag + 1] && ac[lag] > 0.08) { P = lag; break; }
+  if (!P) return null;
+  var ph = 0, pv = 1e9; for (var o = 0; o < P; o++) { var s2 = 0, c2 = 0; for (i = o; i < n; i += P) { s2 += m[i]; c2++; } if (s2 / c2 < pv) { pv = s2 / c2; ph = o; } }
+  return { P: P, ph: ph };
+}
+
+/* ================= hero ================= */
+var heroScene = null;
+function initHero() {
+  var sec = $("#top"), media = $("#heroMedia"), img = $("#heroImg"), lamp = $("#lamp"), lgrid = $("#lgrid"), lgG = $("#lgG");
+  var tag = $("#lensTag"), zr = $("#zoomr"), ldata = $("#lensData");
+  var link = $("#hudLink"), linkP = link.querySelector("path"), linkC = link.querySelector("circle"), spec = null, copyR = null, avoid = [];
+  var stops = [], phone = FX.phone, LR = phone ? 70 : window.innerWidth < 1200 ? 84 : 104, LZ = 1.4, restY = 0, tagW = 120, tagH = 50, stag = $("#scanTag");
+  // eticheta purtată de frontul scanării de relief
+  var scanTag = function (p, on) {
+    if (!on) { stag.classList.remove("on"); return; }
+    if (!stag.classList.contains("on")) { $("#scanName").textContent = V3.heroItem.name; stag.classList.add("on"); }
+    stag.style.transform = "translate(" + p.toFixed(1) + "px,0)";
+  };
+  V3.heroSrc = img;
+  // deschiderea (linia de scanare din CSS) pornește când poza e gata; lama de lumină din WebGL vine la 1,5 s după ea
+  var imgOk = function () { if (!sec.classList.contains("img-ok")) { sec.classList.add("img-ok"); V3.scanT = now(); } };
+  if (img.complete && img.naturalWidth) imgOk(); else { img.addEventListener("load", imgOk, { once: true }); img.addEventListener("error", imgOk, { once: true }); }
+  var measure = function () {
+    var m = media.getBoundingClientRect(), a = $("#heroSpec").getBoundingClientRect();
+    var wide = window.innerWidth >= 810;
+    spec = a.width && wide ? { x: a.left - m.left, y: a.top - m.top + 26 } : null;
+    // zonele pe care etichetele lupei nu au voie să le acopere: fișa, indiciul, etichetele liniei crud | grunduit
+    avoid = [];
+    [wide ? $("#heroSpec") : null, $(".hero-hint", sec), $(".split-tags", sec)].forEach(function (el) {
+      if (!el) return; var r = el.getBoundingClientRect(); if (!r.width) return;
+      avoid.push({ l: r.left - m.left - 8, t: r.top - m.top - 8, r: r.right - m.left + 8, b: r.bottom - m.top + 8 });
+    });
+    // lupa în repaus: la mijlocul spațiului liber dintre indiciu și fișă (nu sub fișă)
+    restY = wide && avoid.length > 1 ? Math.max(LR + 24, (avoid[1].b + avoid[0].t) / 2) : 0;
+    copyR = null;
+    if (wide) {
+      // reuniunea casetelor reale de text (H1 măsurat pe text, nu pe lățimea coloanei)
+      var R = { l: 1e9, t: 1e9, r: -1e9, b: -1e9 };
+      $$(".hero-copy > *", sec).forEach(function (el) {
+        var rg = document.createRange(); rg.selectNodeContents(el);
+        var c = el.matches(".hero-ctas") ? el.getBoundingClientRect() : rg.getBoundingClientRect();
+        if (el.matches(".hero-ctas")) { var last = el.lastElementChild.getBoundingClientRect(); c = { left: c.left, top: c.top, right: last.right, bottom: c.bottom }; }
+        R.l = Math.min(R.l, c.left); R.t = Math.min(R.t, c.top); R.r = Math.max(R.r, c.right); R.b = Math.max(R.b, c.bottom);
+      });
+      copyR = { l: R.l - m.left - 16, t: R.t - m.top - 16, r: R.r - m.left + 16, b: R.b - m.top + 16 };
+    }
+  };
+  var setTag = function () {
+    zr.textContent = "×" + LZ.toFixed(1); ldata.textContent = V3.meta(V3.heroItem);
+    tagW = tag.offsetWidth || tagW; tagH = tag.offsetHeight || tagH;
+  };
+  V3.heroTag = setTag;
+  var gridTok = 0;
+  var gridHide = function () { gridTok++; lgrid.classList.add("off"); tag.classList.remove("snap"); };
+  var ro = new ResizeObserver(function () { V3.placeHero(V3.heroItem.macro); measure(); gridHide(); if (heroScene) { heroScene.settled = false; GLM.invalidate(heroScene); } });
+  ro.observe(media); stops.push(function () { ro.disconnect(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  // butoanele de pânză (schimbă macro-ul reluminat)
+  $$("[data-hero]", sec).forEach(function (b) {
+    b.addEventListener("click", function () { heroSwitch(b.getAttribute("data-hero"), b); });
+  });
+  if (STILL) return function () { stops.forEach(function (f) { f(); }); };
+  var inCopy = function (x, y, r) { return !!copyR && x + r > copyR.l && x - r < copyR.r && y + r > copyR.t && y - r < copyR.b; };
+
+  // grila de fire: perioada și faza firelor măsurate pe poza reală, sub lupă; liniile „se prind” de fire (o tranziție CSS, o dată)
+  var gcv = null;
+  function gridScan(s) {
+    if (!GLM.is(s) || s.sweep || s.blade || s.int < 0.9 || s.lensK < 0.9) return;
+    var Lh = V3.heroL, src = V3.heroSrc || img; if (!Lh || !src.naturalWidth) return;
+    var nW = src.naturalWidth, nH = src.naturalHeight, half = LR / LZ;
+    var uOf = function (x) { var t = (x - Lh.ox) / Lh.dw; return Lh.flip ? 1 - t : t; };
+    var ua = uOf(s.L.x - half), ub = uOf(s.L.x + half);
+    var sx = Math.max(0, Math.floor(Math.min(ua, ub) * nW)), ex = Math.min(nW, Math.ceil(Math.max(ua, ub) * nW));
+    var sy = Math.max(0, Math.floor((s.L.y - half - Lh.oy) / Lh.dh * nH)), ey = Math.min(nH, Math.ceil((s.L.y + half - Lh.oy) / Lh.dh * nH));
+    var sw = ex - sx, sh = ey - sy; if (sw < 24 || sh < 24) return;
+    // decupajul se decodează în afara firului principal (createImageBitmap), apoi se citesc pixelii doar pentru zona de sub lupă
+    var tok = ++gridTok, Lx = s.L.x, Ly = s.L.y;
+    var read = function (bm) {
+      if (tok !== gridTok || !GLM.is(s) || s.L.x !== Lx || s.L.y !== Ly) return;
+      if (!gcv) gcv = document.createElement("canvas");
+      gcv.width = sw; gcv.height = sh;
+      try { var cx = gcv.getContext("2d", { willReadFrequently: true }); if (bm) cx.drawImage(bm, 0, 0); else cx.drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh); lockGrid(cx.getImageData(0, 0, sw, sh).data); } catch (e) {}
+    };
+    if (window.createImageBitmap) createImageBitmap(src, sx, sy, sw, sh).then(function (bm) { read(bm); try { bm.close(); } catch (e) {} }, function () { read(null); });
+    else read(null);
+    function lockGrid(d) {
+      var col = new Float32Array(sw), row = new Float32Array(sh), x, y;
+      for (y = 0; y < sh; y++) for (x = 0; x < sw; x++) { var i = (y * sw + x) * 4, L = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114; col[x] += L; row[y] += L; }
+      var px = period(col), py = period(row), U = 240 / (lamp.offsetWidth || 240), out = [];
+      var toLamp = function (v, c) { return 120 + (v - c) * LZ * U; };
+      if (px) for (var k = px.ph; k < sw; k += px.P) { var u = (sx + k) / nW, X = toLamp(Lh.ox + (Lh.flip ? 1 - u : u) * Lh.dw, s.L.x); if (X > 16 && X < 224) out.push([X, 1]); }
+      if (py) for (k = py.ph; k < sh; k += py.P) { var Y = toLamp(Lh.oy + (sy + k) / nH * Lh.dh, s.L.y); if (Y > 16 && Y < 224) out.push([Y, 0]); }
+      if (!out.length) return;
+      lgG.innerHTML = out.map(function (q) {
+        var off = ((q[0] - 120) * 0.42).toFixed(1);
+        return q[1] ? '<line x1="' + q[0].toFixed(1) + '" y1="0" x2="' + q[0].toFixed(1) + '" y2="240" style="transform:translateX(' + off + 'px)"/>'
+                    : '<line x1="0" y1="' + q[0].toFixed(1) + '" x2="240" y2="' + q[0].toFixed(1) + '" style="transform:translateY(' + off + 'px)"/>';
+      }).join("");
+      lgrid.getBoundingClientRect();
+      lgrid.classList.remove("off");
+      $$("line", lgG).forEach(function (l) { l.style.transform = "none"; });
+      tag.classList.add("snap");
+    }
+  }
+
+  function start() {
+    if (!GLM.init()) return;
+    var go = function () {
+      var REST = { relief: phone ? 2.3 : 2.5, gain: 1.15, pool: 0.95, fall: 3.2 }, hold = true;
+      var s = heroScene = Relight({
+        relief: REST.relief, gain: REST.gain, pool: REST.pool, fall: REST.fall, exp: 1.02, sharp: phone ? 0.35 : 0.55, lensR: LR, lensZ: LZ,
+        map: function (W, H, t, k) { return mapAbs(V3.heroLayout(W, H, k, phone)); },
+        rest: function (W, H) {
+          var M = Math.max(W, H), xs = V3.heroL ? V3.heroL.xs : W * 0.7;
+          return phone ? { x: Math.min(W - LR - 14, xs + (W - xs) * 0.5), y: H * 0.34, z: M * 0.3 } : { x: xs + (W - xs) * 0.5, y: restY || H * 0.3, z: M * 0.2 };
+        },
+        onUpdate: function (s) { s.lensKT = hold || (!phone && inCopy(s.L.x, s.L.y, LR + 12)) ? 0 : 1; },
+        onSettle: gridScan,
+        onMove: gridHide,
+        onDraw: function (s) {
+          var vis = s.int * s.lensK, R = LR * vis;
+          lamp.style.transform = "translate(" + s.L.x.toFixed(1) + "px," + s.L.y.toFixed(1) + "px) scale(" + (0.35 + 0.65 * vis).toFixed(3) + ")";
+          lamp.style.opacity = vis < 0.98 ? vis.toFixed(2) : "";
+          // etichetele lupei: lângă inel, în primul colț liber (în interiorul pozei, fără să acopere fișa, indiciul, etichetele sau textul)
+          var tx = 0, ty = 0, fl = false, pick = null;
+          for (var ci = 0; ci < 6 && !pick; ci++) {
+            var cl = ci === 1 || ci === 3 || ci === 4, cu = ci === 2 || ci === 3, mid = ci >= 4;
+            var x0 = mid ? (cl ? s.L.x - R - 12 - tagW : s.L.x + R + 12) : cl ? s.L.x - R * 0.74 - 8 - tagW : s.L.x + R * 0.74 + 8;
+            var y0 = mid ? s.L.y - tagH / 2 : cu ? s.L.y - R * 0.74 - 6 - tagH : s.L.y + R * 0.74 + 6;
+            if (x0 < 8 || x0 + tagW > s.W - 8 || y0 < 8 || y0 + tagH > s.H - 8) continue;
+            var hit = avoid.some(function (q) { return x0 < q.r && x0 + tagW > q.l && y0 < q.b && y0 + tagH > q.t; }) ||
+              (!!copyR && x0 < copyR.r && x0 + tagW > copyR.l && y0 < copyR.b && y0 + tagH > copyR.t);
+            if (!hit) pick = [x0, y0, cl];
+          }
+          if (!pick) pick = [clamp(s.L.x - R * 0.74 - 8 - tagW, 8, s.W - tagW - 8), clamp(s.L.y - R * 0.74 - 6 - tagH, 8, s.H - tagH - 8), true];
+          tx = pick[0]; ty = pick[1]; fl = pick[2];
+          if (fl !== tag.__fl) { tag.__fl = fl; tag.classList.toggle("flip", fl); }
+          tag.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px)";
+          tag.style.opacity = vis < 0.6 ? "0" : "";
+          if (phone || !spec || vis < 0.6) { link.classList.remove("on"); return; }
+          var ex = spec.x, ey = spec.y, dx = ex - s.L.x, dy = ey - s.L.y, d = Math.hypot(dx, dy) || 1;
+          if (d < R + 36) { link.classList.remove("on"); return; }
+          var sx = s.L.x + dx / d * (R + 16), sy = s.L.y + dy / d * (R + 16), mx = sx + (ex - sx) * 0.55;
+          // firul nu trece niciodată peste coloana de text
+          for (var i = 0; i <= 14; i++) {
+            var t = i / 14, a = (1 - t) * (1 - t) * (1 - t), b = 3 * (1 - t) * (1 - t) * t, c = 3 * (1 - t) * t * t, e = t * t * t;
+            if (inCopy(a * sx + b * mx + c * mx + e * ex, a * sy + b * sy + c * ey + e * ey, 0)) { link.classList.remove("on"); return; }
+          }
+          link.classList.add("on");
+          linkP.setAttribute("d", "M" + sx.toFixed(1) + " " + sy.toFixed(1) + "C" + mx.toFixed(1) + " " + sy.toFixed(1) + " " + mx.toFixed(1) + " " + ey.toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1));
+          linkC.setAttribute("cx", ex.toFixed(1)); linkC.setAttribute("cy", ey.toFixed(1));
+        },
+        onAttach: function (s) {
+          sec.classList.add("gl-on"); lamp.classList.add("on"); tag.classList.add("on"); setTag();
+          if (!s.intro) {
+            s.intro = true;
+            // al doilea timp al deschiderii (după linia de scanare verticală din CSS, ≈1,5 s): scanarea de relief traversează pânza de la stânga la dreapta
+            // (front ultramarin → banda „cianotipie” cu relieful real al firelor → lumina razantă care se stinge). Când frontul trece de linia
+            // crud | grunduit pornește o undă de tensiune; după ce banda trece de lupă, lupa apare și grila se prinde de fire.
+            var blade = function () {
+              var W = s.W, H = s.H, w = phone ? 120 : W < 1200 ? 190 : 230, xs = V3.heroL ? V3.heroL.xs : W * 0.7, r = s.LT, ripped = false;
+              s.blade = {
+                dur: phone ? 2100 : 2700, w: w, dim: 0.16, dir: [1, 0], from: -8, to: W + w * 3.4,
+                onPos: function (p) {
+                  scanTag(p, true);
+                  if (!ripped && p > xs) { ripped = true; s.ripple(xs, phone ? H * 0.42 : H * 0.45, phone ? 0.5 : 0.6); }
+                  if (hold && p > r.x + LR + w) { hold = false; s.intT = 1; }
+                },
+                done: function () { hold = false; s.intT = 1; scanTag(0, false); }
+              };
+              TK.run(GLM.frame);
+            };
+            var wait = Math.max(0, (V3.scanT || now()) + 1500 - now());
+            if (wait) setTimeout(blade, wait); else blade();
+          }
+        },
+        onDetach: function () { lamp.classList.remove("on"); tag.classList.remove("on"); link.classList.remove("on"); gridHide(); scanTag(0, false); }
+      });
+      s.intT = 0;
+      s.k0 = V3.heroItem.macro;
+      GLM.texAsync(img, true).then(function (t0) { if (!t0 || heroScene !== s) return; s.t0 = t0; hostHero(); });
+    };
+    var hostHero = function () {
+      var s = heroScene;
+      measure();
+      stops.push(GLM.host({ el: media, slot: $("#heroSlot"), scene: s }));
+      var rip = speedRipple(s);
+      var rel = function (e) { var r = media.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r]; };
+      if (!phone) {
+        var mv = function (e) {
+          if (e.pointerType !== "mouse" || !GLM.is(s) || s.sweep || s.blade || (e.target.closest && e.target.closest("#heroSpec"))) return;
+          var p = rel(e); if (p[1] < -40 || p[1] > p[2].height + 40) return;
+          s.look(p[0], p[1]); s.LT.z = Math.max(s.W, s.H) * 0.2; rip(p[0], p[1]); TK.run(GLM.frame);
+        };
+        sec.addEventListener("pointermove", mv, { passive: true }); stops.push(function () { sec.removeEventListener("pointermove", mv); });
+      } else {
+        var drag = false;
+        var dn = function (e) { if (s.sweep || s.blade) return; drag = true; var p = rel(e); s.look(p[0], p[1]); s.ripple(p[0], p[1], 0.6); TK.run(GLM.frame); };
+        var mv2 = function (e) { if (!drag) return; var p = rel(e); s.look(p[0], p[1]); rip(p[0], p[1]); TK.run(GLM.frame); };
+        var up = function () { drag = false; };
+        media.addEventListener("pointerdown", dn, { passive: true }); media.addEventListener("pointermove", mv2, { passive: true });
+        media.addEventListener("pointerup", up); media.addEventListener("pointercancel", up);
+        stops.push(function () { media.removeEventListener("pointerdown", dn); media.removeEventListener("pointermove", mv2); media.removeEventListener("pointerup", up); media.removeEventListener("pointercancel", up); });
+      }
+    };
+    if (img.complete && img.naturalWidth) go(); else img.addEventListener("load", go, { once: true });
+  }
+  if (document.readyState === "complete") idle(start); else window.addEventListener("load", function () { idle(start); }, { once: true });
+  return function () { stops.forEach(function (f) { f(); }); };
+}
+function idle(f) { if ("requestIdleCallback" in window) requestIdleCallback(f, { timeout: 700 }); else setTimeout(f, 120); }
+
+function heroSwitch(slug, btn) {
+  var it = V3.bySlug[slug]; if (!it || it === V3.heroItem) return;
+  V3.heroItem = it;
+  $$("[data-hero]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-hero") === slug); });
+  $("#hsBody").innerHTML = V3.heroSpec(it);
+  var mk = $("#hsMark"); if (mk) mk.style.left = V3.gPct(it.gsm) + "%";
+  var add = $("#hsAdd"); add.setAttribute("data-sample", slug); Samples.sync();
+  [0, 2].forEach(function (k) { $$('[data-jd="' + k + '"]').forEach(function (p) { p.textContent = V3.JR[k].d(); }); });
+  if (V3.heroTag) V3.heroTag();
+  var url = FX.phone ? RA.img(it.macro, "sm") : RA.img(it.macro), img = $("#heroImg"), malt = RA.images[it.macro].alt, palt = RA.images[it.main].alt;
+  var nimg = new Image(); nimg.decoding = "async"; nimg.src = url;
+  var apply = function () {
+    var swap = function () {
+      img.src = url; img.alt = malt; V3.heroSrc = nimg; V3.placeHero(it.macro);
+      [$("#jrL0"), $("#jrL1")].forEach(function (l) { if (l) { l.src = RA.img(it.macro); l.alt = malt; } });
+      var l2 = $("#jrL2"); if (l2) { l2.src = RA.img(it.main); l2.alt = palt; }
+      [$("#jrS0"), $("#jrS1")].forEach(function (l) { if (l) { l.src = RA.img(it.macro, "sm"); l.alt = malt; } });
+      var s2 = $("#jrS2"); if (s2) { var cf = V3.ctFit(it.main); s2.src = RA.img(it.main); s2.alt = palt; s2.style.transformOrigin = cf.o; s2.style.transform = cf.t; }
+      Journey.retex(FX.phone ? null : nimg);
+      if (heroScene) { heroScene.settled = false; GLM.invalidate(heroScene); }
+    };
+    var s = heroScene;
+    if (s && GLM.ok && GLM.is(s) && !STILL) {
+      GLM.texAsync(nimg, true).then(function (t) { if (V3.heroItem !== it) return; if (!t || !GLM.is(s)) { swap(); return; } mixTo(t); });
+    } else swap();
+    function mixTo(t) {
+      var old = s.t0;
+      var r = btn.getBoundingClientRect(), m = $("#heroMedia").getBoundingClientRect();
+      s.t1 = t; s.k1 = it.macro; s.m1 = mapAbs(V3.heroLayout(s.W, s.H, it.macro, FX.phone));
+      s.mixC = [clamp(r.left + r.width / 2 - m.left, 0, s.W), clamp(r.top + r.height / 2 - m.top, 0, s.H)];
+      s.mixA = { t: 0, dur: 1100, done: function () { swap(); if (old && old !== t) old.pin = false; } };
+      V3.heroL = V3.heroLayout(s.W, s.H, it.macro, FX.phone);
+      $("#heroMedia").style.setProperty("--split", V3.heroL.xs.toFixed(1) + "px");
+      $("#lgrid").classList.add("off"); $("#lensTag").classList.remove("snap");
+      TK.run(GLM.frame);
+    }
+  };
+  if (nimg.decode) nimg.decode().then(apply, apply); else nimg.onload = apply;
+}
+
+/* ================= călătoria: de la fibră la fabrică — 5 trepte, fiecare gest = o treaptă (tranziție în timp, nu oprită la jumătate) ================= */
+var Journey = (function () {
+  var sticky, stage, layers, caps, big, no, R0, R1, plate, scene = null, texs = null, capW = 0, gutPx = 48, plateTop = 600;
+  var target = 0, tr = { a: 0, b: 0, t: 1, t0: 0, dur: 1 }, shown = 0, loading = false;
+  var ST = [
+    { fit: "cover", zoom: 1.5, fx: 0.76, fy: 0.5, flip: true },   // fibra: țesătura grunduită, aproape (mărire ≤ 1,5)
+    { fit: "cover", zoom: 1, fx: 0.5, fy: 0.5, flip: true },      // țesătura: crud | grunduit, ca în hero
+    { ct: true },                                                  // pânza întinsă (poza de produs a pânzei din hero)
+    { fit: "cover", zoom: 1, fx: 0.5, fy: 0.5 },                   // stiva (spatele pânzelor)
+    { fit: "cover", zoom: 1, fx: 0.5, fy: 0.4 }                    // fabrica
+  ];
+  var STAGE = [0.067, 0.071, 0.078];
+  function keyAt(i) { return V3.jrKey(V3.JR[i]); }
+  // poza-obiect: încadrată după zona reală a produsului (trim), ~70% din înălțime, deasupra plăcii și la stânga legendei
+  function layCt(d, W, H, zm) {
+    var t = d.trim || [0, 0, 1, 1], tw = (t[2] - t[0]) * d.w, th = (t[3] - t[1]) * d.h;
+    var x0 = gutPx + 24, x1 = W - capW - gutPx - 40, y0 = 36, y1 = Math.min(H - 36, plateTop - 24);
+    var s = Math.min((x1 - x0) / tw, (y1 - y0) / th, H * 0.64 / th) * (zm || 1);
+    var dw = d.w * s, dh = d.h * s, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    var ox = cx - (t[0] + t[2]) / 2 * dw, oy = cy - (t[1] + t[3]) / 2 * dh;
+    // „podul de lumină”: elipsa albă cu raze 1,42 × jumătatea produsului acoperă tot dreptunghiul produsului (colțurile la r ≈ 1)
+    return { dw: dw, dh: dh, ox: ox, oy: oy, flip: false, floor: [cx, oy + t[3] * dh - 6, tw * s * 0.56, 22], pool: [cx, cy, tw * s * 0.71, th * s * 0.71] };
+  }
+  function lay(i, W, H, zm) {
+    var d = RA.images[keyAt(i)];
+    if (ST[i].ct) return layCt(d, W, H, zm);
+    var o = Object.assign({}, ST[i]); o.zoom = (o.zoom || 1) * (zm || 1);
+    return layStage(W, H, d.w, d.h, o);
+  }
+  function measure() {
+    capW = $(".jr-caps", stage).offsetWidth;
+    gutPx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--gut")) || 48;
+    plateTop = plate.offsetTop;
+  }
+  function placeAll() {
+    var W = stage.offsetWidth, H = stage.offsetHeight;
+    layers.forEach(function (l, k) {
+      var L = lay(k, W, H, 1); placeImg(l, L);
+      // aceeași scenă și fără WebGL: podul de lumină din CSS, pe aceeași elipsă
+      if (L.pool) { var st = stage.style; st.setProperty("--plx", L.pool[0].toFixed(0) + "px"); st.setProperty("--ply", L.pool[1].toFixed(0) + "px"); st.setProperty("--plrx", (L.pool[2] * 1.5).toFixed(0) + "px"); st.setProperty("--plry", (L.pool[3] * 1.5).toFixed(0) + "px"); }
+    });
+  }
+  function ease() { return tr.t >= 1 ? 1 : FX.ease.inOut(tr.t); }
+  function rulerD(len) { var d = "M0 26H" + len.toFixed(1); for (var k = 0; k <= 10; k++) { var x = (len * k / 10).toFixed(1); d += "M" + x + " 26v-" + (k % 5 === 0 ? 14 : 6); } return d; }
+  function setActive(i) {
+    if (i === shown) return; shown = i;
+    caps.forEach(function (c, k) { c.classList.toggle("on", k === i); });
+    no.textContent = pad(i + 1) + " / 05"; big.textContent = V3.JR[i].n;
+    if (!STILL) FX.tween(62, 100, 560, "out", function (v) { big.style.fontStretch = Math.round(v / 2) * 2 + "%"; }).then(function () { big.style.fontStretch = ""; });
+  }
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function dom() {
+    var e = ease();
+    if (!GLM.is(scene)) layers.forEach(function (l, k) { l.classList.toggle("on", k === tr.b); });
+    // rigla relativă: diviziunile se strâng de 10× la fiecare treaptă spre fabrică (fără cifre, fără unități)
+    var u = tr.b >= tr.a ? e : 1 - e, c = Math.pow(10, -u);
+    R0.setAttribute("d", rulerD(300 * c)); R0.style.opacity = String(1 - u * 0.85);
+    R1.setAttribute("d", rulerD(3000 * c)); R1.style.opacity = tr.a === tr.b ? "0" : String(u);
+  }
+  function begin(a, b) {
+    tr = { a: a, b: b, t: 0, t0: now(), dur: a < 2 && b < 2 ? 1150 : 1000 };
+    setActive(b); dom(); TK.run(tick);
+  }
+  function tick(dt) {
+    tr.t = dt >= 1e5 ? 1 : clamp((now() - tr.t0) / tr.dur, 0, 1);
+    dom(); GLM.drawNow(scene);
+    if (tr.t >= 1) { if (target !== tr.b) { begin(tr.b, target); return true; } return false; }
+    return true;
+  }
+  function texAt(i) { return i < 2 ? texs[0] : texs[i]; }
+  function wipeDraw(gl, P, W, H, bw, bh) {
+    var e = ease(), a = tr.a, b = tr.b, mac = texs[0], M = Math.max(W, H);
+    if (tr.t >= 1) a = b;
+    if (a < 2 && b < 2) {
+      // fibră ↔ țesătură: același macro, zoom continuu, lumina razantă care traversează
+      var f = a === b ? b : lerp(a, b, e);
+      var z = Math.exp(lerp(Math.log(ST[0].zoom), 0, f)), r = scene.rl;
+      r.t0 = mac; r.W = W; r.H = H; r.bw = bw; r.bh = bh;
+      r.m0 = mapAbs(layStage(W, H, mac.w, mac.h, { fit: "cover", zoom: z, fx: lerp(ST[0].fx, ST[1].fx, f), fy: 0.5, flip: true }));
+      r.L.x = W * lerp(0.3, 0.6, f); r.L.y = -H * 0.04; r.L.z = M * lerp(0.1, 0.18, f);
+      r.int = lerp(1, 0.4, f); r.mix = 0; r.rips = []; r.lensR = 0;
+      relightDraw(r, gl, P); return;
+    }
+    var p = P.wipe, u = p.u; gl.useProgram(p.p);
+    var A = texAt(a), B = texAt(b);
+    var la = lay(a, W, H, 1), lb = lay(b, W, H, lerp(1.05, 1, e));
+    var mA = mapAbs(la), mB = mapAbs(lb);
+    var ctv = function (i) { var d = RA.images[keyAt(i)]; return ST[i].ct ? (d.alpha ? 2 : 1) : 0; };
+    var fl = function (l) { return l.floor || [0, 0, 0, 0]; }, pl = function (l) { return l.pool || [0, 0, 0, 0]; };
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tx); gl.uniform1i(u.uA, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.tx); gl.uniform1i(u.uB, 1);
+    A.used = B.used = mac.used = now();
+    gl.uniform4fv(u.uMA, mA.m); gl.uniform2fv(u.uOA, mA.o); gl.uniform4fv(u.uMB, mB.m); gl.uniform2fv(u.uOB, mB.o);
+    gl.uniform1f(u.uCA, ctv(a)); gl.uniform1f(u.uCB, ctv(b)); gl.uniform4fv(u.uFA, fl(la)); gl.uniform4fv(u.uFB, fl(lb)); gl.uniform4fv(u.uPA, pl(la)); gl.uniform4fv(u.uPB, pl(lb)); gl.uniform3fv(u.uStage, STAGE);
+    gl.uniform2f(u.uBuf, bw, bh); gl.uniform1f(u.uS, W / bw); gl.uniform2f(u.uRes, W, H); gl.uniform1f(u.uT, a === b ? 1 : e);
+    var dirs = [[-0.7, 0.7], [-0.7, 0.7], [0.8, 0.6], [0, -1], [0, -1]], dv = dirs[Math.max(a, b)];
+    gl.uniform2f(u.uDir, b > a ? dv[0] : -dv[0], b > a ? dv[1] : -dv[1]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  // texturile se urcă pe rând, câte una per perioadă liberă; decodarea pozei se face în afara firului principal (createImageBitmap)
+  function upload(img, pin, cb) {
+    GLM.texAsync(img, pin).then(function (t) { idle(function () { cb(t); }); }, function () { cb(null); });
+  }
+  function loadTex() {
+    if (!GLM.ok || texs || loading) return;
+    loading = true;
+    var list = [layers[0], layers[2], layers[3], layers[4]], out = [], i = 0;
+    list.forEach(function (l) { l.loading = "eager"; });
+    (function next() {
+      if (i >= list.length) { texs = [out[0], out[0], out[1], out[2], out[3]]; loading = false; GLM.refresh(); return; }
+      upload(list[i], i < 2, function (t) { if (!t) { loading = false; return; } out.push(t); i++; next(); });
+    })();
+  }
+  function retex(macroImg) {
+    if (!layers) return;
+    measure(); placeAll();
+    if (!texs || !GLM.ok) return;
+    var old0 = texs[0], old2 = texs[2];
+    if (macroImg) upload(macroImg, true, function (t) { if (t && texs) { texs[0] = texs[1] = t; if (old0 && old0 !== t) old0.pin = false; GLM.drawNow(scene); } });
+    upload(layers[2], true, function (t) { if (t && texs) { texs[2] = t; if (old2 && old2 !== t) old2.pin = false; GLM.drawNow(scene); } });
+  }
+  function init() {
+    sticky = $("#jrSticky"); stage = $("#jrStage"); if (!sticky || !stage) return function () {};
+    layers = [0, 1, 2, 3, 4].map(function (i) { return $("#jrL" + i); });
+    caps = $$(".jr-cap", stage); big = $("#jrBig"); no = $("#jrNo"); R0 = $("#jrR0"); R1 = $("#jrR1"); plate = $("#jrPlate");
+    var stops = [];
+    var visible = function () { return sticky.offsetParent !== null && getComputedStyle(sticky).display !== "none"; };
+    if (visible()) { measure(); placeAll(); }
+    dom();
+    stops.push(FX.progress(sticky, function (p, info) {
+      if (!visible()) return;
+      target = Math.min(4, Math.max(0, Math.floor(info.sticky * 5 + 1e-4)));
+      if (STILL) { tr = { a: target, b: target, t: 1, t0: 0, dur: 1 }; setActive(target); dom(); return; }
+      if (tr.t >= 1 && target !== tr.b) begin(tr.b, target);
+    }));
+    var rs = function () { if (!visible()) return; measure(); placeAll(); dom(); GLM.drawNow(scene); };
+    window.addEventListener("resize", rs, { passive: true }); stops.push(function () { window.removeEventListener("resize", rs); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rs);
+    if (!STILL) {
+      scene = {
+        rl: Relight({ relief: 2.8, exp: 1.02, gain: 1.35, sharp: 0.6, map: function () { return null; } }),
+        ready: function () { return !!texs; }, needs: "wipe",
+        layout: function () {}, update: function () { return false; },
+        draw: wipeDraw,
+        detach: function () { dom(); }
+      };
+      var startGL = function () {
+        if (FX.phone || !GLM.init()) return;
+        stops.push(GLM.host({ el: stage, slot: $("#jrSlot"), scene: scene }));
+        var near = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { near.disconnect(); GLM.want("wipe"); loadTex(); } }, { rootMargin: "120% 0px 120% 0px" });
+        near.observe(sticky); stops.push(function () { near.disconnect(); });
+      };
+      if (document.readyState === "complete") idle(startGL); else window.addEventListener("load", function () { idle(startGL); }, { once: true });
+    }
+    return function () { stops.forEach(function (f) { f(); }); };
+  }
+  return { init: init, retex: retex };
+})();
+
+/* ================= finalul: pânza grunduită reluminată ================= */
+function initFinal() {
+  if (STILL) return function () {};
+  var sec = $("#final"), media = $("#finalMedia"), img = media.querySelector("img"), stops = [], finS = null;
+  var start = function () {
+    if (FX.phone || !GLM.init()) return;
+    var near = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      near.disconnect();
+      img.loading = "eager";
+      var go = function () {
+        var s = finS = Relight({
+          relief: 3.2, exp: 1.035, gain: 1.3, lensR: 96, lensZ: 1.4, sharp: 0.45,
+          map: function (W, H, t) { return mapFit(W, H, t.w, t.h, false); },
+          rest: function (W, H) { return { x: W * 0.74, y: H * 0.34, z: Math.max(W, H) * 0.22 }; },
+          // la intrare: aceeași scanare de relief ca în hero (front → cianotipie → lumină razantă), o singură dată
+          onAttach: function (s) { if (!s.intro) { s.intro = true; s.blade = { dur: 2300, w: 160, dim: 0.06, dir: [1, 0], from: -8, to: s.W + 160 * 3.4 }; } }
+        });
+        GLM.texAsync(img).then(function (t0) { if (!t0) return; s.t0 = t0; host(); });
+      };
+      var host = function () {
+        var s = finS;
+        stops.push(GLM.host({ el: media, slot: $("#finalSlot"), scene: s }));
+        var rip = speedRipple(s);
+        var mv = function (e) { if (e.pointerType !== "mouse" || !GLM.is(s) || s.sweep) return; var r = media.getBoundingClientRect(); var x = e.clientX - r.left, y = e.clientY - r.top; s.look(x, y); s.LT.z = Math.max(s.W, s.H) * 0.22; rip(x, y); TK.run(GLM.frame); };
+        sec.addEventListener("pointermove", mv, { passive: true }); stops.push(function () { sec.removeEventListener("pointermove", mv); });
+      };
+      go();
+    }, { rootMargin: "60% 0px 60% 0px" });
+    near.observe(media); stops.push(function () { near.disconnect(); });
+  };
+  if (document.readyState === "complete") idle(start); else window.addEventListener("load", function () { idle(start); }, { once: true });
+  return function () { stops.forEach(function (f) { f(); }); };
+}
+
+/* ================= biblioteca: filtre reale + FLIP + lupa WebGL pe card ================= */
+function initLibrary() {
+  var L = RA.library, grid = $("#libGrid"), cards = $$(".card", grid), fib = "All", wt = 0, stops = [];
+  var fchips = $$("[data-fib]"), wchips = $$("[data-wt]"), shown = $("#shown"), gauge = $$("#gauge i");
+  var item = function (c) { return V3.bySlug[c.getAttribute("data-slug")]; };
+  function counts() {
+    fchips.forEach(function (b) { var f = b.getAttribute("data-fib"); var n = L.items.filter(function (it) { return L.match(it, f, wt); }).length; b.querySelector(".n").textContent = n; b.disabled = n === 0 && f !== fib; });
+    wchips.forEach(function (b) { var w = +b.getAttribute("data-wt"); var n = L.items.filter(function (it) { return L.match(it, fib, w); }).length; b.querySelector(".n").textContent = n; b.disabled = n === 0 && w !== wt; });
+  }
+  function apply(anim) {
+    var first = new Map(); if (anim) cards.forEach(function (c) { if (!c.hidden) first.set(c, c.getBoundingClientRect()); });
+    var n = 0;
+    cards.forEach(function (c) { var ok = L.match(item(c), fib, wt); c.hidden = !ok; if (ok) n++; });
+    shown.textContent = V3.fill(L.shown, { n: n, total: L.items.length });
+    gauge.forEach(function (g, k) { g.classList.toggle("on", k < n); });
+    counts();
+    if (anim && !STILL) {
+      cards.forEach(function (c, k) {
+        if (c.hidden) return;
+        c.classList.add("is-in");
+        var a = first.get(c), b = c.getBoundingClientRect();
+        if (a) { var dx = a.left - b.left, dy = a.top - b.top; if (dx || dy) c.animate([{ transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "none" }], { duration: 560, easing: "cubic-bezier(.2,.8,.2,1)" }); }
+        else c.animate([{ opacity: 0, transform: "translateY(18px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 480, delay: 60 + (k % 5) * 40, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+      });
+    }
+    if (lensCard && lensCard.closest(".card").hidden) lensOff();
+  }
+  fchips.forEach(function (b) { b.addEventListener("click", function () { fib = b.getAttribute("data-fib"); fchips.forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); apply(true); }); });
+  wchips.forEach(function (b) { b.addEventListener("click", function () { wt = +b.getAttribute("data-wt"); wchips.forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); apply(true); }); });
+  apply(false);
+  // lupa: aceeași pânză WebGL se mută pe cardul de sub cursor și reluminează macro-ul (doar desktop, mouse)
+  var lensCard = null, lensS = null, rip = null, hoverM = null, lastE = null;
+  function lensOn(m, e) {
+    if (STILL || FX.phone || !GLM.ok || !GLM.ready) return;
+    var im = m.querySelector("img"); if (!im.complete || !im.naturalWidth) return;
+    // prima trecere peste card: textura se pregătește în afara firului principal, lupa apare când e gata (dacă cursorul e încă pe card)
+    if (!GLM.has(im)) {
+      if (m.__wait) return; m.__wait = true;
+      GLM.texAsync(im, false, true).then(function () { m.__wait = false; if (hoverM === m && lastE) lensOn(m, lastE); });
+      return;
+    }
+    var rot = m.classList.contains("rot");
+    var r0 = m.getBoundingClientRect();
+    var s = Relight({ relief: 3.0, exp: 1.03, gain: 1.45, pool: 0.86, sharp: 0.35, lensR: Math.round(r0.width * 0.3), lensZ: 1.4, map: function (W, H, t) { return mapFit(W, H, t.w, t.h, rot, true); } });
+    s.t0 = GLM.tex(im, false, true); if (!s.t0) return;
+    var r = m.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    s.int = 0; s.intT = 1; s.moved = true; s.L = { x: x, y: y, z: r.width * 0.3 }; s.LT = { x: x, y: y, z: r.width * 0.3 };
+    lensCard = m; lensS = s; rip = speedRipple(s);
+    GLM.lens({ el: m, slot: m.querySelector(".gl-slot"), scene: s });
+    TK.run(GLM.frame);
+  }
+  function lensOff() {
+    if (!lensS) return;
+    var s = lensS; s.intT = 0;
+    s.onOff = function () { if (lensS === s) { lensS = null; lensCard = null; GLM.lens(null); } };
+    TK.run(GLM.frame);
+  }
+  if (!STILL) $$("[data-lens]", grid).forEach(function (m) {
+    m.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hoverM = m; lastE = e; lensOn(m, e); } });
+    m.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      hoverM = m; lastE = e;
+      if (lensCard !== m) { lensOn(m, e); return; }
+      var r = m.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      lensS.look(x, y); lensS.intT = 1; lensS.onOff = null; rip(x, y); TK.run(GLM.frame);
+    });
+    m.addEventListener("pointerleave", function () { if (hoverM === m) hoverM = null; if (lensCard === m) lensOff(); });
+  });
+  return function () { stops.forEach(function (f) { f(); }); };
+}
+
+/* ================= lista de mostre (în memorie + localStorage în try/catch) ================= */
+var Samples = (function () {
+  var KEY = "rafaelo-v3-samples", set = [];
+  try { var raw = localStorage.getItem(KEY); if (raw) set = (JSON.parse(raw) || []).filter(function (s) { return V3.bySlug[s]; }); } catch (e) { set = []; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(set)); } catch (e) {} }
+  function sync(ev) {
+    $$("[data-count]").forEach(function (b) { b.textContent = set.length; });
+    $$("[data-sample]").forEach(function (b) { var on = set.indexOf(b.getAttribute("data-sample")) >= 0; b.setAttribute("aria-pressed", on); b.textContent = on ? RA.library.added : RA.library.add; });
+    var sl = $("#slist"); sl.hidden = !set.length; $("#slistN").textContent = "(" + set.length + ")";
+    $("#slistUl").innerHTML = set.map(function (s) { var it = V3.bySlug[s]; return "<li>" + V3.esc(it.name) + '<button type="button" data-rm="' + s + '" aria-label="Remove ' + V3.esc(it.name) + '">' + V3.I.x + "</button></li>"; }).join("");
+    if (ev && !STILL) {
+      var badge = $(".hdr-cta .badge");
+      if (ev.added && ev.from) fly(ev.from, badge);
+      badge.animate([{ transform: "scale(1)" }, { transform: "scale(1.4)" }, { transform: "scale(1)" }], { duration: 460, delay: ev.added ? 420 : 0, easing: "cubic-bezier(.2,.8,.2,1)" });
+    }
+  }
+  function toggle(s, from) { var i = set.indexOf(s); if (i >= 0) set.splice(i, 1); else set.push(s); save(); sync({ added: i < 0, from: from }); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-sample]"); if (b) { toggle(b.getAttribute("data-sample"), b); return; }
+    var r = e.target.closest && e.target.closest("[data-rm]"); if (r) { var i = set.indexOf(r.getAttribute("data-rm")); if (i >= 0) { set.splice(i, 1); save(); sync({ added: false }); } }
+  });
+  return { sync: function () { sync(null); }, list: function () { return set.slice(); } };
+})();
+// firul care zboară de la buton la insigna din antet
+function fly(from, to) {
+  var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  var x1 = a.left + a.width / 2, y1 = a.top + a.height / 2, x2 = b.left + b.width / 2, y2 = b.top + b.height / 2;
+  var svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "fly"); svg.setAttribute("aria-hidden", "true");
+  var p = document.createElementNS(NS, "path"), sag = Math.min(240, Math.abs(y1 - y2) * 0.3 + 80);
+  p.setAttribute("d", "M" + x1 + " " + y1 + " C" + (x1 + (x2 - x1) * 0.15) + " " + (y1 + sag) + " " + (x2 - (x2 - x1) * 0.2) + " " + (y2 + sag * 0.7) + " " + x2 + " " + y2);
+  svg.appendChild(p); document.body.appendChild(svg);
+  var L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L;
+  var an = p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0, offset: 0.55 }, { strokeDashoffset: -L }], { duration: 900, easing: "cubic-bezier(.6,.05,.25,1)" });
+  an.onfinish = an.oncancel = function () { svg.remove(); };
+}
+
+/* ================= titluri cinetice: lățimea Archivo (wdth 62 → 100) o dată, la intrare. Cutia fiecărui cuvânt e rezervată la lățimea finală (nimic din
+   pagină nu se mișcă); în timpul tranziției cuvintele de pe același rând sunt împinse spre stânga cu deficitul cuvintelor dinaintea lor (transform),
+   deci rândul rămâne cules normal (spații normale între cuvinte, fără spațiere forțată între litere) și doar „se lungește” spre dreapta ================= */
+function kinetic(el, o) {
+  if (STILL || !el) return function () {};
+  o = o || {};
+  var txt = el.textContent.trim();
+  el.innerHTML = txt.split(" ").map(function (w) { return '<span class="kw">' + V3.esc(w) + "</span>"; }).join(" ");
+  var spans = $$(".kw", el), armed = false, done = false, from = o.from || 62, to = 100, S = [], widths = [], tops = [];
+  function natural(i, v) {
+    var k = clamp((v - S[0]) / (S[3] - S[0]), 0, 1) * 3, j = Math.min(2, Math.floor(k)), f = k - j, w = widths[i];
+    return w[j] + (w[j + 1] - w[j]) * f;
+  }
+  // lățimea e cuantizată în pași de 2%: fiecare valoare nouă de wdth = o instanță nouă de font (modelare de text de la zero, scump pe CPU slab)
+  var lastQ = -1;
+  function paint(v) {
+    var q = Math.min(to, Math.round(v / 2) * 2);
+    if (q === lastQ) return; lastQ = q;
+    var cum = 0, top = null;
+    spans.forEach(function (s, i) {
+      if (tops[i] !== top) { top = tops[i]; cum = 0; }
+      s.style.fontStretch = q + "%";
+      s.style.transform = cum > 0.05 ? "translateX(" + (-cum).toFixed(2) + "px)" : "";
+      cum += Math.max(0, widths[i][3] - natural(i, q));
+    });
+  }
+  function arm() {
+    if (done) return;
+    spans.forEach(function (s) { s.style.width = ""; s.style.fontStretch = ""; s.style.transform = ""; });
+    var cs = getComputedStyle(el);
+    to = parseFloat(cs.fontStretch) || 100;
+    S = [from, from + (to - from) / 3, from + 2 * (to - from) / 3, to];
+    widths = spans.map(function () { return [0, 0, 0, 0]; });
+    S.forEach(function (v, j) {
+      spans.forEach(function (s) { s.style.fontStretch = v + "%"; });
+      spans.forEach(function (s, i) { widths[i][j] = s.getBoundingClientRect().width; });
+    });
+    spans.forEach(function (s, i) { s.style.width = widths[i][3].toFixed(2) + "px"; s.style.fontStretch = ""; });
+    tops = spans.map(function (s) { return Math.round(s.offsetTop); });
+    lastQ = -1; paint(from);
+    armed = true;
+  }
+  function play() {
+    if (done || !armed) return; done = true; io.disconnect(); near.disconnect();
+    FX.tween(from, to, o.dur || 620, "out", paint).then(function () {
+      spans.forEach(function (s) { s.style.fontStretch = ""; s.style.width = ""; s.style.transform = ""; });
+    });
+  }
+  // măsurarea se face doar când titlul se apropie (nu toate titlurile la încărcare)
+  var near = new IntersectionObserver(function (es) { if (!armed && es.some(function (e) { return e.isIntersecting; })) arm(); }, { rootMargin: "100% 0px 100% 0px" });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { if (!armed) arm(); play(); } }); }, { rootMargin: "0px 0px -6% 0px" });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { near.observe(el); io.observe(el); });
+  var rs = function () { if (armed && !done) arm(); };
+  window.addEventListener("resize", rs, { passive: true });
+  return function () { io.disconnect(); near.disconnect(); window.removeEventListener("resize", rs); };
+}
+
+/* ================= anatomia: foto reală adnotată; derularea „desface” piesele una câte una ================= */
+function initAnatomy() {
+  var sec = $("#anatomy"), fig = $("#anatFig"), svg = $("#anatSvg"), loupe = $("#loupe"), line = $("#loupeLine");
+  var parts = $$(".part", sec), mks = $$(".anat-mk", sec), P = RA.anatomy.parts, XY = V3.PARTS_XY, active = -1, stops = [];
+  svg.setAttribute("viewBox", "0 0 1000 750");
+  svg.innerHTML = XY.map(function (p) { return '<circle class="cl" cx="' + p[0] * 1000 + '" cy="' + p[1] * 750 + '" r="34"/>'; }).join("");
+  var desk = function () { return window.innerWidth >= 810; };
+  function place() {
+    if (active < 0) return;
+    var Fw = fig.offsetWidth, Fh = fig.offsetHeight, Z = 2.6, D = loupe.offsetWidth, p = XY[active];
+    loupe.style.backgroundSize = (Fw * Z).toFixed(0) + "px " + (Fh * Z).toFixed(0) + "px";
+    loupe.style.backgroundPosition = (D / 2 - p[0] * Fw * Z).toFixed(1) + "px " + (D / 2 - p[1] * Fh * Z).toFixed(1) + "px";
+    var x0 = p[0] * Fw, y0 = p[1] * Fh, cx = Fw + 28 - D / 2, cy = Fh + 28 - D / 2, dx = cx - x0, dy = cy - y0, len = Math.max(0, Math.hypot(dx, dy) - D / 2 - 6);
+    line.style.width = "1px";
+    line.style.transform = "translate(" + x0.toFixed(1) + "px," + y0.toFixed(1) + "px) rotate(" + Math.atan2(dy, dx).toFixed(4) + "rad) scaleX(" + len.toFixed(1) + ")";
+  }
+  function set(i, spot) {
+    if (spot) sec.classList.add("spot");
+    if (i === active) return; active = i;
+    parts.forEach(function (b, k) { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i); });
+    mks.forEach(function (b, k) { b.classList.toggle("on", k === i); });
+    var cap = $("#anatCap"); if (cap) { cap.firstChild.textContent = P[i].t; cap.lastChild.textContent = P[i].d; }
+    fig.style.setProperty("--ax", (XY[i][0] * 100).toFixed(1) + "%"); fig.style.setProperty("--ay", (XY[i][1] * 100).toFixed(1) + "%");
+    sec.style.setProperty("--ax", (XY[i][0] * 100).toFixed(1) + "%"); sec.style.setProperty("--ay", (XY[i][1] * 100).toFixed(1) + "%");
+    place();
+  }
+  parts.concat(mks).forEach(function (b) { b.addEventListener("click", function () { set(+b.getAttribute("data-part"), true); }); });
+  var bgOn = false;
+  var near = new IntersectionObserver(function (es) {
+    if (!es.some(function (e) { return e.isIntersecting; }) || bgOn) return;
+    bgOn = true; near.disconnect();
+    if (desk()) loupe.style.backgroundImage = 'url("' + RA.img("step-the-back") + '")';
+    if (!STILL) FX.draw(svg, { dur: 900, stagger: 120 });
+  }, { rootMargin: "50% 0px 50% 0px" });
+  near.observe(fig); stops.push(function () { near.disconnect(); });
+  set(0, false);
+  if (STILL) { parts.forEach(function (b) { b.classList.add("on"); }); mks.forEach(function (b) { b.classList.add("on"); }); }
+  else {
+    stops.push(FX.progress($("#anatPin"), function (p, info) {
+      if (!desk()) return;
+      var s = info.sticky, i = 0;
+      P.forEach(function (pt, k) { if (s >= pt.at * 0.92) i = k; });
+      set(i, s > 0.02 && s < 0.995);
+      if (s <= 0.02 || s >= 0.995) sec.classList.toggle("spot", false);
+    }));
+  }
+  var ro = new ResizeObserver(place); ro.observe(fig); stops.push(function () { ro.disconnect(); });
+  return function () { stops.forEach(function (f) { f(); }); };
+}
+
+/* ================= profilele: secțiunea mare se transformă între profile (geometria RAPROFILE, capetele exacte) ================= */
+function initProfiles() {
+  var P = RA.profiles, cards = $$("[data-prof]"), big = $("#profBig"), nm = $("#profName"), gr = $("#profGrade"), mx = $("#profMx"), rects = $$("#profMax rect"), cm1 = $("#cm1");
+  var cur = 2, tw = null, stops = [];
+  var bigSvg = function (name, exact) { return V3.profSvg(name, "hxB", exact ? { fontSize: 22, label: "Cross-section of the " + exact + " stretcher bar, drawn to scale" } : { fontSize: 22, decorative: true, dims: false }); };
+  function ruler() { var s = big.querySelector("svg"); if (!s) return; var w = s.getBoundingClientRect().width; cm1.style.width = (w / 568 * 64).toFixed(1) + "px"; }
+  function select(i) {
+    if (i === cur) return;
+    var a = RAPROFILE.parse(P.items[cur].name), b = RAPROFILE.parse(P.items[i].name), it = P.items[i]; cur = i;
+    cards.forEach(function (c, k) { c.setAttribute("aria-pressed", k === i); });
+    nm.textContent = it.name; gr.textContent = it.grade; mx.textContent = it.max;
+    rects.forEach(function (r) { r.classList.toggle("on", r.getAttribute("data-max") === it.max); });
+    if (tw) tw.cancel();
+    if (STILL) { big.innerHTML = bigSvg(it.name, it.name); return; }
+    tw = FX.tween(0, 1, 650, "inOut", function (k) {
+      if (k >= 1) return;
+      var h = lerp(a[0], b[0], k), w = lerp(a[1], b[1], k);
+      big.innerHTML = bigSvg(h.toFixed(2) + " × " + w.toFixed(2));
+    });
+    tw.then(function () { if (cur === i) { big.classList.add("fresh"); big.innerHTML = bigSvg(it.name, it.name); } });
+  }
+  cards.forEach(function (c) { c.addEventListener("click", function () { select(+c.getAttribute("data-prof")); }); });
+  if (!STILL) $$(".pcard svg").forEach(function (s, k) {
+    var b = s.querySelector(".rp-body"), c = s.querySelector(".rp-canvas");
+    stops.push(FX.draw(b, { dur: 1100, delay: (k % 3) * 120 })); stops.push(FX.draw(c, { dur: 900, delay: 500 + (k % 3) * 120 }));
+  });
+  ruler(); var ro = new ResizeObserver(ruler); ro.observe(big); stops.push(function () { ro.disconnect(); });
+  return function () { stops.forEach(function (f) { f(); }); };
+}
+
+/* ================= rolele: textura reală a fiecărei bare se încarcă abia când tabelul se apropie de ecran ================= */
+function initRolls() {
+  var bars = $$(".spool i[data-bg]"); if (!bars.length) return function () {};
+  var put = function () { bars.forEach(function (b) { b.style.backgroundImage = "linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 35%,rgba(17,18,20,0) 60%,rgba(17,18,20,.22)),url(" + b.getAttribute("data-bg") + ")"; }); };
+  var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); put(); } }, { rootMargin: "60% 0px 60% 0px" });
+  io.observe($("#rolls")); return function () { io.disconnect(); };
+}
+
+/* ================= cifre ================= */
+// fără numărătoare: o captură la jumătatea numărării ar arăta cifre care nu există („2007”, „~26”). Cifra finală stă de la început;
+// la intrare se lățește o dată (wdth 64 → 100) și o linie de scanare ultramarin trece peste ea (CSS, o singură dată).
+function initFigures() {
+  var stops = [];
+  $$(".fig .num").forEach(function (n) {
+    if (!STILL) {
+      var io = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; io.disconnect(); FX.tween(64, 100, 1300, "out", function (x) { n.style.fontStretch = Math.round(x / 3) * 3 + "%"; }).then(function () { n.style.fontStretch = ""; }); });
+      n.style.fontStretch = "64%"; io.observe(n); stops.push(function () { io.disconnect(); });
+    }
+  });
+  return function () { stops.forEach(function (f) { f(); }); };
+}
+
+/* ================= fabrica: firul trece pe o bandă fixă prin centrele insignelor (nu prin text sau poze) și le aprinde, legat de derulare ================= */
+function initFactory() {
+  var ol = $("#steps"), svg = $("#stepsThread"), badges = $$(".step .n", ol), segs = [], marks = [], len = 0, k = STILL ? 1 : 0, stops = [];
+  function build() {
+    var r0 = ol.getBoundingClientRect(); if (!r0.width) return;
+    var pts = badges.map(function (n) { var r = n.getBoundingClientRect(); return [r.left - r0.left + r.width / 2, r.top - r0.top + r.height / 2]; });
+    svg.setAttribute("viewBox", "0 0 " + r0.width.toFixed(0) + " " + r0.height.toFixed(0));
+    // segmente: un rând (aceeași înălțime) sau o coloană (telefon); la trecerea pe rândul următor începe alt segment
+    var groups = [], g = null; marks = []; len = 0;
+    pts.forEach(function (p, i) {
+      var q = pts[i - 1];
+      if (!q || (Math.abs(p[1] - q[1]) > 4 && Math.abs(p[0] - q[0]) > 4)) { g = { pts: [p], S: len, L: 0 }; groups.push(g); }
+      else { var d = Math.hypot(p[0] - q[0], p[1] - q[1]); g.pts.push(p); g.L += d; len += d; }
+      marks.push(len);
+    });
+    svg.innerHTML = groups.map(function (gr) {
+      var d = gr.pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      return '<path class="bed" d="' + d + '"/><path class="run" d="' + d + '"/>';
+    }).join("");
+    segs = $$("path.run", svg).map(function (el, i) { var gr = groups[i]; if (!STILL) el.style.strokeDasharray = gr.L.toFixed(1) + " " + (gr.L + 2).toFixed(1); return { el: el, S: gr.S, L: gr.L }; });
+    paint();
+  }
+  function paint() {
+    var Lk = k * len;
+    segs.forEach(function (sg) { if (!STILL) sg.el.style.strokeDashoffset = (sg.L - clamp(Lk - sg.S, 0, sg.L)).toFixed(1); });
+    badges.forEach(function (b, i) { b.classList.toggle("lit", k > 0.001 && Lk >= marks[i] - 1); });
+  }
+  var ro = new ResizeObserver(build); ro.observe(ol); stops.push(function () { ro.disconnect(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+  stops.push(FX.progress(ol, function (p) { k = STILL ? 1 : sstep(0.16, 0.6, p); paint(); }));
+  return function () { stops.forEach(function (f) { f(); }); };
+}
+
+/* ================= antet: meniuri, firul de progres, linkuri în pagină ================= */
+function initHeader() {
+  var pb = $("#prodBtn"), mega = $("#mega"), mb = $("#menuBtn"), mnav = $("#mnav"), thread = $("#thread"), stops = [];
+  var warm = function () {
+    if (warm.done) return; warm.done = true;
+    $$("img", mega).forEach(function (im) {
+      im.loading = "eager";
+      var ok = function () { im.classList.add("ok"); };
+      if (im.complete && im.naturalWidth) ok(); else if (im.decode) im.decode().then(ok, ok); else im.addEventListener("load", ok, { once: true });
+    });
+  };
+  pb.addEventListener("pointerenter", warm); pb.addEventListener("focus", warm);
+  function setMega(on) { if (on) warm(); pb.setAttribute("aria-expanded", on); mega.hidden = !on; if (on && !STILL) mega.animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 420, easing: "cubic-bezier(.16,.84,.26,1)" }); }
+  function setMenu(on) { mb.setAttribute("aria-expanded", on); mnav.hidden = !on; }
+  pb.addEventListener("click", function () { setMega(pb.getAttribute("aria-expanded") !== "true"); });
+  mb.addEventListener("click", function () { setMenu(mb.getAttribute("aria-expanded") !== "true"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (!mega.hidden) { setMega(false); pb.focus(); } if (!mnav.hidden) { setMenu(false); mb.focus(); } } });
+  document.addEventListener("click", function (e) { if (!mega.hidden && !e.target.closest("#mega") && !e.target.closest("#prodBtn")) setMega(false); });
+  V3.closeMenus = function () { setMega(false); setMenu(false); };
+  // linkuri: „#” = loc rezervat (nu navighează); data-go = sare în pagină (funcționează și în iframe srcdoc cu <base>)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    var h = a.getAttribute("href") || ""; if (h.charAt(0) !== "#") return;
+    e.preventDefault();
+    var id = a.getAttribute("data-go") || h.slice(1), t = id && document.getElementById(id);
+    if (!t) return;
+    V3.closeMenus();
+    t.scrollIntoView({ behavior: STILL ? "auto" : "smooth", block: "start" });
+    if (id === "main") { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+  });
+  stops.push(FX.progress($("#main"), function (p, info) { var span = info.height - info.vh; thread.style.transform = "scaleX(" + (span > 0 ? clamp(-info.top / span, 0, 1) : 0).toFixed(4) + ")"; }));
+  return function () { stops.forEach(function (f) { f(); }); };
+}
+
+/* ================= pornire ================= */
+document.documentElement.style.scrollPaddingTop = "var(--hdr)";
+// scanarea de intrare a pozelor rulează o singură dată; după ea, hover-ul are scanarea lui (fără reluare la ieșirea cursorului)
+document.addEventListener("animationend", function (e) { if (e.animationName === "scanY") { var c = e.target.closest(".card,.line"); if (c) c.classList.add("sc-done"); } });
+initHeader();
+initHero();
+Journey.init();
+// pasul 2: restul secțiunilor + efectele lor, într-o sarcină separată
+setTimeout(function () {
+  V3.rest();
+  Samples.sync();
+  initLibrary();
+  initAnatomy();
+  initProfiles();
+  initRolls();
+  initFigures();
+  initFactory();
+  initFinal();
+  FX.reveal(document, "[data-rv]");
+  FX.reveal(document, "[data-st],[data-wv]", { cls: "is-in" });
+  $$("[data-kin]").forEach(function (h) { kinetic(h); });
+}, 0);
+var afterLoad = function () { $$(".reg svg").forEach(function (s) { if (!STILL) FX.draw(s, { dur: 900, margin: "0px 0px 0px 0px" }); }); };
+if (document.readyState === "complete") afterLoad(); else window.addEventListener("load", afterLoad, { once: true });
+})();
+</script>
+</body>
+</html>

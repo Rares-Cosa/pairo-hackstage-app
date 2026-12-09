@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S09 · Bento — Rafaelo Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* S09 · BENTO — plăci de mărimi diferite, fiecare cu o singură idee (cifră, poză, mostră, condiție). În SaaS e la modă pe negru;
+   aici e pe deschis, ca să rămână fabrică, nu aplicație. Bun pentru cumpărătorul B2B care scanează în 10 secunde. */
+:root{--bg:#EFEFEC;--tile:#FFFFFF;--ink:#141414;--mute:#6B6B66;--acc:#EB6A1C;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.d{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.03em}
+.w{max-width:1280px;margin:0 auto;padding:0 24px}
+header .w{display:flex;align-items:center;gap:30px;height:72px}
+header img{height:40px;width:auto}header nav{display:flex;gap:26px;font-weight:500}header .sp{flex:1}
+.pill{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:end;gap:32px;padding:40px 0 28px}
+.top h1{font-size:clamp(44px,5.6vw,80px);line-height:.98;font-weight:700}
+.top p{color:var(--mute);max-width:380px;font-size:18px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:188px;gap:14px}
+.t{background:var(--tile);border-radius:var(--r);padding:22px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.t:hover{transform:translateY(-4px)}
+.t.ph{padding:0}.t.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t.ph .cap{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+.s22{grid-column:span 2;grid-row:span 2}.s21{grid-column:span 2}.s12{grid-row:span 2}
+.num{font:700 64px/1 "Inter Tight";letter-spacing:-.05em}
+.lab{color:var(--mute);font-size:14px}
+.dark{background:var(--ink);color:#fff}.dark .lab{color:#B9B9B4}.dark .num{color:var(--acc)}
+.org{background:var(--acc);color:#141414}.org .lab{color:#3A2416}
+.org b{font:700 30px/1.05 "Inter Tight";letter-spacing:-.02em}
+.dg img{max-height:110px;width:auto;align-self:center;mix-blend-mode:multiply}
+.ean{display:flex;gap:2px;height:46px;align-items:stretch}
+.ean i{display:block;background:var(--ink)}
+.mot{font:600 22px/1.2 "Inter Tight";letter-spacing:-.015em}
+h2.d{font-size:40px;font-weight:700;margin:64px 0 20px}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ln{background:var(--tile);border-radius:var(--r);padding:20px;display:grid;grid-template-columns:1fr 120px;gap:12px;align-items:center}
+.ln img{height:110px;width:120px;object-fit:contain;mix-blend-mode:multiply}
+.ln b{display:block;font:600 21px/1.15 "Inter Tight";letter-spacing:-.015em}.ln span{color:var(--mute);font-size:14px}
+footer{padding:56px 0 40px;color:var(--mute);font-size:14px}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mo .rv{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.mo .rv.in{opacity:1;transform:none}
+.mob{display:none}
+@media (max-width:900px){
+ .num{font-size:46px}.org b{font-size:22px}
+ header nav,header .pill{display:none}.mob{display:block;font-weight:600}
+ .top{flex-direction:column;align-items:start}.bento{grid-template-columns:1fr 1fr;grid-auto-rows:160px}.s21{grid-column:span 2}.lines{grid-template-columns:1fr}
+}
+</style>
+<body><div id="app"></div>
+<script src="date.js"></script>
+<script>
+const R = RA, I = IMG
+const bars = Array.from({ length: 34 }, (_, i) => `<i style="width:${[1, 2, 1, 3, 1, 1, 2, 1, 4, 1, 2, 1][i % 12]}px;${i % 7 === 3 ? "margin-left:3px" : ""}"></i>`).join("")
+app.innerHTML = `
+<header><div class="w"><img src="${I("logo")}" alt="Rafaelo Artist"><nav>${R.nav.map((n) => `<a>${n}</a>`).join("")}</nav><span class="sp"></span><a class="pill">${R.cta}</a><span class="mob">Menu</span></div></header>
+<main class="w">
+<section class="top"><h1 class="d rv">One factory.<br>Six product lines.</h1><p class="rv">Stretched canvas, stretcher bars and canvas on rolls, made in Bacău since ${R.since} — for chains, distributors and private label.</p></section>
+<section class="bento">
+ <div class="t ph s22 rv"><img src="${I("stack")}" alt="Stretched canvas in the factory"><span class="cap">Stretched canvas · 10 types</span></div>
+ <div class="t dark rv"><span class="lab">Making canvas since</span><span class="num">${R.since}</span></div>
+ <div class="t rv"><span class="lab">People in Bacău</span><span class="num">30</span></div>
+ <div class="t ph rv"><img src="${I("m-rawlinen")}" alt="Raw linen"><span class="cap">Linen 380 · 100% linen</span></div>
+ <div class="t dg rv"><span class="lab">Profiles</span><img src="${I("d-4x4")}" alt=""><b class="d" style="font-size:20px">6 profiles · fir and pine</b></div>
+ <div class="t ph s21 rv"><img src="${I("rolls")}" alt="Canvas on rolls"><span class="cap">Canvas on rolls · 150–210 cm × 10 m</span></div>
+ <a class="t org rv"><span class="lab">Samples</span><b>Free samples,<br>sent from Bacău →</b></a>
+ <div class="t rv"><span class="lab">Labelling</span><div class="ean">${bars}</div><b class="d" style="font-size:18px">EAN on every box and every pallet</b></div>
+ <div class="t rv"><span class="lab">First order</span><span class="num" style="font-size:44px">50 / 50</span><span class="lab">Before production · on arrival</span></div>
+ <div class="t ph rv"><img src="${I("h-founder")}" alt="Our founder, 1995" style="filter:grayscale(1)"><span class="cap">It started in 1995</span></div>
+ <div class="t rv"><span class="lab">Transport</span><b class="d" style="font-size:22px">Arranged by us,<br>or by you.</b></div>
+ <div class="t rv"><span class="lab">Our mission</span><p class="mot">To grow together — stronger, steadier.</p></div>
+</section>
+<h2 class="d rv">The range</h2>
+<section class="lines">${R.lines.map((l) => `<a class="ln rv"><div><b>${l.n}</b><span>${l.s}</span></div><img src="${I(l.p === "m-cotton" ? "rolls" : l.p)}" alt=""></a>`).join("")}</section>
+</main>
+<footer><div class="w"><span>© ${R.legal} · ${R.city}</span><span>Products · Factory · Our story · Contact</span></div></footer>`
+</script>
+<script src="motion.js"></script>

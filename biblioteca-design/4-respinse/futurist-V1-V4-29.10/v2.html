@@ -1,0 +1,2098 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stretched canvas and stretcher bars, made in Romania · Rafaelo Art</title>
+<meta name="description" content="Stretched canvas and stretcher bars, made in Romania. Built from the wood up in our own factory in Bacău.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<script src="kit/motion.js"></script>
+<script src="kit/continut.js"></script>
+<script src="kit/profile.js"></script>
+<script>
+  /* V2 · Sticlă lichidă — marchează telefonul înainte de prima desenare (variantă ușoară: fără blur pe suprafețe mari) */
+  (function () { var d = document.documentElement; if (window.RAFX && RAFX.phone) d.classList.add("ph"); })();
+</script>
+<style>
+/* ===== V2 · Sticlă lichidă (r2) — tokens ===== */
+@font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica"); size-adjust: 107%; ascent-override: 90.5%; descent-override: 22.6%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Tight Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica"); size-adjust: 100.5%; ascent-override: 96.4%; descent-override: 24%; line-gap-override: 0%; }
+:root {
+  --bg: #F7F8FA; --white: #FFFFFF; --ink: #0F1013; --ink2: #434854; --ink3: #5B6070;
+  --orange: #FF6B1A; --orange-ink: #A8410B; --peri: #7C8CFF;
+  --glass: rgba(255,255,255,.62); --glass-s: rgba(255,255,255,.9);
+  --hair: rgba(15,16,19,.08); --hair-2: rgba(15,16,19,.14);
+  --r: 28px;            /* panouri; controalele sunt capsule; interiorul = rază concentrică */
+  --rs: 36px;           /* ferestrele cu poză (scenele) */
+  --inset: 12px;        /* marginea albă din jurul scenelor */
+  --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  --gut: 48px; --maxw: 1280px; --hdr: 92px;
+  --ease: cubic-bezier(.16,.84,.26,1); --spring: cubic-bezier(.34,1.5,.64,1);
+  --f-d: "Inter Tight", "Inter Tight Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --f-t: "Inter", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --sh-1: 0 1px 2px rgba(15,16,19,.06), 0 12px 26px -14px rgba(15,16,19,.3);
+  --sh-2: 0 2px 6px rgba(15,16,19,.1), 0 30px 60px -26px rgba(15,16,19,.5);
+  --sh-3: 0 4px 14px rgba(15,16,19,.12), 0 54px 100px -36px rgba(15,16,19,.62);
+  --rim-in: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35), 0 0 0 1px rgba(15,16,19,.06);
+}
+@media (max-width: 1199px) { :root { --gut: 32px; --inset: 10px; --rs: 32px; } }
+@media (max-width: 809px) { :root { --gut: 16px; --r: 22px; --rs: 26px; --inset: 8px; --hdr: 80px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); color-scheme: light; -webkit-text-size-adjust: 100%; }
+html.fx-mo { scroll-behavior: smooth; }
+html.lock, html.lock body { overflow: hidden; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--f-t); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gut); }
+
+/* ===== tipografie ===== */
+h1, h2, h3, .disp { font-family: var(--f-d); font-weight: 600; margin: 0; color: var(--ink); }
+h1 { font-size: clamp(40px, 4.7vw, 70px); line-height: .98; letter-spacing: -.038em; }
+h2 { font-size: clamp(34px, 4.3vw, 64px); line-height: 1; letter-spacing: -.034em; }
+h3 { font-size: 21px; line-height: 1.15; letter-spacing: -.012em; }
+.eyebrow { margin: 0; font: 600 12.5px/1.3 var(--f-t); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(255,107,26,.16), 0 0 14px 2px rgba(255,107,26,.5); flex: none; }
+.lead { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; color: var(--ink2); margin: 0; }
+.txt { color: var(--ink2); margin: 0; max-width: 60ch; }
+.num { font-family: var(--f-d); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+
+/* ===== butoane / cipuri ===== */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 0; font: 600 16px/1.1 var(--f-t); text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .35s var(--spring), box-shadow .35s var(--ease), background-color .3s; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn-pri { background: var(--orange); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(0,0,0,.08), 0 12px 26px -12px rgba(255,107,26,.85), 0 0 0 1px rgba(160,60,0,.15); }
+.btn-pri:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.08), 0 18px 34px -12px rgba(255,107,26,.95), 0 0 0 1px rgba(160,60,0,.15); }
+.btn-ghost { background: rgba(255,255,255,.7); color: var(--ink); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(15,16,19,.12), 0 8px 20px -14px rgba(15,16,19,.3); }
+.btn-ghost:hover { background: rgba(255,255,255,.95); }
+.btn .arr { width: 18px; height: 18px; flex: none; }
+.badge { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 13px/1 var(--f-t); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px rgba(255,255,255,.55); transition: transform .4s var(--spring), background-color .3s; }
+.badge.is-zero { display: none; }
+.hdr .badge.is-zero { display: inline-grid; background: rgba(15,16,19,.74); }
+.badge.pop { animation: pop .6s var(--spring) 1; }
+@keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(1.32); } 100% { transform: scale(1); } }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 14px; border-radius: 999px; font: 500 13.5px/1.2 var(--f-t); color: var(--ink); background: rgba(255,255,255,.86); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--hair); white-space: nowrap; }
+.chip svg { width: 16px; height: 16px; flex: none; }
+.link { display: inline-flex; align-items: center; gap: 6px; font: 600 15.5px/1.2 var(--f-t); color: var(--ink); text-decoration: none; padding: 10px 0; border-bottom: 1px solid transparent; }
+.link:hover { border-bottom-color: var(--ink); }
+.disc { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; font: 600 15px/1 var(--f-d); font-variant-numeric: tabular-nums; color: var(--ink); background: radial-gradient(circle at 35% 25%, #fff, rgba(255,255,255,.78) 60%, rgba(232,235,248,.95)); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--hair-2), 0 6px 14px -8px rgba(15,16,19,.45); }
+.disc svg { width: 22px; height: 22px; }
+.disc.hot { background: radial-gradient(circle at 35% 25%, #FFB58C, var(--orange) 70%); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 1px rgba(160,60,0,.2), 0 0 18px rgba(255,107,26,.5); }
+
+/* ===== sticlă ===== */
+.glass, .glass-s { position: relative; }
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); box-shadow: var(--rim-in), var(--sh-2); }
+.glass-s { background: linear-gradient(160deg, rgba(255,255,255,.95), rgba(255,255,255,.84)); box-shadow: var(--rim-in), var(--sh-2); }
+.glass::before, .glass-s::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
+  background: linear-gradient(140deg, #fff 0%, rgba(255,255,255,.25) 32%, rgba(255,255,255,0) 55%, rgba(255,255,255,.75) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+/* sticla de peste scenele foto: albă-rece, saturată, luminată (panoul iese ≥ #DCDDE3, nu gri-murdar) */
+.stage .glass { background: rgba(250,251,255,.8); -webkit-backdrop-filter: blur(28px) saturate(1.8) brightness(1.08); backdrop-filter: blur(28px) saturate(1.8) brightness(1.08); }
+.stage .glass .txt, .stage .glass .eyebrow, .stage .glass .anat-hint, .stage .glass .seg-l { color: var(--ink); }
+/* telefon: fără blur pe suprafețe mari (umplere translucidă plină) */
+.ph .glass:not(.hdr-cap) { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(250,251,255,.92); }
+/* când lentila WebGL desenează sticla, panoul HTML devine transparent (textul rămâne deasupra) */
+.gl-on [data-glass] { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+.gl-on [data-glass]::before { opacity: 0; }
+
+/* înclinare + reflex după cursor (doar desktop). Reflexul stă SUB conținut (z 0), textul deasupra (z 1). */
+.tilt { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .7s var(--ease); }
+.tilt.is-tilt { transition: transform .14s linear; will-change: transform; transform-style: preserve-3d; }
+.tilt-g::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.28), rgba(255,255,255,0) 60%); }
+.tilt-g > * { position: relative; z-index: 1; }
+.is-tilt.tilt-g::after, .is-tilt .tilt-g::after { opacity: 1; }
+
+/* intrare: titlurile vin din „sticlă înghețată” (blur → clar, o dată); restul doar opacitate + transform */
+.fx-mo [data-rv] { transition: opacity .6s ease, transform .85s var(--ease); }
+.fx-mo [data-rv]:not(.is-in) { opacity: 0; transform: translateY(26px) scale(.985); }
+.fx-mo h2[data-rv="frost"] { transition: opacity .6s ease, transform .85s var(--ease), filter .7s ease; }
+.fx-mo h2[data-rv="frost"]:not(.is-in) { filter: blur(9px); }
+.fx-mo.ph [data-rv]:not(.is-in) { filter: none; transform: translateY(22px); }
+
+/* ===== scenele: ferestre cu poză reală + voal + lumină ===== */
+.stage { position: relative; margin: var(--inset); border-radius: var(--rs); overflow: clip; isolation: isolate; background: var(--st-bg, #34363B); }
+.st-media { position: absolute; top: -9%; bottom: -9%; left: -28px; right: -28px; z-index: 0; overflow: hidden; isolation: isolate; background: var(--ph, #4A4945); }
+.st-media.on { will-change: transform; }
+.st-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.st-veil { position: absolute; inset: 0; background: var(--veil, linear-gradient(180deg, rgba(10,20,40,.36), rgba(10,20,40,.2) 45%, rgba(10,20,40,.38))); }
+/* grad rece (oțel-albastru), nu desaturare: albul pânzei rămâne alb, lemnul și khaki-ul trec spre albastru */
+.st-veil::before { content: ""; position: absolute; inset: 0; background: #3560D4; mix-blend-mode: color; opacity: var(--grade, .42); }
+.st-lf { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle 30vw at var(--o-at, 16% 84%), rgba(255,107,26,.55), rgba(255,107,26,.2) 40%, rgba(255,107,26,0) 70%),
+              radial-gradient(circle 30vw at var(--p-at, 86% 12%), rgba(124,140,255,.65), rgba(124,140,255,.24) 40%, rgba(124,140,255,0) 70%); }
+.st-in { position: relative; z-index: 3; }
+.gl-cv { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
+.sec { position: relative; padding-block: clamp(64px, 7.4vw, 116px); overflow-x: clip; }
+.pf, .rolls, .terms { isolation: isolate; } /* altfel câmpul de lumină (z −1) cade sub fundalul lui body și nu se vede */
+.sec-pane { display: grid; gap: var(--s4); max-width: 760px; padding: clamp(24px, 2.6vw, 36px); border-radius: var(--r); margin-bottom: clamp(24px, 3vw, 40px); }
+.sec-pane.row { max-width: none; grid-template-columns: 1fr auto; align-items: end; gap: var(--s5); }
+.sec-head { display: grid; gap: var(--s4); max-width: 760px; margin-bottom: clamp(32px, 4vw, 56px); }
+/* câmp de lumină pe secțiunile luminoase (respirație) */
+.lfield { position: absolute; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+.lfield i { position: absolute; border-radius: 50%; }
+.lfield .o { background: radial-gradient(closest-side, rgba(255,107,26,.55), rgba(255,107,26,.2) 48%, rgba(255,107,26,0)); }
+.lfield .p { background: radial-gradient(closest-side, rgba(124,140,255,.6), rgba(124,140,255,.22) 48%, rgba(124,140,255,0)); }
+.sec-head .txt { color: var(--ink); }
+
+/* inele de lumină: miez cu gradient periwinkle → alb + strălucire falsă (trei trasee, fără filtre) */
+.rings { position: absolute; pointer-events: none; overflow: visible; }
+.rings .gw { fill: none; stroke: rgba(124,140,255,.2); stroke-width: 14; }
+.rings .gm { fill: none; stroke: rgba(160,172,255,.46); stroke-width: 5; }
+.rings .gc { fill: none; stroke-width: 2.3; }
+.rings .tk { fill: none; stroke: rgba(255,255,255,.7); stroke-width: 7; stroke-dasharray: 1 13.4; }
+.rings.dk .gw { stroke: rgba(124,140,255,.12); }
+.rings.dk .gm { stroke: rgba(124,140,255,.26); }
+.rings.dk .tk { stroke: rgba(91,104,230,.4); }
+.fx-mo .rings:not(.r-on):not(.r-now) { visibility: hidden; }
+.fx-mo .rings .tk { transition: opacity 1.2s ease .9s; }
+.fx-mo .rings:not(.r-in) .tk { stroke-width: 0; opacity: 0; }
+/* hero: inelele „se armează” o singură dată, când sticla se condensează: scară + rotire, arc de cadran portocaliu, două unde */
+.rings .ga { fill: none; stroke: var(--orange); stroke-width: 4.6; stroke-linecap: round; stroke-dasharray: 18 82; transform: rotate(-62deg); filter: none; }
+.rings .gb { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 6 94; transform: rotate(118deg); opacity: .9; }
+.rings .pl { fill: none; stroke: #fff; stroke-width: 0; opacity: 0; }
+.fx-mo .hero .rings .rg { transition: transform 2.2s var(--ease); }
+.fx-mo .hero .rings .tk { transition: transform 2.8s var(--ease), opacity 1.2s ease .9s; }
+.fx-mo .hero .rings .ga, .fx-mo .hero .rings .gb { transition: transform 2.6s var(--ease) .15s, stroke-width .5s ease .15s; }
+.fx-mo .hero:not(.go) .rings .rg { transform: scale(.74) rotate(-22deg); }
+.fx-mo .hero:not(.go) .rings .tk { transform: rotate(-50deg); }
+.fx-mo .hero:not(.go) .rings .ga { stroke-width: 0; transform: rotate(-300deg); }
+.fx-mo .hero:not(.go) .rings .gb { stroke-width: 0; transform: rotate(300deg); }
+.fx-mo .hero.go .rings .pl { animation: rPulse 1.6s cubic-bezier(.2,.7,.3,1) 1 both; }
+.fx-mo .hero.go .rings .pl + .pl { animation-delay: .34s; }
+@keyframes rPulse { 0% { transform: scale(.05); opacity: 0; stroke-width: 12; } 14% { opacity: .95; } 100% { transform: scale(1); opacity: 0; stroke-width: 1; } }
+
+/* ===== antet: capsulă de sticlă plutitoare ===== */
+.hdr { position: fixed; top: calc(var(--inset) + 10px); left: 0; right: 0; z-index: 60; pointer-events: none; }
+.hdr-cap { pointer-events: auto; margin: 0 auto; width: min(1200px, calc(100% - 2 * var(--gut))); height: 64px; border-radius: 999px; display: flex; align-items: center; gap: var(--s2); padding: 0 8px 0 20px; transition: background-color .4s, box-shadow .4s; }
+.hdr.is-scrolled .hdr-cap { background: rgba(255,255,255,.93); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hdr-logo { display: block; flex: none; border-radius: 12px; }
+.hdr-logo img { height: 42px; width: auto; aspect-ratio: 809 / 472; object-fit: contain; }
+.hdr-nav { flex: 1; display: flex; justify-content: center; gap: 2px; }
+.nav-i { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: transparent; font: 500 15.5px/1 var(--f-t); color: var(--ink); text-decoration: none; cursor: pointer; transition: background-color .25s; }
+.nav-i:hover, .nav-i[aria-expanded="true"] { background: rgba(255,255,255,.8); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--hair); }
+.nav-i svg { width: 14px; height: 14px; transition: transform .35s var(--ease); }
+.nav-i[aria-expanded="true"] svg { transform: rotate(180deg); }
+.hdr-cta { min-height: 48px; padding: 0 10px 0 20px; }
+.hdr-m { display: none; }
+.mega { pointer-events: auto; position: absolute; top: 86px; left: 50%; width: min(1200px, calc(100% - 2 * var(--gut))); transform: translateX(-50%); border-radius: var(--r); padding: var(--s5); background: rgba(255,255,255,.82); }
+.fx-mo .mega { animation: megaIn .45s var(--ease) 1; }
+@keyframes megaIn { from { opacity: 0; transform: translate(-50%, -10px) scale(.985); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+.mega-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
+.mega-t { display: grid; grid-template-columns: 64px 1fr; gap: var(--s4); align-items: center; padding: 10px; border-radius: calc(var(--r) - 10px); text-decoration: none; color: var(--ink); transition: background-color .25s; }
+.mega-t:hover { background: rgba(255,255,255,.9); }
+.mega-t .th { width: 64px; height: 64px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--hair); }
+.mega-t .th img { width: 100%; height: 100%; object-fit: cover; }
+.mega-t .th.ct img { object-fit: contain; padding: 4px; }
+.mega-t b { display: block; font: 600 16px/1.2 var(--f-d); letter-spacing: -.01em; }
+.mega-t span { display: block; font-size: 14px; line-height: 1.35; color: var(--ink2); margin-top: 3px; }
+.mega-f { display: flex; justify-content: flex-end; margin-top: var(--s3); padding-inline: 10px; }
+
+/* ===== HERO: panouri de sticlă în adâncime peste fabrica reală ===== */
+.hero { height: calc(100svh - 2 * var(--inset)); min-height: 660px; max-height: 1040px; touch-action: pan-y; --st-bg: #5E5A52; --ph: #8F897E;
+  --veil: linear-gradient(90deg, rgba(10,20,40,.24) 0%, rgba(10,20,40,.05) 52%, rgba(10,20,40,.2) 100%), linear-gradient(180deg, rgba(10,20,40,.2), rgba(10,20,40,0) 24%, rgba(10,20,40,0) 72%, rgba(10,20,40,.24)); }
+.hero .st-media { left: -12px; right: -12px; top: -4%; bottom: -4%; }
+.hero .st-img { object-position: 50% 50%; }
+.hero-lf { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
+.hero-lf i { position: absolute; border-radius: 50%; }
+.hero-lf .o { left: 20vw; bottom: -24vw; width: 46vw; height: 46vw; background: radial-gradient(closest-side, rgba(255,107,26,.62), rgba(255,107,26,.22) 46%, rgba(255,107,26,0)); }
+.hero-lf .p { right: -10vw; top: -20vw; width: 46vw; height: 46vw; background: radial-gradient(closest-side, rgba(124,140,255,.72), rgba(124,140,255,.26) 46%, rgba(124,140,255,0)); }
+.hero-lf .c { left: 0; top: 0; width: 40vw; height: 40vw; margin: -20vw 0 0 -20vw; opacity: 0; transition: opacity .6s ease; background: radial-gradient(closest-side, rgba(214,220,255,.6), rgba(124,140,255,.24) 42%, rgba(124,140,255,0)); }
+.hero-lf .c.on { opacity: 1; }
+/* unda de la clic / atingere (inel de lumină; WebGL refractă poza în același inel) — o singură dată */
+.tap-ring { position: absolute; left: 0; top: 0; z-index: 2; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,.9), 0 0 26px 3px rgba(124,140,255,.65), inset 0 0 26px rgba(124,140,255,.45); }
+.fx-mo .tap-ring.on { animation: tapRing 1.05s cubic-bezier(.2,.7,.3,1) 1 both; }
+@keyframes tapRing { 0% { transform: scale(.06); opacity: 0; } 14% { opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+.eyebrow .nw, .spec-v .nw { white-space: nowrap; }
+.fx-mo .hero-lf .o { transform: translate3d(-12%, 10%, 0) scale(.84); transition: transform 2.6s var(--ease); }
+.fx-mo .hero-lf .p { transform: translate3d(10%, -12%, 0) scale(.84); transition: transform 2.8s var(--ease); }
+.fx-mo.is-loaded .hero-lf i { transform: none; }
+.hero .rings { z-index: 1; width: 1000px; height: 1000px; left: 0; top: 0; margin: -500px 0 0 -500px; transform: translate3d(var(--rgx, 72vw), var(--rgy, 44%), 0); }
+.hero-in { position: relative; z-index: 3; height: 100%; }
+/* raza de lumină: trece o dată peste fabrică (JS o mută, sincron cu strălucirea din sticla WebGL), apoi se ascunde */
+.hero-beam { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
+.hero-beam i { position: absolute; top: -30%; bottom: -30%; left: 0; width: 30%; transform: translate3d(-120%,0,0) skewX(-14deg);
+  background: linear-gradient(90deg, rgba(124,140,255,0), rgba(124,140,255,.3) 32%, rgba(255,255,255,.46) 50%, rgba(255,140,70,.26) 68%, rgba(255,107,26,0)); }
+.fx-still .hero-beam { display: none; }
+/* panourile-specificație se condensează din picături de sticlă (până atunci nu se văd; H1 și poza sunt vizibile din primul cadru) */
+.fx-mo .hero.pre-in .spec { opacity: 0; }
+.fx-mo #hero-media { transform: scale(1.03); }
+.hero-panel { position: absolute; left: var(--gut); bottom: clamp(24px, 6vh, 64px); width: min(640px, 50%); border-radius: var(--r); padding: clamp(26px, 2.8vw, 40px); background: rgba(255,255,255,.7); box-shadow: var(--rim-in), var(--sh-3); }
+.hero-panel h1 { margin: 16px 0 16px; }
+.hero-panel .lead { max-width: 34em; }
+.ctas { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: 26px; }
+.hero-panel > * { position: relative; z-index: 2; }
+/* panourile-specificație: valori din kit, plutesc la adâncimi diferite */
+.spec { position: absolute; left: var(--sx); top: var(--sy); width: var(--sw); border-radius: 22px; padding: 16px 18px 16px 16px; display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; align-items: center; background: rgba(255,255,255,.8); box-shadow: var(--rim-in), var(--sh-2); }
+.spec .disc { grid-row: span 2; width: 44px; height: 44px; }
+.spec-l { font: 600 11.5px/1.2 var(--f-t); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.spec .disc .rp { width: 30px; height: 24px; }
+.spec-v { font: 600 clamp(20px, 1.75vw, 26px)/1.08 var(--f-d); letter-spacing: -.025em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.spec-v.xl { font-size: clamp(34px, 3.2vw, 46px); line-height: .95; letter-spacing: -.04em; }
+.spec-g { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 5px; margin-top: 10px; height: 34px; }
+.spec-g svg { height: 100%; width: auto; flex: none; }
+.spec-coats { grid-column: 1 / -1; display: grid; gap: 4px; margin-top: 10px; }
+.spec-coats i { display: block; height: 5px; border-radius: 5px; background: linear-gradient(90deg, rgba(124,140,255,.75), rgba(255,255,255,.9)); box-shadow: 0 0 10px rgba(124,140,255,.35); }
+.spec-coats i:nth-child(2) { width: 88%; } .spec-coats i:nth-child(3) { width: 76%; background: linear-gradient(90deg, rgba(255,107,26,.8), rgba(255,255,255,.9)); box-shadow: 0 0 10px rgba(255,107,26,.3); }
+.sp-a { --sx: 57%; --sy: 15%; --sw: 300px; }
+.sp-b { --sx: calc(100% - var(--gut) - 292px); --sy: 37%; --sw: 292px; }
+.sp-c { --sx: 61%; --sy: 60%; --sw: 300px; }
+
+/* ===== BIBLIOTECA (scenă: rolele de pânză) ===== */
+.lib { --st-bg: #4F4A42; --ph: #8F8473; --o-at: 8% 70%; --p-at: 92% 10%;
+  --veil: linear-gradient(180deg, rgba(10,20,40,.42), rgba(10,20,40,.26) 40%, rgba(10,20,40,.4)); }
+.lib-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 9px 10px 9px 20px; border-radius: 30px; margin-bottom: var(--s5); }
+.seg { display: flex; align-items: center; gap: 6px; }
+.seg-l { font: 600 11.5px/1 var(--f-t); letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); margin-right: 4px; flex: none; }
+.seg-b { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 7px 0 13px; border-radius: 999px; border: 0; cursor: pointer; flex: none; background: rgba(255,255,255,.66); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--hair); font: 500 14px/1 var(--f-t); color: var(--ink); white-space: nowrap; transition: background-color .3s, box-shadow .3s, transform .3s var(--spring); }
+.seg-b:hover { background: #fff; }
+.seg-b .c { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: rgba(15,16,19,.07); font: 600 12.5px/1 var(--f-t); font-variant-numeric: tabular-nums; color: var(--ink); }
+.seg-b[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: 0 8px 18px -10px rgba(15,16,19,.6); }
+.seg-b[aria-pressed="true"] .c { background: var(--orange); color: var(--ink); }
+.seg-b:disabled { cursor: not-allowed; background: rgba(255,255,255,.34); color: var(--ink3); box-shadow: inset 0 0 0 1px rgba(91,96,112,.55); }
+.seg-b:disabled .c { background: transparent; color: var(--ink3); box-shadow: inset 0 0 0 1px rgba(91,96,112,.45); }
+.lib-shown { margin: 0 0 0 auto; font: 600 14.5px/1 var(--f-t); color: var(--ink); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; flex: none; }
+@property --fr { syntax: '<number>'; inherits: false; initial-value: 1; }
+.lib-shown i { width: 30px; height: 30px; border-radius: 50%; background: conic-gradient(var(--orange) calc(var(--fr, 1) * 360deg), rgba(15,16,19,.1) 0); -webkit-mask: radial-gradient(circle, transparent 11px, #000 12px); mask: radial-gradient(circle, transparent 10px, #000 11px); transition: --fr .6s; }
+.lib-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.tile { position: relative; display: grid; transition: transform .65s var(--ease), opacity .38s ease, filter .38s ease; }
+.tile.t-out { transform: scale(.84) translateY(10px); opacity: .12; filter: blur(8px); }
+.tile.t-pre { transform: scale(.9) translateY(14px); opacity: 0; filter: blur(8px); }
+.tile-card { position: relative; display: grid; grid-template-rows: auto 1fr; border-radius: var(--r); padding: 8px; }
+.tile-media { position: relative; aspect-ratio: 3 / 4; border-radius: calc(var(--r) - 8px); overflow: hidden; background: var(--ph, #CFC9B6); touch-action: pan-y; }
+.tile-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), opacity .5s ease; }
+.tile-media img:not([src]) { opacity: 0; }
+.tile-card:hover .tile-media img { transform: scale(1.04); }
+.tile-tex { position: absolute; top: 10px; left: 10px; z-index: 2; min-height: 28px; padding: 0 11px; font-size: 12.5px; background: rgba(255,255,255,.88); }
+.tile-tex svg { width: 14px; height: 14px; }
+.loupe { position: absolute; left: 0; top: 0; width: 168px; height: 104px; border-radius: 52px; z-index: 3; pointer-events: none; opacity: 0; transform: translate3d(-200px, -200px, 0) scale(.6); transition: opacity .25s, transform .25s var(--ease); background-repeat: no-repeat; box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), inset 0 2px 1px rgba(255,255,255,.9), inset 0 -10px 20px rgba(255,255,255,.28), 0 0 0 5px rgba(255,255,255,.22), 0 0 24px rgba(124,140,255,.45), 0 18px 34px -12px rgba(15,16,19,.55); }
+.loupe::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(70% 45% at 30% 16%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%); }
+.loupe.on { opacity: 1; transition: opacity .25s; }
+.tile-plate { display: grid; grid-template-rows: auto 1fr auto; gap: 4px; padding: 12px 6px 2px; }
+.tile-plate h3 { font-size: 18px; }
+.tile-plate .meta { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--ink2); }
+.add { margin-top: 8px; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 0; cursor: pointer; background: rgba(15,16,19,.05); box-shadow: inset 0 0 0 1px rgba(15,16,19,.14); font: 600 13.5px/1.15 var(--f-t); color: var(--ink); transition: background-color .3s, box-shadow .3s, transform .3s var(--spring); }
+.add:hover { background: #fff; }
+.add[aria-pressed="true"] { background: var(--orange); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 8px 18px -10px rgba(255,107,26,.9); }
+.tile.is-sel .tile-card { box-shadow: 0 0 0 2px var(--orange), 0 0 0 7px rgba(255,107,26,.24), var(--sh-2); }
+.lib-empty { display: grid; justify-items: start; gap: 14px; padding: 28px; border-radius: var(--r); max-width: 560px; }
+.lib-empty p { margin: 0; font: 600 20px/1.3 var(--f-d); }
+.lib-empty div { display: flex; flex-wrap: wrap; gap: 10px; }
+.lib-foot { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); align-items: center; }
+
+/* ===== LINII (scenă: barele de șasiu) ===== */
+.lines { --st-bg: #3D3A35; --ph: #5F574A; --o-at: 90% 86%; --p-at: 10% 18%;
+  --veil: linear-gradient(180deg, rgba(10,20,40,.2), rgba(10,20,40,.06) 50%, rgba(10,20,40,.22)); --grade: .24; }
+.lines-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.lpar.on { will-change: transform; }
+.lwrap:nth-child(3n+2) { margin-top: 72px; }
+.line { position: relative; display: block; border-radius: var(--r); text-decoration: none; color: var(--ink); }
+.line-media { position: relative; aspect-ratio: 4 / 3; margin: 10px 10px 0; border-radius: calc(var(--r) - 10px); overflow: hidden; background: var(--ph, #DDD); box-shadow: 0 0 0 1px var(--hair); }
+.line-media img { width: 100%; height: 118%; object-fit: cover; transform: translate3d(0, var(--py, -7%), 0); }
+.line-media.ct { background: radial-gradient(70% 70% at 70% 20%, rgba(124,140,255,.34), rgba(124,140,255,0) 70%), radial-gradient(60% 60% at 15% 95%, rgba(255,107,26,.16), rgba(255,107,26,0) 70%), #EEF0F6; }
+.line-media.ct img { position: absolute; left: 10%; top: 10%; width: 80%; height: 80%; object-fit: contain; transform: none; mix-blend-mode: multiply; }
+.line-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.28), rgba(255,255,255,0) 60%); }
+.is-tilt .line-media::after { opacity: 1; }
+.line-n { position: absolute; top: 22px; left: 22px; z-index: 2; width: 44px; height: 44px; font-size: 14px; }
+.line-body { padding: 18px 22px 22px; display: grid; gap: 6px; }
+.line-body p { margin: 0; font-size: 15px; color: var(--ink2); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 12px 0 0; border-radius: 16px; overflow: hidden; background: var(--hair); box-shadow: 0 0 0 1px var(--hair); }
+.facts div { background: rgba(255,255,255,.94); padding: 10px 12px; min-width: 0; }
+.facts dt { font: 600 11px/1.2 var(--f-t); letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); }
+.facts dd { margin: 4px 0 0; font: 600 15px/1.25 var(--f-d); letter-spacing: -.01em; color: var(--ink); }
+.line-body { position: relative; }
+.arrw { position: absolute; right: 20px; top: 16px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; transition: transform .45s var(--spring), background-color .3s; }
+.arrw svg { width: 16px; height: 16px; }
+.line:hover .arrw { transform: translateX(4px); background: var(--orange); color: var(--ink); }
+.line-body h3, .line-body > p { padding-right: 46px; }
+.lines-foot { display: flex; justify-content: flex-end; margin-top: var(--s5); }
+
+/* ===== ANATOMIE (scenă: spatele pânzei) — panouri în evantai, cel curent în față ===== */
+.anat { --st-bg: #4A4538; --ph: #7E7660; --o-at: 70% 86%; --p-at: 90% 10%;
+  --veil: linear-gradient(90deg, rgba(10,20,40,.46), rgba(10,20,40,.24) 55%, rgba(10,20,40,.34)); }
+.anat-pin { position: relative; height: 290vh; }
+.anat-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; isolation: isolate; }
+.anat-sticky .st-media { top: -4%; bottom: -4%; }
+.anat-grid { position: relative; z-index: 3; height: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--s6); padding-top: var(--hdr); padding-bottom: 24px; }
+.anat-copy { display: grid; gap: var(--s4); align-content: center; padding: clamp(22px, 2.4vw, 32px); border-radius: var(--r); }
+.anat-hint { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 500 14.5px/1.2 var(--f-t); color: var(--ink2); }
+.anat-hint .bar { width: 64px; height: 4px; border-radius: 4px; background: rgba(15,16,19,.12); overflow: hidden; }
+.anat-hint .bar i { display: block; height: 100%; background: var(--orange); transform-origin: 0 50%; transform: scaleX(var(--ap, 0)); }
+.parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.part { display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: start; padding: 12px 14px; border-radius: 18px; background: rgba(255,255,255,.55); box-shadow: 0 0 0 1px var(--hair); transition: background-color .5s, box-shadow .5s, transform .6s var(--ease); }
+.part .disc { width: 42px; height: 42px; font-size: 14px; }
+.part b { display: block; font: 600 17.5px/1.2 var(--f-d); letter-spacing: -.01em; color: var(--ink); }
+.part p { margin: 3px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink2); }
+.part.cur { background: #fff; box-shadow: inset 0 0 0 1.5px var(--orange), 0 0 0 5px rgba(255,107,26,.16), var(--sh-1); transform: translateX(6px); }
+.anat-stage { position: relative; height: min(72svh, 640px); perspective: 1600px; perspective-origin: 50% 42%; }
+.anat-rig { --pw: min(360px, 26vw); position: absolute; left: 50%; top: 50%; width: var(--pw); height: calc(var(--pw) * .75); margin: calc(var(--pw) * -.375) 0 0 calc(var(--pw) * -.5); transform-style: preserve-3d; transform: translateX(var(--tx, 0px)) rotateX(6deg); }
+.apane { position: absolute; inset: 0; margin: 0; border-radius: 22px; transform-style: preserve-3d; transform: translate3d(var(--x, 0px), var(--y, 0px), var(--z, 0px)) rotateY(var(--ry, 0deg)) scale(var(--s, 1)); opacity: var(--o, 1); }
+.apane .ph-wrap { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: var(--ph, #ccc); box-shadow: 0 0 0 1px rgba(255,255,255,.85), 0 34px 60px -26px rgba(0,0,0,.7); transition: box-shadow .5s; }
+.apane img { width: 100%; height: 100%; object-fit: cover; }
+.apane .ph-wrap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255,255,255,.34), rgba(255,255,255,0) 42%); pointer-events: none; }
+.apane .lab { position: absolute; left: 12px; bottom: 12px; right: 12px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.9); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--hair), 0 10px 20px -12px rgba(0,0,0,.6); font: 600 15px/1.15 var(--f-d); letter-spacing: -.01em; color: var(--ink); width: max-content; max-width: calc(100% - 24px); }
+.apane .lab .disc { width: 32px; height: 32px; font-size: 12.5px; }
+.apane.cur .ph-wrap { box-shadow: 0 0 0 2px var(--orange), 0 0 36px rgba(255,107,26,.45), 0 34px 60px -26px rgba(0,0,0,.7); }
+.anat .rings { z-index: 0; width: 900px; height: 900px; left: 50%; top: 56%; margin: -450px 0 0 -450px; transform: rotateX(72deg); }
+.anat-stage .rings { pointer-events: none; }
+/* liniile-ghid: de la fiecare rând al listei la panoul lui (desenate o dată, când evantaiul s-a deschis) */
+.anat-lines { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; opacity: 0; }
+.anat-lines path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke .4s, stroke-width .4s; }
+.anat-lines .al-u path { stroke: rgba(14,22,60,.38); stroke-width: 5; }
+.anat-lines circle { fill: #fff; stroke: rgba(91,104,230,.6); stroke-width: 1.5; opacity: 0; transition: opacity .4s ease .9s, fill .4s; }
+.anat-lines.drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.6,.05,.25,1), stroke .4s, stroke-width .4s; }
+.anat-lines.drawn path:nth-child(2) { transition-delay: .14s, 0s, 0s; } .anat-lines.drawn path:nth-child(3) { transition-delay: .28s, 0s, 0s; } .anat-lines.drawn path:nth-child(4) { transition-delay: .42s, 0s, 0s; }
+.anat-lines .al-u path.cur { stroke: rgba(14,22,60,.3); stroke-width: 6; }
+.anat-lines.drawn circle { opacity: 1; }
+.anat-lines path.cur { stroke: var(--orange); stroke-width: 2.4; }
+.anat-lines circle.cur { fill: var(--orange); stroke: #fff; }
+.fx-still .anat-lines { display: none; }
+
+/* ===== PROFILE (luminos) ===== */
+.pf .lfield .o { width: 40vw; height: 40vw; right: -12vw; top: 10%; }
+.pf .lfield .p { width: 42vw; height: 42vw; left: -8vw; bottom: -6%; }
+.pf-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: stretch; }
+.pf-stage { border-radius: var(--r); padding: 22px; display: grid; grid-template-rows: auto 1fr; gap: 8px; min-height: 520px; }
+.pf-read { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; padding: 4px 6px 0; }
+.pf-read .big { font-size: clamp(40px, 4.6vw, 64px); line-height: 1; }
+.pf-canvas { position: relative; border-radius: calc(var(--r) - 12px); background: radial-gradient(80% 70% at 85% 10%, rgba(124,140,255,.16), rgba(124,140,255,0) 70%), linear-gradient(180deg, rgba(247,248,250,.94), rgba(236,238,246,.94)); box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden; min-height: 320px; }
+.pf-canvas > svg, .pf-canvas .pf-l > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pf-l { position: absolute; inset: 0; }
+.pf-grid-svg line { stroke: rgba(124,140,255,.24); stroke-width: 1; }
+.pf-grid-svg line.cm5 { stroke: rgba(124,140,255,.46); }
+.pf-ghost svg .rp-body { transition: stroke .4s; }
+.pf-main .rp-dim, .pf-main .rp-label { transition: opacity .35s; }
+.pf-main.morph .rp-dim, .pf-main.morph .rp-label { opacity: 0; }
+.pf-scale { position: absolute; left: 14px; bottom: 12px; font: 600 11.5px/1 var(--f-t); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); display: inline-flex; align-items: center; gap: 8px; }
+.pf-scale i { display: inline-block; height: 8px; border: 1.5px solid var(--ink2); border-top: 0; }
+.pf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
+.pf-b { width: 100%; display: grid; grid-template-columns: 96px 1fr auto; gap: 14px; align-items: center; padding: 10px 16px 10px 10px; border: 0; border-radius: calc(var(--r) - 8px); cursor: pointer; text-align: left; background: rgba(255,255,255,.7); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--hair), var(--sh-1); transition: background-color .3s, box-shadow .3s, transform .4s var(--spring); }
+.pf-b:hover { background: #fff; }
+.pf-b[aria-pressed="true"] { background: #fff; box-shadow: inset 0 0 0 1.5px var(--orange), 0 0 0 5px rgba(255,107,26,.14), var(--sh-1); }
+.pf-th { width: 96px; height: 68px; border-radius: 14px; background: rgba(236,238,246,.95); display: block; }
+.pf-th svg { width: 100%; height: 100%; display: block; }
+.pf-b b { display: block; font: 600 19px/1.15 var(--f-d); letter-spacing: -.015em; }
+.pf-b span { display: block; font-size: 13.5px; color: var(--ink2); margin-top: 3px; }
+.pf-b .g { font: 600 11.5px/1 var(--f-t); letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; background: rgba(15,16,19,.06); color: var(--ink); }
+.pf-b[aria-pressed="true"] .g { background: var(--ink); color: #fff; }
+.pf-foot { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-top: var(--s5); }
+
+/* placa de sticlă groasă: margine dublă, reflex sus, muchie caustică periwinkle → portocaliu, inele în spate */
+.pf-left { position: relative; display: grid; }
+.pf-rings { z-index: 0; width: 900px; height: 900px; left: 50%; top: 50%; margin: -450px 0 0 -450px; }
+.slab { position: relative; z-index: 1; isolation: isolate; background: linear-gradient(165deg, rgba(255,255,255,.88), rgba(238,240,252,.72) 58%, rgba(226,230,252,.82)); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,.9), inset 0 0 0 9px rgba(255,255,255,.26), inset 0 0 0 10px rgba(124,140,255,.24), inset 0 -22px 40px rgba(124,140,255,.14), 0 0 0 1px rgba(91,104,230,.18), 0 0 46px rgba(124,140,255,.22), 0 56px 96px -48px rgba(36,44,120,.55), 0 18px 30px -22px rgba(15,16,19,.3); }
+.slab::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2;
+  background: linear-gradient(125deg, rgba(124,140,255,1), rgba(200,206,255,.5) 30%, rgba(255,255,255,0) 50%, rgba(255,160,100,.55) 76%, rgba(255,107,26,1));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.slab::after { content: ""; position: absolute; left: 12px; right: 12px; top: 5px; height: 46%; border-radius: calc(var(--r) - 6px) calc(var(--r) - 6px) 40% 40% / calc(var(--r) - 6px) calc(var(--r) - 6px) 26px 26px; pointer-events: none; z-index: -1;
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,0)); opacity: .7; }
+.ph .slab { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(165deg, #FFFFFF, #EEF0FC 58%, #E6E9FC); }
+.pf-sweep { position: absolute; top: -10%; bottom: -10%; left: -30%; width: 60%; pointer-events: none; z-index: 3; opacity: 0; transform: translateX(-60%) skewX(-12deg);
+  background: linear-gradient(90deg, rgba(124,140,255,0), rgba(124,140,255,.32) 30%, rgba(255,255,255,.9) 50%, rgba(255,150,90,.34) 70%, rgba(255,107,26,0)); }
+.fx-mo .pf-sweep.go { animation: pfSweep 1s cubic-bezier(.45,.05,.25,1) 1 both; }
+@keyframes pfSweep { 0% { opacity: 0; transform: translateX(-40%) skewX(-12deg); } 18% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; transform: translateX(260%) skewX(-12deg); } }
+
+/* ===== ROLE (luminos) ===== */
+.rolls .lfield .p { width: 40vw; height: 40vw; right: -10vw; top: -4%; }
+.rolls .lfield .o { width: 40vw; height: 40vw; left: -14vw; bottom: -4%; }
+.rl-chips { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
+.rl-wrap { border-radius: var(--r); padding: 8px; }
+.rl-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.rl-table th { text-align: left; font: 600 11.5px/1 var(--f-t); letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); padding: 16px 18px 14px; }
+.rl-table td { padding: 12px 18px; border-top: 1px solid var(--hair); font-size: 15.5px; vertical-align: middle; }
+.rl-table tbody tr { transition: background-color .25s; }
+.rl-table tbody tr:hover { background: rgba(255,255,255,.9); }
+.rl-name { display: flex; align-items: center; gap: 14px; }
+.rl-name b { font: 600 17px/1.2 var(--f-d); letter-spacing: -.01em; }
+.sw { position: relative; display: block; width: 44px; height: 44px; border-radius: 50%; flex: none; background: var(--ph, #D8D2C0); box-shadow: inset 0 1px 1px rgba(255,255,255,.85), 0 0 0 1px var(--hair), 0 4px 10px -6px rgba(15,16,19,.5); transition: transform .45s var(--spring); }
+.sw-w { position: relative; display: block; flex: none; border-radius: 50%; }
+.sw-w::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(60% 40% at 35% 22%, rgba(255,255,255,.6), rgba(255,255,255,0)); box-shadow: inset 0 -3px 6px rgba(15,16,19,.18); }
+.rl-table tbody tr:hover .sw-w { transform: scale(1.4); transition: transform .45s var(--spring); }
+.wd { display: flex; flex-wrap: wrap; gap: 6px; }
+.wd span { white-space: nowrap; display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 999px; background: rgba(15,16,19,.05); box-shadow: inset 0 0 0 1px var(--hair); font: 600 13px/1 var(--f-t); font-variant-numeric: tabular-nums; }
+.wt { white-space: nowrap; }
+.wt b { font: 600 16px/1 var(--f-d); font-variant-numeric: tabular-nums; }
+.wt span { color: var(--ink2); font-size: 13.5px; margin-left: 6px; }
+.rl-foot { display: flex; justify-content: flex-end; margin-top: var(--s4); }
+/* rigla lățimilor 150–210 cm: la hover pe un rând se aprind lățimile rolei */
+.rl-ruler { position: relative; height: 78px; margin: 8px 46px 4px; }
+.rr-track { position: absolute; left: -8px; right: -8px; top: 33px; height: 12px; border-radius: 12px; background: linear-gradient(90deg, rgba(124,140,255,.16), rgba(255,107,26,.14)); box-shadow: inset 0 0 0 1px rgba(91,104,230,.3), inset 0 1px 0 rgba(255,255,255,.8); }
+.rr-track::before { content: ""; position: absolute; left: 8px; right: 8px; top: 2px; bottom: 2px; background: repeating-linear-gradient(90deg, rgba(91,104,230,.5) 0 1px, rgba(91,104,230,0) 1px calc(100% / 12)); box-shadow: inset -1px 0 0 rgba(91,104,230,.5); }
+.rr-fill { position: absolute; top: 0; bottom: 0; left: var(--fa, 8px); width: var(--fw, calc(100% - 16px)); border-radius: 12px; background: linear-gradient(90deg, rgba(124,140,255,.9), rgba(255,107,26,.95)); box-shadow: 0 0 16px rgba(124,140,255,.5), 0 0 22px rgba(255,107,26,.3); opacity: .3; transition: left .5s var(--ease), width .5s var(--ease), opacity .35s; }
+.rl-ruler.hov .rr-fill { opacity: 1; }
+.rr-m { position: absolute; left: var(--p); top: 0; width: 0; height: 100%; }
+.rr-m::before { content: ""; position: absolute; left: -9px; top: 30px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #C9D0FF); box-shadow: 0 0 0 1px rgba(91,104,230,.5), 0 3px 8px rgba(36,44,120,.3); transition: background-color .35s, box-shadow .35s, opacity .35s, transform .45s var(--spring); }
+.rr-m b { position: absolute; left: 0; top: 56px; transform: translateX(-50%); font: 600 13px/1 var(--f-t); color: var(--ink2); white-space: nowrap; font-variant-numeric: tabular-nums; transition: color .3s; }
+.rr-m.up b { top: 8px; }
+.rr-m.on::before { background: radial-gradient(circle at 35% 30%, #FFD9C4, var(--orange) 72%); box-shadow: 0 0 0 4px rgba(255,107,26,.22), 0 0 18px rgba(255,107,26,.8); transform: scale(1.22); }
+.rr-m.on b { color: var(--ink); }
+.rl-ruler.hov .rr-m:not(.on)::before { opacity: .4; }
+.rl-lp { left: var(--lx, 0px); top: var(--ly, 0px); transform: scale(.26); transform-origin: 22px 136px; z-index: 5; background-color: #ddd; }
+.rl-lp.on { transform: scale(1); transition: opacity .2s, transform .5s var(--spring); }
+
+/* ===== CIFRE (scenă: penele de colț) ===== */
+.figs { --st-bg: #4B3C2A; --ph: #735A3D; --o-at: 50% 100%; --p-at: 84% 0%;
+  --veil: linear-gradient(180deg, rgba(10,20,40,.46), rgba(10,20,40,.3) 50%, rgba(10,20,40,.5)); --grade: .4; }
+.figs .sec-pane { display: inline-grid; padding: 14px 22px; border-radius: 999px; margin-bottom: clamp(28px, 3.4vw, 48px); }
+.fig-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 48px); }
+.fig { display: grid; justify-items: center; gap: 30px; text-align: center; }
+.fig-disc { position: relative; width: min(290px, 100%); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.6); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); box-shadow: inset 0 2px 1px #fff, inset 0 -18px 40px rgba(124,140,255,.16), 0 0 0 1px rgba(255,255,255,.5), 0 40px 70px -34px rgba(0,0,0,.7); }
+.ph .fig-disc { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,.9); }
+.fig-disc .rings { inset: -10%; width: 120%; height: 120%; }
+.fig-n { font-size: clamp(52px, 6vw, 98px); line-height: 1; color: var(--ink); position: relative; z-index: 1; }
+.fig p { position: relative; z-index: 2; margin: 0; padding: 8px 16px; border-radius: 999px; font: 600 15.5px/1.35 var(--f-t); color: var(--ink); background: rgba(255,255,255,.9); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--hair); max-width: 26ch; }
+
+/* ===== FABRICA (scenă: spatele pânzei) — pistă orizontală fixată ===== */
+.fac { --st-bg: #4E4B41; --ph: #8A8574; --o-at: 12% 90%; --p-at: 88% 8%;
+  --veil: linear-gradient(180deg, rgba(10,20,40,.4), rgba(10,20,40,.26) 50%, rgba(10,20,40,.44)); }
+.fac-pin { --ch: clamp(300px, 50vh, 520px); --cw: calc(var(--ch) * .75); --gap: 28px; position: relative; height: 200vh; }
+.fac-sticky { position: sticky; top: 0; height: 100vh; overflow: clip; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: center; gap: 0; padding-top: calc(var(--hdr) + 4px); padding-bottom: 20px; }
+.fac-sticky .st-media { top: -4%; bottom: -4%; }
+.fac-sticky > :not(.st-media) { position: relative; z-index: 3; }
+.fac .sec-pane { margin-bottom: 22px; }
+.fac-track { list-style: none; margin: 0; padding: 0 var(--gut); display: flex; gap: var(--gap); align-items: flex-start; width: max-content; }
+.fac-track.on { will-change: transform; }
+.step { width: var(--cw); flex: none; }
+.step-media { position: relative; width: 100%; height: var(--ch); border-radius: var(--r); overflow: hidden; background: var(--ph, #ccc); box-shadow: 0 0 0 1px rgba(255,255,255,.5), var(--sh-2); }
+.step-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.step-media .disc { position: absolute; left: 16px; top: 16px; z-index: 2; }
+.step-body { position: relative; margin: -40px 12px 0; padding: 16px 18px; border-radius: calc(var(--r) - 10px); z-index: 2; }
+.step-body b { display: block; font: 600 20px/1.2 var(--f-d); letter-spacing: -.012em; }
+.step-body p { margin: 5px 0 0; font-size: 16px; line-height: 1.45; color: var(--ink2); }
+.fac-rail { margin: 22px var(--gut) 0; height: 4px; border-radius: 4px; background: rgba(255,255,255,.22); overflow: hidden; }
+.fac-rail i { display: block; height: 100%; background: linear-gradient(90deg, var(--peri), var(--orange)); transform-origin: 0 50%; transform: scaleX(var(--fp, 0)); box-shadow: 0 0 12px rgba(124,140,255,.6); }
+
+/* ===== TERMENI (luminos) ===== */
+.terms .rings { width: 1100px; height: 1100px; right: -380px; top: -260px; z-index: -1; }
+.terms .lfield .p { width: 42vw; height: 42vw; right: -10vw; top: -6%; }
+.terms .lfield .o { width: 40vw; height: 40vw; left: -12vw; bottom: -8%; }
+.terms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.tcol { border-radius: var(--r); padding: 26px 26px 22px; }
+.tcol-h { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.tdisc { position: relative; width: 64px; height: 64px; display: grid; place-items: center; flex: none; }
+.tring { position: absolute; inset: -6px; width: 76px; height: 76px; overflow: visible; }
+.tring .t0 { fill: none; stroke: rgba(124,140,255,.5); stroke-width: 1.6; }
+.tring .t1 { fill: none; stroke: var(--orange); stroke-width: 3.2; stroke-linecap: round; }
+.tdisc .disc { width: 54px; height: 54px; background: radial-gradient(circle at 35% 25%, #fff, rgba(255,255,255,.8) 55%, rgba(214,220,255,.95)); box-shadow: inset 0 2px 1px #fff, inset 0 -8px 16px rgba(124,140,255,.22), 0 0 0 1px rgba(91,104,230,.2), 0 0 20px rgba(124,140,255,.35), 0 10px 18px -10px rgba(36,44,120,.5); }
+.tdisc .disc svg { width: 26px; height: 26px; }
+.tcol dl { margin: 0; display: grid; gap: 0; }
+.tcol dl div { padding: 14px 0; border-top: 1px solid var(--hair); }
+.tcol dt { font: 600 15.5px/1.3 var(--f-d); letter-spacing: -.005em; }
+.tcol dd { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink2); }
+
+/* ===== FINAL (scenă: Black 280 — crud sus, negru grunduit jos) + aceeași sticlă WebGL ===== */
+.final { --st-bg: #3B3A35; --ph: #6E6B5E; --o-at: 14% 96%; --p-at: 88% 6%; padding-block: clamp(110px, 12vw, 190px);
+  --veil: linear-gradient(180deg, rgba(10,20,40,.3), rgba(10,20,40,.16) 45%, rgba(10,20,40,.36)); }
+.final .st-img { object-position: 50% 100%; }
+.final .rings { z-index: 1; width: 1000px; height: 1000px; left: 50%; top: 50%; margin: -500px 0 0 -500px; }
+.final-panel { width: min(720px, 100%); margin-inline: auto; border-radius: var(--r); padding: clamp(28px, 4vw, 52px); text-align: center; display: grid; justify-items: center; gap: var(--s4); background: rgba(255,255,255,.72); box-shadow: var(--rim-in), var(--sh-3); }
+.final-panel .txt { max-width: 44ch; }
+.final-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.final-list:empty { display: none; }
+
+/* ===== SUBSOL ===== */
+.foot { position: relative; padding: clamp(48px, 6vw, 88px) 0 40px; }
+.foot-grid { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr) 1.2fr; gap: 32px; }
+.foot-logo img { height: 64px; width: auto; aspect-ratio: 809 / 472; object-fit: contain; }
+.foot h3 { font: 600 12px/1.2 var(--f-t); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); margin-bottom: 14px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.foot ul a { display: inline-block; padding: 6px 0; text-decoration: none; font-size: 15.5px; color: var(--ink); }
+.foot ul a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot .city { margin: 0 0 6px; font-size: 15.5px; }
+.legal { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--hair); font-size: 13.5px; color: var(--ink2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* ===== sertarul de mostre (coș) + meniul de telefon ===== */
+.drawer { position: fixed; inset: 0; z-index: 80; }
+.scrim { position: absolute; inset: 0; background: rgba(15,16,19,.34); }
+.fx-mo .scrim { animation: fadeIn .35s ease 1; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.drawer-p { position: absolute; top: 12px; right: 12px; bottom: 12px; width: min(440px, calc(100% - 24px)); border-radius: var(--r); padding: 22px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; background: rgba(255,255,255,.84); }
+.fx-mo .drawer-p { animation: drawerIn .5s var(--ease) 1; }
+@keyframes drawerIn { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.drawer-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.drawer-h h2 { font-size: 28px; display: flex; align-items: center; gap: 12px; }
+.x-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; cursor: pointer; background: rgba(15,16,19,.07); font: 600 14.5px/1 var(--f-t); }
+.x-btn:hover { background: rgba(15,16,19,.12); }
+.d-body { overflow: auto; display: grid; gap: 16px; align-content: start; padding: 2px; }
+.d-list, .d-sugg { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
+.d-item { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 8px; border-radius: 20px; background: rgba(255,255,255,.92); box-shadow: 0 0 0 1px var(--hair); }
+.d-item .sw, .d-item .sw-w { width: 52px; height: 52px; }
+.d-item b { display: block; font: 600 16.5px/1.2 var(--f-d); }
+.d-item span.m { display: block; font-size: 13.5px; color: var(--ink2); }
+.d-rm { width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(15,16,19,.07); display: grid; place-items: center; }
+.d-rm svg { width: 16px; height: 16px; }
+.d-item .add { margin: 0; min-height: 38px; font-size: 13px; }
+.d-sugg .d-item { grid-template-columns: 52px 1fr; row-gap: 8px; }
+.d-sugg .d-item .sw-w { grid-row: span 2; align-self: start; }
+.d-sugg .d-item .add { grid-column: 2; justify-self: start; }
+.d-empty { display: grid; gap: 14px; padding: 16px; border-radius: 22px; background: radial-gradient(90% 80% at 90% 0%, rgba(124,140,255,.18), rgba(124,140,255,0) 70%), rgba(255,255,255,.7); box-shadow: inset 0 0 0 1px var(--hair); }
+.d-empty p { margin: 0; color: var(--ink2); }
+.d-empty h3 { font: 600 12px/1.2 var(--f-t); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+.drawer-f { display: grid; gap: 10px; }
+.sheet { position: fixed; inset: 0; z-index: 55; background: var(--bg); overflow: auto; overscroll-behavior: contain; padding: calc(var(--hdr) + var(--inset) + 8px) var(--gut) 32px; }
+.fx-mo .sheet { animation: fadeIn .3s ease 1; }
+.sheet h2 { font: 600 12px/1.2 var(--f-t); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); margin: 18px 0 10px; }
+.sheet ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sheet .mega-t { background: #fff; box-shadow: 0 0 0 1px var(--hair); }
+.sheet .co a { display: flex; align-items: center; min-height: 52px; padding: 0 16px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--hair); text-decoration: none; font: 600 17px/1 var(--f-d); }
+.sheet .btn { width: 100%; margin-top: 20px; }
+
+/* ===== tabletă ===== */
+@media (max-width: 1199px) {
+  .hdr-nav .nav-i { padding: 0 12px; }
+  .hero-panel { width: min(540px, 56%); }
+  .hero-panel h1 { font-size: clamp(40px, 4.9vw, 58px); }
+  .sp-a { --sx: 61%; --sy: 13%; --sw: 252px; }
+  .sp-b { --sx: calc(100% - var(--gut) - 252px); --sy: 36%; --sw: 252px; }
+  .spec-g { height: 28px; gap: 4px; }
+  .sp-c { --sx: 62%; --sy: 61%; --sw: 262px; }
+  .spec-v.xl { font-size: 34px; }
+  .lib-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .lines-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lwrap:nth-child(3n+2) { margin-top: 0; }
+  .lwrap:nth-child(even) { margin-top: 56px; }
+  .anat-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s5); }
+  .anat-rig { --pw: min(300px, 27vw); }
+  .part { padding: 10px 12px; }
+  .part p { font-size: 13.5px; }
+  .pf-grid { grid-template-columns: 1fr; }
+  .pf-list { grid-template-columns: 1fr 1fr; }
+  .terms-grid { gap: 14px; }
+  .tcol { padding: 22px 20px 18px; }
+  .foot-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 1023px) {
+  .terms-grid { grid-template-columns: 1fr; }
+}
+/* ===== telefon ===== */
+@media (max-width: 809px) {
+  body { font-size: 16px; }
+  h1 { font-size: clamp(34px, 9.2vw, 42px); letter-spacing: -.035em; }
+  h2 { font-size: clamp(32px, 9vw, 40px); }
+  .hdr-cap { height: 56px; padding: 0 6px 0 14px; gap: 6px; }
+  .hdr-logo img { height: 36px; }
+  .hdr-nav, .hdr-cta { display: none; }
+  .hdr-m { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer; font: 600 14.5px/1 var(--f-t); color: var(--ink); background: rgba(255,255,255,.78); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--hair); }
+  .hdr-m.pri { margin-left: auto; background: var(--orange); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 1px rgba(160,60,0,.15); padding-right: 8px; }
+  .hdr-m .badge { min-width: 24px; height: 24px; }
+  .mega { display: none !important; }
+  .hero { min-height: 640px; max-height: none; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .7fr) minmax(0, 1.16fr); grid-template-rows: 1fr auto auto; gap: 8px 6px; padding: 0 var(--gut) 12px; }
+  .hero-panel { position: relative; left: auto; right: auto; bottom: auto; width: auto; grid-column: 1 / -1; grid-row: 3; padding: 16px; box-shadow: var(--rim-in), 0 30px 60px -30px rgba(15,16,19,.6); }
+  .hero-panel .eyebrow { font-size: 11px; letter-spacing: .1em; }
+  .hero-panel .lead { font-size: 15px; line-height: 1.45; }
+  .hero-panel h1 { font-size: 32px; margin: 10px 0 10px; }
+  .ctas { margin-top: 18px; gap: 8px; }
+  .ctas .btn { flex: 1 1 auto; min-height: 48px; padding: 0 16px; font-size: 15px; }
+  .spec { position: relative; left: auto; top: auto; width: auto; grid-row: 2; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 3px; padding: 10px 11px; border-radius: 18px; min-height: 66px; }
+  .spec .disc { display: none; }
+  .spec-l { font-size: 10px; letter-spacing: .09em; }
+  .spec-v { font-size: 15px; line-height: 1.15; letter-spacing: -.015em; }
+  .spec-v.xl { font-size: 28px; line-height: 1; }
+  .spec-g, .spec-coats { display: none; }
+  .sp-a { grid-column: 1; } .sp-b { grid-column: 2; } .sp-c { grid-column: 3; }
+  .tap-ring { width: 300px; height: 300px; margin: -150px 0 0 -150px; }
+  .sec-pane { padding: 20px 18px; }
+  .sec-pane.row { grid-template-columns: 1fr; gap: 8px; }
+  .lib-bar { display: grid; gap: 10px; padding: 12px 0 12px 12px; border-radius: 22px; }
+  .seg { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px 24px 2px 2px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg-b { height: 38px; padding: 0 6px 0 12px; font-size: 14px; scroll-snap-align: start; }
+  .seg-l { font-size: 11px; margin-right: 2px; }
+  .lib-shown { margin: 0; }
+  .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile-card { padding: 6px; }
+  .tile-plate { padding: 10px 4px 2px; }
+  .tile-plate h3 { font-size: 16px; }
+  .tile-plate .meta { font-size: 12.5px; }
+  .add { font-size: 12.5px; min-height: 40px; padding: 6px 8px; }
+  .tile-tex { top: 8px; left: 8px; font-size: 11.5px; min-height: 26px; padding: 0 9px; }
+  .lines-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut) 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .lines-grid::-webkit-scrollbar { display: none; }
+  .lwrap { flex: 0 0 84%; scroll-snap-align: center; }
+  .lwrap:nth-child(even), .lwrap:nth-child(3n+2) { margin-top: 0; }
+  .lwrap .lpar, .lwrap .line { height: 100%; }
+  .line-media img { height: 100%; transform: none; }
+  .anat-pin { height: 230svh; }
+  .anat-lines { display: none; }
+  .anat-grid { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding-top: calc(var(--hdr) + var(--inset) + 2px); padding-bottom: 12px; }
+  .anat-copy { padding: 16px 14px; gap: 10px; }
+  .anat-copy h2 { font-size: 28px; }
+  .anat-stage { height: 30svh; min-height: 200px; }
+  .anat-rig { --pw: min(176px, 45vw); }
+  .parts { gap: 6px; }
+  .part { grid-template-columns: 32px 1fr; gap: 10px; padding: 8px 10px; border-radius: 14px; }
+  .part .disc { width: 32px; height: 32px; font-size: 12px; }
+  .part b { font-size: 15px; }
+  .part p { font-size: 12.5px; line-height: 1.35; }
+  .part.cur { transform: none; }
+  .apane .lab { left: 8px; bottom: 8px; font-size: 13px; padding: 4px 10px 4px 4px; }
+  .apane .lab .disc { width: 26px; height: 26px; font-size: 11px; }
+  .pf-stage { padding: 12px; min-height: 0; }
+  .pf-canvas { min-height: 0; aspect-ratio: 568 / 403; }
+  .pf-list { grid-template-columns: 1fr; gap: 8px; }
+  .pf-b { grid-template-columns: 72px 1fr auto; padding: 8px 12px 8px 8px; }
+  .pf-th { width: 72px; height: 52px; }
+  .pf-b b { font-size: 17px; }
+  .rl-wrap { padding: 6px; }
+  .rl-table, .rl-table tbody, .rl-table tr, .rl-table td { display: block; }
+  .rl-table thead { display: none; }
+  .rl-table tr { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; padding: 14px 12px; border-top: 1px solid var(--hair); }
+  .rl-table tbody tr:first-child { border-top: 0; }
+  .rl-table td { padding: 0; border: 0; }
+  .rl-table td.c-name { grid-column: 1 / -1; }
+  .rl-table td.c-fib { grid-column: 1 / -1; font-size: 14px; color: var(--ink2); padding-left: 58px; margin-top: -10px; }
+  .rl-table td.c-wt { padding-left: 58px; align-self: center; }
+  .rl-table td.c-wd { justify-self: end; }
+  .rl-table .wd { flex-wrap: nowrap; }
+  .rl-table tbody tr:hover .sw-w { transform: none; }
+  .figs .sec-pane { padding: 12px 18px; }
+  .fig-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .fig { grid-template-columns: 116px minmax(0, 1fr); justify-items: start; align-items: center; gap: 18px; text-align: left; }
+  .fig-disc { width: 116px; }
+  .fig-n { font-size: 33px; }
+  .fig-disc .rings { inset: -6%; width: 112%; height: 112%; }
+  .fig p { font-size: 15px; padding: 8px 14px; }
+  .fac-pin { height: auto; }
+  .fac-sticky { position: relative; height: auto; padding: 24px 0 24px; display: block; overflow: clip; }
+  .fac-track { width: auto; flex-direction: column; gap: 22px; transform: none !important; }
+  .step { width: 100%; }
+  .step-media { height: auto; aspect-ratio: 4 / 3; }
+  .fac-rail { display: none; }
+  .fac .sec-pane { margin-inline: var(--gut); }
+  .tcol { padding: 20px 18px 14px; }
+  .final { padding-block: 72px; }
+  .final-panel { text-align: left; justify-items: start; }
+  .final-list { justify-content: flex-start; }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .foot-contact { grid-column: 1 / -1; }
+  .legal { flex-direction: column; }
+  .drawer-p { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 86svh; padding: 18px; background: rgba(255,255,255,.98); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  @keyframes drawerIn { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+/* mișcare oprită: totul în starea finală, fără fixări lungi */
+.fx-still .anat-pin { height: auto; }
+.fx-still .anat-sticky { position: relative; height: auto; }
+.fx-still .anat-grid { height: auto; padding-block: var(--s9) var(--s7); }
+.fx-still .anat-stage { height: auto; perspective: none; }
+.fx-still .anat .rings { display: none; }
+.fx-still .anat-rig { position: static; width: auto; height: auto; margin: 0; transform: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fx-still .apane { position: relative; inset: auto; aspect-ratio: 4 / 3; transform: none; opacity: 1; }
+.fx-still .fac-pin { height: auto; }
+.fx-still .fac-sticky { position: relative; height: auto; display: block; padding-block: var(--s9) var(--s6); }
+.fx-still .fac-track { width: auto; flex-wrap: wrap; }
+.fx-still .fac-rail { display: none; }
+.fx-still *, .fx-still *::before, .fx-still *::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr"></header>
+<main id="main"></main>
+<footer class="foot" id="contact"></footer>
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-t"></div>
+<div class="sheet" id="sheet" hidden></div>
+
+<script>
+/* ===== V2 · Sticlă lichidă (r2) — randarea paginii din window.RA (sincron, înainte de prima desenare) ===== */
+(function () {
+  "use strict";
+  var RA = window.RA, L = RA.library;
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  var I = function (k) { return RA.img(k); };
+  var IS = function (k) { return RA.img(k, "sm"); };
+  var dim = function (k) { return RA.images[k] || { w: 1, h: 1, alt: "" }; };
+  /* culorile dominante ale fiecărei poze (măsurate pe fișiere): fundal cât poza încă se încarcă, fără sclipire */
+  var PH = {
+    "macro-studio-250": ["#D8D2C3", "#E0DED7", 180], "macro-professional-280": ["#A49E81", "#DEDDD6", 180], "macro-black-280": ["#A29D7F", "#545450", 180],
+    "macro-verdi-360": ["#B5AB7F", "#DFDDD4", 180], "macro-pure-cotton-300": ["#D2CBAE", "#E0DFD8", 90], "macro-pure-cotton-310": ["#8A7E4C", "#CFCCBF", 90],
+    "macro-cotton-fine-410": ["#9A9068", "#DBD8CE", 90], "macro-extra-fine-200": ["#A59E7B", "#DAD8CF", 90], "macro-linen-380": ["#9C916F", "#DDDBD2", 90],
+    "macro-linen-430": ["#B1AA8B", "#E3E1D9", 90], "line-stretched-canvas": ["#A1998B", "#B7B4AB", 180], "line-stretcher-bars": ["#8B7C68", "#5B5246", 180],
+    "line-canvas-fabric": ["#AC9D8A", "#9C907D", 180], "step-the-back": ["#BCB8A6", "#B0AC99", 180], "step-packing": ["#7A7058", "#98907B", 180],
+    "x-keys": ["#71573A", "#856947", 180], "x-primed": ["#E3E2DC", "#E2E2DD", 180]
+  };
+  var ph = function (k) { var c = PH[k]; return c ? "linear-gradient(" + c[2] + "deg," + c[0] + "," + c[1] + ")" : "#D9D6CC"; };
+  /* <img>: o.lazy = sursa se pune abia la ~300 px de ecran (IntersectionObserver), cu prioritate mică */
+  var picture = function (k, o) {
+    o = o || {}; var d = dim(k);
+    var src = o.sm && d.sm ? IS(k) : I(k), ss = d.sm && o.sizes ? RA.srcset(k) : "";
+    var a = ' width="' + d.w + '" height="' + d.h + '" alt="' + esc(o.alt != null ? o.alt : d.alt) + '" decoding="async"' + (o.cls ? ' class="' + o.cls + '"' : "") + (o.data || "");
+    if (o.lazy) return '<img data-src="' + esc(src) + '"' + (ss ? ' data-srcset="' + esc(ss) + '" sizes="' + esc(o.sizes) + '"' : "") + a + ' fetchpriority="low">';
+    return '<img src="' + esc(src) + '"' + (ss ? ' srcset="' + esc(ss) + '" sizes="' + esc(o.sizes) + '"' : "") + a + (o.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ">";
+  };
+  var meta = function (it) { return L.itemMeta.replace("{gsm}", it.gsm).replace("{fibre}", it.fibre); };
+  var ICON = {
+    chev: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    arr: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5L13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    weave: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 8h12M2 11h12M5 2v12M8 2v12M11 2v12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".85"/></svg>',
+    x: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    wood: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="4.5" width="12" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 4.5v7M9 6.5c1.5 0 1.5 3 3 3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>',
+    roll: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="5" cy="8" r="1.2" fill="currentColor"/><path d="M5 4.5h8.5v7H5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
+    layers: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5l6 3-6 3-6-3 6-3zM2 8.5l6 3 6-3M2 11l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+    gsm: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 4v16M12 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    prof: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h13a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-8c-1 0-1-1-1-1.6 0-2.1-4-2.1-4 0V18a1 1 0 0 0 1 1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    coat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    t0: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    t1: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="15" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    t2: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8-4 8 4v7l-8 4-8-4z M4 8.5l8 4 8-4M12 12.5v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+  };
+  ICON.prof = RAPROFILE.svg(RA.profiles.items[2].name, { stroke: "#0F1013", fill: "#FFFFFF", accent: "#FF6B1A", dims: false, decorative: true, strokeWidth: 12, canvasWidth: 18 })
+    .replace(/viewBox="[^"]*"/, 'viewBox="44 30 424 330" class="rp"');
+  var lineBySlug = {}; RA.lines.items.forEach(function (l) { lineBySlug[l.slug] = l; });
+  var hrefFor = { "/about": "#factory", "/contact": "#contact" };
+  var H = function (href) { return hrefFor[href] || "#"; };
+  /* inele de lumină: miez cu gradient (periwinkle → alb) + strălucire din două trasee late, fără filtre */
+  var gid = 0;
+  var rings = function (cls, vb, list) {
+    var id = "rg" + (++gid);
+    var out = list.map(function (r) {
+      if (r[1] === "t") return '<circle class="tk" r="' + r[0] + '"/>';
+      if (r[1] === "a" || r[1] === "b") return '<circle class="g' + r[1] + '" r="' + r[0] + '" pathLength="100"/>';
+      if (r[1] === "p") return '<circle class="pl" r="' + r[0] + '"/>';
+      var core = '<circle class="gc" r="' + r[0] + '" stroke="url(#' + id + ')"/>';
+      return r[1] === "g" ? '<circle class="gw" r="' + r[0] + '"/><circle class="gm" r="' + r[0] + '"/>' + core : core;
+    }).join("");
+    return '<svg class="rings ' + (cls || "") + '" viewBox="' + (-vb) + " " + (-vb) + " " + 2 * vb + " " + 2 * vb + '" aria-hidden="true" focusable="false"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C8CFF"/><stop offset=".5" stop-color="#C7CEFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><g class="rg">' + out + "</g></svg>";
+  };
+  /* regulă: poza de fundal a unei scene nu se repetă în conținutul aceleiași secțiuni (altfel: eroare în consolă → bancul pică la G1) */
+  var sceneOK = function (id, bgKey, contentHTML) {
+    if (new RegExp("/" + bgKey.replace(/[.]/g, "\\.") + "(-sm)?\\.webp").test(contentHTML)) console.error("scene " + id + ": background " + bgKey + " repeated in content");
+    return contentHTML;
+  };
+  /* scenă: poza reală + voal + câmp de lumină (într-un singur strat care se mută în adâncime) */
+  var stageMedia = function (k, o) {
+    o = o || {};
+    return '<div class="st-media"' + (o.id ? ' id="' + o.id + '"' : "") + ' style="--ph:' + ph(k) + '" aria-hidden="true">' + picture(k, { sm: o.sm, sizes: o.sizes, alt: "", eager: o.eager, cls: "st-img" }) +
+      '<div class="st-veil"></div><div class="st-lf"></div></div>';
+  };
+  /* pastilă de țesătură: un <canvas> de 88–104 px desenat o dată din poza deja decodată a bibliotecii */
+  var swatch = function (k, px) { return '<span class="sw-w"><canvas class="sw" width="' + (px || 88) + '" height="' + (px || 88) + '" data-sw="' + esc(k) + '" style="--ph:' + PH_bg(k) + '" aria-hidden="true"></canvas></span>'; };
+  var PH_bg = function (k) { var c = PH[k]; return c ? c[0] : "#D8D2C0"; };
+
+  /* ---------- antet ---------- */
+  var nav = RA.nav;
+  var tile = function (t) {
+    var l = lineBySlug[t.line], d = dim(l.img), ct = d.fit === "contain";
+    return '<a class="mega-t" href="#line-' + esc(t.line) + '"><span class="th' + (ct ? " ct" : "") + '">' + picture(l.img, { alt: "" }) + '</span><span><b>' + esc(t.title) + "</b><span>" + esc(t.spec) + "</span></span></a>";
+  };
+  document.getElementById("hdr").innerHTML =
+    '<div class="hdr-cap glass">' +
+      '<a class="hdr-logo" href="#main" aria-label="' + esc(RA.brand.homeLabel) + '"><img src="' + esc(I(RA.brand.logo)) + '" width="809" height="472" alt="' + esc(RA.brand.logoAlt) + '" fetchpriority="high"></a>' +
+      '<nav class="hdr-nav" aria-label="' + esc(RA.brand.name) + '">' +
+        '<button class="nav-i" type="button" id="nav-prod" aria-expanded="false" aria-controls="mega">' + esc(nav.products.label) + ICON.chev + "</button>" +
+        nav.links.map(function (a) { return '<a class="nav-i" href="' + H(a.href) + '">' + esc(a.label) + "</a>"; }).join("") +
+      "</nav>" +
+      '<button class="btn btn-pri hdr-cta" type="button" data-open-drawer aria-controls="drawer" aria-expanded="false">' + esc(nav.cta.label) + ' <span class="badge is-zero" data-count aria-live="polite">0</span></button>' +
+      '<button class="hdr-m pri" type="button" data-open-drawer aria-controls="drawer" aria-expanded="false" aria-label="' + esc(nav.cta.label) + '">' + esc(nav.mobile.cta) + ' <span class="badge is-zero" data-count>0</span></button>' +
+      '<button class="hdr-m" type="button" id="menu-btn" aria-expanded="false" aria-controls="sheet">' + esc(nav.mobile.menu) + "</button>" +
+    "</div>" +
+    '<div class="mega glass" id="mega" hidden><div class="mega-grid">' + nav.products.tiles.map(tile).join("") + '</div><div class="mega-f"><a class="link" href="#lines">' + esc(nav.products.all.label) + "</a></div></div>";
+
+  document.getElementById("sheet").innerHTML =
+    "<h2>" + esc(nav.mobile.productsHeading) + "</h2><ul>" + nav.products.tiles.map(function (t) { return "<li>" + tile(t) + "</li>"; }).join("") + "</ul>" +
+    "<h2>" + esc(nav.mobile.companyHeading) + '</h2><ul class="co">' + nav.links.map(function (a) { return '<li><a href="' + H(a.href) + '">' + esc(a.label) + "</a></li>"; }).join("") + "</ul>" +
+    '<button class="btn btn-pri" type="button" data-open-drawer aria-controls="drawer">' + esc(nav.cta.label) + "</button>";
+
+  /* ---------- hero: panoul H1 + trei panouri-specificație (valori din kit) peste fabrica reală ---------- */
+  var hero = RA.hero;
+  var fW = RA.lines.items[0].facts[1], fP = RA.lines.items[1].facts[0], fC = RA.lines.items[3].facts[3];
+  /* cele 6 profile la aceeași scară (RAPROFILE, buza rotunjită sus), aliniate pe aceeași bază.
+     Fereastra are înălțimea celui mai înalt profil, cu buza și linia pânzei (vârful = y0 − lipH·1,15 − 6 − 14): nimic nu se taie sus. */
+  var MINI_H = Math.ceil(Math.max.apply(null, RA.profiles.items.map(function (p) { var g = RAPROFILE.geom(p.name); return (g.y0 + g.H + 12) - (g.y0 - g.lipH * 1.15 - 6 - 14); })));
+  var miniProfiles = RA.profiles.items.map(function (p) {
+    var g = RAPROFILE.geom(p.name), h = MINI_H, y = g.y0 + g.H + 12 - h, x = g.x0 - 18, w = g.W + 40;
+    return RAPROFILE.svg(p.name, { stroke: "#0F1013", fill: "#FFFFFF", accent: "#FF6B1A", dims: false, decorative: true, strokeWidth: 9, canvasWidth: 14 })
+      .replace(/viewBox="[^"]*"/, 'viewBox="' + x.toFixed(1) + " " + y.toFixed(1) + " " + w.toFixed(1) + " " + h + '" style="aspect-ratio:' + (w / h).toFixed(3) + '"');
+  }).join("");
+  var spec = function (cls, f, icon, extra, xl) {
+    var v = f[1].split(", ").map(function (s, i, a) { return '<span class="nw">' + esc(s) + (i < a.length - 1 ? "," : "") + "</span>"; }).join(" "); // „3 coats, acid-free” se rupe doar după virgulă
+    return '<div class="spec ' + cls + '" data-glass data-pane><span class="disc" aria-hidden="true">' + icon + '</span><span class="spec-l">' + esc(f[0]) + '</span><b class="spec-v' + (xl ? " xl" : "") + '">' + v + "</b>" + (extra || "") + "</div>";
+  };
+  var heroHTML =
+    '<section class="stage hero' + (RAFX.still ? "" : " pre-in") + '" id="hero" aria-labelledby="h1">' +
+      stageMedia("step-the-back", { id: "hero-media", eager: true, sm: true, sizes: "100vw" }) +
+      '<div class="hero-lf" aria-hidden="true"><i class="o"></i><i class="p"></i><i class="c"></i></div>' +
+      '<span class="tap-ring" aria-hidden="true"></span>' +
+      '<div class="hero-beam" id="hero-beam" aria-hidden="true"><i></i></div>' +
+      rings("r-now r-in", 500, [[150, "g"], [214], [262, "t"], [310, "g"], [310, "a"], [400], [400, "b"], [480, "g"], [300, "p"], [470, "p"]]) +
+      sceneOK("hero", "step-the-back", '<div class="hero-in" id="hero-in">' +
+        '<div class="hero-panel glass" id="hero-panel" data-glass data-pane>' +
+          '<p class="eyebrow"><span>' + hero.eyebrow.split(" · ").map(function (s, i) { return '<span class="nw">' + (i ? "· " : "") + esc(s) + "</span>"; }).join(" ") + "</span></p>" +
+          '<h1 id="h1">' + esc(hero.h1) + "</h1>" +
+          '<p class="lead">' + esc(hero.lead) + "</p>" +
+          '<div class="ctas">' + hero.ctas.map(function (c) {
+            return c.kind === "primary"
+              ? '<button class="btn btn-pri" type="button" data-open-drawer aria-controls="drawer" aria-expanded="false">' + esc(c.label) + "</button>"
+              : '<a class="btn btn-ghost" href="#lines">' + esc(c.label) + '<span class="arr">' + ICON.arr + "</span></a>";
+          }).join("") + "</div>" +
+        "</div>" +
+        spec("sp-a", fW, ICON.gsm, "", false) +
+        spec("sp-b", fP, ICON.prof, '<span class="spec-g" aria-hidden="true">' + miniProfiles + "</span>", true) +
+        spec("sp-c", fC, ICON.coat, '<span class="spec-coats" aria-hidden="true"><i></i><i></i><i></i></span>', false) +
+      "</div>") +
+    "</section>";
+
+  /* ---------- biblioteca (scenă: rolele de pânză) ---------- */
+  var libTile = function (it, i) {
+    return '<li class="tile" data-slug="' + esc(it.slug) + '">' +
+      '<article class="tile-card glass-s" data-rv data-rv-delay="' + (i % 5) * 70 + '">' +
+        '<div class="tile-media" style="--ph:' + ph(it.macro) + '">' + picture(it.macro, { sm: true, lazy: true, sizes: "(max-width: 809px) 50vw, (max-width: 1199px) 25vw, 240px", data: ' data-macro="' + esc(it.macro) + '"' }) +
+          '<span class="loupe" aria-hidden="true"></span><span class="chip tile-tex">' + ICON.weave + esc(it.texture) + "</span></div>" +
+        '<div class="tile-plate"><h3>' + esc(it.name) + '</h3><p class="meta">' + esc(meta(it)) + "</p>" +
+          '<button class="add" type="button" aria-pressed="false" data-add="' + esc(it.slug) + '"><span class="add-t">' + esc(L.add) + '</span><span class="vh"> · ' + esc(it.name) + "</span></button></div>" +
+      "</article></li>";
+  };
+  var seg = function (kind, labels) {
+    return labels.map(function (lab, i) { return '<button class="seg-b" type="button" data-' + kind + '="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(lab) + ' <span class="c">0</span></button>'; }).join("");
+  };
+  var libHTML =
+    '<section class="stage sec lib" id="library" aria-labelledby="lib-h" data-par="80">' +
+      stageMedia("line-canvas-fabric", { sm: true, sizes: "100vw" }) +
+      sceneOK("library", "line-canvas-fabric", '<div class="st-in wrap">' +
+        '<header class="sec-pane glass" data-rv><p class="eyebrow">' + esc(L.eyebrow) + '</p><h2 id="lib-h" data-rv="frost">' + esc(L.h2) + '</h2><p class="txt">' + esc(L.text) + "</p></header>" +
+        '<div class="lib-bar glass" data-rv>' +
+          '<div class="seg" role="group" aria-label="' + esc(L.fibreAria) + '"><span class="seg-l">' + esc(L.fibreLabel) + "</span>" + seg("fibre", L.fibres) + "</div>" +
+          '<div class="seg" role="group" aria-label="' + esc(L.weightAria) + '"><span class="seg-l">' + esc(L.weightLabel) + "</span>" + seg("weight", L.weights.map(function (w) { return w.label; })) + "</div>" +
+          '<p class="lib-shown" aria-live="polite"><i aria-hidden="true"></i><span id="lib-shown">' + esc(L.shown.replace("{n}", L.items.length).replace("{total}", L.items.length)) + "</span></p>" +
+        "</div>" +
+        '<div class="lib-empty glass-s" id="lib-empty" hidden><p>' + esc(L.shown.replace("{n}", 0).replace("{total}", L.items.length)) + '</p><div><button class="btn btn-ghost" type="button" data-reset="f">' + esc(L.fibres[0]) + '</button><button class="btn btn-ghost" type="button" data-reset="w">' + esc(L.weights[0].label) + "</button></div></div>" +
+        '<ul class="lib-grid" id="lib-grid">' + L.items.map(libTile).join("") + "</ul>" +
+        '<div class="lib-foot" data-rv><span class="chip">' + ICON.layers + "<span>" + esc(RA.lines.items[3].facts[3][0]) + ": " + esc(L.primer) + "</span></span></div>" +
+      "</div>") +
+    "</section>";
+
+  /* ---------- liniile (scenă: barele de șasiu) — carduri în ordinea 01…06 în DOM ---------- */
+  var lineCard = function (l, i) {
+    var d = dim(l.img), ct = d.fit === "contain";
+    return '<div class="lwrap" data-rv data-rv-delay="' + (i % 3) * 90 + '"><div class="lpar"><a class="line glass-s tilt" id="line-' + esc(l.slug) + '" href="#">' +
+      '<span class="line-n disc" aria-hidden="true">' + String(i + 1).padStart(2, "0") + "</span>" +
+      '<div class="line-media' + (ct ? " ct" : "") + '" style="--ph:' + ph(l.img) + '">' + picture(l.img, { sm: true, sizes: "(max-width: 809px) 84vw, 400px" }) + "</div>" +
+      '<div class="line-body"><span class="arrw" aria-hidden="true">' + ICON.arr + "</span><h3>" + esc(l.name) + "</h3><p>" + esc(l.h1) + "</p>" +
+        '<dl class="facts">' + l.facts.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
+      "</div></a></div></div>";
+  };
+  var linesHTML =
+    '<section class="stage sec lines" id="lines" aria-labelledby="lines-h" data-par="90">' +
+      stageMedia("x-primed", { sm: true, sizes: "100vw" }) +
+      sceneOK("lines", "x-primed", '<div class="st-in wrap">' +
+        '<header class="sec-pane row glass" data-rv><h2 id="lines-h" data-rv="frost">' + esc(RA.lines.h2) + '</h2><a class="link" href="#">' + esc(RA.lines.all.label) + "</a></header>" +
+        '<div class="lines-grid">' + RA.lines.items.map(lineCard).join("") + "</div>" +
+      "</div>") +
+    "</section>";
+
+  /* ---------- anatomia (scenă: spatele pânzei) ---------- */
+  var A = RA.anatomy;
+  var paneImg = ["macro-studio-250", "line-stretcher-bars", "x-keys", "step-the-back"];
+  var anatHTML =
+    '<section class="stage anat" id="anatomy" aria-labelledby="anat-h">' +
+      '<div class="anat-pin" id="anat-pin"><div class="anat-sticky">' +
+        stageMedia("step-packing", {}) +
+        sceneOK("anatomy", "step-packing", '<div class="anat-grid wrap">' +
+          '<div class="anat-copy glass" data-rv>' +
+            '<h2 id="anat-h" data-rv="frost">' + esc(A.h2) + "</h2>" +
+            '<p class="anat-hint"><span class="bar" aria-hidden="true"><i></i></span>' + esc(A.hint) + "</p>" +
+            '<ol class="parts">' + A.parts.map(function (p, i) {
+              return '<li class="part" data-i="' + i + '"><span class="disc" aria-hidden="true">' + String(i + 1).padStart(2, "0") + "</span><div><b>" + esc(p.t) + "</b><p>" + esc(p.d) + "</p></div></li>";
+            }).join("") + "</ol>" +
+          "</div>" +
+          '<svg class="anat-lines" aria-hidden="true" focusable="false"><g class="al-u">' + A.parts.map(function () { return '<path pathLength="100"/>'; }).join("") + '</g><g class="al-t">' + A.parts.map(function () { return '<path pathLength="100"/>'; }).join("") + "</g>" + A.parts.map(function () { return '<circle r="4.5"/>'; }).join("") + "</svg>" +
+          '<div class="anat-stage" id="anat-stage">' +
+            rings("dk", 450, [[150, "g"], [230], [300, "g"], [380, "t"], [440]]) +
+            '<div class="anat-rig" id="anat-rig">' + A.parts.map(function (p, i) {
+              var k = paneImg[i];
+              return '<figure class="apane" data-i="' + i + '"><div class="ph-wrap" style="--ph:' + ph(k) + '">' + picture(k, { sm: true, sizes: "(max-width: 809px) 50vw, 360px", alt: dim(k).alt }) + '</div><figcaption class="lab"><span class="disc" aria-hidden="true">' + String(i + 1).padStart(2, "0") + "</span>" + esc(p.t) + "</figcaption></figure>";
+            }).join("") + "</div>" +
+          "</div>" +
+        "</div>") +
+      "</div></div>" +
+    "</section>";
+
+  /* ---------- profilele (luminos) ---------- */
+  var P = RA.profiles, defIdx = 2;
+  var gridSvg = (function () {
+    var g = RAPROFILE.geom(P.items[0].name), out = "";
+    for (var x = 0; x <= g.vbW; x += 64) out += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + g.vbH + '"' + (x % 320 === 0 ? ' class="cm5"' : "") + "/>";
+    for (var y = 0; y <= g.vbH; y += 64) out += '<line x1="0" y1="' + y + '" x2="' + g.vbW + '" y2="' + y + '"' + (y % 320 === 0 ? ' class="cm5"' : "") + "/>";
+    return '<svg class="pf-grid-svg" viewBox="0 0 ' + g.vbW + " " + g.vbH + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' + out + "</svg>";
+  })();
+  var ghost = P.items.map(function (p) { return '<div class="pf-l pf-ghost">' + RAPROFILE.svg(p.name, { stroke: "rgba(91,104,230,.42)", fill: "none", accent: "rgba(0,0,0,0)", dims: false, decorative: true, strokeWidth: 1.2 }) + "</div>"; }).join("");
+  var pfMainOpts = { stroke: "#0F1013", fill: "rgba(255,255,255,.92)", accent: "#FF6B1A", muted: "rgba(15,16,19,.55)", text: "#0F1013", font: "Inter, 'Inter Fallback', Arial, sans-serif", fontSize: 22, fontWeight: 600, strokeWidth: 2.2, canvasWidth: 5 };
+  var pfHTML =
+    '<section class="sec pf" id="profiles" aria-labelledby="pf-h">' +
+      '<div class="lfield" aria-hidden="true"><i class="o"></i><i class="p"></i></div>' +
+      '<div class="wrap">' +
+        '<header class="sec-head" data-rv><p class="eyebrow">' + esc(P.wood) + '</p><h2 id="pf-h" data-rv="frost">' + esc(P.h2) + '</h2><p class="txt">' + esc(P.intro) + "</p></header>" +
+        '<div class="pf-grid">' +
+          '<div class="pf-left" data-rv>' + rings("dk pf-rings", 450, [[170, "g"], [250], [330, "g"], [400, "t"], [444]]) + '<div class="pf-stage slab">' +
+            '<div class="pf-read"><span class="big num" id="pf-name">' + esc(P.items[defIdx].name) + '</span><span class="chip" id="pf-label">' + esc(P.items[defIdx].label) + "</span></div>" +
+            '<div class="pf-canvas">' + gridSvg + ghost + '<div class="pf-l pf-main" id="pf-main">' + RAPROFILE.svg(P.items[defIdx].name, pfMainOpts) + "</div>" +
+              '<span class="pf-scale" aria-hidden="true"><i style="width:var(--cm,24px)"></i>1 cm</span><span class="pf-sweep" aria-hidden="true"></span></div>' +
+          "</div></div>" +
+          '<ul class="pf-list" data-rv>' + P.items.map(function (p, i) {
+            return '<li><button class="pf-b" type="button" data-pf="' + i + '" aria-pressed="' + (i === defIdx) + '"><span class="pf-th">' +
+              RAPROFILE.svg(p.name, { stroke: "#0F1013", fill: "#FFFFFF", accent: "#FF6B1A", dims: false, decorative: true, strokeWidth: 4, canvasWidth: 9 }).replace(/viewBox="[^"]*"/, 'viewBox="44 30 424 330"') +
+              "</span><span><b>" + esc(p.name) + "</b><span>" + esc(p.label.split(" · ")[1] || p.max) + '</span></span><span class="g">' + esc(p.grade) + "</span></button></li>";
+          }).join("") + "</ul>" +
+        "</div>" +
+        '<div class="pf-foot" data-rv><span class="chip">' + ICON.wood + esc(P.wood) + '</span><a class="link" href="#">' + esc(RA.footer.cols[1].links[1].label) + "&nbsp;→</a></div>" +
+      "</div>" +
+    "</section>";
+
+  /* ---------- rolele (luminos) ---------- */
+  var R = RA.rolls;
+  /* rigla lățimilor: doar lățimile care există în date (150 · 160 · 180 · 210 cm), pe o scară de la cea mai mică la cea mai mare */
+  var allW = []; R.items.forEach(function (r) { r.widths.forEach(function (w) { if (allW.indexOf(w) < 0) allW.push(w); }); }); allW.sort(function (a, b) { return a - b; });
+  var wMin = allW[0], wMax = allW[allW.length - 1];
+  var rulerHTML = '<div class="rl-ruler" id="rl-ruler" data-min="' + wMin + '" data-max="' + wMax + '" aria-hidden="true"><div class="rr-track"><i class="rr-fill"></i></div>' +
+    allW.map(function (w, i) { return '<span class="rr-m' + (i % 2 ? " up" : "") + '" data-w="' + w + '" style="--p:' + ((w - wMin) / (wMax - wMin) * 100).toFixed(2) + '%"><b>' + w + " cm</b></span>"; }).join("") + "</div>";
+  var rollsHTML =
+    '<section class="sec rolls" id="rolls" aria-labelledby="rl-h">' +
+      '<div class="lfield" aria-hidden="true"><i class="p"></i><i class="o"></i></div>' +
+      '<div class="wrap">' +
+        '<header class="sec-head" data-rv><h2 id="rl-h" data-rv="frost">' + esc(R.h2) + '</h2><p class="txt">' + esc(R.intro) + '</p>' +
+          '<div class="rl-chips"><span class="chip">' + ICON.roll + esc(RA.lines.items[2].facts[3][0]) + ": " + esc(R.length) + '</span><span class="chip">' + ICON.layers + esc(RA.lines.items[3].facts[3][0]) + ": " + esc(R.primer) + "</span></div></header>" +
+        '<div class="rl-wrap glass" data-rv>' + rulerHTML + '<span class="loupe rl-lp" aria-hidden="true"></span><table class="rl-table"><thead><tr>' + R.head.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          R.items.map(function (r) {
+            return '<tr data-w="' + r.widths.join(",") + '" data-macro="' + esc(r.macro) + '"><td class="c-name"><span class="rl-name">' + swatch(r.macro, 88) + "<b>" + esc(r.name) + "</b></span></td>" +
+              '<td class="c-fib">' + esc(r.fibre) + "</td>" +
+              '<td class="c-wt wt"><b>' + esc(r.gsm) + " gsm</b><span>" + esc(r.oz) + " oz</span></td>" +
+              '<td class="c-wd"><span class="wd">' + r.widths.map(function (w) { return "<span>" + esc(w) + " cm</span>"; }).join("") + "</span></td></tr>";
+          }).join("") + "</tbody></table></div>" +
+        '<div class="rl-foot"><a class="link" href="#">' + esc(R.all.label) + "</a></div>" +
+      "</div>" +
+    "</section>";
+
+  /* ---------- cifrele (scenă: penele de colț) — 2010 rămâne fix; se numără doar 6 și ~30 ---------- */
+  var F = RA.figures;
+  var figsHTML =
+    '<section class="stage sec figs" id="figures" aria-labelledby="fig-h" data-par="70">' +
+      stageMedia("x-keys", {}) +
+      sceneOK("figures", "x-keys", '<div class="st-in wrap">' +
+        '<header class="sec-pane glass" data-rv><p class="eyebrow" id="fig-h">' + esc(F.label) + "</p></header>" +
+        '<div class="fig-row">' + F.items.map(function (f, i) {
+          var live = f.value !== 2010;
+          return '<div class="fig" data-rv data-rv-delay="' + i * 110 + '"><div class="fig-disc tilt tilt-g">' +
+            rings("", 160, [[124, "g"], [138, "t"], [152]]) +
+            '<span class="fig-n num"' + (live ? ' data-count-to="' + f.value + '" data-from="' + f.from + '" data-prefix="' + esc(f.prefix) + '"' : "") + ">" + esc(f.prefix + f.value) + "</span></div><p>" + esc(f.label) + "</p></div>";
+        }).join("") + "</div>" +
+      "</div>") +
+    "</section>";
+
+  /* ---------- fabrica (scenă: spatele pânzei) ---------- */
+  var FA = RA.factory;
+  var facHTML =
+    '<section class="stage fac" id="factory" aria-labelledby="fac-h">' +
+      '<div class="fac-pin" id="fac-pin"><div class="fac-sticky">' +
+        stageMedia("macro-linen-430", { sm: true, sizes: "100vw" }) +
+        sceneOK("factory", "macro-linen-430", '<div class="wrap"><header class="sec-pane row glass" data-rv><h2 id="fac-h" data-rv="frost">' + esc(FA.h2) + '</h2><a class="link" href="#">' + esc(FA.link.label) + "</a></header></div>" +
+        '<ol class="fac-track" id="fac-track">' + FA.steps.map(function (s, i) {
+          return '<li class="step" data-rv data-rv-delay="' + Math.min(i, 3) * 80 + '"><div class="step-media" style="--ph:' + ph(s.img) + '">' + picture(s.img, { sm: true, sizes: "(max-width: 809px) 92vw, 400px", alt: s.alt }) +
+            '<span class="disc" aria-hidden="true">' + esc(s.n) + '</span></div><div class="step-body glass-s"><b>' + esc(s.t) + "</b><p>" + esc(s.d) + "</p></div></li>";
+        }).join("") + "</ol>" +
+        '<div class="fac-rail" aria-hidden="true"><i></i></div>') +
+      "</div></div>" +
+    "</section>";
+
+  /* ---------- termenii (luminos) ---------- */
+  var T = RA.terms;
+  var termsHTML =
+    '<section class="sec terms" id="terms" aria-labelledby="terms-h">' +
+      '<div class="lfield" aria-hidden="true"><i class="p"></i><i class="o"></i></div>' +
+      rings("dk", 550, [[180, "g"], [260], [340, "g"], [420, "t"], [500, "g"]]) +
+      '<div class="wrap">' +
+        '<header class="sec-head" data-rv><p class="eyebrow">' + esc(T.tag) + '</p><h2 id="terms-h" data-rv="frost">' + esc(T.h2) + "</h2></header>" +
+        '<div class="terms-grid">' + T.cols.map(function (c, i) {
+          return '<div data-rv data-rv-delay="' + i * 100 + '"><div class="tcol glass-s tilt tilt-g"><div class="tcol-h"><span class="tdisc" aria-hidden="true"><svg class="tring" viewBox="-40 -40 80 80" focusable="false"><path class="t0" d="M 0 -36 A 36 36 0 1 1 -0.01 -36"/><path class="t1" d="M 0 -36 A 36 36 0 0 1 ' + [31.18, 0, -31.18][i] + " " + [18, 36, 18][i] + '"/></svg><span class="disc">' + ICON["t" + i] + "</span></span><h3>" + esc(c.t) + "</h3></div><dl>" +
+            c.items.map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl></div></div>";
+        }).join("") + "</div>" +
+      "</div>" +
+    "</section>";
+
+  /* ---------- final (scenă: Black 280) — același panou de sticlă WebGL ca în hero ---------- */
+  var FI = RA.final;
+  var finalHTML =
+    '<section class="stage final" id="final" aria-labelledby="final-h">' +
+      stageMedia("macro-black-280", { id: "final-media", sm: true, sizes: "100vw" }) +
+      rings("", 500, [[250, "g"], [320], [372, "t"], [430, "g"], [490]]) +
+      '<span class="tap-ring" aria-hidden="true"></span>' +
+      sceneOK("final", "macro-black-280", '<div class="st-in wrap"><div class="final-panel glass" id="final-panel" data-glass data-pane>' +
+        '<p class="eyebrow">' + esc(FI.eyebrow) + '</p><h2 id="final-h" data-rv="frost">' + esc(FI.h2) + '</h2><p class="txt">' + esc(FI.text) + "</p>" +
+        '<ul class="final-list" id="final-list" aria-label="' + esc(L.added.replace(/^\S+\s*/, "")) + '"></ul>' +
+        '<button class="btn btn-pri" type="button" data-open-drawer aria-controls="drawer" aria-expanded="false">' + esc(FI.cta.label) + ' <span class="badge is-zero" data-count>0</span></button>' +
+      "</div></div>") +
+    "</section>";
+
+  document.getElementById("main").innerHTML = heroHTML + libHTML + linesHTML + anatHTML + pfHTML + rollsHTML + figsHTML + facHTML + termsHTML + finalHTML;
+
+  /* ---------- subsol ---------- */
+  var FO = RA.footer;
+  document.getElementById("contact").innerHTML =
+    '<div class="wrap"><div class="foot-grid">' +
+      '<div class="foot-brand"><a class="foot-logo" href="#main" aria-label="' + esc(RA.brand.homeLabel) + '"><img src="' + esc(I("logo")) + '" width="809" height="472" alt="' + esc(RA.brand.logoAlt) + '" loading="lazy"></a></div>' +
+      FO.cols.map(function (c) { return "<div><h3>" + esc(c.title) + "</h3><ul>" + c.links.map(function (a) { return '<li><a href="' + H(a.href) + '">' + esc(a.label) + "</a></li>"; }).join("") + "</ul></div>"; }).join("") +
+      '<div class="foot-contact"><h3>' + esc(FO.contact.title) + "</h3>" + FO.contact.lines.map(function (l) { return '<p class="city">' + esc(l) + "</p>"; }).join("") +
+        "<ul>" + FO.contact.links.map(function (a) { var mail = /^mailto:/.test(a.href); return '<li><a href="' + (mail ? esc(a.href) : "#") + '">' + esc(a.label) + "</a></li>"; }).join("") + "</ul></div>" +
+    '</div><p class="legal"><span>' + esc(FO.legal) + "</span><span>" + esc(RA.brand.mark) + "</span></p></div>";
+
+  /* ---------- sertarul (coșul de mostre); gol = textul cererii + 3 pânze propuse ---------- */
+  var sugg = L.items.slice(0, 3).map(function (it) {
+    return '<li class="d-item">' + swatch(it.macro, 104) + '<div><b>' + esc(it.name) + '</b><span class="m">' + esc(meta(it)) + "</span></div>" +
+      '<button class="add" type="button" aria-pressed="false" data-add="' + esc(it.slug) + '"><span class="add-t">' + esc(L.add) + '</span><span class="vh"> · ' + esc(it.name) + "</span></button></li>";
+  }).join("");
+  document.getElementById("drawer").innerHTML =
+    '<div class="scrim" data-close></div>' +
+    '<div class="drawer-p glass">' +
+      '<div class="drawer-h"><h2 id="drawer-t">' + esc(nav.cta.label) + ' <span class="badge is-zero" data-count>0</span></h2><button class="x-btn" type="button" data-close>' + esc(nav.mobile.close) + "</button></div>" +
+      '<div class="d-body"><ul class="d-list" id="d-list"></ul>' +
+        '<div class="d-empty" id="d-empty"><p>' + esc(FI.text) + "</p><h3>" + esc(L.h2) + '</h3><ul class="d-sugg">' + sugg + "</ul></div></div>" +
+      '<div class="drawer-f"><a class="btn btn-pri" href="#final" data-close data-go>' + esc(FI.cta.label) + "</a></div>" +
+    "</div>";
+
+  window.__V2 = { esc: esc, ICON: ICON, meta: meta, pfMainOpts: pfMainOpts, swatch: swatch, ph: ph };
+})();
+</script>
+<script>
+/* ===== V2 · Sticlă lichidă (r2) — efecte. Fiecare efect = init(el) → destroy(), ca să treacă direct într-un useEffect React. ===== */
+(function () {
+  "use strict";
+  var RA = window.RA, FX = window.RAFX, L = RA.library, V = window.__V2, esc = V.esc;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var now = function () { return performance.now(); };
+  var clamp = FX.clamp, noop = function () {}, html = document.documentElement;
+  var sm = function (a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  var fine = false; try { fine = matchMedia("(hover: hover) and (pointer: fine)").matches; } catch (e) {}
+
+  /* ---------- poze leneșe: sursa se pune abia la ~300 px de ecran ---------- */
+  var Lazy = (function () {
+    var set = function (im) { if (im.hasAttribute("src")) return; var ss = im.getAttribute("data-srcset"); if (ss) im.setAttribute("srcset", ss); im.setAttribute("src", im.getAttribute("data-src")); };
+    var els = $$("img[data-src]");
+    if (!("IntersectionObserver" in window)) { els.forEach(set); return { load: set, stop: noop }; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); set(e.target); } }); }, { rootMargin: "300px 0px 300px 0px" });
+    els.forEach(function (im) { io.observe(im); });
+    return { load: function (im) { io.unobserve(im); set(im); }, stop: function () { io.disconnect(); } };
+  })();
+
+  /* ---------- pastilele de țesătură: decupaj mic din poza deja decodată a bibliotecii, câte una pe rând în timpul liber (fără createImageBitmap pe firul principal) ---------- */
+  var Sw = (function () {
+    var q = {};
+    function get(k) {
+      if (q[k]) return q[k];
+      q[k] = new Promise(function (res, rej) {
+        var im = $('.tile-media img[data-macro="' + k + '"]');
+        if (!im) return rej();
+        Lazy.load(im);
+        var it = L.items.filter(function (x) { return x.macro === k; })[0], lr = it && it.split === "lr", face = !!(it && it.front); // Black 280: fața neagră grunduită (jumătatea de jos)
+        var go = function () {
+          var w = im.naturalWidth, h = im.naturalHeight; if (!w) return rej();
+          var s = Math.round(Math.min(w, h) * 0.3), sx = Math.round(lr ? w * 0.1 : w * 0.35), sy = Math.round(lr ? h * 0.35 : face ? h * 0.62 : h * 0.1);
+          (im.decode ? im.decode() : Promise.resolve()).then(function () { res({ im: im, sx: sx, sy: sy, s: s }); }, rej);
+        };
+        if (im.complete && im.naturalWidth) go(); else { im.addEventListener("load", go, { once: true }); im.addEventListener("error", rej, { once: true }); }
+      });
+      q[k].catch(noop);
+      return q[k];
+    }
+    var jobs = [], busy = false;
+    var idle = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 300 }); } : function (f) { setTimeout(f, 16); };
+    function pump() {
+      if (busy || !jobs.length) return; busy = true;
+      idle(function () { busy = false; var j = jobs.shift(); if (j) j(); pump(); });
+    }
+    function paint(root) {
+      $$("canvas[data-sw]", root).forEach(function (cv) {
+        if (cv.__p) return; cv.__p = 1;
+        get(cv.getAttribute("data-sw")).then(function (d) {
+          jobs.push(function () { var c = cv.getContext("2d"); if (!c) return; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; c.drawImage(d.im, d.sx, d.sy, d.s, d.s, 0, 0, cv.width, cv.height); });
+          pump();
+        }, function () { cv.__p = 0; });
+      });
+    }
+    return { paint: paint };
+  })();
+
+  /* ---------- lista de mostre (memorie + localStorage în try/catch) ---------- */
+  var Samples = (function () {
+    var KEY = "ra-v2-samples", set = new Set(), subs = [];
+    try { var raw = localStorage.getItem(KEY); if (raw) JSON.parse(raw).forEach(function (s) { if (L.items.some(function (i) { return i.slug === s; })) set.add(s); }); } catch (e) {}
+    var save = function () { try { localStorage.setItem(KEY, JSON.stringify(Array.from(set))); } catch (e) {} };
+    return {
+      has: function (s) { return set.has(s); },
+      size: function () { return set.size; },
+      list: function () { return L.items.filter(function (i) { return set.has(i.slug); }); },
+      toggle: function (s) { if (set.has(s)) set.delete(s); else set.add(s); save(); subs.forEach(function (f) { f(s); }); },
+      on: function (f) { subs.push(f); return function () { var i = subs.indexOf(f); if (i >= 0) subs.splice(i, 1); }; }
+    };
+  })();
+  var UI = { closeSheet: noop, lock: function () { html.classList.toggle("lock", !$("#drawer").hidden || !$("#sheet").hidden); } };
+
+  /* ---------- coșul: TOATE butoanele „Request samples” deschid sertarul ---------- */
+  function initSamplesUI() {
+    var drawer = $("#drawer"), panel = $(".drawer-p", drawer), dlist = $("#d-list"), dempty = $("#d-empty"), flist = $("#final-list"), lastFocus = null;
+    function paint(changed) {
+      var n = Samples.size();
+      $$("[data-count]").forEach(function (b) {
+        b.textContent = n; b.classList.toggle("is-zero", !n);
+        if (changed && !FX.still) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+      });
+      $$("[data-add]").forEach(function (b) {
+        var on = Samples.has(b.getAttribute("data-add"));
+        b.setAttribute("aria-pressed", on); $(".add-t", b).textContent = on ? L.added : L.add;
+        var t = b.closest(".tile"); if (t) t.classList.toggle("is-sel", on);
+      });
+      var list = Samples.list();
+      dlist.innerHTML = list.map(function (it) {
+        return '<li class="d-item">' + V.swatch(it.macro, 104) + "<div><b>" + esc(it.name) + '</b><span class="m">' + esc(V.meta(it)) + "</span></div>" +
+          '<button class="d-rm" type="button" data-rm="' + esc(it.slug) + '" aria-label="' + esc(L.added.replace(/^\S+\s*/, "") + ": " + it.name) + '">' + V.ICON.x + "</button></li>";
+      }).join("");
+      dlist.hidden = !list.length; dempty.hidden = list.length > 0;
+      flist.innerHTML = list.map(function (it) { return '<li class="chip">' + V.ICON.weave + esc(it.name) + "</li>"; }).join("");
+      if (!drawer.hidden) { Sw.paint(drawer); if (!drawer.contains(document.activeElement)) $(".x-btn", drawer).focus(); }
+    }
+    function open(trigger) {
+      lastFocus = trigger || document.activeElement;
+      UI.closeSheet();
+      drawer.hidden = false; UI.lock();
+      $$("[data-open-drawer]").forEach(function (b) { if (b.hasAttribute("aria-expanded")) b.setAttribute("aria-expanded", "true"); });
+      Sw.paint(drawer);
+      $(".x-btn", drawer).focus();
+    }
+    function close(restore) {
+      if (drawer.hidden) return;
+      drawer.hidden = true; UI.lock();
+      $$("[data-open-drawer]").forEach(function (b) { if (b.hasAttribute("aria-expanded")) b.setAttribute("aria-expanded", "false"); });
+      if (restore && lastFocus && lastFocus.focus && document.contains(lastFocus) && lastFocus.offsetParent) lastFocus.focus({ preventScroll: true });
+    }
+    var onDoc = function (e) {
+      var t = e.target;
+      var add = t.closest("[data-add]"); if (add) { Samples.toggle(add.getAttribute("data-add")); return; }
+      var rm = t.closest("[data-rm]"); if (rm) { Samples.toggle(rm.getAttribute("data-rm")); return; }
+      var op = t.closest("[data-open-drawer]"); if (op) { e.preventDefault(); open(op); return; }
+      var cl = t.closest("[data-close]"); if (cl && drawer.contains(cl)) close(!cl.hasAttribute("data-go"));
+    };
+    var onKey = function (e) {
+      if (drawer.hidden) return;
+      if (e.key === "Escape") { close(true); return; }
+      if (e.key === "Tab") {
+        var f = $$("button, a[href]", panel).filter(function (x) { return x.offsetParent; }); if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    };
+    document.addEventListener("click", onDoc);
+    document.addEventListener("keydown", onKey);
+    var off = Samples.on(function () { paint(true); });
+    paint(false);
+    return function () { document.removeEventListener("click", onDoc); document.removeEventListener("keydown", onKey); off(); };
+  }
+
+  /* ---------- antet: meniul de produse, meniul de telefon (sub antet: butonul Close rămâne apăsabil), capsula plină după hero ---------- */
+  function initHeader() {
+    var btn = $("#nav-prod"), mega = $("#mega"), menu = $("#menu-btn"), sheet = $("#sheet"), hdr = $("#hdr"), hero = $("#hero");
+    var setMega = function (on, focus) {
+      mega.hidden = !on; btn.setAttribute("aria-expanded", on);
+      if (on && focus) { var f0 = $(".mega-t", mega); if (f0) f0.focus({ preventScroll: true }); }
+    };
+    var onMegaKey = function (e) { // Tab din ultima placă → închide și merge la linkul următor din antet; Shift+Tab din prima → înapoi pe „Products”
+      if (e.key !== "Tab" || mega.hidden) return;
+      var f = $$("a[href]", mega); if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); btn.focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); setMega(false); var nx = btn.nextElementSibling; if (nx) nx.focus(); }
+    };
+    mega.addEventListener("keydown", onMegaKey);
+    var setSheet = function (on) {
+      sheet.hidden = !on; menu.setAttribute("aria-expanded", on); menu.textContent = on ? RA.nav.mobile.close : RA.nav.mobile.menu; UI.lock();
+      if (on) hdr.classList.add("is-scrolled"); else sync();
+    };
+    UI.closeSheet = function () { if (!sheet.hidden) setSheet(false); };
+    var onBtn = function () { setMega(mega.hidden, true); };
+    var onMenu = function () { setSheet(sheet.hidden); };
+    var onDoc = function (e) {
+      if (!mega.hidden && !mega.contains(e.target) && e.target !== btn && !btn.contains(e.target)) setMega(false);
+      if (!mega.hidden && e.target.closest("#mega a")) setMega(false);
+      if (!sheet.hidden && e.target.closest("#sheet a")) setSheet(false);
+    };
+    var onKey = function (e) { if (e.key === "Escape") { if (!mega.hidden) { setMega(false); btn.focus(); } if (!sheet.hidden) { setSheet(false); menu.focus(); } } };
+    btn.addEventListener("click", onBtn); menu.addEventListener("click", onMenu);
+    document.addEventListener("click", onDoc); document.addEventListener("keydown", onKey);
+    // capsula de sticlă doar peste hero; după el devine plină (IntersectionObserver → merge și în ?static / reduced motion)
+    var heroOver = true;
+    function sync() { hdr.classList.toggle("is-scrolled", !heroOver || !sheet.hidden); }
+    var th = []; for (var i = 0; i <= 40; i++) th.push(i / 40);
+    var io = new IntersectionObserver(function (es) { var e = es[es.length - 1]; heroOver = e.isIntersecting && e.boundingClientRect.bottom > 110; sync(); }, { threshold: th });
+    io.observe(hero);
+    return function () { io.disconnect(); btn.removeEventListener("click", onBtn); menu.removeEventListener("click", onMenu); document.removeEventListener("click", onDoc); document.removeEventListener("keydown", onKey); };
+  }
+
+  /* ---------- STICLĂ LICHIDĂ: un singur context WebGL, mutat între scenele cu sticlă (hero, final); randare doar la cerere ---------- */
+  var VS = "attribute vec2 a;uniform vec4 uBox;uniform vec2 uRes;varying vec2 vP;void main(){vP=uBox.xy+a*uBox.zw;vec2 c=vP/uRes*2.0-1.0;gl_Position=vec4(c.x,-c.y,0.0,1.0);}";
+  var FS = [
+    "precision highp float;",
+    "varying vec2 vP;",
+    "uniform sampler2D uTex;uniform vec4 uMap;uniform vec4 uPane;uniform float uRad;uniform vec2 uLight;",
+    "uniform float uFrost;uniform float uRip;uniform float uA;uniform float uBF;uniform float uVeil;uniform vec3 uBeam;",
+    "uniform mat3 uH;uniform vec2 uRipC;uniform float uRipR;uniform float uMode;uniform float uGrade;",
+    "float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+vec2(r);return length(max(q,0.0))+min(max(q.x,q.y),0.0)-r;}",
+    "vec3 tx(vec2 p,float b){return texture2D(uTex,clamp(p*uMap.xy+uMap.zw,vec2(0.002),vec2(0.998)),b).rgb;}",
+    // același grad rece ca în CSS (mix-blend-mode: color spre #4652C4): sticla nu iese mai caldă decât poza din jur
+    "vec3 grade(vec3 c,float k){vec3 W=vec3(0.3,0.59,0.11);vec3 g=vec3(0.208,0.376,0.831);float l=dot(c,W);g+=l-dot(g,W);float m=min(min(g.r,g.g),g.b);float M=max(max(g.r,g.g),g.b);",
+    " if(m<0.0)g=l+(g-l)*l/max(l-m,1e-4);if(M>1.0)g=l+(g-l)*(1.0-l)/max(M-l,1e-4);return mix(c,g,k);}",
+    "void main(){",
+    // unda pe poza scenei (clic / atingere): poza se refractă într-un inel care se lărgește din punctul atins, o singură dată
+    " if(uMode>0.5){",
+    "  float rd=length(vP-uRipC);float wd=rd-uRip*uRipR;",
+    "  float env=exp(-wd*wd/6500.0)*(1.0-uRip)*(1.0-uRip)*smoothstep(0.0,0.05,uRip);",
+    "  if(env<0.004){gl_FragColor=vec4(0.0);return;}",
+    "  vec2 dr=(vP-uRipC)/max(rd,1.0);float w=sin(wd*0.08)*env;",
+    "  vec3 c=grade(tx(vP-dr*w*24.0,0.8),uGrade)*uVeil;",
+    "  c+=vec3(0.86,0.9,1.0)*max(w,0.0)*0.42+vec3(1.0,0.55,0.25)*max(-w,0.0)*0.1;",
+    "  gl_FragColor=vec4(c,1.0)*min(env*1.6,0.8)*uA;return;",
+    " }",
+    // panoul (înclinat după cursor): punctul de pe ecran → planul panoului, prin inversul proiecției CSS
+    " vec2 hb=uPane.zw;vec3 hh=uH*vec3(vP-uPane.xy,1.0);vec2 q=hh.xy/hh.z;",
+    " float d=sdRB(q,hb,uRad);",
+    " vec2 g=vec2(sdRB(q+vec2(1.0,0.0),hb,uRad)-sdRB(q-vec2(1.0,0.0),hb,uRad),sdRB(q+vec2(0.0,1.0),hb,uRad)-sdRB(q-vec2(0.0,1.0),hb,uRad));",
+    " vec2 n=g/max(length(g),1e-4);",
+    " float inside=1.0-smoothstep(-0.9,0.9,d);",
+    " vec2 L=normalize(uLight-uPane.xy+vec2(0.001));",
+    // marginea groasă a sticlei: aici poza se îndoaie (refracție) și se desparte în culori (dispersie)
+    " float rimW=max(min(min(hb.x,hb.y)*0.55,26.0),2.0);",
+    " float t=clamp(-d/rimW,0.0,1.0);",
+    " float bend=pow(1.0-t,2.4);",
+    " vec2 qn=q/hb;float rr=length(qn);",
+    // unda: inel care pleacă din uRipC (centrul panoului sau punctul atins) și se stinge
+    " float rd=length(vP-uRipC);vec2 rdir=(vP-uRipC)/max(rd,1.0);float wd=rd-uRip*uRipR;",
+    " float wave=sin(wd*0.085)*exp(-wd*wd/9000.0)*(1.0-uRip)*smoothstep(0.0,0.06,uRip);",
+    // fz0: 0 = picătură limpede (mărește ca o lupă), 1 = sticlă mată; creasta undei limpezește sticla o clipă
+    " float fz0=smoothstep(0.12,0.5,uFrost);float clr=1.0-0.7*abs(wave);float fz=fz0*clr;",
+    " vec2 off=clamp(-n*bend*rimW*1.25+rdir*wave*14.0,vec2(-rimW*0.9),vec2(rimW*0.9))-q*0.34*(1.0-fz0);",
+    " vec2 sp=vP+off;",
+    " float bf=uBF*fz;float R=14.0*fz+0.5;",
+    " vec3 fr=tx(sp,bf)*0.28+(tx(sp+vec2(R,R*0.45),bf)+tx(sp-vec2(R,R*0.45),bf)+tx(sp+vec2(-R*0.45,R),bf)+tx(sp+vec2(R*0.45,-R),bf))*0.18;",
+    // dispersia pe muchie: probe filtrate (mipmap, bias 1,6) și deplasare mică → fără „fermoar” de zgomot RGB
+    " vec2 dsp=n*bend*3.0;",
+    " vec3 sh=vec3(tx(sp-dsp,1.6).r,tx(sp,1.6).g,tx(sp+dsp,1.6).b);",
+    " float band=smoothstep(0.03,0.45,bend);",
+    // picătura limpede arată poza vie (fără voal, grad slab) și mărită; sticla mată ia gradul și voalul scenei
+    " vec3 c=grade(mix(fr,sh,band),uGrade*mix(0.3,1.0,fz0))*mix(1.06,uVeil,fz0);",
+    " c=mix(c,vec3(1.0),uFrost*(1.0-0.72*band)*clr);",
+    " c+=(0.5-0.5*qn.y)*0.05*fz+wave*0.07;",
+    // lumină: muchia speculară spre sursă, arcul interior (urmează cursorul), reflexul care se mută cu lumina
+    " float lit=dot(n,L);",
+    " float edge=1.0-smoothstep(0.0,1.8,-d);",
+    " c=mix(c,vec3(1.0),edge*(0.28+0.67*smoothstep(-0.2,1.0,lit)));",
+    " float arc=smoothstep(0.2,1.0,lit)*exp(-pow((-d-rimW*0.3)/(rimW*0.28),2.0));",
+    " c+=arc*0.55;",
+    // picătura limpede: punct de lumină spre sursă + inelul întunecat al reflexiei totale de pe margine (dispar când sticla devine mată)
+    " vec2 hq=qn-L*0.42;",
+    " c+=exp(-dot(hq,hq)/0.045)*0.7*(1.0-fz0);",
+    " c*=1.0-(1.0-fz0)*0.2*smoothstep(0.62,0.98,rr)*(1.0-edge);",
+    // raza de lumină care trece o dată prin scenă: sticla o concentrează (mai puternică pe margine)
+    " float bd=vP.x-(uBeam.x+vP.y*uBeam.y);",
+    " float bm=exp(-bd*bd/5000.0)*uBeam.z;",
+    " c=mix(c,vec3(1.0),bm*(0.2+0.55*band));",
+    " float sw=dot(qn,normalize(vec2(1.0,-0.6)))-(uLight.x-uPane.x)/hb.x*0.3;",
+    " c+=exp(-sw*sw/0.05)*0.08*(1.0-band)*fz;",
+    " vec4 col=vec4(clamp(c,0.0,1.0),1.0)*inside;",
+    // în afară: umbra moale, caustica lipită de muchie (portocaliu ↔ periwinkle) pe partea opusă luminii, un fir de lumină pe partea luminată
+    " float o=1.0-inside;float dO=max(d,0.0);",
+    " float dsh=sdRB(q-vec2(0.0,10.0+hb.y*0.06),hb,uRad);",
+    " float shd=(1.0-smoothstep(-16.0,36.0,dsh))*0.34;",
+    " float lo=smoothstep(0.0,1.0,dot(n,-L));",
+    " float cs=exp(-pow((dO-3.0)/4.5,2.0))*lo*0.75;",
+    " float hl=exp(-dO/2.2)*smoothstep(0.1,1.0,lit)*0.45;",
+    " vec3 cc=mix(vec3(1.0,0.47,0.14),vec3(0.52,0.58,1.0),smoothstep(-0.6,0.6,n.x*L.y-n.y*L.x));",
+    " col+=vec4(cc*cs+vec3(hl+bm*0.25*exp(-dO/14.0)),shd)*o;",
+    " gl_FragColor=col*uA;",
+    "}"
+  ].join("\n");
+
+  var Glass = (function () {
+    var cv = null, gl = null, U = {}, ready = false, failed = false, waiting = [], host = null, dpr = 1, W = 0, H = 0, is2 = false, redraw = noop, mq = null;
+    var I3 = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
+    function fail() {
+      failed = true; ready = false;
+      if (cv && cv.parentNode) cv.parentNode.removeChild(cv);
+      $$(".gl-on").forEach(function (e) { e.classList.remove("gl-on"); });
+      var w = waiting; waiting = []; w.forEach(function (f) { f(false); });
+    }
+    function watchDpr() {
+      try {
+        if (mq) mq.removeEventListener("change", onDpr);
+        mq = matchMedia("(resolution: " + (window.devicePixelRatio || 1) + "dppx)"); mq.addEventListener("change", onDpr);
+      } catch (e) {}
+    }
+    function onDpr() { watchDpr(); W = 0; redraw(); }
+    // a doua cale: dimensiunea în pixeli de dispozitiv a canvasului (zoom, mutarea ferestrei pe alt ecran)
+    var dpro = null, lastDev = 0;
+    function watchDev() {
+      try {
+        dpro = new ResizeObserver(function (es) { var e = es[0], b = e.devicePixelContentBoxSize && e.devicePixelContentBoxSize[0]; if (!b) return; if (lastDev && b.inlineSize !== lastDev && FX.dpr(1.5) !== dpr) { W = 0; redraw(); } lastDev = b.inlineSize; });
+        dpro.observe(cv, { box: "device-pixel-content-box" });
+      } catch (e) {}
+    }
+    function init(cb) {
+      if (ready) return cb(true); if (failed) return cb(false);
+      waiting.push(cb); if (cv) return;
+      cv = document.createElement("canvas"); cv.className = "gl-cv"; cv.setAttribute("aria-hidden", "true");
+      var o = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power", preserveDrawingBuffer: false };
+      try { gl = cv.getContext("webgl2", o) || cv.getContext("webgl", o); } catch (e) { gl = null; }
+      if (!gl) return fail();
+      is2 = typeof WebGL2RenderingContext !== "undefined" && gl instanceof WebGL2RenderingContext;
+      var par = gl.getExtension("KHR_parallel_shader_compile");
+      var mk = function (t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+      var pr = gl.createProgram();
+      gl.attachShader(pr, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+      var tries = 0;
+      var wait = function () {
+        if (par && !gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR) && tries++ < 200) { setTimeout(wait, 20); return; }
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return fail();
+        try {
+          gl.useProgram(pr);
+          var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+          var loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+          ["uTex", "uBox", "uRes", "uMap", "uPane", "uRad", "uLight", "uFrost", "uRip", "uA", "uBF", "uVeil", "uBeam", "uH", "uRipC", "uRipR", "uMode", "uGrade"].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+          gl.uniform1i(U.uTex, 0);
+          gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+          gl.clearColor(0, 0, 0, 0);
+        } catch (err) { return fail(); }
+        cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); fail(); });
+        watchDpr(); watchDev();
+        ready = true; var w = waiting; waiting = []; w.forEach(function (f) { f(true); });
+      };
+      wait();
+    }
+    /* textura: aceeași poză, citită ca Blob (din cache-ul HTTP) și decodată de createImageBitmap în afara firului principal; apoi mipmap.
+       (createImageBitmap pe <img> decodează pe firul principal: ~0,5 s la 2048 px cu CPU 4×). WebGL1: latură putere a lui 2. */
+    function texture(img, cb) {
+      if (!ready) return cb(null);
+      var upload = function (src, w, h) {
+        if (!ready) return cb(null);
+        try {
+          var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); // poza reală a scenei; o poză de altă origine aruncă → rămâne sticla CSS
+          var mip = is2 || ((w & (w - 1)) === 0 && (h & (h - 1)) === 0);
+          if (mip) gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+          cb({ t: t, mip: mip });
+        } catch (e) { cb(null); }
+      };
+      var go = function () {
+        var nw = img.naturalWidth, nh = img.naturalHeight; if (!nw) return cb(null);
+        var tw = nw, th = nh, pot = function (v) { return Math.min(1024, Math.pow(2, Math.round(Math.log(v) / Math.LN2))); };
+        if (!is2) { tw = pot(nw); th = pot(nh); } else if (Math.max(nw, nh) > 2048) { var k = 2048 / Math.max(nw, nh); tw = Math.round(nw * k); th = Math.round(nh * k); }
+        if (!window.createImageBitmap) return upload(img, nw, nh);
+        var opt = tw !== nw || th !== nh ? { resizeWidth: tw, resizeHeight: th, resizeQuality: "low" } : null;
+        var done = function (b) { upload(b, b.width, b.height); if (b.close) b.close(); };
+        var viaEl = function () { (opt ? createImageBitmap(img, opt) : createImageBitmap(img)).then(done, function () { upload(img, nw, nh); }); };
+        var src = img.currentSrc || img.src;
+        if (!window.fetch || !src) return viaEl();
+        fetch(src).then(function (r) { if (!r.ok) throw new Error("tex"); return r.blob(); })
+          .then(function (bl) { return opt ? createImageBitmap(bl, opt) : createImageBitmap(bl); })
+          .then(done, viaEl);
+      };
+      go();
+    }
+    function attach(el, before, fn) {
+      if (!cv || failed) return;
+      if (host && host !== el) host.classList.remove("gl-on");
+      if (host !== el || cv.parentNode !== el) el.insertBefore(cv, before || null);
+      host = el; redraw = fn || noop; W = 0;
+    }
+    function size(w, h) {
+      var d = FX.dpr(1.5);
+      if (w === W && h === H && d === dpr) return;
+      W = w; H = h; dpr = d;
+      cv.width = Math.max(1, Math.round(w * d)); cv.height = Math.max(1, Math.round(h * d));
+      cv.style.width = w + "px"; cv.style.height = h + "px";
+    }
+    function draw(f) {
+      if (!ready || !f.tex) return false;
+      gl.viewport(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, f.tex.t);
+      gl.uniform2f(U.uRes, W, H);
+      gl.uniform4f(U.uMap, f.map[0], f.map[1], f.map[2], f.map[3]);
+      gl.uniform2f(U.uLight, f.light.x, f.light.y);
+      gl.uniform1f(U.uBF, f.tex.mip ? Math.log(16 * dpr) / Math.LN2 : 0);
+      gl.uniform1f(U.uVeil, f.veil); gl.uniform1f(U.uGrade, f.grade || 0);
+      var bm = f.beam || [0, 0, 0]; gl.uniform3f(U.uBeam, bm[0], bm[1], bm[2]);
+      gl.uniform1f(U.uA, 1);
+      // 1) unda pe poza scenei (doar cât trăiește), sub panouri
+      if (f.ring) {
+        var rg = f.ring, s = rg.R * rg.rip + 150;
+        gl.uniform1f(U.uMode, 1); gl.uniformMatrix3fv(U.uH, false, I3);
+        gl.uniform4f(U.uBox, rg.c.x - s, rg.c.y - s, 2 * s, 2 * s);
+        gl.uniform2f(U.uRipC, rg.c.x, rg.c.y); gl.uniform1f(U.uRipR, rg.R); gl.uniform1f(U.uRip, rg.rip);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      // 2) panourile
+      gl.uniform1f(U.uMode, 0);
+      var M = 72;
+      for (var i = 0; i < f.panes.length; i++) {
+        var p = f.panes[i];
+        gl.uniform4f(U.uBox, p.x - M, p.y - M, p.w + 2 * M, p.h + 2 * M);
+        gl.uniform4f(U.uPane, p.x + p.w / 2, p.y + p.h / 2, p.w / 2, p.h / 2);
+        gl.uniformMatrix3fv(U.uH, false, p.H || I3);
+        gl.uniform2f(U.uRipC, p.rc.x, p.rc.y); gl.uniform1f(U.uRipR, p.rr);
+        gl.uniform1f(U.uRad, Math.min(p.r, p.h / 2, p.w / 2)); gl.uniform1f(U.uFrost, p.frost); gl.uniform1f(U.uRip, p.rip); gl.uniform1f(U.uA, p.a);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      return true;
+    }
+    return { init: init, texture: texture, attach: attach, size: size, draw: draw, host: function () { return host; } };
+  })();
+
+  /* scena cu sticlă: panourile HTML (text) + sticla desenată de WebGL exact sub ele.
+     Cursor (desktop): panourile plutesc la adâncimi diferite ȘI se înclină spre cursor (aceeași proiecție în CSS și în shader); lumina îl urmează.
+     Clic / atingere pe poză: o undă lichidă pleacă din punct prin poză și prin toate panourile; hover pe un panou-specificație: undă din el.
+     Telefon: tragerea mută și înclină panourile (până la ~60 px); atingerea unui panou = undă + pop elastic. Totul e finit; după 4 s fără intrare, 0 cadre. */
+  function GlassStage(o) {
+    var el = o.el, W = 0, H = 0, base = [], mb = null, mc = { x: 0, y: 0 }, tex = null, dead = false, vis = false, begun = false;
+    var cur = { x: 0, y: 0 }, cvl = { x: 0, y: 0 }, ct = { x: 0, y: 0 };
+    var lp = { x: 0, y: 0 }, lv = { x: 0, y: 0 }, lt = { x: 0, y: 0 }, li = null, lightSet = false;
+    var sc = 0, rip0 = 0, ripOn = false, swapped = false, raf = 0, last = 0, lastIn = 0, drag = null, tap = null, ptr = false;
+    var U0 = 0, uOn = false, uC = { x: 0, y: 0 }, uR = 0, lastU = -1e9, U_MS = o.ripMs || 1150; // unda utilizatorului: cel mult una la 1,2 s
+    var DROP = o.dropDur || 1150, maxDelay = o.panes.reduce(function (m, p) { return Math.max(m, p.delay); }, 0);
+    // intrarea (o singură dată): 0 = în așteptare (picăturile încă nu se văd), 1 = rulează, 2 = gata. Still → direct 2.
+    var intro = o.intro && !FX.still ? 0 : 2, it0 = 0, introGL = false, wantIntro = false, zoom0 = !FX.still && o.zoom ? o.zoom : 0;
+    var INTRO_MS = Math.max(o.beam ? 2000 : 0, maxDelay + (o.panes.some(function (p) { return p.drop; }) ? DROP : 0) + 950, zoom0 ? 1950 : 0);
+    var beamI = o.beam && o.beam.firstElementChild, TILT = FX.still ? 0 : o.tilt || 0, PD = 900;
+    var I3 = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
+    /* inversul proiecției CSS „perspective(PD) rotateX(a) rotateY(b)” în jurul centrului panoului (mat3, pe coloane):
+       F·(u, v, 1) = (X, Y, w), ecran = (X/w, Y/w); shaderul aplică F⁻¹ ca să deseneze sticla exact sub panoul HTML înclinat */
+    function homog(rx, ry) {
+      if (Math.abs(rx) + Math.abs(ry) < 1e-3) return I3;
+      var a = rx * Math.PI / 180, b = ry * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+      var f00 = cb, f01 = 0, f02 = 0, f10 = sb * sa, f11 = ca, f12 = 0, f20 = sb * ca / PD, f21 = -sa / PD, f22 = 1;
+      var A = f11 * f22 - f12 * f21, B = -(f10 * f22 - f12 * f20), C = f10 * f21 - f11 * f20, det = f00 * A + f01 * B + f02 * C;
+      return new Float32Array([A / det, B / det, C / det,
+        -(f01 * f22 - f02 * f21) / det, (f00 * f22 - f02 * f20) / det, -(f00 * f21 - f01 * f20) / det,
+        (f01 * f12 - f02 * f11) / det, -(f00 * f12 - f02 * f10) / det, (f00 * f11 - f01 * f10) / det]);
+    }
+    function offIn(e) { var x = 0, y = 0; while (e && e !== el) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x: x, y: y }; }
+    function measure() {
+      W = el.clientWidth; H = el.clientHeight;
+      base = o.panes.map(function (p) { var q = offIn(p.el); return { x: q.x, y: q.y, w: p.el.offsetWidth, h: p.el.offsetHeight, r: parseFloat(getComputedStyle(p.el).borderTopLeftRadius) || 22 }; });
+      var m = o.media, q = offIn(m), mw = m.offsetWidth, mh = m.offsetHeight;
+      var iw = o.img.naturalWidth || o.nw, ih = o.img.naturalHeight || o.nh, s = Math.max(mw / iw, mh / ih), dw = iw * s, dh = ih * s;
+      mb = { x: q.x + (mw - dw) * o.pos[0], y: q.y + (mh - dh) * o.pos[1], dw: dw, dh: dh };
+      mc.x = q.x + mw / 2; mc.y = q.y + mh / 2;
+      var r = o.lightRest(W, H); if (!drag && Math.abs(ct.x) + Math.abs(ct.y) < 1e-3) { lt.x = r.x; lt.y = r.y; }
+      if (!lightSet) { lp.x = lt.x; lp.y = lt.y; lightSet = true; }
+      if (o.measured) o.measured(base, W, H);
+    }
+    // lentila limpede care se condensează în centrul inelelor la intrare, apoi își dă materia celor trei picături
+    function lensR(ti) {
+      if (!o.lens || ti < 0) return 0;
+      return o.lens * FX.ease.back(clamp(ti / 420, 0, 1)) * (1 - FX.ease.inOut(clamp((ti - 380) / 760, 0, 1)));
+    }
+    function frame() {
+      if (!mb || dead) return;
+      var t = now(), ti = intro === 1 ? t - it0 : intro === 2 ? 1e9 : -1;
+      var z = 1 + zoom0 * (ti < 0 ? 1 : 1 - FX.ease.out(clamp(ti / 1900, 0, 1)));
+      var mx = -cur.x * o.mediaKZ, my = -cur.y * o.mediaKZ * 0.7 + sc * o.mediaKS;
+      o.media.style.transform = "translate3d(" + mx.toFixed(1) + "px," + my.toFixed(1) + "px,0)" + (z !== 1 ? " scale(" + z.toFixed(4) + ")" : "");
+      var useGL = !!tex && Glass.host() === el, org = o.origin ? o.origin() : { x: W / 2, y: H / 2 }, panes = [];
+      var lr = useGL ? lensR(ti) : 0;
+      if (lr > 2) panes.push({ x: org.x - lr, y: org.y - lr, w: 2 * lr, h: 2 * lr, r: lr, frost: 0.03, rip: 1, a: 1, H: I3, rc: org, rr: 1 });
+      var uk = uOn ? clamp((t - U0) / U_MS, 0, 1) : 1;
+      var ry0 = cur.x * TILT, rx0 = -cur.y * TILT * 0.8;
+      for (var i = 0; i < o.panes.length; i++) {
+        var p = o.panes[i], b = base[i], dx = cur.x * p.kZ, dy = cur.y * p.kZ * 0.7 + sc * p.kS;
+        var x = b.x + dx, y = b.y + dy, w = b.w, h = b.h, r = b.r, fr = p.frost, a = 1, rip = 1, tf = "", op = "", Hm = I3, rc = null, rr = 0;
+        if (p.drop && intro !== 2) {
+          if (intro === 0) a = 0;
+          else {
+            // picătura pleacă din centrul inelelor, se lungește în zbor, apoi se întinde (cu o mică depășire) în panoul mat
+            var k = clamp((ti - p.delay) / DROP, 0, 1), k1 = clamp(k / 0.55, 0, 1), kp = FX.ease.out(k1), ks = k <= 0.26 ? 0 : FX.ease.back((k - 0.26) / 0.74);
+            var fx0 = b.x + b.w / 2, fy0 = b.y + b.h / 2, cx = org.x + (fx0 - org.x) * kp, cy = org.y + (fy0 - org.y) * kp;
+            var R0 = o.bead || 16, hw = R0 + (b.w / 2 - R0) * ks, hh = R0 + (b.h / 2 - R0) * ks;
+            var dl = Math.max(1, Math.sqrt((fx0 - org.x) * (fx0 - org.x) + (fy0 - org.y) * (fy0 - org.y))), v = Math.sin(Math.PI * k1) * Math.max(0, 1 - ks);
+            hw = Math.max(4, hw * (1 + 0.9 * v * Math.abs(fx0 - org.x) / dl)); hh = Math.max(4, hh * (1 + 0.9 * v * Math.abs(fy0 - org.y) / dl));
+            x = cx - hw + dx; y = cy - hh + dy; w = 2 * hw; h = 2 * hh; r = Math.min(R0 + (b.r - R0) * Math.min(1, ks), hw, hh);
+            fr = 0.06 + (p.frost - 0.06) * sm(0.38, 0.95, k);
+            rip = clamp((ti - p.delay - 0.5 * DROP) / 900, 0, 1);
+            if (k <= 0) a = 0; // încă în lentilă
+            // textul: cu sticla WebGL apare abia când panoul s-a întins; pe calea CSS panoul întreg crește din picătură (fără salt dacă WebGL vine la mijloc)
+            var s = introGL ? 0.9 + 0.1 * Math.min(1.05, ks) : 0.3 + 0.7 * ks;
+            op = (introGL ? sm(0.5, 0.9, k) : sm(0, 0.45, k)).toFixed(3);
+            tf = "translate3d(" + (cx - fx0 + dx).toFixed(2) + "px," + (cy - fy0 + dy).toFixed(2) + "px,0) scale(" + s.toFixed(4) + ")";
+          }
+        } else {
+          // unda utilizatorului (centru = punctul atins) are prioritate; altfel unda intrării / a preluării WebGL, din centrul panoului
+          if (uOn) { rip = uk; rc = uC; rr = uR; }
+          else if (intro === 1) rip = clamp((ti - p.delay) / 900, 0, 1); else if (ripOn) rip = clamp((t - rip0 - p.delay) / 900, 0, 1);
+          var ps = 1;
+          if (p.pop0) { var kq = (t - p.pop0) / 560; if (kq >= 1) p.pop0 = 0; else ps = 1 + 0.045 * Math.sin(Math.PI * kq) * (1 - 0.4 * kq); }
+          var rx = rx0 * p.tl, ry = ry0 * p.tl, parts = [];
+          Hm = homog(rx, ry);
+          if (Math.abs(dx) + Math.abs(dy) > 0.05) parts.push("translate3d(" + dx.toFixed(2) + "px," + dy.toFixed(2) + "px,0)");
+          if (Hm !== I3) parts.push("perspective(" + PD + "px) rotateX(" + rx.toFixed(3) + "deg) rotateY(" + ry.toFixed(3) + "deg)");
+          if (ps !== 1) { parts.push("scale(" + ps.toFixed(4) + ")"); x += w * (1 - ps) / 2; y += h * (1 - ps) / 2; w *= ps; h *= ps; r *= ps; }
+          tf = parts.join(" ");
+        }
+        if (!rc) { rc = { x: x + w / 2, y: y + h / 2 }; rr = 0.95 * Math.max(w, h); }
+        p.cx = x + w / 2; p.cy = y + h / 2;
+        p.el.style.transform = tf; p.el.style.opacity = op;
+        panes.push({ x: x, y: y, w: w, h: h, r: r, frost: fr, rip: rip, a: a, H: Hm, rc: rc, rr: rr });
+      }
+      // raza de lumină: trece o dată de la stânga la dreapta; aceeași poziție intră în shader (sticla o concentrează)
+      var beam = [0, 0, 0];
+      if (beamI && !o.beam.hidden && ti >= 0) {
+        var tb = clamp((ti - 120) / 1800, 0, 1);
+        if (tb < 1) {
+          var bw = W * 0.3, bx = -1.2 * bw + (W + 2.4 * bw) * FX.ease.inOut(tb), K = 0.2493;
+          beamI.style.transform = "translate3d(" + bx.toFixed(1) + "px,0,0) skewX(-14deg)";
+          beam = [bx + bw / 2 + K * 0.5 * H, -K, 1];
+        } else o.beam.hidden = true;
+      }
+      if (o.extra) o.extra(cur, sc, lp, ptr);
+      if (useGL) {
+        Glass.size(W, H);
+        var map = [1 / (z * mb.dw), 1 / (z * mb.dh), (mc.x - (mx + mc.x) / z - mb.x) / mb.dw, (mc.y - (my + mc.y) / z - mb.y) / mb.dh];
+        var ring = uOn && uk < 0.92 ? { c: uC, R: uR, rip: uk } : null;
+        if (Glass.draw({ tex: tex, map: map, light: lp, panes: panes, veil: o.veil, grade: o.grade || 0, beam: beam, ring: ring }) && !el.classList.contains("gl-on")) el.classList.add("gl-on");
+      }
+    }
+    function popping() { for (var i = 0; i < o.panes.length; i++) if (o.panes[i].pop0) return true; return false; }
+    function step(dt) {
+      var n = Math.max(1, Math.ceil(dt / 0.012)), h = dt / n;
+      for (var i = 0; i < n; i++) {
+        for (var a = 0; a < 2; a++) {
+          var k = a ? "y" : "x";
+          var ac = 110 * (ct[k] - cur[k]) - 17.8 * cvl[k]; cvl[k] += ac * h; cur[k] += cvl[k] * h;
+          var al = 55 * (lt[k] - lp[k]) - 13.3 * lv[k]; lv[k] += al * h; lp[k] += lv[k] * h;
+        }
+      }
+      if (intro === 1 && li) { // lumina traversează scena o dată, odată cu raza, apoi arcul o ține în repaus
+        var e = FX.ease.inOut(clamp((now() - it0) / 1700, 0, 1));
+        lp.x = li.x + (lt.x - li.x) * e; lp.y = li.y + (lt.y - li.y) * e; lv.x = lv.y = 0;
+      }
+      var rest = Math.abs(ct.x - cur.x) < 0.002 && Math.abs(ct.y - cur.y) < 0.002 && Math.abs(cvl.x) + Math.abs(cvl.y) < 0.004 &&
+                 Math.abs(lt.x - lp.x) < 0.5 && Math.abs(lt.y - lp.y) < 0.5 && Math.abs(lv.x) + Math.abs(lv.y) < 1;
+      if (rest) snap();
+      if (ripOn && now() - rip0 > 900 + maxDelay + 40) ripOn = false;
+      if (uOn && now() - U0 > U_MS + 40) uOn = false;
+      if (intro === 1 && now() - it0 > INTRO_MS) intro = 2;
+      return !rest || ripOn || uOn || popping() || intro === 1;
+    }
+    function snap() { cur.x = ct.x; cur.y = ct.y; cvl.x = cvl.y = 0; lp.x = lt.x; lp.y = lt.y; lv.x = lv.y = 0; }
+    function tick(t) {
+      raf = 0; if (dead) return;
+      var dt = last ? Math.min(0.05, (t - last) / 1000) : 1 / 60; last = t;
+      var more = step(dt);
+      if (more && !ripOn && !uOn && !popping() && intro !== 1 && now() - lastIn > 4000) { snap(); more = false; } // plasă de siguranță: nimic nu mai cere cadre după 4 s fără intrare
+      frame();
+      if (more && vis && !document.hidden) raf = requestAnimationFrame(tick); else last = 0;
+    }
+    function wake() { if (!raf && !dead && vis && !document.hidden && !FX.still) { last = 0; raf = requestAnimationFrame(tick); } }
+    function sleep() { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; }
+    function local(e) { var r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    function toRest() { ct.x = ct.y = 0; var r = o.lightRest(W, H); lt.x = r.x; lt.y = r.y; lastIn = now(); wake(); }
+    function ripple(x, y) {
+      if (FX.still || dead || intro === 1) return false;
+      var t = now(); if (t - lastU < 1200) return false; lastU = t;
+      U0 = t; uOn = true; uC = { x: x, y: y };
+      var fx = Math.max(x, W - x), fy = Math.max(y, H - y); uR = Math.sqrt(fx * fx + fy * fy) * 1.02;
+      lastIn = t;
+      if (o.ring) { o.ring.style.left = x.toFixed(0) + "px"; o.ring.style.top = y.toFixed(0) + "px"; o.ring.classList.remove("on"); void o.ring.offsetWidth; o.ring.classList.add("on"); }
+      wake(); return true;
+    }
+    function paneOf(node) { for (var i = 0; i < o.panes.length; i++) if (o.panes[i].el === node) return o.panes[i]; return null; }
+    function onMove(e) {
+      if (dead) return;
+      if (drag && e.pointerId === drag.id) {
+        var dx = e.clientX - drag.x0, r = o.lightRest(W, H);
+        ct.x = clamp(dx / 150, -1.2, 1.2); ct.y = 0; lt.x = r.x + dx * 1.6; lt.y = r.y; lastIn = now(); wake(); return;
+      }
+      if (e.pointerType !== "mouse" || FX.phone) return;
+      var p = local(e); ct.x = clamp(p.x / W * 2 - 1, -1, 1); ct.y = clamp(p.y / H * 2 - 1, -1, 1); lt.x = p.x; lt.y = p.y; ptr = true; lastIn = now(); wake();
+    }
+    function onLeave(e) { if (e.pointerType === "mouse" && !drag) { ptr = false; toRest(); } }
+    function onDown(e) {
+      tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now() };
+      if (e.pointerType === "mouse" || e.target.closest("a,button")) return;
+      drag = { id: e.pointerId, x0: e.clientX };
+    }
+    function onUp(e) {
+      var tp = tap; tap = null;
+      if (drag && e.pointerId === drag.id) { drag = null; toRest(); }
+      if (e.type !== "pointerup" || !tp || tp.id !== e.pointerId || (e.pointerType === "mouse" && e.button !== 0)) return;
+      if (Math.abs(e.clientX - tp.x) + Math.abs(e.clientY - tp.y) > 10 || now() - tp.t > 500 || e.target.closest("a,button")) return;
+      var pn = e.target.closest("[data-pane]"), p = pn && paneOf(pn);
+      if (p && p.pop) { if (ripple(p.cx, p.cy)) p.pop0 = now(); } // atingere pe un panou-specificație: undă din el + pop elastic
+      else { var q = local(e); ripple(q.x, q.y); }
+    }
+    function onEnter(e) { // desktop: intrarea cursorului pe un panou-specificație trimite o undă din el
+      if (e.pointerType !== "mouse" || FX.phone) return;
+      var p = paneOf(e.currentTarget); if (p && p.cx != null) ripple(p.cx, p.cy);
+    }
+    function introGo() {
+      if (intro !== 0 || dead) return;
+      intro = 1; it0 = now(); lastIn = it0; wantIntro = false; introGL = !!tex && Glass.host() === el;
+      el.classList.remove("pre-in"); el.classList.add("go");
+      if (o.lightIntro) { li = o.lightIntro(W, H); lp.x = li.x; lp.y = li.y; lv.x = lv.y = 0; }
+      frame(); wake();
+    }
+    function activate() {
+      if (!tex || dead) return;
+      if (Glass.host() !== el) Glass.attach(el, o.before, function () { measure(); frame(); });
+      if (intro === 0) introGo();
+      else if (!swapped && intro === 2 && !FX.still) { rip0 = now(); ripOn = true; lastIn = rip0; wake(); } // WebGL a venit după intrarea CSS: o undă pe loc
+      swapped = true;
+      frame();
+    }
+    function begin() {
+      if (begun || dead || FX.still) return; begun = true; // still: fără WebGL (sticla CSS), economie pe laptopul slab
+      Glass.init(function (ok) {
+        if (!ok || dead) return;
+        var go = function () { Glass.texture(o.img, function (t) { if (!t || dead) return; tex = t; measure(); if (vis) activate(); }); };
+        if (o.img.complete && o.img.naturalWidth) go(); else o.img.addEventListener("load", go, { once: true });
+      });
+    }
+    measure();
+    var io = new IntersectionObserver(function (es) {
+      vis = es[es.length - 1].isIntersecting;
+      o.media.classList.toggle("on", vis && !FX.still);
+      if (vis) { if (wantIntro) introGo(); activate(); wake(); } else sleep();
+    }, { rootMargin: "80px 0px" });
+    io.observe(el);
+    var stopP = FX.progress(el, function (p, info) { sc = o.scroll(p, info); if (info.visible || FX.still) frame(); });
+    var ro = new ResizeObserver(function () { measure(); frame(); }); ro.observe(el);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); frame(); });
+    var onVis = function () { if (document.hidden) sleep(); else wake(); };
+    document.addEventListener("visibilitychange", onVis);
+    var evs = [["pointermove", onMove], ["pointerleave", onLeave], ["pointerdown", onDown], ["pointerup", onUp], ["pointercancel", onUp]];
+    var specs = o.panes.filter(function (p) { return p.pop; });
+    if (!FX.still) {
+      evs.forEach(function (x) { el.addEventListener(x[0], x[1], { passive: true }); });
+      specs.forEach(function (p) { p.el.addEventListener("pointerenter", onEnter, { passive: true }); });
+    }
+    var kt = 0;
+    return {
+      begin: begin,
+      /* dacă WebGL nu e gata în `ms`, picăturile se condensează cu sticla CSS; WebGL o înlocuiește pe loc mai târziu */
+      kick: function (ms) { kt = setTimeout(function () { if (intro !== 0 || dead) return; if (vis) introGo(); else wantIntro = true; }, ms || 0); },
+      ripple: ripple,
+      destroy: function () {
+        dead = true; sleep(); io.disconnect(); ro.disconnect(); stopP(); clearTimeout(kt);
+        document.removeEventListener("visibilitychange", onVis);
+        evs.forEach(function (x) { el.removeEventListener(x[0], x[1]); });
+        specs.forEach(function (p) { p.el.removeEventListener("pointerenter", onEnter); });
+      }
+    };
+  }
+
+  /* hero: lentila limpede din centrul inelelor → 3 picături → panourile-specificație; panoul H1; inelele și lumina urmează cursorul */
+  function initHeroGlass() {
+    var el = $("#hero"), media = $("#hero-media"), panel = $("#hero-panel"), specs = $$(".spec", el), rings = $(".rings", el), ph = FX.phone, rc = { x: 0, y: 0 };
+    var cl = $(".hero-lf .c", el), drops = el.classList.contains("pre-in"), clOn = false;
+    return GlassStage({
+      el: el, media: media, img: $(".st-img", media), before: $("#hero-in"), pos: [0.5, 0.5], nw: 1600, nh: 1200, veil: 0.9, grade: 0.42,
+      mediaKS: ph ? 0.18 : 0.28, mediaKZ: ph ? 8 : 10, intro: true, zoom: 0.03, beam: $("#hero-beam"), bead: ph ? 15 : 22, dropDur: 1450,
+      lens: ph ? 74 : 128, tilt: 6, ring: $(".tap-ring", el),
+      panes: [{ el: panel, kS: ph ? -0.02 : -0.06, kZ: ph ? 8 : 14, tl: 0.45, frost: 0.7, delay: 0 }].concat(specs.map(function (s, i) {
+        return { el: s, kS: (ph ? [-0.08, -0.13, -0.1] : [-0.16, -0.26, -0.2])[i], kZ: [40, 48, 56][i], tl: 1, frost: 0.62, delay: 300 + i * 170, drop: drops, pop: true };
+      })),
+      origin: function () { return rc; },
+      lightRest: function (W, H) { return { x: W * 0.3, y: -H * 0.18 }; },
+      lightIntro: function (W, H) { return { x: -W * 0.2, y: H * 0.7 }; },
+      scroll: function (p, info) { return Math.max(0, -info.top); },
+      measured: function (b) { var s = b.slice(1), x = 0, y = 0; s.forEach(function (r) { x += r.x + r.w / 2; y += r.y + r.h / 2; }); rc.x = x / s.length; rc.y = y / s.length; },
+      extra: function (cur, sc, lp, ptr) {
+        rings.style.transform = "translate3d(" + (rc.x + cur.x * 34).toFixed(1) + "px," + (rc.y + cur.y * 26 - sc * 0.12).toFixed(1) + "px,0) rotate(" + (cur.x * 7).toFixed(2) + "deg)" + (ph ? " scale(.5)" : "");
+        // lumina care urmează cursorul (sau tragerea): un nucleu periwinkle-alb peste poză, sub sticlă
+        if (cl) {
+          var on = ptr || Math.abs(cur.x) > 0.02;
+          if (on !== clOn) { clOn = on; cl.classList.toggle("on", on); }
+          if (on) cl.style.transform = "translate3d(" + lp.x.toFixed(1) + "px," + lp.y.toFixed(1) + "px,0)";
+        }
+      }
+    });
+  }
+  /* final: același context WebGL se mută aici când finalul intră în ecran */
+  function initFinalGlass() {
+    var el = $("#final"), media = $("#final-media");
+    return GlassStage({
+      el: el, media: media, img: $(".st-img", media), before: $(".st-in", el), pos: [0.5, 1], nw: 1024, nh: 768, veil: 0.82, grade: 0.42,
+      mediaKS: 0.12, mediaKZ: 10, intro: true, tilt: 4, ring: $(".tap-ring", el),
+      panes: [{ el: $("#final-panel"), kS: -0.04, kZ: 14, tl: 0.6, frost: 0.7, delay: 0 }],
+      lightRest: function (W, H) { return { x: W * 0.62, y: -H * 0.25 }; },
+      lightIntro: function (W, H) { return { x: W * 0.1, y: -H * 0.2 }; },
+      scroll: function (p, info) { return (p - 0.5) * info.vh; }
+    });
+  }
+  /* ---------- scenele: poza se mișcă în adâncime la derulare (doar transform, rAF doar cât se derulează) ---------- */
+  function initStages() {
+    if (FX.still) return noop;
+    var stops = $$(".stage[data-par]").map(function (st) {
+      var m = $(".st-media", st), k = +st.getAttribute("data-par") || 70, on = false;
+      return FX.progress(st, function (p, info) {
+        if (info.visible !== on) { on = info.visible; m.classList.toggle("on", on); }
+        if (!on) return;
+        m.style.transform = "translate3d(0," + ((p - 0.5) * k).toFixed(1) + "px,0) scale(" + (1.07 - 0.05 * p).toFixed(4) + ")";
+      });
+    });
+    return function () { stops.forEach(function (f) { f(); }); };
+  }
+
+  /* ---------- inelele: se desenează o singură dată la intrarea în ecran ---------- */
+  function initRings() {
+    if (FX.still) return noop;
+    var all = $$(".rings:not(.r-now)"), stops = all.map(function (s) { var f = FX.draw(s, { dur: 1600, stagger: 70, delay: 80 }); s.classList.add("r-on"); return f; });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add("r-in"); } }); });
+    all.forEach(function (s) { io.observe(s); });
+    return function () { io.disconnect(); stops.forEach(function (f) { f(); }); };
+  }
+
+  /* ---------- biblioteca: filtre reale, cipuri cu 0 rezultate dezactivate, stare goală, adâncime + FLIP ---------- */
+  function initLibrary(sec) {
+    var grid = $("#lib-grid", sec), tiles = $$(".tile", grid).map(function (el, i) { return { el: el, it: L.items[i] }; });
+    var fB = $$("[data-fibre]", sec), wB = $$("[data-weight]", sec), shown = $("#lib-shown", sec), ring = $(".lib-shown i", sec), empty = $("#lib-empty", sec);
+    var st = { f: 0, w: 0 }, timer = 0, raf = 0;
+    var cnt = function (f, w) { return L.items.filter(function (it) { return L.match(it, L.fibres[f], w); }).length; };
+    var mark = function (b, c, on) { $(".c", b).textContent = c; var off = !c && !on; b.disabled = off; b.setAttribute("aria-disabled", String(off)); b.setAttribute("aria-pressed", String(on)); };
+    function counts() {
+      fB.forEach(function (b, i) { mark(b, cnt(i, st.w), i === st.f); });
+      wB.forEach(function (b, i) { mark(b, cnt(st.f, i), i === st.w); });
+      var n = cnt(st.f, st.w);
+      shown.textContent = L.shown.replace("{n}", n).replace("{total}", L.items.length);
+      ring.style.setProperty("--fr", (n / L.items.length).toFixed(3));
+      empty.hidden = n > 0;
+    }
+    function apply() {
+      clearTimeout(timer); if (raf) cancelAnimationFrame(raf); raf = 0;
+      var want = tiles.map(function (t) { return L.match(t.it, L.fibres[st.f], st.w); });
+      if (FX.still) { tiles.forEach(function (t, i) { t.el.hidden = !want[i]; }); return; }
+      tiles.forEach(function (t) { t.el.classList.remove("t-out", "t-pre"); t.el.style.transition = ""; t.el.style.transform = ""; });
+      var leaving = [], entering = [], staying = [];
+      tiles.forEach(function (t, i) { if (!want[i] && !t.el.hidden) leaving.push(t); else if (want[i] && t.el.hidden) entering.push(t); else if (want[i]) staying.push(t); });
+      leaving.forEach(function (t) { t.el.classList.add("t-out"); });
+      var phase2 = function () {
+        var first = staying.map(function (t) { return t.el.getBoundingClientRect(); });
+        leaving.forEach(function (t) { t.el.hidden = true; t.el.classList.remove("t-out"); });
+        entering.forEach(function (t) { t.el.hidden = false; t.el.classList.add("t-pre"); });
+        staying.forEach(function (t, i) {
+          var b = t.el.getBoundingClientRect(), dx = first[i].left - b.left, dy = first[i].top - b.top;
+          if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) { t.el.style.transition = "none"; t.el.style.transform = "translate3d(" + dx + "px," + dy + "px,0)"; }
+        });
+        void grid.offsetWidth;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          staying.forEach(function (t) { t.el.style.transition = ""; t.el.style.transform = ""; });
+          entering.forEach(function (t, i) { setTimeout(function () { t.el.classList.remove("t-pre"); }, i * 50); });
+        });
+      };
+      if (leaving.length) timer = setTimeout(phase2, 300); else phase2();
+    }
+    var onClick = function (e) {
+      var b = e.target.closest("[data-fibre],[data-weight],[data-reset]"); if (!b || b.disabled) return;
+      if (b.hasAttribute("data-fibre")) { var f = +b.getAttribute("data-fibre"); if (f === st.f) return; st.f = f; }
+      else if (b.hasAttribute("data-weight")) { var w = +b.getAttribute("data-weight"); if (w === st.w) return; st.w = w; }
+      else if (b.getAttribute("data-reset") === "f") st.f = 0; else st.w = 0;
+      counts(); apply();
+    };
+    sec.addEventListener("click", onClick);
+    counts();
+    return function () { sec.removeEventListener("click", onClick); clearTimeout(timer); };
+  }
+
+  /* ---------- lupa de sticlă pe plăcile bibliotecii (desktop, mouse) ---------- */
+  function initLoupe(grid) {
+    if (FX.still || FX.phone || !fine) return noop;
+    var cur = null, lp = null, ev = null, raf = 0, G = null, LW = 168, LH = 104, MAG = 2.4, hi = {}; // lupă-capsulă (aceeași formă ca panourile de sticlă); hi = macro-uri întregi deja încărcate
+    function setup(m) {
+      var im = $("img", m); lp = $(".loupe", m);
+      if (!im.currentSrc && !im.getAttribute("src")) return false;
+      var w = m.clientWidth, h = m.clientHeight, iw = im.naturalWidth || 768, ih = im.naturalHeight || 1024, s = Math.max(w / iw, h / ih);
+      G = { w: w, h: h, dw: iw * s, dh: ih * s, ox: (w - iw * s) / 2, oy: (h - ih * s) / 2 };
+      var k = im.getAttribute("data-macro"), url = im.currentSrc || im.src;
+      if (k && hi[k] === 2) url = RA.img(k);
+      else if (k && !hi[k]) { // varianta -sm (768 px) mărită ×2,4 e moale: poza întreagă se cere doar la primul hover pe placă
+        hi[k] = 1; var big = new Image(); big.decoding = "async";
+        big.onload = function () { hi[k] = 2; if (cur === m && lp) lp.style.backgroundImage = 'url("' + RA.img(k) + '")'; };
+        big.src = RA.img(k);
+      }
+      lp.style.backgroundImage = 'url("' + url + '")';
+      lp.style.backgroundSize = (G.dw * MAG).toFixed(1) + "px " + (G.dh * MAG).toFixed(1) + "px";
+      return true;
+    }
+    function draw() {
+      raf = 0; if (!cur || !ev || !G) return;
+      var r = cur.getBoundingClientRect(), x = (ev.clientX - r.left) * G.w / r.width, y = (ev.clientY - r.top) * G.h / r.height;
+      var u = (x - G.ox) / G.dw, v = (y - G.oy) / G.dh;
+      lp.style.backgroundPosition = (LW / 2 - u * G.dw * MAG).toFixed(1) + "px " + (LH / 2 - v * G.dh * MAG).toFixed(1) + "px";
+      lp.style.transform = "translate3d(" + (x - LW / 2).toFixed(1) + "px," + (y - LH / 2).toFixed(1) + "px,0)";
+    }
+    var onMove = function (e) {
+      if (e.pointerType !== "mouse") return;
+      var m = e.target.closest && e.target.closest(".tile-media");
+      if (m !== cur) { if (lp) lp.classList.remove("on"); cur = m; G = null; if (cur && setup(cur)) { draw(); lp.classList.add("on"); } }
+      ev = e; if (cur && G && !raf) raf = requestAnimationFrame(draw);
+    };
+    var onLeave = function () { if (lp) lp.classList.remove("on"); cur = null; };
+    grid.addEventListener("pointermove", onMove, { passive: true });
+    grid.addEventListener("pointerleave", onLeave, { passive: true });
+    return function () { grid.removeEventListener("pointermove", onMove); grid.removeEventListener("pointerleave", onLeave); if (raf) cancelAnimationFrame(raf); };
+  }
+
+  /* ---------- înclinare ≤ 6° + reflex după cursor (desktop); straturi 3D doar pe cardul de sub cursor ---------- */
+  function initTilt(root) {
+    if (FX.still || FX.phone || !fine) return noop;
+    var cur = null, ev = null, raf = 0, MAX = 5.5;
+    var reset = function (el) { el.classList.remove("is-tilt"); el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); };
+    var apply = function () {
+      raf = 0; if (!cur || !ev) return;
+      var r = cur.getBoundingClientRect(), x = clamp((ev.clientX - r.left) / r.width, 0, 1), y = clamp((ev.clientY - r.top) / r.height, 0, 1);
+      cur.style.setProperty("--rx", ((0.5 - y) * 2 * MAX).toFixed(2) + "deg");
+      cur.style.setProperty("--ry", ((x - 0.5) * 2 * MAX).toFixed(2) + "deg");
+      cur.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); cur.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    };
+    var onMove = function (e) {
+      if (e.pointerType !== "mouse") return;
+      var t = e.target.closest && e.target.closest(".tilt");
+      if (t !== cur) { if (cur) reset(cur); cur = t; if (cur) cur.classList.add("is-tilt"); }
+      ev = e; if (cur && !raf) raf = requestAnimationFrame(apply);
+    };
+    var onOut = function (e) { if (cur && (!e.relatedTarget || !cur.contains(e.relatedTarget))) { var t = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".tilt"); if (t !== cur) { reset(cur); cur = null; } } };
+    root.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerout", onOut, { passive: true });
+    return function () { root.removeEventListener("pointermove", onMove); document.removeEventListener("pointerout", onOut); if (raf) cancelAnimationFrame(raf); };
+  }
+
+  /* ---------- liniile: coloanele la viteze diferite, calculat doar din progresul secțiunii (fără citiri din DOM) ---------- */
+  function initLines(sec) {
+    if (FX.still || FX.phone || innerWidth < 1200) return noop;
+    var par = $$(".lpar", sec), K = [26, -34, 42], on = false;
+    return FX.progress(sec, function (p, info) {
+      if (info.visible !== on) { on = info.visible; par.forEach(function (w) { w.classList.toggle("on", on); }); }
+      if (!on) return;
+      for (var i = 0; i < par.length; i++) par[i].style.transform = "translate3d(0," + ((0.5 - p) * K[i % 3] * 2).toFixed(1) + "px,0)";
+    });
+  }
+
+  /* ---------- anatomia: stiva se desface în 4 panouri (2 × 2) în adâncime; panoul curent vine în față, celelalte se retrag ---------- */
+  function initAnatomy() {
+    var pin = $("#anat-pin"), rig = $("#anat-rig"), panes = $$(".apane", rig), parts = $$(".part"), bar = $(".anat-hint .bar i"), media = $(".anat .st-media");
+    var grid = $(".anat-grid"), stage = $("#anat-stage"), copy = $(".anat-copy"), svg = $(".anat-lines"), paths = $$(".al-t path", svg), under = $$(".al-u path", svg), dots = $$("circle", svg);
+    var th = RA.anatomy.parts.map(function (a, i) { return i ? a.at * 0.92 : 0; }), lastCur = -2, PW = 0, on = false, drawn = false;
+    var sm = function (a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+    var G = { sx: 0, sy: 0, W: 0, H: 0, ax: 0, ay: [], lines: false };
+    var measure = function () {
+      PW = rig.offsetWidth || 300;
+      // poziții statice în grilă (în interiorul containerului fixat): o singură citire la redimensionare, niciuna la derulare
+      G.sx = stage.offsetLeft; G.sy = stage.offsetTop; G.W = stage.offsetWidth; G.H = stage.offsetHeight;
+      G.ax = copy.offsetLeft + copy.offsetWidth + 4;
+      G.ay = parts.map(function (p) { return copy.offsetTop + p.offsetTop + p.offsetHeight / 2; });
+      G.lines = innerWidth >= 810 && !!svg;
+      svg.setAttribute("viewBox", "0 0 " + grid.clientWidth + " " + grid.clientHeight);
+    };
+    /* proiecția CSS: rotateX(a) rotateY(b) în jurul centrului instalației, apoi perspectiva scenei (1600 px, origine 50% 42%) */
+    function proj(px, py, pz, a, b) {
+      var ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+      var x1 = px * cb + pz * sb, z1 = -px * sb + pz * cb, y2 = py * ca - z1 * sa, z2 = py * sa + z1 * ca;
+      var ox = G.W * 0.5, oy = G.H * 0.42, k = 1600 / (1600 - z2);
+      return [G.sx + ox + (G.W / 2 + x1 - ox) * k, G.sy + oy + (G.H / 2 + y2 - oy) * k];
+    }
+    function set(s) {
+      var sp = FX.ease.inOut(clamp(s / 0.26, 0, 1)), f = 0;
+      for (var j = 1; j < th.length; j++) f += sm(th[j] - 0.05, th[j] + 0.03, s);
+      var pw = PW, ph = pw * 0.75, g = Math.max(10, pw * 0.07);
+      var ra = (9 - 3 * sp) * Math.PI / 180, rb = (-24 + 12 * sp) * Math.PI / 180;
+      var cur = 0; th.forEach(function (a, i) { if (s >= a) cur = i; });
+      for (var i = 0; i < panes.length; i++) {
+        // la început: o stivă (straturi decalate pe același cadru); apoi evantai 2 × 2, cu panoul curent în față
+        var col = i % 2, row = (i / 2) | 0, w = Math.max(0, 1 - Math.abs(f - i)), stl = panes[i].style;
+        var x = (col - 0.5) * (pw + g) * sp + (1 - sp) * i * 18, y = (row - 0.5) * (ph + g) * sp - (1 - sp) * i * 16;
+        var z = (1 - sp) * (-i * 46) + sp * (w * 110 - 40 - i * 4), sc = 1 + sp * (0.08 * w - 0.05);
+        stl.setProperty("--x", x.toFixed(1) + "px"); stl.setProperty("--y", y.toFixed(1) + "px"); stl.setProperty("--z", z.toFixed(1) + "px");
+        stl.setProperty("--s", sc.toFixed(4)); stl.setProperty("--o", (1 - sp * 0.2 * (1 - w)).toFixed(3));
+        if (G.lines) {
+          // linia-ghid: de la rândul din listă la discul cu numărul de pe panou (aceeași proiecție ca în CSS, fără citiri din DOM)
+          var e = proj(x + sc * (-pw / 2 + 34), y + sc * (ph / 2 - 34), z, ra, rb), x1 = G.ax, y1 = G.ay[i], dx = e[0] - x1;
+          var dd = "M" + x1.toFixed(1) + " " + y1.toFixed(1) + "C" + (x1 + dx * 0.5).toFixed(1) + " " + y1.toFixed(1) + " " + (e[0] - dx * 0.4).toFixed(1) + " " + e[1].toFixed(1) + " " + e[0].toFixed(1) + " " + e[1].toFixed(1);
+          paths[i].setAttribute("d", dd); under[i].setAttribute("d", dd);
+          dots[i].setAttribute("cx", e[0].toFixed(1)); dots[i].setAttribute("cy", e[1].toFixed(1));
+        }
+      }
+      rig.style.transform = "rotateX(" + (9 - 3 * sp).toFixed(2) + "deg) rotateY(" + (-24 + 12 * sp).toFixed(2) + "deg)";
+      if (G.lines) {
+        svg.style.opacity = sm(0.55, 0.92, sp).toFixed(3);
+        if (!drawn && sp > 0.9) { drawn = true; svg.classList.add("drawn"); } // liniile se desenează o singură dată, când evantaiul e deschis
+      }
+      if (cur !== lastCur) {
+        lastCur = cur;
+        parts.forEach(function (el, i) { el.classList.toggle("cur", i === cur); $(".disc", el).classList.toggle("hot", i <= cur); });
+        panes.forEach(function (el, i) { el.classList.toggle("cur", i === cur); $(".disc", el).classList.toggle("hot", i === cur); });
+        paths.forEach(function (el, i) { el.classList.toggle("cur", i === cur); under[i].classList.toggle("cur", i === cur); });
+        dots.forEach(function (el, i) { el.classList.toggle("cur", i === cur); });
+      }
+      bar.style.transform = "scaleX(" + s.toFixed(3) + ")";
+      media.style.transform = "scale(" + (1.1 - 0.06 * s).toFixed(4) + ") translate3d(" + (-s * 24).toFixed(1) + "px,0,0)";
+    }
+    if (FX.still) { parts.forEach(function (el) { $(".disc", el).classList.add("hot"); }); bar.style.transform = "scaleX(1)"; return noop; }
+    measure();
+    var last = 0;
+    var ro = new ResizeObserver(function () { measure(); set(last); }); ro.observe(rig); ro.observe(grid);
+    set(0);
+    var stop = FX.progress(pin, function (p, info) { if (info.visible !== on) { on = info.visible; media.classList.toggle("on", on); } if (on) { last = info.sticky; set(last); } });
+    return function () { stop(); ro.disconnect(); };
+  }
+
+  /* ---------- profilele: comparator la scară, secțiunea se transformă dintr-un profil în altul ---------- */
+  function initProfiles(sec) {
+    var items = RA.profiles.items, btns = $$("[data-pf]", sec), main = $("#pf-main", sec), nameEl = $("#pf-name", sec), labelEl = $("#pf-label", sec), stage = $(".pf-canvas", sec);
+    var cur = 2, tw = null, seq = 0, NUM = /-?\d+(?:\.\d+)?/g, sweep = $(".pf-sweep", sec);
+    var nums = function (d) { return (d.match(NUM) || []).map(Number); };
+    function scale() {
+      var r = stage.getBoundingClientRect(), g = RAPROFILE.geom(items[0].name), s = Math.min(r.width / g.vbW, r.height / g.vbH);
+      if (s > 0) stage.style.setProperty("--cm", (64 * s).toFixed(1) + "px");
+    }
+    function ghosts() { $$(".pf-ghost", sec).forEach(function (gh, i) { var b = $(".rp-body", gh); if (b) b.setAttribute("stroke", i === cur ? "rgba(91,104,230,0)" : "rgba(91,104,230,.42)"); }); }
+    function select(i) {
+      if (i === cur) return;
+      var from = RAPROFILE.geom(items[cur].name), to = RAPROFILE.geom(items[i].name), tok = ++seq; cur = i;
+      btns.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i); });
+      nameEl.textContent = items[i].name; labelEl.textContent = items[i].label; ghosts();
+      if (sweep && !FX.still) { sweep.classList.remove("go"); void sweep.offsetWidth; sweep.classList.add("go"); } // o rază de lumină trece o dată prin placă
+      var body = $(".rp-body", main), canv = $(".rp-canvas", main);
+      var a1 = nums(from.body), b1 = nums(to.body), a2 = nums(from.canvas), b2 = nums(to.canvas);
+      var finish = function () {
+        if (tok !== seq) return;
+        main.classList.add("morph"); main.innerHTML = RAPROFILE.svg(items[i].name, V.pfMainOpts);
+        void main.offsetWidth; main.classList.remove("morph");
+      };
+      if (FX.still || !body || !canv || a1.length !== b1.length || a2.length !== b2.length) { finish(); return; }
+      main.classList.add("morph"); if (tw) tw.cancel();
+      var lerpD = function (tmpl, a, b, k) { var j = 0; return tmpl.replace(NUM, function () { var v = a[j] + (b[j] - a[j]) * k; j++; return v.toFixed(2); }); };
+      tw = FX.tween(0, 1, 640, "inOut", function (k) { body.setAttribute("d", lerpD(to.body, a1, b1, k)); canv.setAttribute("d", lerpD(to.canvas, a2, b2, k)); });
+      tw.then(finish);
+    }
+    var onClick = function (e) { var b = e.target.closest("[data-pf]"); if (b) select(+b.getAttribute("data-pf")); };
+    sec.addEventListener("click", onClick);
+    scale(); ghosts();
+    var ro = new ResizeObserver(scale); ro.observe(stage);
+    var stops = [];
+    stops.push(FX.draw($("svg", main), { dur: 1500, fill: true })); // umplerea vine după contur: nu se vede o cutie albă goală
+    $$(".pf-ghost svg", sec).forEach(function (s, i) { stops.push(FX.draw(s, { dur: 1100, delay: 200 + i * 90 })); });
+    return function () { sec.removeEventListener("click", onClick); ro.disconnect(); if (tw) tw.cancel(); stops.forEach(function (f) { f(); }); };
+  }
+
+  /* ---------- rolele: rigla lățimilor se aprinde după rândul de sub cursor; pastila crește într-o lupă-capsulă cu macro-ul (desktop) ---------- */
+  function initRolls(sec) {
+    var ruler = $("#rl-ruler", sec), marks = $$(".rr-m", ruler), fill = $(".rr-fill", ruler), wrap = $(".rl-wrap", sec), lp = $(".rl-lp", sec), tb = $("tbody", sec);
+    var wMin = +ruler.getAttribute("data-min"), wMax = +ruler.getAttribute("data-max"), curRow = null;
+    var pos = function (w) { return (w - wMin) / (wMax - wMin); };
+    function light(row) {
+      var ws = row ? row.getAttribute("data-w").split(",").map(Number) : null;
+      ruler.classList.toggle("hov", !!ws);
+      marks.forEach(function (m) { m.classList.toggle("on", !!ws && ws.indexOf(+m.getAttribute("data-w")) >= 0); });
+      if (!ws) { fill.style.removeProperty("--fa"); fill.style.removeProperty("--fw"); return; }
+      var a = pos(Math.min.apply(null, ws)), b = pos(Math.max.apply(null, ws)); if (b - a < 0.03) { a -= 0.015; b += 0.015; }
+      fill.style.setProperty("--fa", "calc(8px + " + (a * 100).toFixed(2) + "% - " + (a * 16).toFixed(2) + "px)");
+      fill.style.setProperty("--fw", "calc(" + ((b - a) * 100).toFixed(2) + "% - " + ((b - a) * 16).toFixed(2) + "px)");
+    }
+    function loupe(row) {
+      if (!row) { lp.classList.remove("on"); return; }
+      var k = row.getAttribute("data-macro"), d = RA.images[k]; if (!d) return;
+      var it = L.items.filter(function (x) { return x.macro === k; })[0], lr = it && it.split === "lr", face = !!(it && it.front);
+      var sc = 1024 / Math.max(d.w, d.h), bw = d.w * sc, bh = d.h * sc, mn = Math.min(bw, bh);
+      var cx = (lr ? 0.1 : 0.35) * bw + 0.15 * mn, cy = (lr ? 0.35 : face ? 0.62 : 0.1) * bh + 0.15 * mn; // aceeași zonă ca pastila (Black: fața grunduită)
+      var wr = wrap.getBoundingClientRect(), sr = $(".sw-w", row).getBoundingClientRect();
+      lp.style.backgroundImage = 'url("' + RA.img(k, "sm") + '")';
+      lp.style.backgroundSize = bw.toFixed(0) + "px " + bh.toFixed(0) + "px";
+      lp.style.backgroundPosition = (84 - cx).toFixed(0) + "px " + (52 - cy).toFixed(0) + "px";
+      lp.style.setProperty("--lx", (sr.left - wr.left).toFixed(0) + "px");
+      lp.style.setProperty("--ly", (sr.top - wr.top - 114).toFixed(0) + "px");
+      lp.classList.remove("on"); void lp.offsetWidth; lp.classList.add("on");
+    }
+    if (FX.still || !fine || FX.phone) return noop;
+    var onOver = function (e) { if (e.pointerType !== "mouse") return; var row = e.target.closest && e.target.closest("tbody tr"); if (!row || row === curRow) return; curRow = row; light(row); loupe(row); };
+    var onLeave = function () { curRow = null; light(null); loupe(null); };
+    tb.addEventListener("pointerover", onOver, { passive: true }); tb.addEventListener("pointerleave", onLeave, { passive: true });
+    return function () { tb.removeEventListener("pointerover", onOver); tb.removeEventListener("pointerleave", onLeave); };
+  }
+
+  /* ---------- termenii: arcul de inel din jurul fiecărui disc se desenează o dată ---------- */
+  function initTerms(sec) {
+    var stops = $$(".tring", sec).map(function (s, i) { return FX.draw(s, { dur: 1300, stagger: 260, delay: 120 + i * 140 }); });
+    return function () { stops.forEach(function (f) { f(); }); };
+  }
+
+  /* ---------- cifrele: doar 6 și ~30 se numără; anul 2010 rămâne fix ---------- */
+  function initFigures(sec) {
+    var stops = $$("[data-count-to]", sec).map(function (el) {
+      return FX.count(el, +el.getAttribute("data-count-to"), { from: +el.getAttribute("data-from"), prefix: el.getAttribute("data-prefix") || "", dur: 1500 });
+    });
+    return function () { stops.forEach(function (f) { f(); }); };
+  }
+
+  /* ---------- fabrica: pistă orizontală fixată; înălțimea = exact depășirea pistei ---------- */
+  function initFactory() {
+    if (FX.still || FX.phone) return noop;
+    var pin = $("#fac-pin"), track = $("#fac-track"), sticky = $(".fac-sticky", pin), rail = $(".fac-rail i", pin), media = $(".st-media", sticky), ov = 0, on = false;
+    var measure = function () { ov = Math.max(0, track.scrollWidth - sticky.clientWidth); pin.style.height = Math.round(innerHeight + ov) + "px"; };
+    measure();
+    addEventListener("resize", measure, { passive: true });
+    var stop = FX.progress(pin, function (p, info) {
+      if (info.visible !== on) { on = info.visible; track.classList.toggle("on", on); media.classList.toggle("on", on); }
+      if (!on) return;
+      var s = info.sticky;
+      track.style.transform = "translate3d(" + (-s * ov).toFixed(1) + "px,0,0)";
+      rail.style.transform = "scaleX(" + s.toFixed(3) + ")";
+      media.style.transform = "scale(" + (1.08 - 0.05 * s).toFixed(4) + ") translate3d(" + (-s * 30).toFixed(1) + "px,0,0)";
+    });
+    return function () { stop(); removeEventListener("resize", measure); };
+  }
+
+  /* ---------- pornire ---------- */
+  initSamplesUI();
+  initHeader();
+  FX.reveal(document, "[data-rv]", { margin: "0px 0px 22% 0px", threshold: 0 }); // pornesc puțin înainte de ecran: la derulare rapidă nu se prind panouri pe jumătate
+  initLibrary($("#library"));
+
+  var started = false;
+  function start() {
+    if (started) return; started = true;
+    html.classList.add("is-loaded");
+    initStages();
+    initRings();
+    initLoupe($("#lib-grid"));
+    initTilt(document.getElementById("main"));
+    initLines($("#lines"));
+    initAnatomy();
+    initProfiles($("#profiles"));
+    initFigures($("#figures"));
+    initRolls($("#rolls"));
+    initTerms($("#terms"));
+    initFactory();
+    var heroG = initHeroGlass(), finG = initFinalGlass();
+    heroG.begin();  // H1 + sticla CSS a panoului sunt pe ecran din primul cadru; cât shaderul și textura se pregătesc, scena așteaptă
+    heroG.kick(250); // dacă WebGL nu e gata în 0,25 s, picăturile se condensează cu sticla CSS și WebGL le înlocuiește pe loc mai târziu
+    var near = function (el, margin, fn) { var io = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { io.disconnect(); fn(); } }, { rootMargin: margin }); io.observe(el); };
+    // textura finalului se pregătește într-un moment liber (decodare + încărcare o singură dată), nu în mijlocul unui cadru de derulare
+    near($("#final"), "0px 0px 120% 0px", function () { if (window.requestIdleCallback) requestIdleCallback(function () { finG.begin(); }, { timeout: 1500 }); else finG.begin(); });
+    near($("#rolls"), "0px 0px 60% 0px", function () { Sw.paint($("#rolls")); });
+  }
+  // plasă de siguranță: dacă evenimentul load întârzie mult, panourile-specificație apar fără intrare
+  setTimeout(function () { var h = $("#hero"); if (!started && h.classList.contains("pre-in")) { h.classList.remove("pre-in"); h.classList.add("go"); } }, 5000);
+  if (document.readyState === "complete") setTimeout(start, 0);
+  else addEventListener("load", function () { setTimeout(start, 0); }, { once: true });
+})();
+</script>
+</body>
+</html>

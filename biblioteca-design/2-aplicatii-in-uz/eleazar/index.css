@@ -1,0 +1,845 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Eleazar Design System - Emerald/Teal theme matching login page */
+
+@layer base {
+  :root {
+    /* Eleazar Theme - Light Mode */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    /* Elevated surface - slightly distinct from card */
+    --card-elevated: 210 20% 99%;
+    --card-elevated-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Primary: Emerald - main brand color.
+       Textul butonului principal e INCHIS, nu alb: alb pe emerald da 2,79:1, iar
+       pragul pentru text e 4,5. Verdele de brand ramane neatins — se inverseaza
+       doar ce sta peste el. Masurat: 5,57:1. Aceeasi reparatie ca in teren. */
+    --primary: 162 92% 36%;
+    --primary-foreground: 215 25% 12%;
+    --primary-hover: 160 84% 32%;
+
+    /* Secondary: Slate gray */
+    --secondary: 215 16% 90%;
+    --secondary-foreground: 215 25% 25%;
+
+    /* Muted: Light slate */
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 16% 42%;  /* 4,51:1 (AA la limita) → 5,40:1 */
+
+    /* Accent: Teal */
+    --accent: 176 88% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive: Red */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Warning: Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 215 25% 15%;
+
+    /* Info: Cyan */
+    --info: 189 94% 43%;
+    --info-foreground: 215 25% 12%;  /* alb dadea 2,43:1 pe umplere; asa, 6,95:1 */
+
+    /* Success: Green */
+    --success: 142 71% 45%;
+    --success-foreground: 215 25% 12%;  /* alb dadea 2,30:1; asa, 7,35:1 */
+
+    /* ═══ Stratul de CERNEALA (COL-02: token semantic pe doua straturi) ═══
+       Asta lipsea, si din lipsa lui s-au nascut cele ~2.600 de culori Tailwind
+       scrise de mana prin aplicatie. Motivul e masurabil: ca TEXT pe fundal
+       deschis, tokenii de umplere dau success 2,20:1 · warning 2,04:1 ·
+       info 2,32:1 · primary 2,66:1 — toti sub pragul de 4,5. Deci cine voia un
+       text verde NU putea folosi `text-success`; a scris `text-green-700`.
+
+       Doua straturi, doua roluri:
+         --x          = UMPLERE (chip plin, punct, bara, iconita, bordura)
+         --x-ink      = TEXT (pe fundal deschis sau pe tinta proprie)
+       In tema intunecata rolurile se inverseaza singure: cerneala devine
+       varianta luminoasa. Toate valorile masurate (WCAG 2.1), pe fundal SI pe
+       tinta proprie de 12% — cazul badge-ului. */
+    /* Accentul ALTERNATIV — singura culoare din aplicatie care NU e o stare.
+       Mov-ul marcheaza CATEGORII fara incarcatura de bine/rau: „parțial
+       finalizată", sursa „SITE", selectia curenta. Daca l-as fi mapat pe `info`,
+       doua intelesuri diferite ar fi devenit aceeasi culoare pe acelasi ecran.
+       Pe umplere poarta text ALB (5,67:1), nu inchis (2,98:1) — invers fata de
+       celelalte, pentru ca movul e mai inchis decat ele. */
+    --accent-alt: 262 83% 58%;
+    --accent-alt-foreground: 0 0% 100%;   /* 5,67:1 */
+    --accent-alt-ink: 262 72% 42%;        /* 8,80:1 fundal · 7,39:1 pe tinta */
+
+    --success-ink: 142 74% 26%;      /* 5,66:1 fundal · 5,13:1 pe tinta */
+    --warning-ink: 30 95% 30%;       /* 6,03:1 · 5,53:1 */
+    --destructive-ink: 0 74% 40%;    /* 6,59:1 · 5,49:1 */
+    --info-ink: 194 95% 28%;         /* 5,73:1 · 5,15:1 */
+    --primary-ink: 162 92% 24%;      /* 5,42:1 · 4,82:1 */
+
+    /* Borders and inputs — REGISTRUL BIROU, valori masurate (WCAG 2.1).
+       `--border` separa suprafete: 1,44:1 era o linie pe care practic n-o vedeai,
+       deci tabelele dense aratau ca o pagina fara structura. 2,06:1 se vede fara
+       sa devina grilaj. `--input` e altceva: bordura unui CONTROL trebuie sa fie
+       perceptibila ca sa stii unde apesi — pragul e 3:1 (COL-08), si era la 1,19:1. */
+    --border: 214 20% 72%;   /* 1,44:1 → 2,06:1 fata de card */
+    --input: 214 20% 58%;    /* 1,19:1 → 3,22:1 — prag pentru elemente UI */
+    --ring: 162 92% 36%;
+
+    --radius: 0.75rem;
+
+    /* Accente pentru fundalul stratificat. Raman in familia rece a verdelui
+       primar (160) — nu sunt culori de brand, doar lumina. */
+    /* Accente vii. Saturatie mare, dar luminozitate controlata — culoarea
+       Apple e intensa fara sa fie stridenta, pentru ca nu depaseste ~60% L. */
+    --accent-cyan: 190 95% 50%;
+    --accent-violet: 262 83% 62%;
+    --accent-magenta: 330 85% 58%;
+    --accent-amber: 38 95% 55%;
+
+    /* Reflexia speculara de pe muchia de sus a sticlei — asta e detaliul care
+       face diferenta intre "translucid" si "sticla". */
+    --specular: 0 0% 100% / 0.65;
+    --specular-edge: 0 0% 100% / 0.14;
+
+    /* Spring: overshoot mic, ca miscarea sa para elastica, nu mecanica. */
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --shadow-lift: 0 2px 4px -1px hsl(220 40% 10% / 0.06),
+                   0 12px 32px -8px hsl(220 40% 10% / 0.14),
+                   0 0 0 1px hsl(220 20% 50% / 0.06);
+    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.22),
+                   0 8px 28px -6px hsl(var(--primary) / 0.28);
+
+    /* Suprafete de sticla: fundal semi-transparent + o singura linie de par.
+       Valorile vin din PinoHub (src/styles.css), transpuse din OKLCH in HSL. */
+    --glass: 0 0% 100%;
+    --glass-alpha: 78%;
+    --glass-border: 220 16% 88%;
+    --grid-line: 220 14% 46% / 0.075;
+    --shadow-card: 0 1px 2px 0 hsl(220 40% 10% / 0.04), 0 8px 24px -14px hsl(220 40% 10% / 0.10);
+    --shadow-pill: 0 1px 2px 0 hsl(220 40% 10% / 0.05), 0 8px 30px -12px hsl(220 40% 10% / 0.12);
+
+    /* Unified motion easing (mirrors Tailwind `ease-smooth` + @/lib/motion EASE_SMOOTH) */
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* ═══ REGISTRUL CHIOSC — suprafete INTENTIONAT intunecate, in ambele teme ═══
+       Portalul de productie, zona de admin si ecranele de angajati au fost
+       construite intunecate si raman asa: sunt terminale de hala si ecrane de
+       seara, nu pagini de birou. Pana acum culorile lor erau slate-800/900 si
+       zinc-800/900 scrise de mana — doua neutre DIFERITE (slate bate in albastru,
+       zinc e pur), deci cele doua zone nici macar nu se potriveau intre ele.
+       Aici sunt unificate pe neutrul rece al aplicatiei, la aceleasi valori.
+
+       Doua defecte masurate si corectate odata cu tokenizarea:
+         bordura   1,45:1 → 2,23:1  (era practic invizibila si acolo)
+         slate-500 3,14:1 → 6,77:1  (text sub pragul AA pe cardurile inchise) */
+    --kiosk: 222 40% 11%;
+    --kiosk-surface: 217 30% 17%;
+    --kiosk-border: 215 20% 38%;
+    --kiosk-foreground: 213 27% 88%;
+    --kiosk-muted: 213 22% 70%;
+
+    /* Sidebar - Dark theme matching login */
+    --sidebar-background: 215 28% 10%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 160 84% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 25% 16%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 215 25% 15%;
+    --sidebar-ring: 160 84% 45%;
+
+    /* Chart colors - Matching emerald/teal palette */
+    --chart-1: 160 84% 39%;
+    --chart-2: 173 80% 40%;
+    --chart-3: 189 94% 43%;
+    --chart-4: 142 71% 45%;
+    --chart-5: 262 83% 58%;
+  }
+
+  .dark {
+    /* Eleazar Theme - Dark Mode */
+    --background: 215 28% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 215 25% 11%;
+    --card-foreground: 210 20% 95%;
+
+    /* Elevated surface - lighter than card */
+    --card-elevated: 215 25% 14%;
+    --card-elevated-foreground: 210 20% 95%;
+
+    --popover: 215 25% 11%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 162 90% 45%;
+    --primary-foreground: 215 28% 8%;  /* alb dadea 1,82:1; asa, 10,19:1 */
+    --primary-hover: 160 84% 38%;
+
+    --secondary: 215 25% 16%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 215 25% 14%;
+    --muted-foreground: 215 16% 62%;  /* 5,23:1 → 6,62:1 */
+
+    --accent: 173 80% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 215 25% 10%;
+
+    --info: 189 94% 50%;
+    --info-foreground: 215 28% 8%;
+
+    --success: 142 71% 50%;
+    --success-foreground: 215 28% 8%;
+
+    /* Cerneala in tema intunecata = varianta luminoasa. Masurat pe fundal si pe
+       tinta proprie de 16%. `destructive` are nevoie de mai multa lumina decat
+       celelalte: la 0 72% 55% dadea 4,24:1, adica pica. */
+    --accent-alt: 262 83% 62%;
+    --accent-alt-foreground: 0 0% 100%;
+    --accent-alt-ink: 262 80% 76%;   /* 7,33:1 · 5,87:1 */
+
+    --success-ink: 142 65% 62%;      /* 10,81:1 · 7,31:1 */
+    --warning-ink: 40 92% 62%;       /* 10,81:1 · 7,43:1 */
+    --destructive-ink: 0 85% 70%;    /*  6,59:1 · 5,38:1 */
+    --info-ink: 190 85% 60%;         /* 10,42:1 · 6,99:1 */
+    --primary-ink: 162 70% 58%;      /* 11,02:1 · 7,43:1 */
+
+    --border: 215 20% 32%;   /* 1,24:1 → 2,08:1 fata de card */
+    --input: 215 20% 42%;    /* → 3,03:1 */
+    --ring: 160 84% 45%;
+
+    --sidebar-background: 215 28% 6%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 160 84% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 25% 12%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 215 25% 10%;
+    --sidebar-ring: 160 84% 45%;
+
+    --chart-1: 160 84% 45%;
+    --chart-2: 173 80% 45%;
+    --chart-3: 189 94% 50%;
+    --chart-4: 142 71% 50%;
+    --chart-5: 262 83% 62%;
+
+    --accent-cyan: 190 92% 62%;
+    --accent-violet: 262 80% 70%;
+    --accent-magenta: 330 82% 66%;
+    --accent-amber: 38 92% 62%;
+
+    --specular: 0 0% 100% / 0.10;
+    --specular-edge: 0 0% 100% / 0.16;
+
+    --shadow-lift: 0 2px 4px -1px hsl(0 0% 0% / 0.4),
+                   0 12px 32px -8px hsl(0 0% 0% / 0.6),
+                   0 0 0 1px hsl(0 0% 100% / 0.07);
+    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.32),
+                   0 8px 28px -6px hsl(var(--primary) / 0.35);
+
+    --glass: 215 25% 13%;
+    --glass-alpha: 64%;
+    --glass-border: 0 0% 100% / 0.10;
+    --grid-line: 0 0% 100% / 0.07;
+    --shadow-card: 0 1px 2px 0 hsl(0 0% 0% / 0.35), 0 8px 24px -14px hsl(0 0% 0% / 0.55);
+    --shadow-pill: 0 1px 2px 0 hsl(0 0% 0% / 0.4), 0 8px 30px -12px hsl(0 0% 0% / 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Era `background-color: #050a12` hardcodat pe toate trei — adica radacina
+     paginii ramanea aproape neagra si in tema LUMINOASA, iar doar <main> o
+     acoperea. Orice zona neacoperita (scroll elastic pe iOS, marginile in
+     timpul tranzitiilor) aparea neagra. Acum urmeaza tema. */
+  html, body, #root {
+    background-color: hsl(var(--background));
+  }
+
+  /* Default density mode for the root element */
+  html {
+    --table-font-size: 0.875rem;
+  }
+  html:not([data-density]) {
+    /* Treat as comfortable when no explicit density is set */
+  }
+  body {
+    @apply text-foreground antialiased;
+    /* Aceleasi reglaje ca in PinoHub: alternativele stilistice ale fontului +
+       tracking usor negativ. Sunt subtile individual, dar impreuna sunt
+       diferenta dintre "pagina web" si "panou de control". */
+    font-feature-settings: "ss01", "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: theme("fontFamily.display");
+    letter-spacing: -0.02em;
+  }
+
+  /* Cifrele se aliniaza in coloane oriunde conteaza. */
+  .tabular-nums, .font-mono, table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Elegant scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border/50 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/30;
+  }
+
+  /* Global reduced-motion safety net.
+     Drastically shortens transitions/animations and disables decorative
+     keyframe loops, while preserving each transition's final visual state. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* Decorative, purely-cosmetic loops: turn off entirely. */
+    .animate-float,
+    .animate-twinkle,
+    .animate-pulse-glow,
+    .animate-shimmer,
+    .animate-flow,
+    .animate-scan {
+      animation: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Eleazar glow effects */
+  .eleazar-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+  }
+
+  .eleazar-glow-accent {
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.2);
+  }
+
+  /* Glow shadows for futuristic look */
+  .shadow-glow-emerald {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3), 0 0 40px hsl(var(--primary) / 0.1);
+  }
+
+  .shadow-glow-accent {
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.3), 0 0 40px hsl(var(--accent) / 0.1);
+  }
+
+  /* Gradient backgrounds */
+  .eleazar-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  }
+
+  .eleazar-gradient-subtle {
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.1) 0%, hsl(var(--accent) / 0.1) 100%);
+  }
+
+  /* ===== Suprafete de sticla — retinute, o singura linie de par =====
+     Diferenta fata de varianta veche (doar `blur`) e `saturate`: fara el,
+     culorile de dedesubt se spala si sticla arata cenusie. Cu el, raman vii. */
+  .glass {
+    background: color-mix(in oklab, hsl(var(--glass)) var(--glass-alpha), transparent);
+    -webkit-backdrop-filter: saturate(185%) blur(22px);
+    backdrop-filter: saturate(185%) blur(22px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-pill);
+  }
+
+  /* ===== Interactiune: ridicare, apasare, reflexie =====
+     Trei stari, aceleasi peste tot. Regula: elementul se ridica la hover si se
+     lasa la apasare — asta da impresia de obiect fizic, nu de dreptunghi. */
+
+  .lift {
+    transition:
+      transform 220ms var(--ease-out-expo),
+      box-shadow 220ms var(--ease-out-expo),
+      border-color 220ms var(--ease-out-expo);
+    will-change: transform;
+  }
+  .lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+  .lift:active {
+    transform: translateY(0) scale(0.995);
+    transition-duration: 90ms;
+  }
+
+  /* Muchia de sus luminoasa — detaliul care transforma "translucid" in "sticla". */
+  .specular {
+    position: relative;
+  }
+  .specular::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      180deg,
+      hsl(var(--specular)) 0%,
+      hsl(var(--specular-edge)) 28%,
+      transparent 60%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Lumina care traverseaza suprafata la hover. Folosita cu masura — pe
+     butoane principale si carduri de statistici, nu peste tot. */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      hsl(0 0% 100% / 0.16) 48%,
+      transparent 62%
+    );
+    transform: translateX(-120%);
+    transition: transform 700ms var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .sheen:hover::after { transform: translateX(120%); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lift, .lift:hover, .lift:active { transform: none; transition: none; }
+    .sheen::after { display: none; }
+  }
+
+  .glass-card {
+    background: color-mix(in oklab, hsl(var(--card)) 76%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
+    border: 1px solid hsl(var(--glass-border));
+    /* Umbra exterioara + muchia interioara luminoasa, intr-o singura declaratie. */
+    box-shadow: var(--shadow-card), inset 0 1px 0 0 hsl(var(--specular));
+    border-radius: var(--radius);
+  }
+
+  .glass-dark {
+    background: color-mix(in oklab, hsl(var(--background)) 82%, transparent);
+    -webkit-backdrop-filter: saturate(140%) blur(16px);
+    backdrop-filter: saturate(140%) blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  /* ===== Fundal stratificat — grila fina + o singura lumina lenta =====
+     Montat o data, in App.tsx, fixat sub tot continutul. */
+  /* ATENTIE la z-index: initial era -1, si fundalul era INVIZIBIL.
+     In ordinea de pictare CSS, in contextul de stivuire radacina, copiii cu
+     z-index negativ se picteaza la pasul 2, iar FUNDALURILE blocurilor (body,
+     #root) abia la pasul 3 — adica DEASUPRA lor. Orice fundal opac pe body sau
+     #root ascunde complet un strat pus la -1.
+     Solutia: aurora sta la z-index 0, iar continutul primeste `relative z-10`
+     in App.tsx. Fara acel z-10 pe continut, aurora l-ar acoperi pe el. */
+  .aurora-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    /* Izoleaza stratul greu blurat: rasterizarea lui nu mai invalideaza
+       pictarea restului paginii. */
+    contain: layout paint;
+    background:
+      radial-gradient(1100px 560px at 100% -12%, hsl(var(--primary) / 0.18), transparent 60%),
+      radial-gradient(900px 480px at -12% 112%, hsl(var(--accent-cyan) / 0.16), transparent 55%),
+      radial-gradient(700px 400px at 50% 120%, hsl(var(--accent-violet) / 0.10), transparent 60%),
+      hsl(var(--background));
+  }
+
+  /* Grila HUD + o pala conica de lumina, mascate spre margini */
+  .aurora-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      conic-gradient(from 210deg at 78% -10%,
+        transparent 0deg,
+        hsl(var(--accent-violet) / 0.08) 40deg,
+        hsl(var(--accent-cyan) / 0.09) 90deg,
+        transparent 150deg),
+      linear-gradient(to right, hsl(var(--grid-line)) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--grid-line)) 1px, transparent 1px);
+    background-size: 100% 100%, 54px 54px, 54px 54px;
+    -webkit-mask-image: radial-gradient(115% 85% at 50% -12%, black, transparent 72%);
+    mask-image: radial-gradient(115% 85% at 50% -12%, black, transparent 72%);
+    opacity: 0.75;
+  }
+
+  /* Orbul in deriva — miscare foarte lenta, aproape imperceptibila */
+  .aurora-bg::after {
+    content: "";
+    position: absolute;
+    width: 52vmax;
+    height: 52vmax;
+    top: -30%;
+    right: -16%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 38% 42%, hsl(var(--primary) / 0.20), transparent 64%),
+      radial-gradient(circle at 70% 75%, hsl(var(--accent-violet) / 0.11), transparent 55%);
+    filter: blur(28px);
+    animation: aurora-drift 34s ease-in-out infinite;
+  }
+
+  @keyframes aurora-drift {
+    0%   { transform: translate3d(-4%, -3%, 0) scale(1); }
+    50%  { transform: translate3d(6%, 5%, 0) scale(1.05); }
+    100% { transform: translate3d(-4%, -3%, 0) scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurora-bg::after { animation: none; }
+  }
+
+  /* Card styles */
+  .data-card {
+    @apply bg-card border border-border/50 shadow-sm hover:shadow-md transition-all duration-200;
+  }
+
+  .data-card-interactive {
+    @apply bg-card border border-border/50 shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-200 cursor-pointer;
+  }
+
+  /* Futuristic card with subtle glow */
+  .futuristic-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/40 rounded-xl shadow-lg;
+    background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--card) / 0.95) 100%);
+  }
+
+  .futuristic-card:hover {
+    @apply border-primary/30 shadow-xl;
+    box-shadow: 0 8px 32px hsl(var(--primary) / 0.1);
+  }
+
+  /* Eleazar Auth Page Animations */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) translateX(0);
+      opacity: 0.2;
+    }
+    50% {
+      transform: translateY(-20px) translateX(10px);
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes flow {
+    0% {
+      stroke-dashoffset: 100;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes twinkle {
+    0%, 100% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scan {
+    0% {
+      top: 0;
+      opacity: 1;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 10px hsl(var(--primary) / 0.2);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .animate-float {
+    animation: float 15s ease-in-out infinite;
+  }
+
+  .animate-flow {
+    stroke-dasharray: 10 90;
+    animation: flow 8s linear infinite;
+  }
+
+  .animate-twinkle {
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  .animate-scan {
+    animation: scan 1.5s ease-in-out forwards;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Focus ring style */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  /* Status colors */
+  .status-success {
+    @apply bg-success/10 text-success border-success/20;
+  }
+
+  .status-warning {
+    @apply bg-warning/10 text-warning border-warning/20;
+  }
+
+  .status-error {
+    @apply bg-destructive/10 text-destructive border-destructive/20;
+  }
+
+  .status-info {
+    @apply bg-info/10 text-info border-info/20;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Subtle grid pattern */
+  .grid-pattern {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Density-aware table cells */
+  .density-cell {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+  [data-density="compact"] .density-cell {
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+  }
+  [data-density="compact"] {
+    --table-font-size: 0.8125rem;
+  }
+
+  /* Subtle hover-lift interaction */
+  .hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px -1px rgb(0 0 0 / 0.10),
+      0 4px 12px -2px rgb(0 0 0 / 0.10),
+      0 0 18px hsl(var(--primary) / 0.12);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hover-lift {
+      transition: box-shadow 0.2s ease;
+    }
+    .hover-lift:hover {
+      transform: none;
+    }
+  }
+
+  /* Elevated surface helper */
+  .surface-elevated {
+    @apply bg-card-elevated border border-border/60 shadow-e2;
+  }
+
+  /* Tabular numbers for aligned figures */
+  .nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   REGISTRUL TEREN — vezi DESIGN.md §2
+   ───────────────────────────────────────────────────────────────────────────
+   Se armeaza cu `data-register="teren"` pe containerul paginii. NU e o tema
+   noua: sunt aceiasi tokeni semantici, impinsi la contrastul si la dimensiunile
+   cerute de un ecran tinut in mana, afara, in soare, cu manusi.
+
+   Toate valorile de mai jos sunt MASURATE (WCAG 2.1 relative luminance), nu
+   alese din ochi:
+     --border   1.44:1 → 3.22:1  (pragul pentru elemente UI e 3:1, COL-08)
+     --muted-fg 4.51:1 → 7.43:1  (AA la limita → AAA)
+     --warning  2.04:1 → 4.99:1  (textul chihlimbariu pe fond deschis chiar nu
+                                  se citea; asta era un defect, nu un stil)
+   ═══════════════════════════════════════════════════════════════════════════ */
+@layer utilities {
+  [data-register="teren"] {
+    /* Structura devine vizibila: linia tine locul umbrei, care afara dispare. */
+    --border: 215 18% 58%;
+    --input: 215 18% 58%;
+    --muted-foreground: 215 22% 34%;
+    --warning: 32 95% 33%;
+
+    /* Colturile se strang: industrial, nu jucarie. */
+    --radius: 0.5rem;
+
+    /* Tinte — DESIGN.md §2.1 / INT-08. Citibile din cod, nu doar din memorie. */
+    --tinta: 3rem;       /* 48px — minimul cu manusi */
+    --tinta-mare: 3.5rem; /* 56px — actiunea principala a ecranului */
+
+    /* Butonul principal: textul se INVERSEAZA, verdele de brand ramane neatins.
+       Alb pe emerald da 2.79:1 in tema luminoasa si 1.82:1 in cea intunecata —
+       adica exact butonul cel mai important al ecranului era si cel mai greu de
+       citit, si tocmai afara, in soare. Cu text inchis: 5.57:1 si 10.19:1.
+       Masurat, nu presupus (WCAG 2.1 relative luminance). */
+    --primary-foreground: 215 25% 12%;
+  }
+
+  .dark [data-register="teren"],
+  [data-register="teren"].dark {
+    --border: 215 18% 42%;
+    --input: 215 18% 42%;
+    --muted-foreground: 215 18% 72%;
+    --warning: 40 95% 62%;
+    --primary-foreground: 215 28% 8%;
+  }
+
+  /* Corpul porneste de la 16px, nu de la 14px. */
+  [data-register="teren"] {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Cifra e produsul. Orice numar pe care se ia o decizie se scrie cu asta. */
+  [data-register="teren"] .cifra {
+    font-family: theme("fontFamily.mono");
+    font-variant-numeric: tabular-nums;
+    font-size: 1.0625rem; /* 17px */
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  [data-register="teren"] .cifra-mare {
+    font-family: theme("fontFamily.mono");
+    font-variant-numeric: tabular-nums;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* Cardul de teren: suprafata opaca + linie plina de 2px. Fara umbra — o umbra
+     de 8% nu exista afara, deci ar fi cost de randare pentru zero informatie. */
+  [data-register="teren"] .card-teren {
+    background: hsl(var(--card));
+    border: 2px solid hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: none;
+  }
+
+  /* Plasa de siguranta: daca sticla ajunge totusi sub teren (componenta comuna,
+     import gresit), se dezarmeaza singura. Verificatorul o prinde in cod, asta
+     o prinde la randare. Doua plase, fiindca una singura cedeaza. */
+  /* DOAR suprafetele care sunt ele insele translucide isi pierd fundalul.
+     `.specular` si `.sheen` NU intra aici: ele sunt doar efecte decorative peste
+     un element care are deja fundalul lui. Cand le-am pus in lista, varianta
+     implicita a butonului (care poarta `sheen`) a ramas cu fundal de card si
+     text alb — adica buton invizibil pe fiecare ecran de teren. Efectul se taie
+     mai jos, prin pseudo-element; fundalul ramane al componentei. */
+  [data-register="teren"] .glass,
+  [data-register="teren"] .glass-card,
+  [data-register="teren"] .glass-dark {
+    background: hsl(var(--card)) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-color: hsl(var(--border)) !important;
+  }
+  [data-register="teren"] .specular::before,
+  [data-register="teren"] .sheen::after,
+  [data-register="teren"] .aurora-bg::before,
+  [data-register="teren"] .aurora-bg::after {
+    display: none !important;
+  }
+
+  /* Focus gros — se vede si cu ecranul murdar (INT-10). */
+  [data-register="teren"] :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Fara coregrafie pe liste: omul cauta o stiva, nu priveste un spectacol.
+     Feedback-ul la apasare ramane — el spune ca s-a inregistrat atingerea. */
+  [data-register="teren"] [data-stagger] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

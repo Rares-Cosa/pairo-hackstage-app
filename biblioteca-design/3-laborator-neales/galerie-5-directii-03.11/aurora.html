@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora Glass</title>
+<meta name="description" content="Aurora Glass design direction for Rafaelo Art — layered colour fields glowing behind frosted glass.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#F3F2FA;
+  --bg2:#ECEAF6;
+  --ink:#171430;
+  --ink-soft:#4B4668;
+  --ink-faint:#6E6990;
+  --line:rgba(23,20,48,.10);
+  --indigo:#241A63;
+  --violet:#6B3BE6;
+  --amber:#F6A939;
+  --orange:#EB6A1C;
+  --glass:rgba(255,255,255,.56);
+  --glass-strong:rgba(255,255,255,.74);
+  --glass-brd:rgba(255,255,255,.68);
+  --radius-xl:40px;
+  --radius-lg:28px;
+  --radius-md:20px;
+  --radius-sm:14px;
+  --shadow-soft:0 30px 70px -32px rgba(36,26,99,.45), 0 10px 26px -18px rgba(23,20,48,.30);
+  --shadow-float:0 18px 48px -20px rgba(36,26,99,.40);
+  --maxw:1240px;
+  --gut:clamp(18px,4.5vw,40px);
+  --ease:cubic-bezier(.22,.9,.32,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  position:relative;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.02em;margin:0}
+p{margin:0}
+::selection{background:rgba(235,106,28,.22)}
+
+/* ===== Aurora background ===== */
+.aurora{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(64px) saturate(118%);opacity:.66;will-change:transform}
+.a1{width:60vw;height:60vw;left:-12vw;top:-8vh;background:radial-gradient(circle at 40% 40%,rgba(107,59,230,.55),rgba(107,59,230,0) 62%);animation:drift1 44s var(--ease) infinite alternate}
+.a2{width:52vw;height:52vw;right:-10vw;top:2vh;background:radial-gradient(circle at 50% 50%,rgba(36,26,99,.50),rgba(36,26,99,0) 60%);animation:drift2 56s var(--ease) infinite alternate}
+.a3{width:48vw;height:48vw;left:18vw;top:36vh;background:radial-gradient(circle at 50% 50%,rgba(246,169,57,.46),rgba(246,169,57,0) 62%);animation:drift3 50s var(--ease) infinite alternate}
+.a4{width:40vw;height:40vw;right:4vw;top:58vh;background:radial-gradient(circle at 50% 50%,rgba(235,106,28,.42),rgba(235,106,28,0) 64%);animation:drift1 60s var(--ease) infinite alternate-reverse}
+.a5{width:46vw;height:46vw;left:-6vw;top:78vh;background:radial-gradient(circle at 50% 50%,rgba(107,59,230,.40),rgba(107,59,230,0) 63%);animation:drift2 52s var(--ease) infinite alternate}
+.a6{width:50vw;height:50vw;right:-8vw;top:120vh;background:radial-gradient(circle at 50% 50%,rgba(246,169,57,.40),rgba(36,26,99,0) 64%);animation:drift3 58s var(--ease) infinite alternate-reverse}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:
+   radial-gradient(130% 90% at 50% -10%,rgba(255,255,255,.75),rgba(255,255,255,0) 50%),
+   linear-gradient(180deg,rgba(243,242,250,.2),rgba(236,234,246,.55));}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vw,5vh,0) scale(1.12)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-5vw,4vh,0) scale(.95)}}
+@keyframes drift3{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(4vw,-5vh,0) scale(1.1)}}
+
+/* ===== Layout ===== */
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut)}
+.section{position:relative;padding-block:clamp(64px,8vw,104px)}
+
+/* ===== Header ===== */
+header.nav{position:fixed;top:14px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding-inline:var(--gut)}
+.navbar{
+  width:100%;max-width:var(--maxw);display:flex;align-items:center;gap:18px;
+  padding:10px 12px 10px 16px;border-radius:999px;
+  background:rgba(255,255,255,.52);
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:var(--shadow-float);
+}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;min-width:0}
+.brand .mark{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(23,20,48,.12);overflow:hidden;flex:none}
+.brand .mark img{width:36px;height:36px;object-fit:contain}
+.brand .bt{display:flex;flex-direction:column;line-height:1.05;min-width:0}
+.brand .bt b{font-family:"Space Grotesk";font-weight:600;font-size:15px;letter-spacing:-.01em}
+.brand .bt span{font-size:11px;color:var(--ink-faint);letter-spacing:.14em;text-transform:uppercase}
+.navlinks{display:flex;gap:4px}
+.navlinks a{padding:9px 15px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-soft);transition:background .25s,color .25s}
+.navlinks a:hover{background:rgba(255,255,255,.6);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;border-radius:999px;padding:11px 20px;transition:transform .25s var(--ease),box-shadow .25s,filter .25s;white-space:nowrap}
+.btn-primary{color:#fff;background:linear-gradient(120deg,var(--orange),#F6912F 48%,var(--amber));box-shadow:0 10px 26px -10px rgba(235,106,28,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-primary:hover{transform:translateY(-2px);filter:saturate(1.08) brightness(1.02)}
+.btn-ghost{background:rgba(255,255,255,.55);color:var(--ink);border:1px solid var(--glass-brd)}
+.btn-ghost:hover{transform:translateY(-2px)}
+.navbar .btn-primary{padding:11px 18px}
+
+/* ===== Section label ===== */
+.seclabel{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+.seclabel .num{font-family:"Space Grotesk";font-weight:600;font-size:13px;letter-spacing:.2em;color:#fff;background:linear-gradient(130deg,var(--indigo),var(--violet));padding:7px 13px;border-radius:999px;box-shadow:0 8px 20px -10px rgba(36,26,99,.8)}
+.seclabel .nm{font-family:"Space Grotesk";font-weight:600;font-size:15px;letter-spacing:.02em}
+.seclabel .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.seclabel .kd{font-size:12px;color:var(--ink-faint);letter-spacing:.14em;text-transform:uppercase}
+
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:20px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(235,106,28,.18)}
+
+/* ===== HOME HERO ===== */
+#home{padding-top:clamp(120px,16vw,184px)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.6vw,78px);letter-spacing:-.03em}
+.hero h1 .grad{background:linear-gradient(110deg,var(--indigo),var(--violet) 42%,var(--orange) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:clamp(16px,1.7vw,19px);color:var(--ink-soft);max-width:30ch;margin-top:22px}
+.hero .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero-stat{display:flex;gap:26px;margin-top:38px;flex-wrap:wrap}
+.hero-stat .s b{font-family:"Space Grotesk";font-weight:600;font-size:26px;display:block;letter-spacing:-.01em}
+.hero-stat .s span{font-size:12.5px;color:var(--ink-faint);letter-spacing:.04em}
+.hero-stat .s{position:relative;padding-left:18px}
+.hero-stat .s::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:3px;border-radius:3px;background:linear-gradient(var(--orange),var(--amber))}
+
+.hero-visual{position:relative;height:clamp(380px,46vw,560px)}
+.glasscard{background:var(--glass);backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);border:1px solid var(--glass-brd);box-shadow:var(--shadow-soft)}
+.hv-photo{position:absolute;inset:0;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-soft);border:1px solid rgba(255,255,255,.5)}
+.hv-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.hv-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(36,26,99,.05),rgba(36,26,99,.0) 40%,rgba(235,106,28,.08))}
+.hv-chip{position:absolute;border-radius:var(--radius-md);padding:14px 18px;background:var(--glass-strong);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow-float)}
+.hv-chip .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+.hv-chip .v{font-family:"Space Grotesk";font-weight:600;font-size:17px;margin-top:2px}
+.hv-c1{left:-6%;top:12%}
+.hv-c2{right:-5%;bottom:14%}
+.hv-badge{position:absolute;right:6%;top:-3%;display:flex;align-items:center;gap:9px;padding:10px 15px;border-radius:999px;background:linear-gradient(120deg,var(--indigo),var(--violet));color:#fff;box-shadow:0 14px 30px -12px rgba(36,26,99,.8);font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.hv-badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(246,169,57,.6);animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(246,169,57,.55)}70%{box-shadow:0 0 0 12px rgba(246,169,57,0)}100%{box-shadow:0 0 0 0 rgba(246,169,57,0)}}
+
+.home-strip{margin-top:clamp(48px,7vw,84px);display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.strip-card{border-radius:var(--radius-lg);padding:22px;background:rgba(255,255,255,.66);border:1px solid var(--glass-brd);box-shadow:var(--shadow-float)}
+.strip-card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(135deg,rgba(107,59,230,.16),rgba(235,106,28,.16));color:var(--indigo)}
+.strip-card h4{font-size:16px;margin-bottom:6px}
+.strip-card p{font-size:13.5px;color:var(--ink-soft)}
+
+/* ===== LINE PAGE ===== */
+.line-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,3.4vw,44px);align-items:stretch}
+.line-copy{align-self:center}
+.line-copy h2{font-size:clamp(32px,4.4vw,52px)}
+.line-copy p.intro{font-size:clamp(15px,1.5vw,17.5px);color:var(--ink-soft);margin-top:18px;max-width:46ch}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
+.fact{border-radius:var(--radius-md);padding:16px 18px;background:rgba(255,255,255,.62);border:1px solid var(--glass-brd)}
+.fact .k{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.fact .v{font-family:"Space Grotesk";font-weight:600;font-size:19px;margin-top:4px}
+.line-photo{position:relative;border-radius:var(--radius-xl);overflow:hidden;min-height:340px;box-shadow:var(--shadow-soft);border:1px solid rgba(255,255,255,.5)}
+.line-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.line-photo .tag{position:absolute;left:16px;bottom:16px;padding:9px 14px;border-radius:999px;background:var(--glass-strong);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);font-size:12.5px;font-weight:600}
+
+/* filter */
+.filterbar{margin-top:clamp(40px,5vw,60px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.segment{position:relative;display:inline-flex;padding:6px;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--glass-brd);box-shadow:var(--shadow-float)}
+.segment button{position:relative;z-index:2;border:0;background:transparent;cursor:pointer;font-family:inherit;font-weight:500;font-size:13.5px;color:var(--ink-soft);padding:10px 18px;border-radius:999px;transition:color .3s var(--ease);white-space:nowrap}
+.segment button.active{color:#fff}
+.seg-ind{position:absolute;z-index:1;top:6px;left:6px;height:calc(100% - 12px);border-radius:999px;background:linear-gradient(120deg,var(--indigo),var(--violet));box-shadow:0 10px 22px -10px rgba(36,26,99,.8);transition:transform .42s var(--ease),width .42s var(--ease)}
+.filter-count{font-size:13px;color:var(--ink-faint)}
+.filter-count b{color:var(--ink);font-weight:600}
+
+/* grid */
+.cards{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ccard{border-radius:var(--radius-lg);overflow:hidden;background:rgba(255,255,255,.74);border:1px solid var(--glass-brd);box-shadow:var(--shadow-float);transition:transform .4s var(--ease),box-shadow .4s;display:flex;flex-direction:column}
+.ccard:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft)}
+.ccard .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.ccard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ccard:hover .ph img{transform:scale(1.05)}
+.ccard .ph .fib{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.02em;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.7);color:var(--ink)}
+.ccard .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ccard .nm{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ccard .nm b{font-family:"Space Grotesk";font-weight:600;font-size:17px;letter-spacing:-.01em}
+.ccard .nm .gsm{font-size:12px;color:#fff;background:linear-gradient(120deg,var(--orange),var(--amber));padding:3px 9px;border-radius:999px;font-weight:600;white-space:nowrap}
+.ccard .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.ccard .meta div{font-size:12px;color:var(--ink-soft)}
+.ccard .meta span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:1px}
+.ccard .meta b{font-weight:600;color:var(--ink);font-size:13px}
+
+/* packing */
+.packing{margin-top:clamp(56px,7vw,92px);border-radius:var(--radius-xl);padding:clamp(26px,4vw,48px);background:linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,255,255,.4));backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%);border:1px solid var(--glass-brd);box-shadow:var(--shadow-soft);position:relative;overflow:hidden}
+.packing::before{content:"";position:absolute;right:-10%;top:-30%;width:50%;height:160%;background:radial-gradient(circle,rgba(235,106,28,.18),transparent 60%);pointer-events:none}
+.pack-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.pack-head h3{font-size:clamp(24px,3vw,34px)}
+.pack-head p{font-size:14.5px;color:var(--ink-soft);max-width:40ch;margin-top:8px}
+.ean-pill{display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:999px;background:linear-gradient(120deg,var(--indigo),var(--violet));color:#fff;font-weight:600;font-size:13.5px;box-shadow:0 14px 30px -12px rgba(36,26,99,.8)}
+.ean-pill svg{width:18px;height:18px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:0}
+.stage{border-radius:var(--radius-lg);padding:24px 22px;background:rgba(255,255,255,.55);border:1px solid var(--glass-brd);box-shadow:var(--shadow-float);text-align:center;display:flex;flex-direction:column;align-items:center}
+.stage .art{height:110px;width:100%;display:grid;place-items:center;margin-bottom:14px}
+.stage h4{font-size:16px}
+.stage p{font-size:12.8px;color:var(--ink-soft);margin-top:7px}
+.arrow{display:grid;place-items:center;padding:0 10px;color:var(--violet)}
+.arrow svg{width:30px;height:30px}
+.pack-notes{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.pack-notes .n{font-size:12.5px;color:var(--ink-soft);background:rgba(255,255,255,.5);border:1px solid var(--glass-brd);padding:8px 13px;border-radius:999px}
+
+/* ===== PRODUCT PAGE ===== */
+.product{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,3.6vw,52px);align-items:start}
+.pstage{position:relative;border-radius:var(--radius-xl);padding:clamp(24px,3vw,40px);background:linear-gradient(160deg,rgba(255,255,255,.52),rgba(255,255,255,.34));backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);border:1px solid var(--glass-brd);box-shadow:var(--shadow-soft);overflow:hidden;min-height:440px;display:grid;place-items:center}
+.pstage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 30% 20%,rgba(246,169,57,.22),transparent 60%),radial-gradient(55% 55% at 80% 85%,rgba(107,59,230,.2),transparent 62%);pointer-events:none}
+.scene{perspective:1300px;width:min(360px,74%);position:relative;z-index:2}
+.slab{position:relative;transform-style:preserve-3d;transform:rotateX(16deg) rotateY(-26deg);transition:transform .3s var(--ease);aspect-ratio:1/1.18;width:100%}
+.slab .face{position:absolute;inset:0;border-radius:6px;overflow:hidden}
+.slab .front{box-shadow:0 1px 0 rgba(255,255,255,.4) inset;border:1px solid rgba(0,0,0,.06);z-index:3}
+.slab .front img{width:100%;height:100%;object-fit:cover}
+.slab .front::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.28),transparent 32%,rgba(23,20,48,.14))}
+.seam{position:absolute;top:-2%;bottom:-2%;left:45%;width:17%;transform:translateX(-50%);pointer-events:none;z-index:4;
+  background:linear-gradient(90deg,rgba(243,238,226,0),rgba(249,245,236,.5) 42%,rgba(252,250,244,.62) 50%,rgba(249,245,236,.5) 58%,rgba(243,238,226,0));
+  filter:blur(1.5px);mix-blend-mode:screen}
+.slab .edge-r{right:0;top:0;width:34px;height:100%;transform-origin:right;transform:rotateY(90deg) translateZ(-17px) translateX(17px);background:linear-gradient(90deg,#efe9dd,#d6cdb8);border-radius:3px}
+.slab .edge-b{left:0;bottom:0;height:34px;width:100%;transform-origin:bottom;transform:rotateX(-90deg) translateZ(-17px) translateY(-17px);background:linear-gradient(0deg,#e3dac6,#f1ebdd);border-radius:3px}
+.slab .edge-r::after,.slab .edge-b::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 7px)}
+.slab .shadow{position:absolute;left:6%;right:-14%;bottom:-16%;height:40px;background:radial-gradient(ellipse,rgba(36,26,99,.34),transparent 70%);transform:translateZ(-60px);filter:blur(6px);z-index:1}
+.scene-hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:12px;color:var(--ink-faint);z-index:3}
+.pstage .fallbackimg{display:none}
+.pstage.nofx .scene{display:none}
+.pstage.nofx .fallbackimg{display:block;width:88%;border-radius:var(--radius-lg);box-shadow:var(--shadow-soft)}
+
+.texture-strip{margin-top:16px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--glass-brd);box-shadow:var(--shadow-float);position:relative}
+.texture-strip img{width:100%;height:150px;object-fit:cover}
+.texture-strip .lbl{position:absolute;left:12px;bottom:12px;padding:7px 12px;border-radius:999px;background:var(--glass-strong);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);font-size:11.5px;font-weight:600}
+
+.pcopy h2{font-size:clamp(30px,4vw,46px)}
+.pcopy .code{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.pcopy .summary{font-size:16px;color:var(--ink-soft);margin-top:18px;max-width:42ch}
+.specs{margin-top:26px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--glass-brd);background:var(--glass);backdrop-filter:blur(16px) saturate(155%);-webkit-backdrop-filter:blur(16px) saturate(155%);box-shadow:var(--shadow-float)}
+.specs .row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.specs .cell{background:rgba(255,255,255,.52);padding:15px 18px}
+.specs .cell span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);display:block}
+.specs .cell b{font-family:"Space Grotesk";font-weight:600;font-size:16px;margin-top:3px;display:block}
+.profiles-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.profiles-row .pf{font-size:12.5px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.55);border:1px solid var(--glass-brd);padding:8px 13px;border-radius:999px}
+.profiles-row .pf.std{background:linear-gradient(120deg,rgba(235,106,28,.16),rgba(246,169,57,.16));border-color:rgba(235,106,28,.3)}
+
+/* profile cross-section */
+.profilecard{margin-top:22px;border-radius:var(--radius-lg);padding:22px;background:var(--glass);backdrop-filter:blur(16px) saturate(155%);-webkit-backdrop-filter:blur(16px) saturate(155%);border:1px solid var(--glass-brd);box-shadow:var(--shadow-float)}
+.profilecard .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.profilecard h4{font-size:15px}
+.profilecard .scale{font-size:11.5px;color:var(--ink-faint)}
+.profilecard .svgwrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.profilecard p.note{font-size:12.5px;color:var(--ink-soft);margin-top:4px;max-width:30ch}
+
+/* sample CTA */
+.sample{margin-top:24px;border-radius:var(--radius-lg);padding:24px;background:linear-gradient(135deg,rgba(36,26,99,.95),rgba(107,59,230,.9));color:#fff;box-shadow:0 24px 50px -22px rgba(36,26,99,.9);position:relative;overflow:hidden}
+.sample::before{content:"";position:absolute;right:-20%;top:-40%;width:60%;height:180%;background:radial-gradient(circle,rgba(235,106,28,.5),transparent 60%)}
+.sample h3{font-size:22px;position:relative}
+.sample p{font-size:14px;opacity:.9;margin-top:8px;position:relative;max-width:40ch}
+.sample .steps{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;position:relative}
+.sample .steps .st{font-size:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px;display:flex;align-items:center;gap:7px}
+.sample .steps .st i{font-style:normal;width:17px;height:17px;border-radius:50%;background:var(--amber);color:#2a1d00;display:grid;place-items:center;font-size:10px;font-weight:700}
+.sample .btn{margin-top:18px;position:relative}
+
+/* ===== reveal ===== */
+.reveal{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* ===== footer note ===== */
+.foot{padding:40px var(--gut) 60px;text-align:center;color:var(--ink-faint);font-size:12.5px}
+
+/* ===== responsive ===== */
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;gap:34px}
+  .hero-visual{height:clamp(340px,80vw,440px)}
+  .line-hero{grid-template-columns:1fr}
+  .line-photo{min-height:300px}
+  .product{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .home-strip{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:1fr;gap:14px}
+  .arrow{transform:rotate(90deg);padding:4px 0}
+}
+@media(max-width:620px){
+  .navlinks{display:none}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .facts{grid-template-columns:1fr 1fr}
+  .specs .row{grid-template-columns:1fr}
+  .brand .bt span{display:none}
+  .hero-stat{gap:18px}
+  .hv-c1{left:0;top:6%}.hv-c2{right:0;bottom:8%}
+}
+@media(max-width:430px){
+  .cards{grid-template-columns:1fr}
+  .home-strip{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;filter:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true">
+  <i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i><i class="a6"></i>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- HEADER -->
+<header class="nav">
+  <div class="navbar">
+    <a class="brand" href="#home" aria-label="Rafaelo Art home">
+      <span class="mark"><img src="img/logo.png" alt="Rafaelo Art logo"></span>
+      <span class="bt"><b>Rafaelo Art</b><span>Bacău · Romania</span></span>
+    </a>
+    <nav class="navlinks" aria-label="Primary">
+      <a href="#line">Products</a>
+      <a href="#home">Factory</a>
+      <a href="#sample">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="#sample">Request samples</a>
+  </div>
+</header>
+
+<!-- ===== HOME ===== -->
+<section class="section" id="home">
+  <div class="wrap">
+    <div class="seclabel reveal">
+      <span class="num">01</span><span class="nm">Home</span>
+      <span class="ln"></span><span class="kd">Aurora Glass</span>
+    </div>
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow reveal"><span class="dot"></span>Wholesale canvas · B2B export</span>
+        <h1 class="reveal d1">Stretched canvas,<br><span class="grad">made to last.</span></h1>
+        <p class="lede reveal d2">Cotton, cotton-blend and linen canvas, stretched in our own factory in Bacău on wooden bars we make ourselves.</p>
+        <div class="cta reveal d3">
+          <a class="btn btn-primary" href="#line">Explore the range</a>
+          <a class="btn btn-ghost" href="#sample">Request samples</a>
+        </div>
+        <div class="hero-stat reveal d4">
+          <div class="s"><b>10</b><span>Canvas types</span></div>
+          <div class="s"><b>200–430</b><span>gsm weight</span></div>
+          <div class="s"><b>3 coats</b><span>Acid-free primer</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal d2">
+        <div class="hv-photo">
+          <img src="img/hero-stretched.jpg" alt="A stack of stretched canvases in the factory, with the folded corners and canvas texture in sharp focus">
+        </div>
+        <div class="hv-badge"><span class="pulse"></span>Stretched in Bacău</div>
+        <div class="hv-chip hv-c1"><div class="k">Corner fold</div><div class="v">Clean &amp; tight</div></div>
+        <div class="hv-chip hv-c2"><div class="k">Standard profile</div><div class="v">From 1.7 × 3.5 cm</div></div>
+      </div>
+    </div>
+
+    <div class="home-strip">
+      <div class="strip-card reveal">
+        <div class="ic" aria-hidden="true">◆</div>
+        <h4>Ten canvas types</h4><p>Cotton, cotton-blend and linen, from extra-fine to coarse.</p>
+      </div>
+      <div class="strip-card reveal d1">
+        <div class="ic" aria-hidden="true">▦</div>
+        <h4>Our own bars</h4><p>Finger-jointed fir and pine, with rounded edges.</p>
+      </div>
+      <div class="strip-card reveal d2">
+        <div class="ic" aria-hidden="true">❖</div>
+        <h4>Acid-free primer</h4><p>Universal acrylic, three coats, on every canvas.</p>
+      </div>
+      <div class="strip-card reveal d3">
+        <div class="ic" aria-hidden="true">⬢</div>
+        <h4>Export packing</h4><p>Boxed, palletised, EAN on every box and pallet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LINE PAGE ===== -->
+<section class="section" id="line">
+  <div class="wrap">
+    <div class="seclabel reveal">
+      <span class="num">02</span><span class="nm">Line page</span>
+      <span class="ln"></span><span class="kd">Stretched canvas</span>
+    </div>
+
+    <div class="line-hero">
+      <div class="line-copy">
+        <span class="eyebrow reveal"><span class="dot"></span>The range</span>
+        <h2 class="reveal d1">Wholesale stretched canvas</h2>
+        <p class="intro reveal d2">Cotton, cotton-blend and linen canvas, stretched in our factory in Bacău on our own wooden bars. Ten canvas types, each with its standard profile and the profiles you can order.</p>
+        <div class="facts reveal d3">
+          <div class="fact"><div class="k">Canvas types</div><div class="v">10</div></div>
+          <div class="fact"><div class="k">Weight</div><div class="v">200–430 gsm</div></div>
+          <div class="fact"><div class="k">Fibre</div><div class="v">Cotton · blends · linen</div></div>
+          <div class="fact"><div class="k">Wedges</div><div class="v">Included</div></div>
+        </div>
+      </div>
+      <div class="line-photo reveal d2">
+        <img src="img/linehero-stretched-canvas.jpg" alt="Close-up of stacked stretched canvases showing the folded corners and woven texture">
+        <span class="tag">Primer: universal acrylic, 3 coats, acid-free</span>
+      </div>
+    </div>
+
+    <div class="filterbar reveal">
+      <div class="segment" id="segment" role="tablist" aria-label="Filter canvas by fibre">
+        <span class="seg-ind" id="segInd"></span>
+        <button class="active" data-group="all" role="tab" aria-selected="true">All types</button>
+        <button data-group="Cotton" role="tab" aria-selected="false">Cotton</button>
+        <button data-group="Cotton blend" role="tab" aria-selected="false">Cotton blend</button>
+        <button data-group="Linen" role="tab" aria-selected="false">Linen</button>
+      </div>
+      <div class="filter-count"><b id="fcount">10</b> of 10 canvas types</div>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <!-- PACKING -->
+    <div class="packing reveal">
+      <div class="pack-head">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Ready to ship</span>
+          <h3>From canvas to europallet</h3>
+          <p>Every canvas is wrapped separately, then boxed and palletised for export.</p>
+        </div>
+        <div class="ean-pill">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="2" height="14" fill="#fff"/><rect x="7" y="5" width="1" height="14" fill="#fff"/><rect x="10" y="5" width="2.5" height="14" fill="#fff"/><rect x="14" y="5" width="1" height="14" fill="#fff"/><rect x="17" y="5" width="2" height="14" fill="#fff"/></svg>
+          EAN on every box &amp; pallet
+        </div>
+      </div>
+      <div class="flow">
+        <div class="stage">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 120 110" width="140" height="110">
+              <g fill="none" stroke="#6B3BE6" stroke-width="2.4">
+                <rect x="26" y="20" width="60" height="44" rx="4" fill="rgba(107,59,230,.08)"/>
+                <rect x="33" y="27" width="60" height="44" rx="4" fill="rgba(107,59,230,.12)"/>
+                <rect x="40" y="34" width="60" height="44" rx="4" fill="rgba(235,106,28,.12)" stroke="#EB6A1C"/>
+              </g>
+            </svg>
+          </div>
+          <h4>Each canvas wrapped</h4>
+          <p>Every canvas is wrapped separately.</p>
+        </div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="stage">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 120 110" width="130" height="110">
+              <g stroke="#6B3BE6" stroke-width="2.4" fill="rgba(107,59,230,.10)">
+                <path d="M60 18 L96 36 L96 80 L60 98 L24 80 L24 36 Z"/>
+                <path d="M60 18 L96 36 L60 54 L24 36 Z" fill="rgba(107,59,230,.18)"/>
+                <path d="M60 54 L60 98" fill="none"/>
+              </g>
+              <rect x="50" y="40" width="20" height="13" rx="2" fill="#fff" stroke="#EB6A1C" stroke-width="1.8"/>
+              <g stroke="#EB6A1C" stroke-width="1"><line x1="53" y1="43" x2="53" y2="50"/><line x1="56" y1="43" x2="56" y2="50"/><line x1="59" y1="43" x2="59" y2="50"/><line x1="63" y1="43" x2="63" y2="50"/><line x1="66" y1="43" x2="66" y2="50"/></g>
+            </svg>
+          </div>
+          <h4>Boxed by size</h4>
+          <p>Boxed 10 or 20 to a carton, depending on the size. Large-canvas boxes stay under 20 kg.</p>
+        </div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="stage">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 120 110" width="140" height="110">
+              <g stroke="#6B3BE6" stroke-width="2.2" fill="rgba(107,59,230,.10)">
+                <path d="M28 30 L72 30 L92 42 L48 42 Z"/>
+                <path d="M28 30 L28 52 L48 64 L48 42 Z" fill="rgba(107,59,230,.16)"/>
+                <path d="M48 42 L92 42 L92 64 L48 64 Z" fill="rgba(235,106,28,.12)" stroke="#EB6A1C"/>
+              </g>
+              <g stroke="#241A63" stroke-width="2.4" fill="none">
+                <path d="M24 72 L84 72 L104 84 L44 84 Z"/>
+                <path d="M24 72 L24 90 L44 98 L44 84" />
+                <path d="M44 84 L104 84 L104 96"/>
+                <line x1="34" y1="88" x2="34" y2="96"/><line x1="54" y1="90" x2="54" y2="100"/><line x1="74" y1="90" x2="74" y2="100"/><line x1="94" y1="90" x2="94" y2="100"/>
+              </g>
+            </svg>
+          </div>
+          <h4>On a europallet</h4>
+          <p>Pallets are used as the shipment needs.</p>
+        </div>
+      </div>
+      <div class="pack-notes">
+        <span class="n">Every canvas is wrapped separately.</span>
+        <span class="n">Boxed 10 or 20 to a carton, depending on the size.</span>
+        <span class="n">Boxes of large canvases stay under 20 kg.</span>
+        <span class="n">An EAN code on every box and every pallet.</span>
+        <span class="n">Pallets are used as the shipment needs.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCT PAGE ===== -->
+<section class="section" id="product">
+  <div class="wrap">
+    <div class="seclabel reveal">
+      <span class="num">03</span><span class="nm">Product page</span>
+      <span class="ln"></span><span class="kd">Linen 380</span>
+    </div>
+
+    <div class="product">
+      <div class="pcol reveal d1">
+        <div class="pstage" id="pstage">
+          <div class="scene" id="scene">
+            <div class="slab" id="slab">
+              <div class="shadow"></div>
+              <div class="face edge-r"></div>
+              <div class="face edge-b"></div>
+              <div class="face front"><img src="img/macro-linen-380.jpg" alt="Macro of Linen 380 canvas showing the natural linen weave and the primed white surface"><span class="seam"></span></div>
+            </div>
+          </div>
+          <img class="fallbackimg" src="img/macro-linen-380.jpg" alt="Macro of Linen 380 canvas showing the natural linen weave and the primed white surface">
+          <div class="scene-hint">Canvas on a 3 × 6 cm stretcher — raw linen and primed face</div>
+        </div>
+        <div class="texture-strip">
+          <img src="img/macro-linen-380.jpg" alt="Full-width macro of Linen 380: natural linen on one half, acid-free white primer on the other">
+          <span class="seam" style="filter:blur(2px)"></span>
+          <span class="lbl">100% linen · fine texture · 380 gsm</span>
+        </div>
+      </div>
+
+      <div class="pcopy reveal d2">
+        <span class="eyebrow"><span class="dot"></span>Linen</span>
+        <h2>Linen 380</h2>
+        <div class="code">Code 511 · 11.2 oz · for any painting technique</div>
+        <p class="summary">Linen canvas with a fine texture and an acid-free universal primer, stretched on 3 × 6 cm bars.</p>
+
+        <div class="specs">
+          <div class="row">
+            <div class="cell"><span>Weight</span><b>380 gsm</b></div>
+            <div class="cell"><span>Fibre</span><b>100% linen</b></div>
+          </div>
+          <div class="row">
+            <div class="cell"><span>Texture</span><b>Fine</b></div>
+            <div class="cell"><span>Standard profile</span><b>3 × 6 cm</b></div>
+          </div>
+          <div class="row">
+            <div class="cell"><span>Back</span><b>Natural linen</b></div>
+            <div class="cell"><span>Primer</span><b>Acrylic · 3 coats</b></div>
+          </div>
+        </div>
+
+        <div class="profiles-row" aria-label="Available profiles">
+          <span class="pf std">3 × 6 · standard</span>
+          <span class="pf">1.7 × 3.5</span>
+          <span class="pf">2 × 4</span>
+          <span class="pf">4 × 4</span>
+        </div>
+
+        <div class="profilecard">
+          <div class="ph"><h4>Stretcher profile — to scale</h4><span class="scale">3 × 6 cm cross-section</span></div>
+          <div class="svgwrap">
+            <svg width="150" height="190" viewBox="0 0 150 190" aria-label="Cross-section of a 3 by 6 centimetre stretcher bar with a rounded lip on top">
+              <defs>
+                <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#F0E6CF"/><stop offset="1" stop-color="#D8C49A"/>
+                </linearGradient>
+              </defs>
+              <!-- ruler -->
+              <line x1="30" y1="24" x2="108" y2="24" stroke="#6E6990" stroke-width="1"/>
+              <line x1="30" y1="20" x2="30" y2="28" stroke="#6E6990" stroke-width="1"/>
+              <line x1="108" y1="20" x2="108" y2="28" stroke="#6E6990" stroke-width="1"/>
+              <text x="69" y="16" fill="#4B4668" font-size="11" font-family="Space Grotesk" text-anchor="middle">3 cm</text>
+              <line x1="118" y1="34" x2="118" y2="178" stroke="#6E6990" stroke-width="1"/>
+              <line x1="114" y1="34" x2="122" y2="34" stroke="#6E6990" stroke-width="1"/>
+              <line x1="114" y1="178" x2="122" y2="178" stroke="#6E6990" stroke-width="1"/>
+              <text x="134" y="110" fill="#4B4668" font-size="11" font-family="Space Grotesk" text-anchor="middle" transform="rotate(90 134 110)">6 cm</text>
+              <!-- bar body: 3cm wide (30..108 = 78px → 26px/cm), 6cm tall (34..178 = 144/... scale) -->
+              <path d="M30 46
+                       Q30 34 42 34
+                       L96 34
+                       Q108 34 108 46
+                       L108 172
+                       Q108 178 102 178
+                       L36 178
+                       Q30 178 30 172
+                       Z" fill="url(#wood)" stroke="#B89B63" stroke-width="1.4"/>
+              <!-- raised rounded lip on top outer edge -->
+              <path d="M30 46 Q30 34 42 34 L56 34 Q46 41 45 58 L30 58 Z" fill="#F7EFDC" stroke="#B89B63" stroke-width="1.2"/>
+              <!-- canvas resting on the lip -->
+              <path d="M26 41 Q46 33 72 39" stroke="#EB6A1C" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <circle cx="34" cy="38" r="2.4" fill="#EB6A1C"/>
+              <text x="60" y="30" fill="#EB6A1C" font-size="10" font-family="Inter" font-weight="600">canvas</text>
+              <!-- grain hints -->
+              <g stroke="#C6A969" stroke-width="1" opacity=".5"><line x1="52" y1="70" x2="90" y2="70"/><line x1="46" y1="100" x2="98" y2="100"/><line x1="52" y1="132" x2="90" y2="132"/></g>
+            </svg>
+            <p class="note">The rounded lip on the top edge keeps the canvas off the bar, so it can’t print a line on the painting.</p>
+          </div>
+        </div>
+
+        <div class="sample">
+          <h3>Request samples</h3>
+          <p>Tell us which products you want to test and the quantities you plan. We will get back to you.</p>
+          <div class="steps">
+            <span class="st"><i>1</i>Choose the canvases, profiles or rolls</span>
+            <span class="st"><i>2</i>Send us the request</span>
+            <span class="st"><i>3</i>We reply</span>
+          </div>
+          <a class="btn btn-primary sample-btn" href="#sample" id="sample">Request samples</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="foot">Aurora Glass — design direction preview · Rafaelo Art · Bacău, Romania · real factory photos, no stock imagery</div>
+
+<script>
+const CANVASES = [
+  {name:"Studio 250",group:"Cotton",gsm:250,fibre:"Cotton",texture:"Medium",std:"1.7 × 3.5 cm",img:"img/macro-studio-250.jpg",desc:"250 gsm cotton canvas, raw and primed halves"},
+  {name:"Extra Fine 200",group:"Cotton",gsm:200,fibre:"100% cotton",texture:"Extra fine",std:"2 × 4 cm",img:"img/macro-extra-fine-200.jpg",desc:"200 gsm cotton canvas, raw and primed halves"},
+  {name:"Pure Cotton 300",group:"Cotton",gsm:300,fibre:"100% cotton",texture:"Medium",std:"2 × 4 cm",img:"img/macro-pure-cotton-300.jpg",desc:"300 gsm cotton canvas, raw and primed halves"},
+  {name:"Pure Cotton 310",group:"Cotton",gsm:310,fibre:"100% cotton",texture:"Medium",std:"2 × 4 cm",img:"img/macro-pure-cotton-310.jpg",desc:"310 gsm cotton canvas, raw and primed halves"},
+  {name:"Verdi 360",group:"Cotton",gsm:360,fibre:"Cotton",texture:"Fine",std:"2 × 4 cm",img:"img/macro-verdi-360.jpg",desc:"360 gsm cotton canvas, raw and primed halves"},
+  {name:"Cotton Fine 410",group:"Cotton",gsm:410,fibre:"100% cotton",texture:"Fine",std:"2 × 4 cm",img:"img/macro-cotton-fine-410.jpg",desc:"410 gsm cotton canvas, raw and primed halves"},
+  {name:"Professional 280",group:"Cotton blend",gsm:280,fibre:"75% cotton, 25% polyester",texture:"Medium",std:"2 × 4 cm",img:"img/macro-professional-280.jpg",desc:"280 gsm cotton-blend canvas, raw and primed halves"},
+  {name:"Black 280",group:"Cotton blend",gsm:280,fibre:"75% cotton, 25% polyester",texture:"Medium",std:"2 × 4 cm",img:"img/macro-black-280.jpg",desc:"280 gsm cotton-blend canvas, raw and primed halves"},
+  {name:"Linen 380",group:"Linen",gsm:380,fibre:"100% linen",texture:"Fine",std:"3 × 6 cm",img:"img/macro-linen-380.jpg",desc:"380 gsm linen canvas, raw and primed halves"},
+  {name:"Linen 430",group:"Linen",gsm:430,fibre:"100% linen",texture:"Coarse",std:"3 × 6 cm",img:"img/macro-linen-430.jpg",desc:"430 gsm linen canvas, raw and primed halves"}
+];
+const cardsEl = document.getElementById('cards');
+function cardHTML(c){
+  return `<article class="ccard" data-group="${c.group}">
+    <div class="ph"><img src="${c.img}" alt="${c.desc}" loading="lazy"><span class="fib">${c.group}</span></div>
+    <div class="bd">
+      <div class="nm"><b>${c.name}</b><span class="gsm">${c.gsm} gsm</span></div>
+      <div class="meta">
+        <div><span>Fibre</span><b>${c.fibre}</b></div>
+        <div><span>Texture</span><b>${c.texture}</b></div>
+        <div style="grid-column:1/-1"><span>Standard profile</span><b>${c.std}</b></div>
+      </div>
+    </div>
+  </article>`;
+}
+function render(group){
+  const list = group==='all'?CANVASES:CANVASES.filter(c=>c.group===group);
+  cardsEl.innerHTML = list.map(cardHTML).join('');
+  document.getElementById('fcount').textContent = list.length;
+  // re-observe new cards
+  cardsEl.querySelectorAll('.ccard').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4*0.06)+'s';io.observe(el);});
+}
+
+// reveal observer
+const io = new IntersectionObserver((ents)=>{
+  ents.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// segmented filter with sliding indicator
+const seg = document.getElementById('segment');
+const ind = document.getElementById('segInd');
+const btns = [...seg.querySelectorAll('button')];
+function moveInd(btn){
+  ind.style.width = btn.offsetWidth+'px';
+  ind.style.transform = `translateX(${btn.offsetLeft-6}px)`;
+}
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false');});
+  b.classList.add('active');b.setAttribute('aria-selected','true');
+  moveInd(b);
+  render(b.dataset.group);
+}));
+
+// init
+render('all');
+requestAnimationFrame(()=>moveInd(btns[0]));
+window.addEventListener('resize',()=>{const a=seg.querySelector('button.active');if(a)moveInd(a);});
+
+// pseudo-3D tilt (calm, pointer only, respects reduced motion)
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const slab = document.getElementById('slab');
+const pstage = document.getElementById('pstage');
+if(slab && !reduce){
+  let raf=0;
+  pstage.addEventListener('pointermove',(e)=>{
+    const r=pstage.getBoundingClientRect();
+    const px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
+    cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>{
+      slab.style.transform=`rotateX(${16-py*12}deg) rotateY(${-26+px*16}deg)`;
+    });
+  });
+  pstage.addEventListener('pointerleave',()=>{slab.style.transform='rotateX(16deg) rotateY(-26deg)';});
+}
+// WebGL/3D-transform guard is not needed (CSS pseudo-3D always renders); keep nofx hook unused.
+</script>
+</body>
+</html>

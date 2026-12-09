@@ -1,0 +1,311 @@
+<!-- ============================================================
+     PINOART · Șasiu cu Pânză Classic 330g
+     Product description — matched to the bright-trade-sync design system:
+     cool futuristic-minimal, graphite ink, azure primary + cyan glow,
+     signature cyan→azure→violet→magenta "wet paint" gradient, Space Grotesk.
+     Namespaced under .pnc — safe to paste into a product field.
+     ============================================================ -->
+<div class="pnc" itemscope itemtype="https://schema.org/Product" lang="ro">
+
+  <!-- ============================================================
+       AI + SEARCH-ENGINE STRUCTURED DATA
+       1) JSON-LD below is the richest signal for Google & AI agents.
+          NOTE: some rich-text editors strip <script>. If yours does,
+          the inline microdata (itemprop=…) further down still works.
+          Best result: also paste this JSON-LD into your theme <head>
+          or a page metafield. Fill in the commented offers/sku/rating
+          only with REAL data (fake ratings/prices violate Google policy).
+       ============================================================ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "Șasiu cu Pânză pentru Pictură Classic – Bumbac 330g",
+    "description": "Panză pentru pictură din bumbac 100%, densitate 330g/mp, grunduită universal în 3 straturi, pe șasiu din lemn de brad. Suport ideal pentru ulei, acrilic, tempera și guache — raport calitate-preț excelent.",
+    "brand": { "@type": "Brand", "name": "PinoArt" },
+    "category": "Materiale de pictură > Șasiu cu pânză",
+    "material": "Bumbac 100%",
+    "keywords": "panza pentru pictura, sasiu cu panza, panza bumbac 330g, panza grunduita, suport pictura ulei acrilic",
+    "additionalProperty": [
+      { "@type": "PropertyValue", "name": "Material", "value": "Bumbac 100% natural" },
+      { "@type": "PropertyValue", "name": "Gramaj", "value": "330 g/mp" },
+      { "@type": "PropertyValue", "name": "Profil șasiu", "value": "Lemn de brad" },
+      { "@type": "PropertyValue", "name": "Pregătire", "value": "Grunduit universal, fără acizi" },
+      { "@type": "PropertyValue", "name": "Tehnici compatibile", "value": "Ulei, Acrilic, Tempera, Guache" }
+    ]
+    /* , "sku": "PINOART-CANVAS-CLASSIC-330",
+       "image": "https://THE-PRODUCT-IMAGE-URL.jpg",
+       "offers": { "@type": "Offer", "priceCurrency": "RON", "price": "XX.XX",
+                   "availability": "https://schema.org/InStock",
+                   "url": "https://your-store.ro/products/..." },
+       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "REAL_COUNT" } */
+  }
+  </script>
+
+  <!-- Product-level machine-readable props (survive HTML sanitizers) -->
+  <meta itemprop="category" content="Materiale de pictură > Șasiu cu pânză">
+  <meta itemprop="material" content="Bumbac 100%">
+  <span itemprop="brand" itemscope itemtype="https://schema.org/Brand" hidden><meta itemprop="name" content="PinoArt"></span>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+    .pnc{
+      /* ---- PinoArt tokens (from bright-trade-sync/src/styles.css) ---- */
+      --ink:#1b1d26;             /* graphite foreground */
+      --ink-2:#767a84;           /* muted foreground */
+      --bg:#f7f8fa;              /* cool near-white */
+      --card:#ffffff;
+      --line:#e6e8ed;            /* hairline */
+      --primary:#3c6ad4;         /* deep azure */
+      --cyan:#34c1dd;            /* primary glow */
+      --violet:#7a5ce6;
+      --magenta:#d63c95;
+      --cyan-soft:#eaf5fb;       /* cyan tint surface */
+      --grad:linear-gradient(120deg,var(--cyan),var(--primary) 36%,var(--violet) 68%,var(--magenta));
+
+      --font-h:"Space Grotesk","Inter",system-ui,-apple-system,sans-serif;
+      --font-b:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+      --shadow-card:0 1px 2px rgba(16,20,30,.04),0 8px 24px -14px rgba(16,20,30,.10);
+      --shadow-elegant:0 26px 60px -34px rgba(60,90,200,.32);
+
+      position:relative;isolation:isolate;overflow:hidden;
+      max-width:980px;margin:0 auto;
+      padding:clamp(28px,6vw,72px) clamp(20px,5vw,64px);
+      background:var(--bg);color:var(--ink);
+      font-family:var(--font-b);line-height:1.75;font-size:16px;
+      letter-spacing:-.011em;
+      border:1px solid var(--line);border-radius:20px;
+      -webkit-font-smoothing:antialiased;
+    }
+    .pnc *{box-sizing:border-box}
+    .pnc p{margin:0}
+
+    /* HUD backdrop — fine grid + one soft azure glow (contained, subtle) */
+    .pnc::before{
+      content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;contain:layout paint;
+      background:
+        radial-gradient(760px 380px at 100% -12%,rgba(60,106,212,.09),transparent 60%),
+        radial-gradient(620px 340px at -10% 110%,rgba(52,193,221,.08),transparent 55%),
+        linear-gradient(to right,rgba(27,29,38,.035) 1px,transparent 1px),
+        linear-gradient(to bottom,rgba(27,29,38,.035) 1px,transparent 1px);
+      background-size:100% 100%,100% 100%,54px 54px,54px 54px;
+      -webkit-mask-image:radial-gradient(120% 90% at 50% -10%,#000,transparent 78%);
+      mask-image:radial-gradient(120% 90% at 50% -10%,#000,transparent 78%);
+      opacity:.7;
+    }
+
+    /* ---------- header ---------- */
+    .pnc__eyebrow{
+      display:inline-flex;align-items:center;gap:9px;
+      font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--primary);margin-bottom:22px;
+    }
+    .pnc__dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);
+      box-shadow:0 0 0 0 rgba(52,193,221,.5);animation:pncPulse 2.4s ease-in-out infinite}
+    @keyframes pncPulse{0%,100%{box-shadow:0 0 0 0 rgba(52,193,221,.5)}50%{box-shadow:0 0 11px 2px rgba(52,193,221,.7)}}
+
+    .pnc__title{
+      font-family:var(--font-h);font-weight:700;
+      font-size:clamp(28px,4.4vw,42px);line-height:1.14;letter-spacing:-.02em;
+      margin:0 0 20px;color:var(--ink);
+    }
+    .pnc__title .g{ /* signature gradient keyword */
+      background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+      background-size:200% 100%;animation:pncShimmer 9s ease-in-out infinite;
+    }
+    @keyframes pncShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+    .pnc__lead{font-size:clamp(16px,1.8vw,18px);color:var(--ink-2);max-width:60ch;margin:0}
+    .pnc__lead b{color:var(--ink);font-weight:600}
+
+    /* ---------- hero row ---------- */
+    .pnc__hero{
+      display:grid;grid-template-columns:1fr auto;gap:clamp(28px,5vw,56px);align-items:center;
+      margin-top:clamp(40px,6vw,60px);padding-bottom:clamp(40px,6vw,60px);
+      border-bottom:1px solid var(--line);
+    }
+    @media(max-width:760px){.pnc__hero{grid-template-columns:1fr}}
+
+    .pnc__facts{display:flex;flex-wrap:wrap;gap:10px}
+    .pnc__fact{
+      font-size:13.5px;font-weight:500;color:var(--ink);
+      padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+      box-shadow:var(--shadow-card);display:inline-flex;align-items:center;gap:8px;
+    }
+    .pnc__fact svg{width:15px;height:15px;color:var(--cyan);flex:none}
+
+    /* ---------- 3D canvas asset ---------- */
+    .pnc__stage{position:relative;perspective:1200px;display:flex;justify-content:center;align-items:center;padding:12px}
+    @media(max-width:760px){.pnc__stage{padding:8px 0 0}}
+    .pnc__stage::after{ /* azure glow ring */
+      content:"";position:absolute;width:200px;height:200px;border-radius:50%;z-index:-1;
+      background:radial-gradient(circle,rgba(52,193,221,.28),transparent 65%);filter:blur(22px);
+      animation:pncGlow 7s ease-in-out infinite;
+    }
+    @keyframes pncGlow{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+    .pnc__frame{
+      position:relative;width:206px;aspect-ratio:4/5;transform-style:preserve-3d;
+      transform:rotateY(-16deg) rotateX(6deg);animation:pncFloat 8s ease-in-out infinite;
+      filter:drop-shadow(0 26px 34px rgba(30,40,70,.22));
+    }
+    @keyframes pncFloat{
+      0%,100%{transform:rotateY(-16deg) rotateX(6deg) translateY(0)}
+      50%{transform:rotateY(-16deg) rotateX(6deg) translateY(-10px)}
+    }
+    .pnc__frame::before{ /* stretcher = șasiu, light neutral wood */
+      content:"";position:absolute;inset:-11px;border-radius:5px;transform:translateZ(-16px);
+      background:repeating-linear-gradient(88deg,#d9d3c6,#e6e0d3 7px,#cbc3b2 14px);
+      box-shadow:inset 0 0 20px rgba(80,80,90,.22);
+    }
+    .pnc__canvas{ /* pânza */
+      position:absolute;inset:0;border-radius:2px;overflow:hidden;
+      background:radial-gradient(120% 120% at 30% 20%,#ffffff,#eef0f3 72%);
+      box-shadow:inset 0 0 40px rgba(60,70,90,.08);
+    }
+    .pnc__canvas::before{ /* woven cotton texture */
+      content:"";position:absolute;inset:0;opacity:.4;
+      background-image:
+        repeating-linear-gradient(0deg,rgba(90,100,120,.12) 0 1px,transparent 1px 3px),
+        repeating-linear-gradient(90deg,rgba(90,100,120,.12) 0 1px,transparent 1px 3px);
+    }
+    .pnc__gram{
+      position:absolute;right:-20px;bottom:-16px;transform:translateZ(40px);
+      width:66px;height:66px;border-radius:50%;background:var(--grad);color:#fff;
+      display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1;
+      box-shadow:0 10px 24px rgba(60,106,212,.4),inset 0 0 0 2px rgba(255,255,255,.35);
+      font-variant-numeric:tabular-nums;
+    }
+    .pnc__gram b{font-size:19px;font-family:var(--font-h);font-weight:700}
+    .pnc__gram span{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px;opacity:.92}
+
+    /* ---------- sections ---------- */
+    .pnc__section{margin-top:clamp(40px,6vw,60px)}
+    .pnc__h2{font-family:var(--font-h);font-weight:600;font-size:clamp(21px,2.6vw,27px);
+      letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+    .pnc__h2sub{color:var(--ink-2);font-size:15px;margin:0 0 clamp(24px,3vw,34px)}
+
+    /* feature cards — glass, airy, hover lift + cyan spotlight */
+    .pnc__features{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,3vw,28px)}
+    @media(max-width:640px){.pnc__features{grid-template-columns:1fr}}
+    .pnc__feat{
+      position:relative;overflow:hidden;
+      padding:clamp(22px,3vw,30px);background:var(--card);
+      border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card);
+      transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,border-color .3s;
+    }
+    .pnc__feat::before{ /* soft cyan spotlight from top */
+      content:"";position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;
+      background:radial-gradient(340px circle at 50% -10%,rgba(52,193,221,.14),transparent 65%);
+    }
+    .pnc__feat:hover{transform:translateY(-4px);box-shadow:var(--shadow-elegant);border-color:rgba(60,106,212,.28)}
+    .pnc__feat:hover::before{opacity:1}
+    .pnc__feat .ico{
+      position:relative;width:44px;height:44px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+      background:var(--cyan-soft);border:1px solid rgba(60,106,212,.14);
+    }
+    .pnc__feat .ico svg{width:22px;height:22px;color:var(--primary)}
+    .pnc__feat h4{position:relative;margin:0 0 8px;font-family:var(--font-h);font-size:16.5px;font-weight:600;color:var(--ink)}
+    .pnc__feat p{position:relative;font-size:14.5px;color:var(--ink-2);line-height:1.7}
+
+    /* specs — clean console list */
+    .pnc__specs{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--shadow-card)}
+    .pnc__spec{display:grid;grid-template-columns:210px 1fr;gap:20px;
+      padding:20px clamp(20px,3vw,28px);border-bottom:1px solid var(--line);align-items:baseline}
+    .pnc__spec:last-child{border-bottom:0}
+    @media(max-width:520px){.pnc__spec{grid-template-columns:1fr;gap:4px}}
+    .pnc__spec .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:600}
+    .pnc__spec .v{font-size:16.5px;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+    .pnc__spec .v small{display:block;color:var(--ink-2);font-weight:400;font-size:13.5px;margin-top:2px}
+
+    /* closing line */
+    .pnc__close{margin-top:clamp(40px,6vw,60px);padding-top:clamp(28px,4vw,40px);
+      border-top:1px solid var(--line);text-align:center}
+    .pnc__close .stars{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+      letter-spacing:4px;font-size:15px;margin-bottom:14px;font-weight:600}
+    .pnc__close p{font-family:var(--font-h);font-weight:500;font-size:clamp(18px,2.4vw,24px);
+      color:var(--ink);max-width:36ch;margin:0 auto;line-height:1.4;letter-spacing:-.02em}
+
+    /* reveal on scroll — progressive, no JS */
+    @supports (animation-timeline:view()){
+      @media(prefers-reduced-motion:no-preference){
+        .pnc__reveal{opacity:0;transform:translateY(20px);animation:pncReveal linear both;
+          animation-timeline:view();animation-range:entry 0% cover 25%}
+      }
+    }
+    @keyframes pncReveal{to{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){.pnc *{animation:none!important}}
+  </style>
+
+  <!-- HEADER -->
+  <span class="pnc__eyebrow"><span class="pnc__dot"></span>Gama Classic · Bumbac 330g</span>
+  <h3 class="pnc__title" itemprop="name">Șasiu cu Pânză pentru Pictură <span class="g">Classic</span> – Bumbac 330g</h3>
+  <p class="pnc__lead" itemprop="description">
+    <b>Alegerea nr. 1 a artiștilor</b> pentru versatilitate și rezistență. O panză pentru pictură
+    din bumbac 100%, cu densitate de 330g/mp — echilibrul perfect între performanță de atelier
+    și un preț accesibil.
+  </p>
+
+  <!-- HERO -->
+  <div class="pnc__hero">
+    <div class="pnc__facts">
+      <span class="pnc__fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Grunduit universal · 3 straturi</span>
+      <span class="pnc__fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 7v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V7z"/></svg>Fără acizi</span>
+      <span class="pnc__fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Ulei · Acrilic · Tempera · Guache</span>
+    </div>
+    <div class="pnc__stage" aria-hidden="true">
+      <div class="pnc__frame">
+        <div class="pnc__canvas"></div>
+        <div class="pnc__gram"><b>330</b><span>g/mp</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <div class="pnc__section pnc__reveal">
+    <h2 class="pnc__h2">De ce să alegi această panză</h2>
+    <p class="pnc__h2sub">Patru motive pentru care artiștii revin la gama Classic.</p>
+    <div class="pnc__features">
+      <div class="pnc__feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></div>
+        <h4>Raport calitate-preț imbatabil</h4>
+        <p>O panză densă și rezistentă, cu proprietăți apropiate de gama profesională, dar la un preț mult mai avantajos.</p>
+      </div>
+      <div class="pnc__feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18c4-7 12-7 16 0M4 12c4-5 12-5 16 0"/></svg></div>
+        <h4>Bumbac 100% · 330g/mp</h4>
+        <p>Textură medie, echilibrată, care permite atât detalii fine, cât și aplicări de vopsea în straturi (impasto).</p>
+      </div>
+      <div class="pnc__feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg></div>
+        <h4>Grunduire universală</h4>
+        <p>Gata de utilizare pentru orice tehnică — ulei, acrilic, tempera sau guache — cu absorbție controlată a culorilor.</p>
+      </div>
+      <div class="pnc__feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/></svg></div>
+        <h4>Șasiu stabil din lemn de brad</h4>
+        <p>Rama din lemn selecționat garantează că panza rămâne perfect întinsă în timp, fără să se deformeze.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPECS -->
+  <div class="pnc__section pnc__reveal">
+    <h2 class="pnc__h2">Specificații tehnice</h2>
+    <p class="pnc__h2sub">Tot ce trebuie să știi despre acest suport.</p>
+    <div class="pnc__specs">
+      <div class="pnc__spec" itemprop="additionalProperty" itemscope itemtype="https://schema.org/PropertyValue"><div class="k" itemprop="name">Material</div><div class="v"><span itemprop="value">Bumbac 100%</span><small>Natural, țesătură densă</small></div></div>
+      <div class="pnc__spec" itemprop="additionalProperty" itemscope itemtype="https://schema.org/PropertyValue"><div class="k" itemprop="name">Gramaj</div><div class="v"><span itemprop="value">330 g/mp</span><small>Densitate medie-mare</small></div></div>
+      <div class="pnc__spec" itemprop="additionalProperty" itemscope itemtype="https://schema.org/PropertyValue"><div class="k" itemprop="name">Profil șasiu</div><div class="v"><span itemprop="value">Lemn de brad</span><small>Rezistență ridicată</small></div></div>
+      <div class="pnc__spec" itemprop="additionalProperty" itemscope itemtype="https://schema.org/PropertyValue"><div class="k" itemprop="name">Pregătire</div><div class="v"><span itemprop="value">Grunduit universal</span><small>Fără acizi</small></div></div>
+    </div>
+  </div>
+
+  <!-- CLOSE -->
+  <div class="pnc__close pnc__reveal">
+    <div class="stars">★★★★★</div>
+    <p>Suportul ideal pentru orice pictură — de la studii până la lucrări de atelier finalizate.</p>
+  </div>
+</div>

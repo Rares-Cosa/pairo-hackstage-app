@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S08 · Fișă tehnică — Rafaelo Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* S08 · FIȘĂ TEHNICĂ — ca la teenage engineering / Leica: produsul ca piesă de inginerie. Desenele reale de profil pe hârtie
+   milimetrică, cote, citiri în mono, un selector care schimbă profilul. Portocaliul mărcii devine culoarea „aparatului”. */
+:root{--bg:#ECECEA;--card:#FFFFFF;--ink:#111111;--mute:#5F5F5B;--grid:#D9D9D5;--acc:#EB6A1C;--acc-t:#B4470C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.m{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.w{max-width:1360px;margin:0 auto;padding:0 28px}
+header .w{display:flex;align-items:center;gap:28px;height:64px;border-bottom:1px solid var(--ink)}
+header img{height:36px;width:auto}header nav{display:flex;gap:22px}header nav b{color:var(--acc-t);font-weight:500}header .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;background:var(--acc);color:#141414;font-weight:700}
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:24px;padding:28px 0}
+.panel{background:var(--card);border-radius:14px;padding:24px;position:relative}
+.hero h1{font-size:clamp(44px,5vw,76px);line-height:.95;font-weight:500;letter-spacing:-.035em;margin:18px 0 24px}
+.read{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.read div{padding:12px 0;border-bottom:1px solid var(--grid)}
+.read div:nth-child(odd){padding-right:12px}
+.read b{display:block;font-size:22px;font-weight:500;letter-spacing:-.01em;transition:opacity .25s ease}
+.sel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.sel button{height:44px;border-radius:10px;border:1px solid var(--grid);background:var(--bg);font-weight:500}
+.sel button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bp{background-color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(#EFEFEC 1px,transparent 1px),linear-gradient(90deg,#EFEFEC 1px,transparent 1px);
+ background-size:80px 80px,80px 80px,16px 16px,16px 16px;min-height:560px;display:grid;place-items:center}
+.bp img{mix-blend-mode:multiply;max-width:62%;max-height:360px;transition:opacity .35s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.bp .c{position:absolute;width:22px;height:22px;border-color:var(--ink);border-style:solid}
+.c.a{left:16px;top:16px;border-width:1px 0 0 1px}.c.b{right:16px;top:16px;border-width:1px 1px 0 0}.c.d{left:16px;bottom:16px;border-width:0 0 1px 1px}.c.e{right:16px;bottom:16px;border-width:0 1px 1px 0}
+.bp .tl{position:absolute;left:48px;top:20px}.bp .tr{position:absolute;right:48px;top:20px;color:var(--acc-t)}.bp .bl{position:absolute;left:48px;bottom:20px;color:var(--mute)}
+.sec{padding:28px 0}
+.sec .hd{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding:14px 0 18px}
+.sec h2{font-size:32px;font-weight:500;letter-spacing:-.02em}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mod{background:var(--card);border-radius:14px;padding:18px;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.mod figure{aspect-ratio:1;background:var(--bg);border-radius:10px;display:grid;place-items:center;overflow:hidden}
+.mod figure img{width:100%;height:100%;object-fit:cover}.mod figure img.ct{object-fit:contain;padding:10px;mix-blend-mode:multiply}
+.mod b{display:block;font-size:20px;font-weight:500}.mod .m{color:var(--mute)}
+.mod:hover{outline:2px solid var(--acc)}
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.proc div{background:var(--card);border-radius:14px;overflow:hidden}
+.proc img{aspect-ratio:1;object-fit:cover;width:100%;filter:grayscale(1)}
+.proc div:hover img{filter:none}
+.proc p{padding:12px 14px}
+.spec{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+.spec td{padding:14px 18px;border-bottom:1px solid var(--grid)}.spec td:first-child{width:220px}
+.spec tr:last-child td{border-bottom:0}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ink);padding:18px 28px 40px}
+.mo .rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}.mo .rv.in{opacity:1;transform:none}
+.mob{display:none}
+@media (max-width:900px){
+ .w{padding:0 14px}header nav,header .pill{display:none}.mob{display:block}
+ .hero{grid-template-columns:1fr}.bp{min-height:380px}.mods,.proc{grid-template-columns:1fr 1fr}.mod{grid-template-columns:1fr}.spec td:first-child{width:auto}
+}
+</style>
+<body><div id="app"></div>
+<script src="date.js"></script>
+<script>
+const R = RA, I = IMG
+app.innerHTML = `
+<header><div class="w"><img src="${I("logo")}" alt="Rafaelo Artist"><nav class="m">${R.nav.map((n, i) => `<a><b>[0${i + 1}]</b> ${n}</a>`).join("")}</nav><span class="sp"></span><a class="pill m">Request samples ↗</a><span class="mob m">Menu</span></div></header>
+<main class="w">
+<section class="hero">
+ <div class="panel rv"><span class="m" style="color:var(--mute)">Spec sheet — stretcher bar</span>
+  <h1>Engineered<br>to hold<br>tension.</h1>
+  <div class="read" id="rd"></div>
+  <div class="sel" id="sel">${R.profiles.map((p, i) => `<button aria-pressed="${i === 5}" data-i="${i}">${p.n}</button>`).join("")}</div></div>
+ <div class="panel bp rv"><span class="c a"></span><span class="c b"></span><span class="c d"></span><span class="c e"></span>
+  <span class="m tl" id="tl">Profile 4 × 4 cm</span><span class="m tr">● Live</span><span class="m bl">Fir + pine · finger-jointed · drawn to scale</span>
+  <img id="dg" src="${I(R.profiles[5].d)}" alt="Cross-section of the selected stretcher bar profile"></div>
+</section>
+<section class="sec"><div class="hd rv"><h2>Modules</h2><span class="m" style="color:var(--mute)">M01 — M06</span></div>
+ <div class="mods">${R.lines.map((l, i) => `<a class="mod rv"><figure><img class="${/^p-|^d-/.test(l.p) && l.p !== "p-pads" ? "ct" : ""}" src="${I(l.p === "m-cotton" ? "rolls" : l.p)}" alt=""></figure><div><span class="m" style="color:var(--acc-t)">M0${i + 1}</span><b>${l.n}</b><span class="m">${l.s}</span></div></a>`).join("")}</div></section>
+<section class="sec"><div class="hd rv"><h2>Process</h2><span class="m" style="color:var(--mute)">5 steps · one factory</span></div>
+ <div class="proc">${R.steps.map((s, i) => `<div class="rv"><img src="${I(s.img)}" alt=""><p><span class="m" style="color:var(--acc-t)">0${i + 1}</span><br><b>${s.n}</b></p></div>`).join("")}</div></section>
+<section class="sec"><div class="hd rv"><h2>Terms</h2><span class="m" style="color:var(--mute)">B2B · Bacău, Romania</span></div>
+ <table class="spec rv">${R.terms.map(([k, v]) => `<tr><td class="m">${k}</td><td>${v}</td></tr>`).join("")}</table></section>
+</main>
+<footer><div class="w m"><span>${R.legal}</span><span>Est. ${R.since} · ${R.city}</span></div></footer>`
+// selectorul de profil schimbă desenul și citirile
+const show = (i) => {
+  const p = R.profiles[i], dg = document.getElementById("dg")
+  rd.innerHTML = [["Profile", p.n], ["Grade", p.g], ["Max format", p.max], ["Wood", "Fir and pine"], ["Joint", "Finger-jointed"], ["Corners", "Wedges included"]].map(([k, v]) => `<div><span class="m" style="color:var(--mute)">${k}</span><b>${v}</b></div>`).join("")
+  dg.style.opacity = 0; setTimeout(() => { dg.src = I(p.d); dg.style.opacity = 1 }, 200)
+  document.getElementById("tl").textContent = "Profile " + p.n
+}
+sel.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; sel.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); show(+b.dataset.i) })
+show(5)
+</script>
+<script src="motion.js"></script>

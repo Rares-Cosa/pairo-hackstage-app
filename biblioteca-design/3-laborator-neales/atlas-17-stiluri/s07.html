@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S07 · Bibliotecă de materiale — Rafaelo Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* S07 · BIBLIOTECĂ DE MATERIALE — pânza ca mostră: grilă de texturi reale cu fibra și gramajul, filtre care chiar filtrează,
+   „caietul de mostre” în loc de coș. Ca la Kvadrat și Dinesen: neutru, calm, materialul e culoarea. */
+:root{--bg:#F5F5F3;--card:#FFFFFF;--ink:#161616;--mute:#66665F;--hair:#E1E1DC;--acc:#EB6A1C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.m{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.01em}
+.w{max-width:1360px;margin:0 auto;padding:0 32px}
+header{background:var(--card);border-bottom:1px solid var(--hair)}
+header .w{display:flex;align-items:center;gap:32px;height:68px}
+header img{height:40px;width:auto}header nav{display:flex;gap:26px;font-weight:500}header .sp{flex:1}
+.book{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;font-weight:600}
+.book i{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--ink);color:#fff;font:600 12px/1 "Instrument Sans"}
+.lib{display:grid;grid-template-columns:320px 1fr;gap:40px;padding:48px 0 80px}
+.side{position:sticky;top:24px;align-self:start}
+.side h1{font-size:44px;line-height:1.02;font-weight:600;letter-spacing:-.02em}
+.side p{color:var(--mute);margin:14px 0 26px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fl button{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);background:var(--card);font-weight:500}
+.fl button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.side .cta{display:flex;justify-content:center;align-items:center;height:48px;margin-top:24px;background:var(--acc);color:#141414;font-weight:600;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sw{background:var(--card);border-radius:10px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
+.sw figure{aspect-ratio:1;overflow:hidden}.sw img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,.84,.26,1)}
+.sw:hover img{transform:scale(1.18)}
+.sw .t{padding:12px 14px 14px;display:grid;gap:2px}
+.sw b{font-weight:600}.sw .m{color:var(--mute)}
+.sw .add{justify-self:start;margin-top:8px;font-weight:600;font-size:14px;border-bottom:1px solid var(--ink)}
+.sw.off{display:none}
+.sec{padding:72px 0;border-top:1px solid var(--hair)}
+.sec .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.sec h2{font-size:32px;font-weight:600;letter-spacing:-.015em}
+.prof{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.prof div{background:var(--card);border-radius:10px;padding:16px}
+.prof img{height:90px;width:100%;object-fit:contain;margin-bottom:12px}
+.prof b{display:block;font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--hair)}th{font-weight:500;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.how div{background:var(--card);border-radius:10px;padding:24px}
+.how b{display:block;font-size:20px;font-weight:600;margin:10px 0 4px}.how p{color:var(--mute)}
+footer{border-top:1px solid var(--hair);padding:24px 0 44px;color:var(--mute);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mo .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}.mo .rv.in{opacity:1;transform:none}
+.mob{display:none}
+@media (max-width:900px){
+ .w{padding:0 16px}header nav,.book span{display:none}.mob{display:block}
+ .lib{grid-template-columns:1fr;gap:24px}.side{position:static}.grid{grid-template-columns:1fr 1fr}
+ .prof{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}th:nth-child(2),td:nth-child(2){display:none}
+}
+</style>
+<body><div id="app"></div>
+<script src="date.js"></script>
+<script>
+const R = RA, I = IMG
+const ROLLS = [["Roll Studio 250", "Cotton", 250, "180 · 210"], ["Roll 531", "75% cotton, 25% polyester", 280, "160 · 210"], ["Roll Verdi 360", "Cotton", 360, "160 · 210"], ["Roll 503", "100% cotton", 200, "180 · 210"], ["Roll 528", "100% cotton", 410, "210"], ["Roll 509", "100% linen", 430, "150 · 210"], ["Roll 511", "100% linen", 380, "210"]]
+const fib = (f) => /linen/i.test(f) ? "linen" : /polyester/i.test(f) ? "blend" : "cotton"
+app.innerHTML = `
+<header><div class="w"><img src="${I("logo")}" alt="Rafaelo Artist"><nav><a>Canvas</a><a>Bars</a><a>Rolls</a><a>Pads</a><a>Factory</a></nav><span class="sp"></span><a class="book"><span>Sample book</span><i id="n">0</i></a><span class="mob">Menu</span></div></header>
+<main class="w">
+<section class="lib">
+ <aside class="side rv"><p class="m" style="color:var(--mute)">Library · 10 canvases</p><h1>The canvas<br>library</h1>
+  <p>Every canvas we stretch, as it really looks — raw beside primed. Add up to six to your free sample book.</p>
+  <div class="fl" id="ff">${["All", "Cotton", "Linen", "Blend"].map((x, i) => `<button aria-pressed="${i === 0}" data-f="${x.toLowerCase()}">${x}</button>`).join("")}</div>
+  <div class="fl" id="fg">${["Any weight", "200–300 gsm", "300–430 gsm"].map((x, i) => `<button aria-pressed="${i === 0}" data-g="${i}">${x}</button>`).join("")}</div>
+  <a class="cta">Order the sample book</a></aside>
+ <div class="grid">${R.canvases.map((c) => `<div class="sw rv" data-f="${fib(c.f)}" data-g="${c.g}"><figure><img src="${I(c.m)}" alt=""></figure><div class="t"><b>${c.n}</b><span class="m">${c.g} g/m² · ${c.f}</span><button class="add">+ Add to sample book</button></div></div>`).join("")}</div>
+</section>
+<section class="sec"><div class="hd rv"><h2>Stretcher bar profiles</h2><span class="m" style="color:var(--mute)">Fir and pine · finger-jointed</span></div>
+ <div class="prof">${R.profiles.map((p) => `<div class="rv"><img src="${I(p.d)}" alt=""><b>${p.n}</b><span class="m" style="color:var(--mute)">${p.g} · max ${p.max}</span></div>`).join("")}</div></section>
+<section class="sec"><div class="hd rv"><h2>Canvas on rolls</h2><span class="m" style="color:var(--mute)">10 m per roll</span></div>
+ <table class="rv"><tr><th>Roll</th><th>Fibre</th><th>Weight</th><th>Widths (cm)</th></tr>${ROLLS.map(([a, b, c, d]) => `<tr><td><b>${a}</b></td><td>${b}</td><td class="m">${c} g/m²</td><td class="m">${d}</td></tr>`).join("")}</table></section>
+<section class="sec"><div class="hd rv"><h2>How the sample book works</h2></div>
+ <div class="how">${[["01", "Choose", "Pick up to six canvases, profiles or rolls from the library."], ["02", "Receive", "We send the samples free, from the factory in Bacău."], ["03", "Order", "First order: 50% before production, 50% when the goods arrive."]].map(([a, b, c]) => `<div class="rv"><span class="m" style="color:var(--mute)">${a}</span><b>${b}</b><p>${c}</p></div>`).join("")}</div></section>
+</main>
+<footer><div class="w"><span>${R.legal} · ${R.city}</span><span>EAN on every box and every pallet</span></div></footer>`
+// filtrele chiar filtrează (fibră + gramaj); „Add” crește numărul din caietul de mostre (max. 6)
+let F = "all", G = 0, n = 0
+const apply = () => document.querySelectorAll(".sw").forEach((s) => {
+  const g = +s.dataset.g, okF = F === "all" || s.dataset.f === F, okG = G === 0 || (G === 1 ? g <= 300 : g > 300)
+  s.classList.toggle("off", !(okF && okG))
+})
+ff.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; F = b.dataset.f; ff.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); apply() })
+fg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; G = +b.dataset.g; fg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); apply() })
+document.querySelectorAll(".add").forEach((b) => b.addEventListener("click", () => { if (n < 6 && !b.dataset.on) { b.dataset.on = 1; b.textContent = "✓ In your sample book"; document.getElementById("n").textContent = ++n } }))
+</script>
+<script src="motion.js"></script>

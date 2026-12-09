@@ -1,0 +1,698 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Menlo", monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* PinoArt signature accents — usable as Tailwind colors (text-accent-cyan etc.) */
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-violet: var(--accent-violet);
+  --color-accent-magenta: var(--accent-magenta);
+  --color-accent-amber: var(--accent-amber);
+}
+
+:root {
+  /* Futuristic-minimal: sharper geometry, cool near-neutral surfaces */
+  --radius: 0.75rem;
+
+  /* Surfaces — cool near-white, graphite ink */
+  --background: oklch(0.984 0.003 255);
+  --foreground: oklch(0.17 0.006 264);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0.006 264);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.006 264);
+
+  /* Single electric accent — deep azure for legibility, cyan for glow */
+  --primary: oklch(0.55 0.16 250);
+  --primary-foreground: oklch(0.99 0.002 250);
+  --primary-glow: oklch(0.78 0.13 210);
+
+  --secondary: oklch(0.965 0.003 255);
+  --secondary-foreground: oklch(0.24 0.008 264);
+  --muted: oklch(0.965 0.003 255);
+  --muted-foreground: oklch(0.53 0.01 262);
+  --accent: oklch(0.955 0.018 235);
+  --accent-foreground: oklch(0.3 0.06 255);
+
+  --destructive: oklch(0.6 0.21 25);
+  --destructive-foreground: oklch(0.99 0.002 250);
+  --success: oklch(0.68 0.15 160);
+  --success-foreground: oklch(0.99 0.002 250);
+  --warning: oklch(0.8 0.15 85);
+  --warning-foreground: oklch(0.24 0.05 70);
+
+  --border: oklch(0.922 0.004 264);
+  --input: oklch(0.93 0.004 264);
+  --ring: oklch(0.55 0.16 250);
+
+  /* PinoArt "wet paint" accent set — cyan → azure → violet → magenta, amber rare */
+  --accent-cyan: oklch(0.78 0.13 210);
+  --accent-violet: oklch(0.62 0.17 285);
+  --accent-magenta: oklch(0.6 0.2 335);
+  --accent-amber: oklch(0.76 0.14 75);
+  --gold: oklch(0.78 0.13 210);          /* was gold → now cyan */
+  --gold-deep: oklch(0.6 0.15 238);      /* was deep gold → now azure */
+  --fuchsia-glow: oklch(0.62 0.17 285);  /* was fuchsia → now violet */
+  --ink-deep: oklch(0.17 0.006 264);
+  --grid-line: color-mix(in oklab, var(--foreground) 5%, transparent);
+
+  --gradient-primary: linear-gradient(135deg, oklch(0.55 0.16 250), oklch(0.72 0.14 208));
+  /* Signature spectrum — used by text-gilded, threshold buttons, paint-underline */
+  --gradient-threshold: linear-gradient(120deg, var(--accent-cyan), var(--primary) 36%, var(--accent-violet) 68%, var(--accent-magenta));
+  --gradient-paint: linear-gradient(115deg, var(--accent-cyan) 0%, var(--primary) 34%, var(--accent-violet) 66%, var(--accent-magenta) 100%);
+  --gradient-mesh: radial-gradient(at 18% 0%, color-mix(in oklab, var(--primary) 10%, transparent) 0px, transparent 55%),
+                   radial-gradient(at 90% 8%, color-mix(in oklab, var(--accent-cyan) 10%, transparent) 0px, transparent 50%);
+  --gradient-subtle: linear-gradient(180deg, oklch(0.99 0.002 250), oklch(0.968 0.004 260));
+
+  --shadow-elegant: 0 24px 60px -32px color-mix(in oklab, var(--primary) 30%, transparent);
+  --shadow-card: 0 1px 2px 0 oklch(0 0 0 / 4%), 0 8px 24px -14px oklch(0 0 0 / 8%);
+  --shadow-pill: 0 1px 2px 0 oklch(0 0 0 / 5%), 0 8px 30px -12px oklch(0 0 0 / 10%);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent),
+                 0 0 24px -6px color-mix(in oklab, var(--primary-glow) 55%, transparent);
+  --shadow-gilded: 0 0 0 1px color-mix(in oklab, var(--accent-cyan) 30%, transparent),
+                   0 24px 60px -32px color-mix(in oklab, var(--primary) 35%, transparent);
+
+  --glass: oklch(1 0 0 / 72%);
+  --glass-border: oklch(0.17 0.006 264 / 8%);
+
+  /* Sidebar — deep graphite console (used if the vertical rail is enabled) */
+  --sidebar: oklch(0.19 0.012 264);
+  --sidebar-foreground: oklch(0.92 0.006 260);
+  --sidebar-primary: oklch(0.7 0.13 220);
+  --sidebar-primary-foreground: oklch(0.14 0.01 264);
+  --sidebar-accent: oklch(0.26 0.014 264);
+  --sidebar-accent-foreground: oklch(0.98 0.004 250);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.7 0.13 220);
+}
+
+.dark {
+  --background: oklch(0.145 0.008 264);
+  --foreground: oklch(0.96 0.005 260);
+  --card: oklch(0.185 0.01 264);
+  --card-foreground: oklch(0.96 0.005 260);
+  --popover: oklch(0.185 0.01 264);
+  --popover-foreground: oklch(0.96 0.005 260);
+
+  --primary: oklch(0.72 0.14 222);
+  --primary-foreground: oklch(0.14 0.01 264);
+  --primary-glow: oklch(0.82 0.12 205);
+
+  --secondary: oklch(0.23 0.012 264);
+  --secondary-foreground: oklch(0.96 0.005 260);
+  --muted: oklch(0.21 0.01 264);
+  --muted-foreground: oklch(0.68 0.01 262);
+  --accent: oklch(0.28 0.03 250);
+  --accent-foreground: oklch(0.93 0.03 235);
+
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.96 0.005 260);
+  --success: oklch(0.72 0.15 160);
+  --success-foreground: oklch(0.14 0.01 264);
+  --warning: oklch(0.8 0.15 85);
+  --warning-foreground: oklch(0.14 0.01 264);
+
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 11%);
+  --ring: oklch(0.72 0.14 222);
+
+  --accent-cyan: oklch(0.82 0.12 205);
+  --accent-violet: oklch(0.7 0.15 285);
+  --accent-magenta: oklch(0.7 0.19 335);
+  --accent-amber: oklch(0.8 0.13 80);
+  --gold: oklch(0.82 0.12 205);
+  --gold-deep: oklch(0.7 0.14 222);
+  --fuchsia-glow: oklch(0.7 0.15 285);
+  --ink-deep: oklch(0.96 0.005 260);
+  --grid-line: color-mix(in oklab, white 6%, transparent);
+
+  --shadow-card: 0 1px 2px 0 oklch(0 0 0 / 30%), 0 10px 30px -16px oklch(0 0 0 / 50%);
+  --shadow-pill: 0 1px 2px 0 oklch(0 0 0 / 40%), 0 10px 34px -14px oklch(0 0 0 / 60%);
+
+  --glass: oklch(0.185 0.01 264 / 68%);
+  --glass-border: oklch(1 0 0 / 10%);
+
+  --sidebar: oklch(0.135 0.01 264);
+  --sidebar-foreground: oklch(0.92 0.006 260);
+  --sidebar-primary: oklch(0.74 0.13 220);
+  --sidebar-primary-foreground: oklch(0.14 0.01 264);
+  --sidebar-accent: oklch(0.22 0.014 264);
+  --sidebar-accent-foreground: oklch(0.96 0.005 260);
+  --sidebar-border: oklch(1 0 0 / 7%);
+  --sidebar-ring: oklch(0.74 0.13 220);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.011em;
+    /* Nimic nu iese lateral din ecran pe mobil (overflow-x accidental). `clip`
+       NU creează scroll container → nu strică position: sticky (spre deosebire
+       de `hidden`). */
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Tabular numerics where numbers matter — reads like a control panel */
+  .tabular-nums, .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ===== Glass surfaces — restrained, single hairline border ===== */
+@utility glass-pill {
+  background: color-mix(in oklab, var(--glass) 82%, transparent);
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+  backdrop-filter: saturate(150%) blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-pill);
+}
+
+@utility glass-card {
+  background: color-mix(in oklab, var(--card) 72%, transparent);
+  -webkit-backdrop-filter: saturate(140%) blur(16px);
+  backdrop-filter: saturate(140%) blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card);
+}
+
+.dark .glass-card {
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+  border-color: color-mix(in oklab, white 10%, transparent);
+}
+
+/* ===== Futuristic backdrop — fine grid + one slow accent glow ===== */
+@keyframes aurora-drift {
+  0%   { transform: translate3d(-4%, -3%, 0) scale(1); }
+  50%  { transform: translate3d(6%, 5%, 0) scale(1.05); }
+  100% { transform: translate3d(-4%, -3%, 0) scale(1); }
+}
+@keyframes aurora-drift-2 {
+  0%   { transform: translate3d(6%, 6%, 0) scale(1.04); }
+  50%  { transform: translate3d(-8%, -5%, 0) scale(0.98); }
+  100% { transform: translate3d(6%, 6%, 0) scale(1.04); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  /* Isolate the heavy blurred background so its rasterization never invalidates
+     the rest of the page's paint. (No size containment — some pages reuse this
+     class as position:absolute inset-0, which must still size from its insets.) */
+  contain: layout paint;
+  background:
+    radial-gradient(1100px 560px at 100% -12%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 60%),
+    radial-gradient(900px 480px at -12% 112%, color-mix(in oklab, var(--accent-cyan) 12%, transparent), transparent 55%),
+    var(--background);
+}
+/* HUD grid + conic sheen + very fine noise */
+.aurora-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"),
+    conic-gradient(from 210deg at 78% -10%,
+      transparent 0deg,
+      color-mix(in oklab, var(--accent-violet) 5%, transparent) 40deg,
+      color-mix(in oklab, var(--accent-cyan) 6%, transparent) 90deg,
+      transparent 150deg),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 120px 120px, 100% 100%, 54px 54px, 54px 54px;
+  background-blend-mode: overlay, normal, normal, normal;
+  -webkit-mask-image: radial-gradient(115% 85% at 50% -12%, black, transparent 72%);
+  mask-image: radial-gradient(115% 85% at 50% -12%, black, transparent 72%);
+  opacity: 0.42;
+}
+/* Primary drifting orb — azure, soft and airy */
+.aurora-bg::after {
+  content: "";
+  position: absolute;
+  width: 52vmax;
+  height: 52vmax;
+  border-radius: 50%;
+  top: -30%;
+  right: -16%;
+  background:
+    radial-gradient(circle at 38% 42%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 64%),
+    radial-gradient(circle at 70% 75%, color-mix(in oklab, var(--accent-magenta) 7%, transparent), transparent 55%);
+  filter: blur(64px);
+  opacity: 0.4;
+  will-change: transform;
+  animation: aurora-drift 30s ease-in-out infinite;
+}
+/* Second orb — violet/magenta counter-drift. Add <span class="aurora-orb" /> inside .aurora-bg. */
+.aurora-orb {
+  position: absolute;
+  width: 40vmax;
+  height: 40vmax;
+  border-radius: 50%;
+  bottom: -28%;
+  left: -14%;
+  background:
+    radial-gradient(circle at 60% 40%, color-mix(in oklab, var(--accent-violet) 13%, transparent), transparent 62%),
+    radial-gradient(circle at 30% 70%, color-mix(in oklab, var(--accent-cyan) 9%, transparent), transparent 58%);
+  filter: blur(58px);
+  opacity: 0.35;
+  will-change: transform;
+  animation: aurora-drift-2 38s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Cinematic page-in — opacity + transform only (GPU-composited; no filter:blur,
+   which re-rasterizes every frame and caused row-by-row jank on long lists). */
+@keyframes cinematic-in {
+  0%   { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-cinematic { animation: cinematic-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+
+/* Smooth scroll & global polish. NOTE: transform is intentionally excluded here
+   so it never fights Motion's inline transforms (nav pill, page transitions). */
+html { scroll-behavior: smooth; }
+/* NOTE: transform is excluded so it never fights Motion's inline transforms, and
+   backdrop-filter is excluded too — animating a backdrop blur forces a full
+   backdrop re-rasterization per frame on every glass surface. Nothing here needs
+   to transition it; static blur is set directly on the glass utilities. */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Respect reduced-motion — keeps the UI calm and light */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Accent utilities (names kept from the old atelier layer, restyled cool) ===== */
+
+/* Corner brackets — HUD framing instead of gilded flourish */
+@utility gilded-frame {
+  position: relative;
+}
+.gilded-frame::before,
+.gilded-frame::after {
+  content: "";
+  position: absolute;
+  width: 2.5rem;
+  height: 2.5rem;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.gilded-frame::before {
+  top: -1px; left: -1px;
+  border-top: 1px solid color-mix(in oklab, var(--accent-cyan) 65%, transparent);
+  border-left: 1px solid color-mix(in oklab, var(--accent-cyan) 65%, transparent);
+  border-top-left-radius: var(--radius);
+}
+.gilded-frame::after {
+  bottom: -1px; right: -1px;
+  border-bottom: 1px solid color-mix(in oklab, var(--primary) 55%, transparent);
+  border-right: 1px solid color-mix(in oklab, var(--primary) 55%, transparent);
+  border-bottom-right-radius: var(--radius);
+}
+
+/* Light sweep on hover — kept subtle */
+@utility threshold-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.threshold-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%);
+  background: linear-gradient(110deg,
+    transparent 30%,
+    color-mix(in oklab, var(--primary-glow) 22%, transparent) 50%,
+    transparent 70%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+.threshold-sweep:hover::after { transform: translateX(110%); }
+.threshold-sweep > * { position: relative; z-index: 2; }
+
+@utility scanlines {
+  position: relative;
+}
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 3px);
+  border-radius: inherit;
+}
+
+/* Gradient text — cyan → azure → violet */
+@utility text-gilded {
+  background: var(--gradient-threshold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% 100%;
+  animation: shimmer 9s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Status dot — cool pulsing beacon (name kept: gold-dot) */
+@keyframes gold-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent-cyan) 55%, transparent); }
+  50%      { box-shadow: 0 0 12px 2px color-mix(in oklab, var(--accent-cyan) 70%, transparent); }
+}
+.gold-dot {
+  background: var(--accent-cyan);
+  animation: gold-pulse 2.4s ease-in-out infinite;
+}
+
+/* Minimal paint drip — a droplet accelerates down from the logo, then fades. */
+@keyframes drip-fall {
+  0%   { transform: translateY(0);     opacity: 0; }
+  12%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(108px); opacity: 0; }
+}
+.drip {
+  animation: drip-fall var(--d, 6s) cubic-bezier(0.5, 0, 0.75, 0.4) infinite;
+}
+
+/* Accent glow ring — reusable futuristic emphasis */
+@utility glow-ring {
+  box-shadow: var(--shadow-glow);
+}
+
+/* Thin scrollbars for the console feel */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { scrollbar-width: none; }
+
+/* Fade orizontal la margini — semnalează că mai sunt iteme scroll-abile în afara
+   ecranului (nav pe mobil, tab-uri) fără săgeți/scrollbar vizibil. */
+@utility scroll-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
+}
+
+/* ===== Neo-Atelier additions — spotlight, gradient border, shimmer, paint underline ===== */
+
+/* Radial highlight that follows the cursor. Pair with <SpotlightCard> (sets --mx/--my),
+   or set the vars yourself on mousemove. Needs position context + border-radius. */
+@utility spotlight-card {
+  position: relative;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklab, var(--primary-glow) 13%, transparent), transparent 65%);
+  z-index: 1;
+}
+.spotlight-card:hover::before { opacity: 1; }
+
+/* Animated conic-gradient border — for hero cards / CTA. Requires border-radius on the element. */
+@property --gb-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes gb-spin {
+  to { --gb-angle: 360deg; }
+}
+@utility gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--gb-angle),
+    var(--accent-cyan), var(--primary), var(--accent-violet),
+    var(--accent-magenta), var(--accent-violet), var(--accent-cyan));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.55;
+  animation: gb-spin 7s linear infinite;
+  z-index: 1;
+}
+
+/* Skeleton shimmer — light sweep across a muted base (used by ui/skeleton). */
+@keyframes skeleton-sweep {
+  to { transform: translateX(200%); }
+}
+@utility skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(100deg,
+    transparent 20%,
+    color-mix(in oklab, var(--foreground) 7%, transparent) 50%,
+    transparent 80%);
+  animation: skeleton-sweep 1.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Brush-stroke underline for headline accents — sits behind the text baseline. */
+@utility paint-underline {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+.paint-underline::after {
+  content: "";
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: 0.04em;
+  height: 0.22em;
+  border-radius: 999px;
+  background: var(--gradient-paint);
+  opacity: 0.5;
+  transform: skewX(-14deg) rotate(-0.5deg);
+  z-index: -1;
+}
+.dark .paint-underline::after { opacity: 0.6; }
+
+/* Fast hover sheen for buttons — tighter/quicker than threshold-sweep. */
+@utility btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-16deg);
+  background: linear-gradient(105deg,
+    transparent 38%,
+    color-mix(in oklab, white 26%, transparent) 50%,
+    transparent 62%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-sheen:hover::after { transform: translateX(120%) skewX(-16deg); }
+
+/* Optional card hover lift (transform is excluded from the global transition rule). */
+@utility card-hover {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elegant);
+}
+
+/* Amber beacon — rare highlight (deadline, attention, "de făcut azi"). Use sparingly. */
+@keyframes amber-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent-amber) 55%, transparent); }
+  50%      { box-shadow: 0 0 12px 2px color-mix(in oklab, var(--accent-amber) 70%, transparent); }
+}
+.amber-dot {
+  background: var(--accent-amber);
+  animation: amber-pulse 2.4s ease-in-out infinite;
+}
+
+/* ===== Login-only surfaces — keep the sign-in form legible over the busy
+   generative scene. Scoped to .login-* so the global glass utilities are untouched. ===== */
+
+/* Soft dark scrim bloomed behind the card so nebula + bloom never wash the text. */
+.login-card-scrim {
+  position: absolute;
+  inset: -44px -32px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 2rem;
+  background: radial-gradient(120% 120% at 50% 45%,
+    color-mix(in oklab, #06080f 66%, transparent),
+    transparent 70%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Stronger glass on the login card specifically (denser than the shared utility). */
+.login-card {
+  background: color-mix(in oklab, var(--card) 82%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(28px);
+  backdrop-filter: saturate(160%) blur(28px);
+}
+
+/* Focus glow on the login inputs — gradient-tinted ring, no component API change. */
+.login-input:focus-visible {
+  border-color: color-mix(in oklab, var(--accent-cyan) 70%, transparent);
+  box-shadow: var(--shadow-glow);
+  outline: none;
+}
+
+/* Gallery panel — slow, museum-grade Ken Burns on the artwork. Transform-only
+   (compositor friendly); disabled under reduced-motion via the global rule. */
+@keyframes ken-burns {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.07) translate3d(0.8%, -1%, 0); }
+}
+.login-art-img {
+  animation: ken-burns 38s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.login-art-panel {
+  isolation: isolate;
+  background: oklch(0.12 0.008 264);
+}
+
+/* ============================================================
+   MOBILE — phone-first refinements (<= 640px). Desktop untouched.
+   ============================================================ */
+
+/* Horizontal snap scrolling for pill rows (top nav). */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Safe-area helper for floating bottom docks/bars. */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (max-width: 640px) {
+  /* Aurora on a phone GPU: smaller orbs, lighter blur, calmer opacity.
+     Same composition, cheaper rasterization. */
+  .aurora-bg::after {
+    width: 36vmax;
+    height: 36vmax;
+    filter: blur(36px);
+    opacity: 0.32;
+  }
+  .aurora-orb {
+    width: 28vmax;
+    height: 28vmax;
+    filter: blur(32px);
+    opacity: 0.28;
+  }
+  /* HUD grid + noise sheen is barely legible on small screens — dim it. */
+  .aurora-bg::before {
+    opacity: 0.28;
+  }
+}
+
+/* iOS Safari face zoom automat pe orice câmp cu font-size < 16px când primește
+   focus (login, filtre de dată, căutări). Sub breakpoint-ul `md` — același
+   prag la care <Input>/<Textarea> trec singure pe text-sm — forțăm 16px.
+   Necondiționat de @layer, deci bate utilitarele text-xs/text-sm. Desktop
+   (≥ 768px) rămâne neatins. */
+@media (max-width: 767.98px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

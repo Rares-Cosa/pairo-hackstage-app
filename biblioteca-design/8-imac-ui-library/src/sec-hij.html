@@ -1,0 +1,424 @@
+<!-- ================= H · VIZUALIZARE DE DATE ================= -->
+<section id="h">
+  <div class="sec-head">
+    <h2><span>H</span> · Vizualizare de date</h2>
+    <p class="sec-note">Forma graficului se alege după forma datelor, nu după cât de bine arată. Toate randate live.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">VIZ-01</span><h3>KPI scorecard</h3><span class="aka">cifra + delta + context</span></div>
+      <p class="def">O cifră singură nu spune nimic. Are nevoie de perioadă, de comparație și de direcție. Delta se codifică prin culoare <em>și</em> prin semn, ca să funcționeze și fără culoare.</p>
+      <div class="demo"><div class="demo-body"><div class="kpi">
+        <span class="k">Venit · ultimele 7 zile</span>
+        <span class="v">28 410 <span style="font-size:15px;color:var(--ink-3)">RON</span></span>
+        <span class="d"><b>▲ +18,4%</b> <span style="color:var(--ink-3)">vs. 7 zile anterioare</span></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Obligatoriu</dt><dd>perioadă + bază de comparație</dd></div>
+        <div><dt>Delta</dt><dd>semn + culoare, nu doar culoare</dd></div>
+        <div><dt>Riscul</dt><dd>cifră fără context = decor</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">VIZ-02</span><h3>Linie / arie</h3><span class="aka">trend în timp</span></div>
+      <p class="def">Forma canonică pentru o serie continuă. Aria de sub linie sugerează volum acumulat; folosește-o doar când suma chiar înseamnă ceva. Axa Y nu pornește obligatoriu de la zero la linii — dar spune-o.</p>
+      <div class="demo"><div class="demo-body"><div class="viz" id="v-line"></div><div class="viz-cap"><span>30 zile</span><span>comenzi / zi</span></div></div></div>
+      <dl class="spec">
+        <div><dt>Serii</dt><dd>max 4 pe același grafic</dd></div>
+        <div><dt>Zero</dt><dd>obligatoriu la arie, opțional la linie</dd></div>
+        <div><dt>Emfază</dt><dd>ultima valoare marcată</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">VIZ-03</span><h3>Bare categoriale</h3><span class="aka">comparație între lucruri</span></div>
+      <p class="def">Când compari categorii, nu timp. Barele orizontale câștigă la etichete lungi și la peste 6 categorii. Axa <strong>pornește întotdeauna de la zero</strong> — altfel lungimea minte despre proporție.</p>
+      <div class="demo"><div class="demo-body"><div class="viz" id="v-bar"></div><div class="viz-cap"><span>top SKU</span><span>buc / 30 zile</span></div></div></div>
+      <dl class="spec">
+        <div><dt>Zero</dt><dd>obligatoriu, fără excepție</dd></div>
+        <div><dt>Ordonare</dt><dd>după valoare, nu alfabetic</dd></div>
+        <div><dt>Orizontal</dt><dd>când etichetele sunt lungi</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">VIZ-04</span><h3>Bullet chart</h3><span class="aka">valoare vs. țintă vs. benzi</span></div>
+      <p class="def">Înlocuitorul corect pentru gauge: valoarea curentă, ținta ca linie verticală și benzi de performanță în fundal — tot într-o bară compactă. Se pot stivui zece unul sub altul și rămân comparabile.</p>
+      <div class="demo"><div class="demo-body"><div class="viz" id="v-bullet"></div><div class="viz-cap"><span>vs. țintă</span><span>▮ = țintă</span></div></div></div>
+      <dl class="spec">
+        <div><dt>Elemente</dt><dd>valoare · țintă · 3 benzi</dd></div>
+        <div><dt>Spațiu</dt><dd>~1/5 dintr-un gauge</dd></div>
+        <div><dt>Înlocuiește</dt><dd>gauge, speedometer, donut-KPI</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">VIZ-05</span><h3>Waterfall</h3><span class="aka">cum se compune un total</span></div>
+      <p class="def">Arată drumul de la o valoare de start la una finală prin contribuții pozitive și negative. Forma canonică pentru P&amp;L: încasări → COGS → taxe → transport → retururi → profit.</p>
+      <div class="demo"><div class="demo-body"><div class="viz" id="v-water"></div><div class="viz-cap"><span>P&amp;L · august</span><span>RON</span></div></div></div>
+      <dl class="spec">
+        <div><dt>Culoare</dt><dd>3 roluri: start/final · plus · minus</dd></div>
+        <div><dt>Conector</dt><dd>linie punctată între trepte</dd></div>
+        <div><dt>Riscul</dt><dd>peste 8 trepte devine ilizibil</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">VIZ-06</span><h3>Funnel</h3><span class="aka">drop-off pe etape</span></div>
+      <p class="def">Funcționează pentru că face pierderea evidentă vizual: când bara se înjumătățește între două etape, ochiul o vede înainte să citească procentul. Arată și rata de conversie între etape, nu doar față de start.</p>
+      <div class="demo"><div class="demo-body"><div class="viz" id="v-funnel"></div><div class="viz-cap"><span>vizită → plată</span><span>% din etapa precedentă</span></div></div></div>
+      <dl class="spec">
+        <div><dt>Etape</dt><dd>4–6; mai multe = zgomot</dd></div>
+        <div><dt>Procent</dt><dd>și față de start, și față de anterior</dd></div>
+        <div><dt>Regulă</dt><dd>etapele trebuie să fie secvențiale real</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">VIZ-07</span><h3>Heatmap</h3><span class="aka">două axe + intensitate</span></div>
+      <p class="def">O valoare citită pe două dimensiuni simultan — zi × oră, produs × lună. Ochiul găsește tiparul înainte să citească o cifră. Scara de culoare trebuie să fie secvențială și perceptual uniformă.</p>
+      <div class="demo"><div class="demo-body"><div class="viz" id="v-heat"></div><div class="viz-cap"><span>zi × interval orar</span><span>comenzi</span></div></div></div>
+      <dl class="spec">
+        <div><dt>Scară</dt><dd>secvențială (o nuanță, L variabil)</dd></div>
+        <div><dt>Divergentă</dt><dd>doar când există un centru real</dd></div>
+        <div><dt>Obligatoriu</dt><dd>valoarea la hover / în tabel</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">VIZ-08</span><h3>Small multiples</h3><span class="aka">aceeași formă, repetată</span></div>
+      <p class="def">Opt grafice mici sunt mai clare decât opt linii suprapuse pe unul singur. Aceleași axe, aceeași scară, aceeași mărime — singura variabilă e categoria. Comparația devine gratuită.</p>
+      <div class="demo"><div class="demo-body"><div class="viz" id="v-small"></div><div class="viz-cap"><span>6 canale</span><span>scară comună</span></div></div></div>
+      <dl class="spec">
+        <div><dt>Regulă</dt><dd>scară IDENTICĂ pe toate</dd></div>
+        <div><dt>Număr</dt><dd>4–12 panouri</dd></div>
+        <div><dt>Înlocuiește</dt><dd>spaghetti chart cu 8 serii</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">VIZ-09</span><h3>Cohort grid</h3><span class="aka">retenție pe generații</span></div>
+      <p class="def">Fiecare rând e o cohortă (luna în care a venit clientul), fiecare coloană e vârsta ei. Singura formă care arată dacă produsul se îmbunătățește: cohortele noi trebuie să rețină mai bine decât cele vechi.</p>
+      <div class="demo"><div class="demo-body"><div class="viz" id="v-cohort"></div><div class="viz-cap"><span>cohortă × luna N</span><span>% reveniți</span></div></div></div>
+      <dl class="spec">
+        <div><dt>Citire</dt><dd>pe verticală = evoluția produsului</dd></div>
+        <div><dt>Triunghi</dt><dd>colțul gol e normal, nu bug</dd></div>
+        <div><dt>Bază</dt><dd>arată și mărimea cohortei</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">VIZ-10</span><h3>Distribuție</h3><span class="aka">histogramă · media minte</span></div>
+      <p class="def">Media unei distribuții asimetrice ascunde adevărul: „valoare medie comandă 180 RON" poate însemna 90% la 120 și 10% la 700. Histograma sau percentilele arată forma reală a datelor.</p>
+      <div class="demo"><div class="demo-body"><div class="viz" id="v-hist"></div><div class="viz-cap"><span>valoare comandă</span><span>mediană 148 · medie 181</span></div></div></div>
+      <dl class="spec">
+        <div><dt>Arată</dt><dd>mediană + p90, nu doar media</dd></div>
+        <div><dt>Binuri</dt><dd>lățime constantă, declarată</dd></div>
+        <div><dt>Aplicare</dt><dd>timp de răspuns, AOV, livrare</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= I · STĂRI & FEEDBACK ================= -->
+<section id="i">
+  <div class="sec-head">
+    <h2><span>I</span> · Stări &amp; feedback</h2>
+    <p class="sec-note">„Fără date" înseamnă cel puțin patru lucruri diferite. Colapsarea lor într-o singură ilustrație lasă omul să ghicească.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">STA-01</span><h3>Gol · prima rulare</h3><span class="aka">n-a creat nimic încă</span></div>
+      <p class="def">Nu e o eroare, e o oportunitate de activare. Spune ce se poate crea, de ce merită, și pune acțiunea principală chiar acolo. O ilustrație drăguță fără buton e spațiu irosit.</p>
+      <div class="demo"><div class="demo-body"><div class="state">
+        <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        <h4>Niciun furnizor adăugat</h4>
+        <p>Adaugă primul furnizor ca să poți genera borderouri și să urmărești acumularea de costuri.</p>
+        <span class="acts"><button class="btn-s pri">Adaugă furnizor</button><button class="btn-s">Importă din CSV</button></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Obligatoriu</dt><dd>acțiune primară în stare</dd></div>
+        <div><dt>Ton</dt><dd>invitație, nu scuză</dd></div>
+        <div><dt>Bonus</dt><dd>date-exemplu de încercat</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">STA-02</span><h3>Gol · filtrele au tăiat tot</h3><span class="aka">zero rezultate</span></div>
+      <p class="def">Complet diferit de „n-ai nimic": datele există, criteriile sunt prea înguste. Spune exact ce filtre sunt active și oferă butonul care le scoate — nu-l pune pe om să le vâneze unul câte unul.</p>
+      <div class="demo"><div class="demo-body"><div class="state">
+        <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></svg></span>
+        <h4>Niciun rezultat pentru filtrele active</h4>
+        <p>3 filtre aplicate: <span class="mono" style="color:var(--accent)">retur · neplătite · august</span>. Există 412 comenzi în total.</p>
+        <span class="acts"><button class="btn-s pri">Șterge filtrele</button><button class="btn-s">Scoate „retur"</button></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Obligatoriu</dt><dd>enumeră filtrele active</dd></div>
+        <div><dt>Context</dt><dd>câte există fără filtre</dd></div>
+        <div><dt>Ieșire</dt><dd>un click până la rezultate</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">STA-03</span><h3>Gol · încă se sincronizează</h3><span class="aka">nu-i gol, e devreme</span></div>
+      <p class="def">Datele vin, doar că nu au ajuns. Dacă arăți „niciun rezultat" în timpul primei sincronizări, omul crede că integrarea e stricată. Arată progresul și un timp estimat, nu un vid.</p>
+      <div class="demo"><div class="demo-body"><div class="state">
+        <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></span>
+        <h4>Prima sincronizare în curs</h4>
+        <p>Importăm istoricul din Shopify. Comenzile apar pe măsură ce sosesc — poți închide fereastra.</p>
+        <span class="mono" style="font-size:10.5px;color:var(--accent)">1 840 / ~4 200 · ~3 min rămase</span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Diferență</dt><dd>niciodată confundat cu „gol"</dd></div>
+        <div><dt>Obligatoriu</dt><dd>progres real, nu spinner</dd></div>
+        <div><dt>Plus</dt><dd>„poți pleca, te anunțăm"</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">STA-04</span><h3>Eroare · offline</h3><span class="aka">rețeaua a căzut</span></div>
+      <p class="def">Distinge între „tu ești offline" și „serverul nostru e jos" — sunt acțiuni complet diferite pentru om. Păstrează ce a scris, reîncearcă singur când conexiunea revine, și spune-i că ai păstrat.</p>
+      <div class="demo"><div class="demo-body"><div class="state">
+        <span class="ico wr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8.8A15 15 0 0 1 22 8.8M5.5 12.6a10 10 0 0 1 13 0M9 16.4a5 5 0 0 1 6 0"/><path d="M4 4l16 16"/></svg></span>
+        <h4>Ești offline</h4>
+        <p>Modificările sunt salvate local și se trimit automat când revine conexiunea. Nu ai pierdut nimic.</p>
+        <span class="acts"><button class="btn-s">Încearcă acum</button></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Obligatoriu</dt><dd>„datele tale sunt în siguranță"</dd></div>
+        <div><dt>Retry</dt><dd>automat la reconectare</dd></div>
+        <div><dt>Nu confunda</dt><dd>offline ≠ server jos</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">STA-05</span><h3>Eroare · server (5xx)</h3><span class="aka">nu e vina lui</span></div>
+      <p class="def">Fără cod brut de excepție în față. Un mesaj pe care l-ar înțelege un prieten, un buton de reîncercare, și un identificator scurt pe care îl poate cita la suport. Codul detaliat stă în consolă și în log.</p>
+      <div class="demo"><div class="demo-body"><div class="state">
+        <span class="ico cr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 7.5v5.5"/><circle cx="12" cy="16.6" r=".9" fill="currentColor"/><path d="M12 3.4 22 20.5H2Z" stroke-linejoin="round"/></svg></span>
+        <h4>Nu am putut încărca comenzile</h4>
+        <p>Ceva a picat la noi, nu la tine. Am reîncercat de 2 ori automat.</p>
+        <span class="acts"><button class="btn-s pri">Reîncearcă</button><button class="btn-s">Copiază ID incident</button></span>
+        <span class="mono" style="font-size:9.5px;color:var(--ink-3);letter-spacing:.1em">INC-8F2A41</span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Interzis</dt><dd>stack trace în UI</dd></div>
+        <div><dt>Obligatoriu</dt><dd>ID citabil la suport</dd></div>
+        <div><dt>Retry</dt><dd>backoff exponențial, apoi manual</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">STA-06</span><h3>Eroare · permisiune (403)</h3><span class="aka">nu ai voie aici</span></div>
+      <p class="def">Explică <em>de ce</em> lipsește dreptul, numește acțiunea care l-ar rezolva („cere-i administratorului", „schimbă spațiul de lucru") și pune link direct la ea. „Acces interzis" fără cale de ieșire e un zid.</p>
+      <div class="demo"><div class="demo-body"><div class="state">
+        <span class="ico wr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="9.5" stroke-linejoin="round"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg></span>
+        <h4>Rolul tău nu include Facturare</h4>
+        <p>Ai rol <span class="mono">operator</span>. Emiterea de facturi cere rolul <span class="mono">admin</span>.</p>
+        <span class="acts"><button class="btn-s pri">Cere acces</button><button class="btn-s">Vezi ce pot face</button></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Obligatoriu</dt><dd>rolul curent + rolul necesar</dd></div>
+        <div><dt>Ieșire</dt><dd>cerere de acces într-un click</dd></div>
+        <div><dt>Nu ascunde</dt><dd>mai bine dezactivat + explicat</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">STA-07</span><h3>Eroare · 404</h3><span class="aka">a existat sau n-a existat?</span></div>
+      <p class="def">Cea mai utilă distincție pe care puțini o fac: resursa a fost ștearsă, sau linkul e greșit? Dacă poți ști, spune-o — și oferă drumul înapoi la ceva real, nu doar butonul „acasă".</p>
+      <div class="demo"><div class="demo-body"><div class="state">
+        <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21M8.6 8.6l4.8 4.8M13.4 8.6l-4.8 4.8"/></svg></span>
+        <h4>Comanda #1039 a fost ștearsă</h4>
+        <p>A fost anulată și arhivată pe 12 august de <span class="mono">rafael</span>.</p>
+        <span class="acts"><button class="btn-s pri">Vezi arhiva</button><button class="btn-s">Toate comenzile</button></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Distinge</dt><dd>șters ≠ nu a existat niciodată</dd></div>
+        <div><dt>Plus</dt><dd>cine și când, dacă ai auditul</dd></div>
+        <div><dt>Ieșire</dt><dd>înapoi la context, nu la home</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">STA-08</span><h3>Validare inline</h3><span class="aka">la momentul potrivit</span></div>
+      <p class="def">Nu valida la fiecare tastă — omul n-a terminat de scris și îl faci să se simtă greșit. Validează la ieșirea din câmp, apoi <em>revalidează</em> la fiecare tastă cât timp e în eroare, ca să vadă imediat când a reparat.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Scrie și ieși din câmp (Tab)</span></div>
+        <div class="demo-body"><div class="field" id="vfield">
+          <label for="vinp">CUI furnizor</label>
+          <input id="vinp" type="text" placeholder="RO12345678" autocomplete="off">
+          <span class="msg" aria-live="polite"></span>
+        </div></div>
+      </div>
+      <dl class="spec">
+        <div><dt>Când</dt><dd>on blur întâi, apoi on input</dd></div>
+        <div><dt>Mesaj</dt><dd>ce e greșit ȘI cum arată corect</dd></div>
+        <div><dt>Obligatoriu</dt><dd>aria-live + aria-invalid</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">STA-09</span><h3>Rate limit</h3><span class="aka">prea multe cereri</span></div>
+      <p class="def">Spune limita, cât s-a consumat și când se resetează — concret, nu „încearcă mai târziu". Dacă cererea poate fi pusă în coadă, pune-o și spune că ai pus-o, în loc s-o pierzi.</p>
+      <div class="demo"><div class="demo-body"><div class="state">
+        <span class="ico wr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 2"/></svg></span>
+        <h4>Ai atins limita API Shopify</h4>
+        <p>40 cereri / minut. Am pus în coadă cele 12 comenzi rămase — pornesc automat.</p>
+        <span class="mono" style="font-size:10.5px;color:var(--accent)">Se resetează în 00:38</span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Obligatoriu</dt><dd>limita + resetul, în cifre</dd></div>
+        <div><dt>Mai bine</dt><dd>coadă automată decât eșec</dd></div>
+        <div><dt>Prevenire</dt><dd>throttle client-side</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">STA-10</span><h3>Succes + ce urmează</h3><span class="aka">nu te opri la bifă</span></div>
+      <p class="def">Confirmarea închide bucla, dar pasul următor e ce transformă acțiunea în flux. „Factura a fost emisă" e complet; „Factura a fost emisă — o trimit pe email?" e util.</p>
+      <div class="demo"><div class="demo-body"><div class="state">
+        <span class="ico ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+        <h4>Factura PINO0141 a fost emisă</h4>
+        <p>284,00 RON · comanda #1044 · sincronizată cu SmartBill.</p>
+        <span class="acts"><button class="btn-s pri">Trimite pe email</button><button class="btn-s">Printează</button><button class="btn-s">Generează AWB</button></span>
+      </div></div></div>
+      <dl class="spec">
+        <div><dt>Structură</dt><dd>ce s-a întâmplat + ce urmează</dd></div>
+        <div><dt>Peak-end</dt><dd>finalul e ce se ține minte</dd></div>
+        <div><dt>Limită</dt><dd>max 3 acțiuni următoare</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= J · SUPRAFEȚE & TEXTURI ================= -->
+<section id="j">
+  <div class="sec-head">
+    <h2><span>J</span> · Suprafețe &amp; texturi</h2>
+    <p class="sec-note">Textura e singurul loc unde registrul industrial acceptă „decor" — și doar dacă face suprafața să pară material real.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">SUR-01</span><h3>Grain / noise</h3><span class="aka">SVG feTurbulence · 5–8%</span></div>
+      <p class="def">Un strat de zgomot la opacitate mică elimină banding-ul din gradiente și adaugă neregularitatea pe care ochiul o asociază cu materiale reale — hârtie, textil, film mat. Peste 10% devine murdărie.</p>
+      <div class="demo tex tex-grain"><span class="tag">feTurbulence · fractalNoise</span></div>
+      <dl class="spec">
+        <div><dt>Opacitate</dt><dd>0.05 – 0.08</dd></div>
+        <div><dt>Cost</dt><dd>SVG inline, 0 requests</dd></div>
+        <div><dt>Efect</dt><dd>omoară banding-ul din gradiente</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">SUR-02</span><h3>Halftone / dithering</h3><span class="aka">tramă tipografică</span></div>
+      <p class="def">Punct de mărime variabilă sau tramă 1-bit — moștenirea directă a tiparului industrial. Merge pe fundaluri de secțiune și pe imagini tratate, nu sub text: reduce contrastul exact acolo unde ai nevoie de el.</p>
+      <div class="demo tex tex-half"><span class="tag">radial-gradient + mask</span></div>
+      <dl class="spec">
+        <div><dt>Pas</dt><dd>4–8px pentru ecran</dd></div>
+        <div><dt>Gradient</dt><dd>prin mask-image, nu prin opacitate</dd></div>
+        <div><dt>Nu sub</dt><dd>text de corp</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">SUR-03</span><h3>Scanlines CRT</h3><span class="aka">terminal / telemetrie</span></div>
+      <p class="def">Linii orizontale la 2–4px, la opacitate foarte mică. Semnalează „ecran de monitorizare" instantaneu. O singură dată pe pagină, pe o suprafață mică — pe tot ecranul obosește în 30 de secunde.</p>
+      <div class="demo tex tex-scan"><span class="tag">repeating-linear-gradient</span></div>
+      <dl class="spec">
+        <div><dt>Pas</dt><dd>1px linie / 2–3px gol</dd></div>
+        <div><dt>Opacitate</dt><dd>0.06 – 0.10</dd></div>
+        <div><dt>Doză</dt><dd>o suprafață, nu pagina</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">SUR-04</span><h3>Hairline</h3><span class="aka">1px · singura „umbră"</span></div>
+      <p class="def">În registrul industrial, linia de 1px face tot ce fac umbrele în alte limbaje: separă, grupează, ridică. Regula: o singură grosime pe tot proiectul, iar culoarea liniei e un token, nu o opacitate ad-hoc.</p>
+      <div class="demo tex tex-hair"><span class="tag">1px · un singur token</span></div>
+      <dl class="spec">
+        <div><dt>Grosime</dt><dd>1px, o singură valoare</dd></div>
+        <div><dt>Culoare</dt><dd>token --rule, nu rgba() aleator</dd></div>
+        <div><dt>Retina</dt><dd>1px CSS e ok; 0.5px e fragil</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">SUR-05</span><h3>Elevație tonală</h3><span class="aka">adâncime fără box-shadow</span></div>
+      <p class="def">Straturile se disting prin luminozitate, nu prin blur. Avantajul: funcționează identic în dark mode, unde umbrele negre pe fond negru nu se văd. Delta de 3–6% între niveluri e suficientă.</p>
+      <div class="demo tex tex-elev">
+        <i style="background:var(--paper)"></i><i style="background:var(--surface)"></i><i style="background:var(--surface-2)"></i><i style="background:var(--rule)"></i>
+      </div>
+      <dl class="spec">
+        <div><dt>Nivele</dt><dd>3–4 · delta 3–6% L</dd></div>
+        <div><dt>Dark</dt><dd>mai sus = mai deschis</dd></div>
+        <div><dt>Înlocuiește</dt><dd>scara de box-shadow</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">SUR-06</span><h3>Glassmorphism 2.0</h3><span class="aka">translucid subtil</span></div>
+      <p class="def">Versiunea 2026 a renunțat la blur-ul greu: straturi translucide discrete cu <code class="mono">backdrop-filter</code>, bordură de lumină și, opțional, grain deasupra. Cere un fundal cu variație — pe gri plat nu are ce refracta.</p>
+      <div class="demo tex tex-glass"><span class="tag">backdrop-filter: blur(9px)</span></div>
+      <dl class="spec">
+        <div><dt>Blur</dt><dd>8–14px, nu 40</dd></div>
+        <div><dt>Bordură</dt><dd>1px alb la 25–35%</dd></div>
+        <div><dt>Cerință</dt><dd>fundal cu variație dedesubt</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">SUR-07</span><h3>Mesh gradient</h3><span class="aka">mai multe puncte de culoare</span></div>
+      <p class="def">Trei-patru gradiente radiale suprapuse pe un fond de bază produc o tranziție organică, fără direcție evidentă. E cel mai „cald" element pe care registrul industrial îl tolerează — și doar ca fundal de secțiune.</p>
+      <div class="demo tex tex-mesh"><span class="tag">3 × radial-gradient</span></div>
+      <dl class="spec">
+        <div><dt>Puncte</dt><dd>3–4, la 55% rază</dd></div>
+        <div><dt>Obligatoriu</dt><dd>grain deasupra, contra banding</dd></div>
+        <div><dt>Doză</dt><dd>hero sau fundal, nu componente</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">SUR-08</span><h3>Bandă de avertizare</h3><span class="aka">hazard stripes 45°</span></div>
+      <p class="def">Diagonale galben-negru la 45°: cel mai rapid semnal de „zonă periculoasă" din vocabularul industrial. În interfață se folosește pentru zone distructive — ștergere definitivă, resetare, mediu de producție.</p>
+      <div class="demo tex tex-hazard"><span class="tag" style="background:#141414;color:#E8B10A;border-color:#E8B10A">zonă distructivă</span></div>
+      <dl class="spec">
+        <div><dt>Unghi</dt><dd>45° · pas 12–16px</dd></div>
+        <div><dt>Folosire</dt><dd>ștergere, reset, mediu prod</dd></div>
+        <div><dt>Riscul</dt><dd>peste tot = nu mai alertează</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">SUR-09</span><h3>Grilă de puncte</h3><span class="aka">perforație · fond de canvas</span></div>
+      <p class="def">Puncte la pas fix — fundalul canonic pentru suprafețe de editare (board, diagramă, layout builder). Comunică „aici poți muta lucruri" fără nicio instrucțiune, pentru că e convenția tuturor uneltelor de desen.</p>
+      <div class="demo tex tex-perf"><span class="tag">radial-gradient · 9px</span></div>
+      <dl class="spec">
+        <div><dt>Pas</dt><dd>8–12px, punct 1px</dd></div>
+        <div><dt>Semnal</dt><dd>„suprafață editabilă"</dd></div>
+        <div><dt>Snap</dt><dd>pasul grilei = pasul de snap</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">SUR-10</span><h3>Hârtie / material</h3><span class="aka">fibră, mat, tactil</span></div>
+      <p class="def">Un fond ușor cald cu textură foarte fină de fibră. Contra-reacția la sterilitatea digitală: suprafețe care par că se pot atinge. Se combină cu tipografie de tipar și cu hairline, nu cu neon.</p>
+      <div class="demo tex tex-paper"><span class="tag">noise desaturat · 30%</span></div>
+      <dl class="spec">
+        <div><dt>Bază</dt><dd>ton cald 0.94–0.96 L</dd></div>
+        <div><dt>Textura</dt><dd>noise desaturat, 25–35%</dd></div>
+        <div><dt>Pereche</dt><dd>DSG-01, DSG-06</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>

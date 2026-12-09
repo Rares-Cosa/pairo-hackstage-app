@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S13 · Pop neo-brutalist — Rafaelo Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+/* S13 · POP NEO-BRUTALIST — chenare groase, umbre tari fără blur, culori pline, abțibilduri. Ca la Feastables / Gumroad.
+   ATENȚIE: sursele spun că stilul merge pentru branduri de consum și creatori, dar lucrează CONTRA încrederii la B2B. */
+:root{--bg:#FFFFFF;--ink:#111111;--y:#FFD23F;--p:#FF7AB6;--b:#7B9BFF;--g:#3DDC97;--o:#FF8A3D;--sh:6px 6px 0 var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Bricolage Grotesque",sans-serif;font-variation-settings:"opsz" 14;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.d{font-variation-settings:"opsz" 96;font-weight:800;letter-spacing:-.03em;line-height:.95}
+.box{border:3px solid var(--ink);border-radius:18px;box-shadow:var(--sh)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 22px;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);font-weight:800;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.w{max-width:1260px;margin:0 auto;padding:0 24px}
+header .w{display:flex;align-items:center;gap:24px;height:84px}
+header .lg{background:#fff;padding:4px 10px}header img{height:40px;width:auto}
+header nav{display:flex;gap:8px}header nav a{padding:8px 14px;border:3px solid transparent;border-radius:12px;font-weight:700}
+header nav a:hover{border-color:var(--ink);background:var(--y)}header .sp{flex:1}
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:36px;align-items:center;padding:36px 0 72px}
+.hero h1{font-size:clamp(52px,6.8vw,104px)}
+.hero h1 span{background:var(--y);padding:0 .12em;border:3px solid var(--ink);border-radius:14px;display:inline-block;transform:rotate(-1.5deg)}
+.hero p{font-size:21px;margin:22px 0 28px;max-width:520px}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+.card{position:relative;background:var(--b);padding:26px;aspect-ratio:1}
+.card img{width:100%;height:100%;object-fit:contain}
+.st{position:absolute;font-weight:800;padding:8px 14px;border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.s1{top:-18px;left:-22px;background:var(--p);transform:rotate(-8deg)}.s2{bottom:26px;right:-26px;background:var(--y);transform:rotate(6deg)}.s3{bottom:-20px;left:30px;background:var(--g);transform:rotate(-3deg)}
+.mo .st{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}.mo .s2{animation-delay:.15s}.mo .s3{animation-delay:.3s}
+@keyframes pop{from{transform:scale(0) rotate(-20deg)}}
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(40px,4.6vw,68px);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pc{padding:20px;display:grid;gap:10px;transition:transform .15s,box-shadow .15s}
+.pc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.pc figure{background:#fff;border:3px solid var(--ink);border-radius:12px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.pc figure img{width:100%;height:100%;object-fit:contain;padding:12px}
+.pc figure img.cv{object-fit:cover;padding:0}
+.pc b{font-size:24px;font-weight:800;line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chip{padding:14px 18px;font-weight:700}
+.chip b{display:block;font-size:22px;font-weight:800}
+.mot{background:var(--p);padding:40px;text-align:center}
+.mot p{font-size:clamp(28px,3.2vw,44px)}
+footer{padding:44px 0 56px}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:700}
+.mo .rv{opacity:0;transform:translateY(20px) rotate(-1deg);transition:opacity .5s ease,transform .6s cubic-bezier(.3,1.4,.5,1)}.mo .rv.in{opacity:1;transform:none}
+.mob{display:none}
+@media (max-width:860px){header nav,header .btn{display:none}.mob{display:block;font-weight:800}.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.s2{right:-6px}.s1{left:-6px}}
+</style>
+<body><div id="app"></div>
+<script src="date.js"></script>
+<script>
+const R = RA, I = IMG
+const C = ["var(--y)", "var(--g)", "var(--p)", "var(--b)", "var(--o)", "var(--y)"]
+app.innerHTML = `
+<header><div class="w"><span class="lg box"><img src="${I("logo")}" alt="Rafaelo Artist"></span><nav>${R.nav.map((n) => `<a>${n}</a>`).join("")}</nav><span class="sp"></span><a class="btn" style="background:var(--y)">Free samples!</a><span class="mob">Menu</span></div></header>
+<main class="w">
+<section class="hero"><div class="rv"><h1 class="d">Canvas, made with <span>love</span> and passion.</h1>
+ <p>Stretched canvas, stretcher bars and canvas on rolls — made by about thirty people in Bacău, Romania, since ${R.since}.</p>
+ <div class="acts"><a class="btn" style="background:var(--p)">${R.cta} →</a><a class="btn" style="background:#fff">See the range</a></div></div>
+ <div class="card box rv"><img src="${I("p-canvas")}" alt="Stretched canvas, back and front"><span class="st s1">Free samples!</span><span class="st s2">Since ${R.since}</span><span class="st s3">EAN on every box</span></div>
+</section>
+<section class="sec"><h2 class="d rv">Pick your line.</h2><div class="grid">
+ ${R.lines.map((l, i) => `<a class="pc box rv" style="background:${C[i]}"><figure><img class="${["stack", "bars", "rolls"].includes(l.img) || l.p === "m-cotton" ? "cv" : ""}" src="${I(l.p === "m-cotton" ? "rolls" : l.p === "d-2x4" ? "bars" : l.p)}" alt=""></figure><b>${l.n}</b><span>${l.s}</span></a>`).join("")}
+</div></section>
+<section class="sec"><h2 class="d rv">No small print.</h2><div class="chips">
+ ${R.terms.map(([k, v], i) => `<div class="chip box rv" style="background:${C[(i + 2) % 6]}"><b>${k}</b>${v}</div>`).join("")}
+</div></section>
+<section class="sec"><div class="mot box rv"><p class="d">${R.motto2}</p></div></section>
+</main>
+<footer><div class="w"><span>${R.legal} · ${R.city}</span><span>Made with love and passion</span></div></footer>`
+</script>
+<script src="motion.js"></script>

@@ -1,0 +1,4755 @@
+{
+ "github": {
+  "DavidHDev/react-bits": {
+   "repo": "DavidHDev/react-bits",
+   "url": "https://github.com/DavidHDev/react-bits",
+   "site": "https://reactbits.dev",
+   "stele": 53122,
+   "forkuri": 2694,
+   "probleme_deschise": 2,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-12-01",
+   "creat": "2024-08-06",
+   "arhivat": false,
+   "proprietar_tip": "User",
+   "descriere": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents."
+  },
+  "LottieFiles/dotlottie-web": {
+   "repo": "LottieFiles/dotlottie-web",
+   "url": "https://github.com/LottieFiles/dotlottie-web",
+   "site": "https://lottiefiles.com/dotlottie",
+   "stele": 967,
+   "forkuri": 63,
+   "probleme_deschise": 18,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "creat": "2023-10-20",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "High-performance Lottie & dotLottie web player powered by Rust + WASM, with React, Vue, Svelte, Solid & Web Components."
+  },
+  "Remix-Design/RemixIcon": {
+   "repo": "Remix-Design/RemixIcon",
+   "url": "https://github.com/Remix-Design/RemixIcon",
+   "site": "https://remixicon.com",
+   "stele": 8476,
+   "forkuri": 568,
+   "probleme_deschise": 604,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-04-28",
+   "creat": "2018-12-16",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Open source neutral style icon system"
+  },
+  "airbnb/lottie-web": {
+   "repo": "airbnb/lottie-web",
+   "url": "https://github.com/airbnb/lottie-web",
+   "site": null,
+   "stele": 32741,
+   "forkuri": 3008,
+   "probleme_deschise": 863,
+   "licenta": "MIT",
+   "ultimul_push": "2025-09-01",
+   "creat": "2015-02-20",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Render After Effects animations natively on Web, Android and iOS, and React Native. [link]"
+  },
+  "argyleink/open-props": {
+   "repo": "argyleink/open-props",
+   "url": "https://github.com/argyleink/open-props",
+   "site": "https://open-props.style",
+   "stele": 5592,
+   "forkuri": 221,
+   "probleme_deschise": 76,
+   "licenta": "MIT",
+   "ultimul_push": "2026-10-11",
+   "creat": "2021-09-03",
+   "arhivat": false,
+   "proprietar_tip": "User",
+   "descriere": "CSS custom properties to help accelerate adaptive and consistent design."
+  },
+  "Avijit07x/animateicons": {
+   "repo": "Avijit07x/animateicons",
+   "url": "https://github.com/Avijit07x/animateicons",
+   "site": "https://animateicons.in",
+   "stele": 1572,
+   "forkuri": 85,
+   "probleme_deschise": 0,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-21",
+   "creat": "2025-07-29",
+   "arhivat": false,
+   "proprietar_tip": "User",
+   "descriere": "1,500 free, open source animated icons for React, Vue, Angular and plain JavaScript. Every animation is hand-crafted and tuned to feel smooth, and plays the same in every framework."
+  },
+  "barbajs/barba": {
+   "repo": "barbajs/barba",
+   "url": "https://github.com/barbajs/barba",
+   "site": "https://barba.js.org/",
+   "stele": 13013,
+   "forkuri": 497,
+   "probleme_deschise": 15,
+   "licenta": "MIT",
+   "ultimul_push": "2024-12-02",
+   "creat": "2015-11-12",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Create badass, fluid and smooth transitions between your website’s pages"
+  },
+  "barvian/number-flow": {
+   "repo": "barvian/number-flow",
+   "url": "https://github.com/barvian/number-flow",
+   "site": "https://number-flow.barvian.me",
+   "stele": 7855,
+   "forkuri": 167,
+   "probleme_deschise": 18,
+   "licenta": "MIT",
+   "ultimul_push": "2026-09-20",
+   "creat": "2024-07-15",
+   "arhivat": false,
+   "proprietar_tip": "User",
+   "descriere": "An animated number component for React, Vue, Svelte, and TS/JS."
+  },
+  "chakra-ui/panda": {
+   "repo": "chakra-ui/panda",
+   "url": "https://github.com/chakra-ui/panda",
+   "site": "https://panda-css.com",
+   "stele": 6264,
+   "forkuri": 329,
+   "probleme_deschise": 8,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "creat": "2022-07-27",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "🐼 Universal, Type-Safe, CSS-in-JS Framework for Design Systems ⚡"
+  },
+  "darkroomengineering/lenis": {
+   "repo": "darkroomengineering/lenis",
+   "url": "https://github.com/darkroomengineering/lenis",
+   "site": "https://lenis.dev",
+   "stele": 17577,
+   "forkuri": 820,
+   "probleme_deschise": 17,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-30",
+   "creat": "2022-02-21",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Smooth scroll as it should be"
+  },
+  "formkit/auto-animate": {
+   "repo": "formkit/auto-animate",
+   "url": "https://github.com/formkit/auto-animate",
+   "site": "https://auto-animate.formkit.com",
+   "stele": 13982,
+   "forkuri": 271,
+   "probleme_deschise": 2,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-24",
+   "creat": "2022-05-11",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "A zero-config, drop-in animation utility that adds smooth transitions to your web app. You can use it with React, Vue, or any other JavaScript application."
+  },
+  "google/material-design-icons": {
+   "repo": "google/material-design-icons",
+   "url": "https://github.com/google/material-design-icons",
+   "site": null,
+   "stele": 54399,
+   "forkuri": 9756,
+   "probleme_deschise": 430,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2026-10-23",
+   "creat": "2014-10-08",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Material Design icons by Google (Material Symbols)"
+  },
+  "greensock/GSAP": {
+   "repo": "greensock/GSAP",
+   "url": "https://github.com/greensock/GSAP",
+   "site": "https://gsap.com",
+   "stele": 31605,
+   "forkuri": 2506,
+   "probleme_deschise": 12,
+   "licenta": null,
+   "ultimul_push": "2026-11-04",
+   "creat": "2012-09-21",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin."
+  },
+  "hugeicons/hugeicons-react": {
+   "repo": "hugeicons/hugeicons-react",
+   "url": "https://github.com/hugeicons/hugeicons-react",
+   "site": "https://hugeicons.com/icons",
+   "stele": 56,
+   "forkuri": 4,
+   "probleme_deschise": 1,
+   "licenta": "MIT",
+   "ultimul_push": "2026-06-15",
+   "creat": "2026-06-15",
+   "arhivat": true,
+   "proprietar_tip": "User",
+   "descriere": "Deprecated. For React use @hugeicons/react with @hugeicons/core-free-icons. All official Hugeicons packages now live at [link]"
+  },
+  "hugeicons/hugeicons": {
+   "repo": "hugeicons/hugeicons",
+   "url": "https://github.com/hugeicons/hugeicons",
+   "site": "https://hugeicons.com/icons",
+   "stele": 1245,
+   "forkuri": 51,
+   "probleme_deschise": 2,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "creat": "2024-02-11",
+   "arhivat": false,
+   "proprietar_tip": "User",
+   "descriere": "Beautiful, consistent, pixel-perfect icons for every framework. 60,000+ icons (6,000+ free) for React, Vue, Svelte, Angular, React Native, Flutter and more."
+  },
+  "ibelick/motion-primitives": {
+   "repo": "ibelick/motion-primitives",
+   "url": "https://github.com/ibelick/motion-primitives",
+   "site": "https://motion-primitives.com",
+   "stele": 7077,
+   "forkuri": 323,
+   "probleme_deschise": 36,
+   "licenta": "MIT",
+   "ultimul_push": "2026-09-28",
+   "creat": "2024-07-03",
+   "arhivat": false,
+   "proprietar_tip": "User",
+   "descriere": "UI kit to make beautiful, animated interfaces, faster. Customizable. Open Source."
+  },
+  "iconify/iconify": {
+   "repo": "iconify/iconify",
+   "url": "https://github.com/iconify/iconify",
+   "site": "https://iconify.design/",
+   "stele": 6423,
+   "forkuri": 211,
+   "probleme_deschise": 23,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-26",
+   "creat": "2017-02-22",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Universal icon framework. One syntax for FontAwesome, Material Design Icons, DashIcons, Feather Icons, EmojiOne, Noto Emoji and many other open source icon sets (over 200 icon sets and ~300k icons). SVG framework, React,…"
+  },
+  "iconoir-icons/iconoir": {
+   "repo": "iconoir-icons/iconoir",
+   "url": "https://github.com/iconoir-icons/iconoir",
+   "site": "https://iconoir.com",
+   "stele": 4713,
+   "forkuri": 206,
+   "probleme_deschise": 159,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-21",
+   "creat": "2018-03-27",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Free, open source (MIT) SVG icon library: 1,383 icons (1,671 SVGs with solid variants) for React, React Native, Vue, Solid, Flutter, CSS, Figma and Framer."
+  },
+  "imskyleen/animate-ui": {
+   "repo": "imskyleen/animate-ui",
+   "url": "https://github.com/imskyleen/animate-ui",
+   "site": "https://animate-ui.com",
+   "stele": 5186,
+   "forkuri": 302,
+   "probleme_deschise": 1,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-11-30",
+   "creat": "2025-03-26",
+   "arhivat": false,
+   "proprietar_tip": "User",
+   "descriere": "Fully animated, open-source component distribution built with React, TypeScript, Tailwind CSS, Motion, and Shadcn CLI. Browse a list of components you can install, modify, and use in your projects."
+  },
+  "juliangarnier/anime": {
+   "repo": "juliangarnier/anime",
+   "url": "https://github.com/juliangarnier/anime",
+   "site": "https://animejs.com",
+   "stele": 75303,
+   "forkuri": 5136,
+   "probleme_deschise": 131,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-02",
+   "creat": "2016-03-13",
+   "arhivat": false,
+   "proprietar_tip": "User",
+   "descriere": "JavaScript animation engine"
+  },
+  "lucide-icons/lucide": {
+   "repo": "lucide-icons/lucide",
+   "url": "https://github.com/lucide-icons/lucide",
+   "site": "https://lucide.dev",
+   "stele": 26176,
+   "forkuri": 1749,
+   "probleme_deschise": 258,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-12-01",
+   "creat": "2020-06-08",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects."
+  },
+  "lukePeavey/SplitType": {
+   "repo": "lukePeavey/SplitType",
+   "url": "https://github.com/lukePeavey/SplitType",
+   "site": "https://lukepeavey.github.io/SplitType/",
+   "stele": 737,
+   "forkuri": 45,
+   "probleme_deschise": 29,
+   "licenta": null,
+   "ultimul_push": "2023-12-03",
+   "creat": "2014-11-07",
+   "arhivat": false,
+   "proprietar_tip": "User",
+   "descriere": "Javascript utility that splits text into lines, words, characters for animation"
+  },
+  "magicuidesign/magicui": {
+   "repo": "magicuidesign/magicui",
+   "url": "https://github.com/magicuidesign/magicui",
+   "site": "https://magicui.design",
+   "stele": 23751,
+   "forkuri": 1319,
+   "probleme_deschise": 11,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-30",
+   "creat": "2023-06-26",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "UI Library for Design Engineers. Animated components and effects you can copy and paste into your apps. Free. Open Source."
+  },
+  "microsoft/fluentui-system-icons": {
+   "repo": "microsoft/fluentui-system-icons",
+   "url": "https://github.com/microsoft/fluentui-system-icons",
+   "site": "https://aka.ms/fluentui-system-icons",
+   "stele": 11021,
+   "forkuri": 820,
+   "probleme_deschise": 220,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-27",
+   "creat": "2020-05-12",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Fluent System Icons are a collection of familiar, friendly and modern icons from Microsoft."
+  },
+  "motiondivision/motion": {
+   "repo": "motiondivision/motion",
+   "url": "https://github.com/motiondivision/motion",
+   "site": "https://motion.dev",
+   "stele": 35932,
+   "forkuri": 1649,
+   "probleme_deschise": 10,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "creat": "2018-11-16",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "A modern animation library for React and JavaScript"
+  },
+  "phosphor-icons/core": {
+   "repo": "phosphor-icons/core",
+   "url": "https://github.com/phosphor-icons/core",
+   "site": null,
+   "stele": 413,
+   "forkuri": 61,
+   "probleme_deschise": 7,
+   "licenta": "MIT",
+   "ultimul_push": "2026-01-06",
+   "creat": "2022-02-28",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": null
+  },
+  "picocss/pico": {
+   "repo": "picocss/pico",
+   "url": "https://github.com/picocss/pico",
+   "site": "https://picocss.com",
+   "stele": 16798,
+   "forkuri": 517,
+   "probleme_deschise": 124,
+   "licenta": "MIT",
+   "ultimul_push": "2026-10-04",
+   "creat": "2019-11-15",
+   "arhivat": true,
+   "proprietar_tip": "Organization",
+   "descriere": "Minimal CSS Framework for semantic HTML"
+  },
+  "pqoqubbw/icons": {
+   "repo": "pqoqubbw/icons",
+   "url": "https://github.com/pqoqubbw/icons",
+   "site": "https://lucide-animated.com",
+   "stele": 8328,
+   "forkuri": 298,
+   "probleme_deschise": 7,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-15",
+   "creat": "2024-10-31",
+   "arhivat": false,
+   "proprietar_tip": "User",
+   "descriere": "beautifully crafted animated icons"
+  },
+  "radix-ui/colors": {
+   "repo": "radix-ui/colors",
+   "url": "https://github.com/radix-ui/colors",
+   "site": "https://www.radix-ui.com/colors",
+   "stele": 1759,
+   "forkuri": 92,
+   "probleme_deschise": 7,
+   "licenta": "MIT",
+   "ultimul_push": "2025-12-17",
+   "creat": "2021-01-04",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "A gorgeous, accessible color system."
+  },
+  "rive-app/rive-wasm": {
+   "repo": "rive-app/rive-wasm",
+   "url": "https://github.com/rive-app/rive-wasm",
+   "site": "https://rive.app/docs/runtimes/web/web-js",
+   "stele": 1046,
+   "forkuri": 100,
+   "probleme_deschise": 65,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "creat": "2020-08-17",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Web runtime (JS/WASM) for Rive, the agent-native 2D and 3D engine for games, apps, and interactive UI."
+  },
+  "shoelace-style/webawesome": {
+   "repo": "shoelace-style/webawesome",
+   "url": "https://github.com/shoelace-style/webawesome",
+   "site": "https://webawesome.com",
+   "stele": 1419,
+   "forkuri": 224,
+   "probleme_deschise": 42,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-30",
+   "creat": "2023-08-30",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Build better with Web Awesome, the open source library of web components from Font Awesome. Upgrade to Pro and ship websites faster!"
+  },
+  "sindresorhus/modern-normalize": {
+   "repo": "sindresorhus/modern-normalize",
+   "url": "https://github.com/sindresorhus/modern-normalize",
+   "site": null,
+   "stele": 7447,
+   "forkuri": 400,
+   "probleme_deschise": 28,
+   "licenta": "MIT",
+   "ultimul_push": "2026-09-18",
+   "creat": "2018-02-08",
+   "arhivat": false,
+   "proprietar_tip": "User",
+   "descriere": "🐒 Normalize browsers' default style"
+  },
+  "swup/swup": {
+   "repo": "swup/swup",
+   "url": "https://github.com/swup/swup",
+   "site": "https://swup.js.org",
+   "stele": 5259,
+   "forkuri": 200,
+   "probleme_deschise": 3,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "creat": "2017-10-09",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Versatile and extensible page transition library for server-rendered websites 🎉"
+  },
+  "tabler/tabler-icons": {
+   "repo": "tabler/tabler-icons",
+   "url": "https://github.com/tabler/tabler-icons",
+   "site": "https://tabler.io/icons",
+   "stele": 22895,
+   "forkuri": 1301,
+   "probleme_deschise": 82,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-30",
+   "creat": "2020-02-27",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "A set of over 6500 free MIT-licensed high-quality SVG icons for you to use in your web projects."
+  },
+  "tailwindlabs/heroicons": {
+   "repo": "tailwindlabs/heroicons",
+   "url": "https://github.com/tailwindlabs/heroicons",
+   "site": "https://heroicons.com",
+   "stele": 23937,
+   "forkuri": 1315,
+   "probleme_deschise": 6,
+   "licenta": "MIT",
+   "ultimul_push": "2026-05-12",
+   "creat": "2020-02-24",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "A set of free MIT-licensed high-quality SVG icons for UI development."
+  },
+  "theatre-js/theatre": {
+   "repo": "theatre-js/theatre",
+   "url": "https://github.com/theatre-js/theatre",
+   "site": "https://www.theatrejs.com",
+   "stele": 13192,
+   "forkuri": 542,
+   "probleme_deschise": 141,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2024-08-14",
+   "creat": "2013-12-23",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "Motion design editor for the web"
+  },
+  "unocss/unocss": {
+   "repo": "unocss/unocss",
+   "url": "https://github.com/unocss/unocss",
+   "site": "https://unocss.dev",
+   "stele": 18990,
+   "forkuri": 1025,
+   "probleme_deschise": 91,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-12-01",
+   "creat": "2021-09-30",
+   "arhivat": false,
+   "proprietar_tip": "Organization",
+   "descriere": "The instant on-demand atomic CSS engine."
+  }
+ },
+ "npm": {
+  "@awesome.me/webawesome": {
+   "pachet": "@awesome.me/webawesome",
+   "versiune": "3.15.0",
+   "licenta": "MIT",
+   "modificat": "2026-11-17",
+   "dependente": [
+    "@ctrl/tinycolor",
+    "@floating-ui/dom",
+    "@konnorr/qr-creator",
+    "@lit-labs/ssr",
+    "@lit-labs/ssr-client",
+    "@lit/context",
+    "@lit/react",
+    "@shoelace-style/animations",
+    "@shoelace-style/localize",
+    "composed-offset-position",
+    "lit",
+    "marked",
+    "microlighter",
+    "nanoid"
+   ],
+   "carlige_instalare": [],
+   "dimensiune_kb": 20488,
+   "fisiere": 2645,
+   "intretinatori": 4,
+   "repo": "https://github.com/shoelace-style/webawesome",
+   "integritate": "sha512-r2RWOu/QAaTShbTy3QfpOw+j2Mc7z+iY/PA1rBbsmrWOm2DMv7K2wNYe4IXt6TgTswkrKuQM19RCGC5FJh7GFg==",
+   "deprecat": false,
+   "descriere": "A forward-thinking library of web components."
+  },
+  "@barba/core": {
+   "pachet": "@barba/core",
+   "versiune": "2.10.3",
+   "licenta": "MIT",
+   "modificat": "2024-08-12",
+   "dependente": [
+    "is-promise",
+    "path-to-regexp"
+   ],
+   "carlige_instalare": [],
+   "dimensiune_kb": 688,
+   "fisiere": 87,
+   "intretinatori": 3,
+   "repo": null,
+   "integritate": "sha512-ovVeT1wUcdMg8Lu6Iel6yEBW2+s6iA7qfRLCVKTSIfJU9csiawU0UOmVJdcoy3WNOsF2Ur9UfoTUC9aDcm4c0w==",
+   "deprecat": false,
+   "descriere": "Create badass, fluid and smooth transition between your website's pages"
+  },
+  "@fluentui/svg-icons": {
+   "pachet": "@fluentui/svg-icons",
+   "versiune": "1.1.347",
+   "licenta": "MIT",
+   "modificat": "2026-11-18",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 12605,
+   "fisiere": 21850,
+   "intretinatori": 4,
+   "repo": "https://github.com/microsoft/fluentui-system-icons",
+   "integritate": "sha512-PnSrUSMa46PUIYtGoKLRrsWvfe5NtDRb4plCoAdggVGyimT36rqOiNWSa3tsAtWY2rS+Z2XD43sjqAZYgMREJg==",
+   "deprecat": false,
+   "descriere": "Fluent System Icons are a collection of familiar, friendly, and modern icons from Microsoft."
+  },
+  "@formkit/auto-animate": {
+   "pachet": "@formkit/auto-animate",
+   "versiune": "0.11.0",
+   "licenta": "MIT",
+   "modificat": "2026-11-23",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 73,
+   "fisiere": 29,
+   "intretinatori": 4,
+   "repo": "https://github.com/formkit/auto-animate",
+   "integritate": "sha512-UgxBCHi9eh+PvDbuh+E8tLuqIjhewypZ6ueDFSu8cf3BjdGmTUcrt0AGQzKzoZ/TADlX0vS1xQftZpKx084Wpw==",
+   "deprecat": false,
+   "descriere": "Add motion to your apps with a single line of code."
+  },
+  "@hugeicons/core-free-icons": {
+   "pachet": "@hugeicons/core-free-icons",
+   "versiune": "4.4.0",
+   "licenta": "MIT",
+   "modificat": "2026-10-28",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 78669,
+   "fisiere": 24425,
+   "intretinatori": 1,
+   "repo": "https://github.com/hugeicons/hugeicons",
+   "integritate": "sha512-7Mz8bmGoY6tZ6l3C2TXwNMLVSr0I8HPwjjFIERAuJFj3rWwLxdF2ZLkDqdrVuEE1dx5b/VXyIsP4WoSU6Q40KQ==",
+   "deprecat": false,
+   "descriere": "> Hugeicons Core Free Icons Package - Beautiful and customizable icons for your applications"
+  },
+  "@lottiefiles/dotlottie-web": {
+   "pachet": "@lottiefiles/dotlottie-web",
+   "versiune": "0.83.2",
+   "licenta": "MIT",
+   "modificat": "2026-11-12",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 7170,
+   "fisiere": 31,
+   "intretinatori": 2,
+   "repo": "https://github.com/LottieFiles/dotlottie-web",
+   "integritate": "sha512-MMI4RVcFtB5Vjv9mwbP8oWsSqy4N7GO2P+jwHVLo4GjbYAdR4Z7seK3rR7YefpcfayWrsQogaORMBzv6YFWntQ==",
+   "deprecat": false,
+   "descriere": "Lottie and DotLottie player for the web"
+  },
+  "@number-flow/react": {
+   "pachet": "@number-flow/react",
+   "versiune": "0.6.2",
+   "licenta": "MIT",
+   "modificat": "2026-07-18",
+   "dependente": [
+    "esm-env",
+    "number-flow"
+   ],
+   "carlige_instalare": [],
+   "dimensiune_kb": 24,
+   "fisiere": 9,
+   "intretinatori": 1,
+   "repo": "https://github.com/barvian/number-flow",
+   "integritate": "sha512-WjZuV4aA+vhRCgCF+adGLgFVVAJ8vdvq6EchRT2FiBIgElTXtDOA3YgkcMr9UHpvpS9v4H70AB5wZv0D9jc3QA==",
+   "deprecat": false,
+   "descriere": "A component to transition and format numbers."
+  },
+  "@pandacss/dev": {
+   "pachet": "@pandacss/dev",
+   "versiune": "2.6.0",
+   "licenta": "MIT",
+   "modificat": "2026-11-19",
+   "dependente": [
+    "@pandacss/cli",
+    "@pandacss/compiler",
+    "@pandacss/config",
+    "@pandacss/postcss",
+    "@pandacss/types"
+   ],
+   "carlige_instalare": [],
+   "dimensiune_kb": 61,
+   "fisiere": 29,
+   "intretinatori": 1,
+   "repo": "https://github.com/chakra-ui/panda",
+   "integritate": "sha512-YPOMT+et3I1L4QwTq1D82PGjUFFn5fkZdr17hf1fYEGxlZ6xkadSpGMb4XGhrhwWS3v4R+cpnmWNgE4degKrLQ==",
+   "deprecat": false,
+   "descriere": "User-facing Panda CSS development package"
+  },
+  "@phosphor-icons/core": {
+   "pachet": "@phosphor-icons/core",
+   "versiune": "2.1.1",
+   "licenta": "MIT",
+   "modificat": "2024-03-29",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 6325,
+   "fisiere": 9081,
+   "intretinatori": 1,
+   "repo": "https://github.com/phosphor-icons/phosphor-core",
+   "integritate": "sha512-v4ARvrip4qBCImOE5rmPUylOEK4iiED9ZyKjcvzuezqMaiRASCHKcRIuvvxL/twvLpkfnEODCOJp5dM4eZilxQ==",
+   "deprecat": false,
+   "descriere": "Icon catalog and assets for Phosphor"
+  },
+  "@phosphor-icons/web": {
+   "pachet": "@phosphor-icons/web",
+   "versiune": "2.1.2",
+   "licenta": "MIT",
+   "modificat": "2025-03-31",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 45226,
+   "fisiere": 41,
+   "intretinatori": 1,
+   "repo": "https://github.com/phosphor-icons/web",
+   "integritate": "sha512-rPAR9o/bEcp4Cw4DEeZHXf+nlGCMNGkNDRizYHM47NLxz9vvEHp/Tt6FMK1NcWadzw/pFDPnRBGi/ofRya958A==",
+   "deprecat": false,
+   "descriere": "A clean and friendly icon family for web"
+  },
+  "@picocss/pico": {
+   "pachet": "@picocss/pico",
+   "versiune": "2.1.1",
+   "licenta": "MIT",
+   "modificat": "2025-03-15",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 19100,
+   "fisiere": 305,
+   "intretinatori": 1,
+   "repo": "https://github.com/picocss/pico",
+   "integritate": "sha512-kIDugA7Ps4U+2BHxiNHmvgPIQDWPDU4IeU6TNRdvXQM1uZX+FibqDQT2xUOnnO2yq/LUHcwnGlu1hvf4KfXnMg==",
+   "deprecat": false,
+   "descriere": "Minimal CSS Framework for semantic HTML"
+  },
+  "@radix-ui/colors": {
+   "pachet": "@radix-ui/colors",
+   "versiune": "3.0.0",
+   "licenta": "MIT",
+   "modificat": "2025-12-24",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 605,
+   "fisiere": 137,
+   "intretinatori": 6,
+   "repo": null,
+   "integritate": "sha512-FUOsGBkHrYJwCSEtWRCIfQbZG7q1e6DgxCIOe1SUQzDe/7rXXeA47s8yCn6fuTNQAj1Zq4oTFi9Yjp3wzElcxg==",
+   "deprecat": false,
+   "descriere": ""
+  },
+  "@rive-app/canvas": {
+   "pachet": "@rive-app/canvas",
+   "versiune": "2.55.1",
+   "licenta": "MIT",
+   "modificat": "2026-11-23",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 6486,
+   "fisiere": 27,
+   "intretinatori": 5,
+   "repo": "https://github.com/rive-app/rive-wasm.git",
+   "integritate": "sha512-COPV4JYoE41v0t5sYh5b03LqseIFfbqVtCStBQq20oITZQj76JE0/5C2H00XeSsRLHQmq+bSfWIpPb1J8mcKKQ==",
+   "deprecat": false,
+   "descriere": "Rive web runtime with the canvas renderer. Rive is an agent-native 2D and 3D engine for games, apps, and interactive UI."
+  },
+  "@tabler/icons": {
+   "pachet": "@tabler/icons",
+   "versiune": "3.54.0",
+   "licenta": "MIT",
+   "modificat": "2026-11-29",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 11854,
+   "fisiere": 12130,
+   "intretinatori": 2,
+   "repo": "https://github.com/tabler/tabler-icons",
+   "integritate": "sha512-Qak+rt5Q89k2fa5yQOE8IulUDoUJneuzEHMJ3NOQf5mvSnmlCY5xARiCi60ba4Doxqv+KbYOhzWtCauehEitBA==",
+   "deprecat": false,
+   "descriere": "A set of free MIT-licensed high-quality SVG icons for you to use in your web projects."
+  },
+  "@theatre/core": {
+   "pachet": "@theatre/core",
+   "versiune": "0.7.2",
+   "licenta": "Apache-2.0",
+   "modificat": "2024-05-19",
+   "dependente": [
+    "@theatre/dataverse"
+   ],
+   "carlige_instalare": [],
+   "dimensiune_kb": 882,
+   "fisiere": 6,
+   "intretinatori": 1,
+   "repo": "https://github.com/AriaMinaei/theatre",
+   "integritate": "sha512-IDQa/6WY7mIJAtsSd4EgNcM0IUZkl+FrqZ8DdYiCVTFap9ARDNmrngJOeFjJOsnnaHlc5GdEB/jj7fsjbIrAzQ==",
+   "deprecat": false,
+   "descriere": "Motion design editor for the web"
+  },
+  "animejs": {
+   "pachet": "animejs",
+   "versiune": "4.5.0",
+   "licenta": "MIT",
+   "modificat": "2026-11-02",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 2076,
+   "fisiere": 215,
+   "intretinatori": 1,
+   "repo": "https://github.com/juliangarnier/anime",
+   "integritate": "sha512-NQimYX+lz8WaXonGS9zVVoviCIAjONeJayxacUditaivYLqyXgGjFKjuyl0aUUhFKm5MriX9ty1TGovNzoJQWA==",
+   "deprecat": false,
+   "descriere": "JavaScript animation engine"
+  },
+  "gsap": {
+   "pachet": "gsap",
+   "versiune": "3.15.1",
+   "licenta": "Standard 'no charge' license: [link]",
+   "modificat": "2026-11-30",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 6127,
+   "fisiere": 179,
+   "intretinatori": 1,
+   "repo": "https://github.com/greensock/GSAP",
+   "integritate": "sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg==",
+   "deprecat": false,
+   "descriere": "GSAP is a framework-agnostic JavaScript animation library that turns developers into animation superheroes. Build high-performance animations that work in **every** major browser. Animate CSS, SVG, canvas, React, Vue, We…"
+  },
+  "heroicons": {
+   "pachet": "heroicons",
+   "versiune": "2.2.0",
+   "licenta": "MIT",
+   "modificat": "2026-05-12",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 684,
+   "fisiere": 1291,
+   "intretinatori": 4,
+   "repo": "https://github.com/tailwindlabs/heroicons",
+   "integritate": "sha512-yOwvztmNiBWqR946t+JdgZmyzEmnRMC2nxvHFC90bF1SUttwB6yJKYeme1JeEcBfobdOs827nCyiWBS2z/brog==",
+   "deprecat": false,
+   "descriere": "<source media=\"(pref"
+  },
+  "iconoir": {
+   "pachet": "iconoir",
+   "versiune": "7.12.2",
+   "licenta": "MIT",
+   "modificat": "2026-11-04",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 6950,
+   "fisiere": 1677,
+   "intretinatori": 2,
+   "repo": "https://github.com/iconoir-icons/iconoir",
+   "integritate": "sha512-epJjWmNUn0zddyShKgYPlE8m8cqwNLR5Zr2UmIHV1iZJr7uYGHDi/7dM4brOjLBXRP8lx0Q8N1gcWadizQgEMQ==",
+   "deprecat": false,
+   "descriere": "Iconoir: 1,300+ free, open source (MIT) SVG icons with solid variants, as SVG files and a CSS stylesheet. 24x24 grid, 1.5px stroke."
+  },
+  "lenis": {
+   "pachet": "lenis",
+   "versiune": "1.3.29",
+   "licenta": "MIT",
+   "modificat": "2026-11-27",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 503,
+   "fisiere": 26,
+   "intretinatori": 2,
+   "repo": "https://github.com/darkroomengineering/lenis",
+   "integritate": "sha512-wuraTm8KuF56RDHTjzK2xlDln9tweoU9lJ24t0Ebzt+xaiWS90tIK79ZD5C3S+bK8B4MDyVoqzBm2qxYUpjPQA==",
+   "deprecat": false,
+   "descriere": "How smooth scroll should be"
+  },
+  "lord-icon-element": {
+   "pachet": "lord-icon-element",
+   "versiune": "4.1.2",
+   "licenta": "MIT",
+   "modificat": "2023-10-10",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 139,
+   "fisiere": 47,
+   "intretinatori": 2,
+   "repo": null,
+   "integritate": "sha512-h9wnAn8DHouWerICgZxZnzCsoUic+1dfQznMtLNIMm8j7goqxS4INGNjo7+Wv/54ixlmO4rfJPPkCwaF5jOlGQ==",
+   "deprecat": true,
+   "descriere": "This project has been relocated to a new repository. We invite you to track the project at its new location, where we will continue to develop and maintain the library."
+  },
+  "lottie-web": {
+   "pachet": "lottie-web",
+   "versiune": "5.13.0",
+   "licenta": "MIT",
+   "modificat": "2025-05-21",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 24820,
+   "fisiere": 312,
+   "intretinatori": 4,
+   "repo": "https://github.com/airbnb/lottie-web",
+   "integritate": "sha512-+gfBXl6sxXMPe8tKQm7qzLnUy5DUPJPKIyRHwtpCpyUEYjHYRJC/5gjUvdkuO2c3JllrPtHXH5UJJK8LRYl5yQ==",
+   "deprecat": false,
+   "descriere": "After Effects plugin for exporting animations to SVG + JavaScript or canvas + JavaScript"
+  },
+  "lucide-static": {
+   "pachet": "lucide-static",
+   "versiune": "1.85.0",
+   "licenta": "ISC",
+   "modificat": "2026-12-01",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 58305,
+   "fisiere": 6857,
+   "intretinatori": 1,
+   "repo": "https://github.com/lucide-icons/lucide",
+   "integritate": "sha512-xDHdPDFEPWlgdMyA0molkUwcqZQMo5mTO0TTAMa1gymr3VeGs7LMZjwrsIDwP4yUAqYuImaOyN0t1Ek54+HusQ==",
+   "deprecat": false,
+   "descriere": "Lucide is a community-run fork of Feather Icons, open for anyone to contribute icons."
+  },
+  "lucide": {
+   "pachet": "lucide",
+   "versiune": "1.85.0",
+   "licenta": "ISC",
+   "modificat": "2026-12-01",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 24944,
+   "fisiere": 4366,
+   "intretinatori": 1,
+   "repo": "https://github.com/lucide-icons/lucide",
+   "integritate": "sha512-RwJ+Lf5OLKNfRGPTazsWwZhP8fgSYIjvX/hgcV7tTAneTngRpPFPytODYxmAkWlVw8h2TvFfCzMK2zWc63b8mw==",
+   "deprecat": false,
+   "descriere": "A Lucide icon library package for web and javascript applications."
+  },
+  "material-symbols": {
+   "pachet": "material-symbols",
+   "versiune": "0.49.0",
+   "licenta": "Apache-2.0",
+   "modificat": "2026-11-12",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 12805,
+   "fisiere": 16,
+   "intretinatori": 1,
+   "repo": "https://github.com/marella/material-symbols",
+   "integritate": "sha512-3yFCfEA1+gZPsTJYXWbEmNgxvm0pFpXuVIyUMJzjajMGpZ5vOTPan4p8VO1x0pIAE2fPmf/N9ZZuGiFfTyLF3Q==",
+   "deprecat": false,
+   "descriere": "Latest variable icon fonts and CSS for Material Symbols."
+  },
+  "modern-normalize": {
+   "pachet": "modern-normalize",
+   "versiune": "3.0.1",
+   "licenta": "MIT",
+   "modificat": "2024-09-05",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 8,
+   "fisiere": 4,
+   "intretinatori": 1,
+   "repo": "https://github.com/sindresorhus/modern-normalize",
+   "integritate": "sha512-VqlMdYi59Uch6fnUPxnpijWUQe+TW6zeWCvyr6Mb7JibheHzSuAAoJi2c71ZwIaWKpECpGpYHoaaBp6rBRr+/g==",
+   "deprecat": false,
+   "descriere": "Normalize browsers' default style"
+  },
+  "motion": {
+   "pachet": "motion",
+   "versiune": "14.14.0",
+   "licenta": "MIT",
+   "modificat": "2026-11-13",
+   "dependente": [
+    "framer-motion",
+    "tslib"
+   ],
+   "carlige_instalare": [],
+   "dimensiune_kb": 994,
+   "fisiere": 44,
+   "intretinatori": 2,
+   "repo": "https://github.com/motiondivision/motion",
+   "integritate": "sha512-a306U6sV5VKq1abtzKiinB+UQjiY88jrsvQzWORP3WPv/DFANyoYVlPbdnmJPMEbusyPXB4GyQJVANaq/pSIYQ==",
+   "deprecat": false,
+   "descriere": "An animation library for JavaScript and React."
+  },
+  "number-flow": {
+   "pachet": "number-flow",
+   "versiune": "0.6.2",
+   "licenta": "MIT",
+   "modificat": "2026-07-18",
+   "dependente": [
+    "esm-env"
+   ],
+   "carlige_instalare": [],
+   "dimensiune_kb": 58,
+   "fisiere": 29,
+   "intretinatori": 1,
+   "repo": "https://github.com/barvian/number-flow",
+   "integritate": "sha512-MCnImG4Q5vPwhSXnov56nOuyyKn6LC+Qd7II1UiKc+ACRtug5iAtn0+CwXNxM38AC5lSowEY+oYEtZX2qMnUyw==",
+   "deprecat": false,
+   "descriere": "A component to transition and format numbers."
+  },
+  "open-props": {
+   "pachet": "open-props",
+   "versiune": "1.7.23",
+   "licenta": "MIT",
+   "modificat": "2026-01-31",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 1257,
+   "fisiere": 330,
+   "intretinatori": 1,
+   "repo": "https://github.com/argyleink/open-props",
+   "integritate": "sha512-+xyrJmxV9QUBFbSwPROYhOg/FLXry+uuPr4R+B5EaE4556Oc18/8ZC/fL5A+/lbRSwNvA0Alh+C0KpyFWLmLZg==",
+   "deprecat": false,
+   "descriere": ""
+  },
+  "remixicon": {
+   "pachet": "remixicon",
+   "versiune": "4.9.1",
+   "licenta": "Apache-2.0",
+   "modificat": "2026-01-29",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 13725,
+   "fisiere": 3245,
+   "intretinatori": 1,
+   "repo": "https://github.com/Remix-Design/remixicon",
+   "integritate": "sha512-36gLSoujkabnCFZFDyP17VNh9piuBA/rsXUb4auSJWLGsHVXtmxLj/EM5FjaEAGnk8oIAj1Azob/DZ2N+90lAQ==",
+   "deprecat": false,
+   "descriere": "Remix Icon is a set of open source neutral style system symbols elaborately crafted for designers and developers. All of the icons are free to use for both personal and commercial."
+  },
+  "split-type": {
+   "pachet": "split-type",
+   "versiune": "0.3.4",
+   "licenta": "ISC",
+   "modificat": "2023-10-22",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 155,
+   "fisiere": 30,
+   "intretinatori": 1,
+   "repo": "https://github.com/lukePeavey/SplitType",
+   "integritate": "sha512-otEk9vnD8qwfLsk3Lx0gz+qRkNIJCx0mlyL47ImP/DjMuV39d75Lpfwjn9fHteDRz0aoOblSzQjSNT9+Sswxcg==",
+   "deprecat": false,
+   "descriere": "A javascript library that splits plain text into individual lines, words, and characters."
+  },
+  "swup": {
+   "pachet": "swup",
+   "versiune": "4.10.0",
+   "licenta": "MIT",
+   "modificat": "2026-09-03",
+   "dependente": [
+    "delegate-it",
+    "path-to-regexp"
+   ],
+   "carlige_instalare": [
+    "prepare"
+   ],
+   "dimensiune_kb": 689,
+   "fisiere": 92,
+   "intretinatori": 3,
+   "repo": "https://github.com/swup/swup",
+   "integritate": "sha512-bzl5u94ovy5YDc+6No28De2TgMWK47Ym0uuMpN9kmzu+NWm3/mhQrmRPjArsFpfVTWO1nMFUZrKRwpRjS6eNJg==",
+   "deprecat": false,
+   "descriere": "Versatile and extensible page transition library for server-rendered websites"
+  },
+  "transition-style": {
+   "pachet": "transition-style",
+   "versiune": "0.1.4",
+   "licenta": "ISC",
+   "modificat": "2025-06-16",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 5000,
+   "fisiere": 79,
+   "intretinatori": 1,
+   "repo": "https://github.com/argyleink/transition.css",
+   "integritate": "sha512-7p1wlhfJA8VWZDYPKbodVuloPv3E11RODEzBcwFfMYbgXuhM5iXgojbXWZ6fVOV0HScIJvnQA4HEAYoxzbJnmg==",
+   "deprecat": false,
+   "descriere": "just add water clip-path mask transitions"
+  },
+  "unocss": {
+   "pachet": "unocss",
+   "versiune": "66.13.0",
+   "licenta": "MIT",
+   "modificat": "2026-11-13",
+   "dependente": [
+    "@unocss/cli",
+    "@unocss/core",
+    "@unocss/preset-attributify",
+    "@unocss/preset-icons",
+    "@unocss/preset-mini",
+    "@unocss/preset-tagify",
+    "@unocss/preset-typography",
+    "@unocss/preset-uno",
+    "@unocss/preset-web-fonts",
+    "@unocss/preset-wind",
+    "@unocss/preset-wind3",
+    "@unocss/preset-wind4",
+    "@unocss/rollup",
+    "@unocss/transformer-attributify-jsx",
+    "@unocss/transformer-compile-class",
+    "@unocss/transformer-directives",
+    "@unocss/transformer-variant-group",
+    "@unocss/vite"
+   ],
+   "carlige_instalare": [],
+   "dimensiune_kb": 17,
+   "fisiere": 41,
+   "intretinatori": 3,
+   "repo": "https://github.com/unocss/unocss",
+   "integritate": "sha512-l5zzZkApY75eZdCdgj2b8RgM2xySZ9De9QvBV6LNnstJzzYu+IHeSuk+rqKPoozY85XddRUvF7rGgkThpPAhRA==",
+   "deprecat": false,
+   "descriere": "The instant on-demand Atomic CSS engine."
+  },
+  "utopia-core": {
+   "pachet": "utopia-core",
+   "versiune": "1.6.0",
+   "licenta": "ISC",
+   "modificat": "2024-09-19",
+   "dependente": [],
+   "carlige_instalare": [],
+   "dimensiune_kb": 66,
+   "fisiere": 9,
+   "intretinatori": 1,
+   "repo": "https://github.com/trys/utopia-core",
+   "integritate": "sha512-1t74XWRugoMxwbPufCBlBRBfp4ebwXh9dLRoEEywAroO3prOQUyGykX4G4o5kHyX5PbfB3Zly1AjP2epeq6ycA==",
+   "deprecat": false,
+   "descriere": "Utopia.fyi fluid calculations"
+  }
+ },
+ "descarcari": {
+  "@awesome.me/webawesome": 212140,
+  "@barba/core": 10607,
+  "@fluentui/svg-icons": 99568,
+  "@formkit/auto-animate": 2508391,
+  "@hugeicons/core-free-icons": 2191482,
+  "@lottiefiles/dotlottie-web": 2180784,
+  "@number-flow/react": 3063644,
+  "@pandacss/dev": 863902,
+  "@phosphor-icons/core": 2955958,
+  "@phosphor-icons/web": 181450,
+  "@picocss/pico": 59223,
+  "@radix-ui/colors": 4383744,
+  "@rive-app/canvas": 1396863,
+  "@tabler/icons": 6417446,
+  "@theatre/core": 55186,
+  "animejs": 1156321,
+  "gsap": 7997004,
+  "heroicons": 162598,
+  "iconoir": 44172,
+  "lenis": 2455774,
+  "lord-icon-element": 4759,
+  "lottie-web": 9690621,
+  "lucide-static": 1909136,
+  "lucide": 2413864,
+  "material-symbols": 764054,
+  "modern-normalize": 590026,
+  "motion": 36842925,
+  "number-flow": 3324162,
+  "open-props": 56073,
+  "remixicon": 199787,
+  "split-type": 60404,
+  "swup": 40721,
+  "transition-style": 800,
+  "unocss": 786488,
+  "utopia-core": 18744
+ },
+ "osv": {
+  "@awesome.me/webawesome": [],
+  "@barba/core": [],
+  "@fluentui/svg-icons": [],
+  "@formkit/auto-animate": [],
+  "@hugeicons/core-free-icons": [],
+  "@lottiefiles/dotlottie-web": [],
+  "@number-flow/react": [],
+  "@pandacss/dev": [],
+  "@phosphor-icons/core": [],
+  "@phosphor-icons/web": [],
+  "@picocss/pico": [],
+  "@radix-ui/colors": [],
+  "@rive-app/canvas": [],
+  "@tabler/icons": [],
+  "@theatre/core": [],
+  "animejs": [],
+  "gsap": [],
+  "heroicons": [],
+  "iconoir": [],
+  "lenis": [],
+  "lord-icon-element": [],
+  "lottie-web": [],
+  "lucide-static": [],
+  "lucide": [],
+  "material-symbols": [],
+  "modern-normalize": [],
+  "motion": [],
+  "number-flow": [],
+  "open-props": [],
+  "remixicon": [],
+  "split-type": [],
+  "swup": [],
+  "transition-style": [],
+  "unocss": [],
+  "utopia-core": []
+ },
+ "cautari": [
+  {
+   "sursa": "anim-css",
+   "repo": "animate-css/animate.css",
+   "stele": 83093,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2024-07-29",
+   "arhivat": false,
+   "descriere": "🍿 A cross-browser library of CSS animations. As easy to use as an easy thing.",
+   "topicuri": [
+    "animation",
+    "css",
+    "css-animations",
+    "stylesheets"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "DavidHDev/react-bits",
+   "stele": 53121,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built …",
+   "topicuri": [
+    "3d",
+    "animations",
+    "component-library",
+    "components",
+    "components-library",
+    "components-react",
+    "css-animations",
+    "javascript"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "sachinchoolur/lightGallery",
+   "stele": 7066,
+   "licenta": "GPL-3.0",
+   "ultimul_push": "2026-11-04",
+   "arhivat": false,
+   "descriere": "A customizable, modular, responsive, lightbox gallery plugin.",
+   "topicuri": [
+    "angular",
+    "angular-gallery",
+    "css-animations",
+    "html5-video",
+    "image-gallery",
+    "lightbox",
+    "lightbox-gallery-plugin",
+    "lit-element"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "l-hammer/You-need-to-know-css",
+   "stele": 5441,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2024-07-28",
+   "arhivat": false,
+   "descriere": "💄CSS tricks for web developers~",
+   "topicuri": [
+    "css",
+    "css-animations",
+    "css-center",
+    "css-effects",
+    "css-experiment",
+    "css-flexbox",
+    "css-layout",
+    "css-properties"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "sachinchoolur/lightgallery.js",
+   "stele": 5316,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-02-17",
+   "arhivat": false,
+   "descriere": "Full featured JavaScript image & video gallery. No dependencies",
+   "topicuri": [
+    "animation",
+    "css-animations",
+    "gallery",
+    "html5-video",
+    "image-gallery",
+    "lightbox",
+    "lightbox-gallery-plugin",
+    "thumbnails"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "epicmaxco/epic-spinners",
+   "stele": 3910,
+   "licenta": null,
+   "ultimul_push": "2024-09-05",
+   "arhivat": false,
+   "descriere": "Easy to use css spinners collection with Vue.js integration",
+   "topicuri": [
+    "animations",
+    "css",
+    "css-animations",
+    "css-loaders",
+    "css-spinners-collection",
+    "gallery",
+    "html",
+    "javascript"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "jschr/textillate",
+   "stele": 3645,
+   "licenta": "MIT",
+   "ultimul_push": "2021-08-04",
+   "arhivat": false,
+   "descriere": "A jquery plugin for CSS3 text animations.",
+   "topicuri": [
+    "css-animations",
+    "javascript",
+    "jquery",
+    "text",
+    "textillate"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "codse/animata",
+   "stele": 3029,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Bring your site to life with easy to use animation & interaction code. Copy. Paste. Animate.",
+   "topicuri": [
+    "animation",
+    "css-animations",
+    "hacktober",
+    "hacktoberfest",
+    "hacktoberfest-accepted",
+    "interaction",
+    "nextjs",
+    "react"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "ingram-projects/animxyz",
+   "stele": 2508,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-20",
+   "arhivat": false,
+   "descriere": "The first truly composable CSS animation library. Built for Vue, React, SCSS, and CSS, AnimXYZ will bring your website to life.",
+   "topicuri": [
+    "animation",
+    "animxyz",
+    "composable-animations",
+    "css",
+    "css-animations",
+    "css-framework",
+    "functional-css",
+    "react"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "webkul/micron",
+   "stele": 2305,
+   "licenta": "MIT",
+   "ultimul_push": "2018-10-04",
+   "arhivat": false,
+   "descriere": "a [μ] microInteraction library built with CSS Animations and controlled by JavaScript Power",
+   "topicuri": [
+    "animation",
+    "css",
+    "css-animations",
+    "css-modules",
+    "css3",
+    "javascript",
+    "javascript-library",
+    "js"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "greyby/vue-spinner",
+   "stele": 1807,
+   "licenta": "MIT",
+   "ultimul_push": "2026-06-06",
+   "arhivat": false,
+   "descriere": "vue spinners",
+   "topicuri": [
+    "css-animations",
+    "css-loaders",
+    "css-spinners",
+    "loader",
+    "loading-animations",
+    "loading-spinner",
+    "spinner",
+    "spinners"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "miromannino/Justified-Gallery",
+   "stele": 1746,
+   "licenta": "MIT",
+   "ultimul_push": "2026-10-29",
+   "arhivat": false,
+   "descriere": "Javascript library to help creating high quality justified galleries of images. Used by thousands of websites as well as the photography community 500px.",
+   "topicuri": [
+    "bricklayer",
+    "css-animations",
+    "gallery",
+    "infinite-scroll",
+    "javascript",
+    "justification",
+    "justified-layout",
+    "mason"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "Martz90/vivify",
+   "stele": 1671,
+   "licenta": "MIT",
+   "ultimul_push": "2022-07-19",
+   "arhivat": false,
+   "descriere": "Vivify is free CSS animation library.",
+   "topicuri": [
+    "animation",
+    "animation-library",
+    "css",
+    "css-animations",
+    "css3",
+    "css3-animations",
+    "helper",
+    "helpers"
+   ]
+  },
+  {
+   "sursa": "anim-css",
+   "repo": "sergey-pimenov/awesome-web-animation",
+   "stele": 1612,
+   "licenta": "CC0-1.0",
+   "ultimul_push": "2026-09-20",
+   "arhivat": false,
+   "descriere": "A list of awesome web animation libraries, books, apps etc.",
+   "topicuri": [
+    "animation",
+    "awesome",
+    "awesome-list",
+    "canvas-animation",
+    "css-animations",
+    "transitions",
+    "web-animation"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "juliangarnier/anime",
+   "stele": 75303,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-02",
+   "arhivat": false,
+   "descriere": "JavaScript animation engine",
+   "topicuri": [
+    "animation",
+    "anime",
+    "canvas",
+    "css",
+    "javascript",
+    "javascript-library",
+    "svg"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "algorithm-visualizer/algorithm-visualizer",
+   "stele": 49598,
+   "licenta": "MIT",
+   "ultimul_push": "2024-06-09",
+   "arhivat": false,
+   "descriere": ":fireworks:Interactive Online Platform that Visualizes Algorithms from Code",
+   "topicuri": [
+    "algorithm",
+    "animation",
+    "data-structure",
+    "visualization"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "greensock/GSAP",
+   "stele": 31605,
+   "licenta": null,
+   "ultimul_push": "2026-11-04",
+   "arhivat": false,
+   "descriere": "GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.",
+   "topicuri": [
+    "animation",
+    "canvas",
+    "gsap",
+    "javascript",
+    "javascript-library",
+    "react",
+    "scroll",
+    "scrolltrigger"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "lemomo-ai/lemo-opuscar",
+   "stele": 23444,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-11-26",
+   "arhivat": false,
+   "descriere": "A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Cla…",
+   "topicuri": [
+    "agent-skills",
+    "ai-agents",
+    "ai-short-film",
+    "ai-video",
+    "animation",
+    "canvas",
+    "claude",
+    "claude-code"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "jlmakes/scrollreveal",
+   "stele": 22472,
+   "licenta": null,
+   "ultimul_push": "2026-11-11",
+   "arhivat": false,
+   "descriere": "Animate elements as they scroll into view.",
+   "topicuri": [
+    "animation",
+    "css",
+    "javascript",
+    "reveal",
+    "scroll",
+    "scrollreveal",
+    "transform",
+    "transition"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "Popmotion/popmotion",
+   "stele": 20162,
+   "licenta": null,
+   "ultimul_push": "2024-03-12",
+   "arhivat": false,
+   "descriere": "Simple animation libraries for delightful user interfaces",
+   "topicuri": [
+    "animation",
+    "css",
+    "javascript-motion-engine",
+    "motion",
+    "physics",
+    "popmotion",
+    "svg",
+    "tween"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "pomber/git-history",
+   "stele": 13681,
+   "licenta": "MIT",
+   "ultimul_push": "2024-10-10",
+   "arhivat": false,
+   "descriere": "Quickly browse the history of a file from any git repository",
+   "topicuri": [
+    "animation",
+    "blame",
+    "cli",
+    "commit",
+    "git",
+    "github",
+    "history",
+    "log"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "catdad/canvas-confetti",
+   "stele": 12876,
+   "licenta": "ISC",
+   "ultimul_push": "2025-10-25",
+   "arhivat": false,
+   "descriere": "🎉 performant confetti animation in the browser",
+   "topicuri": [
+    "animation",
+    "burst",
+    "canvas",
+    "canvas-confetti",
+    "confetti",
+    "fireworks",
+    "hacktoberfest",
+    "jsdelivr"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "svgdotjs/svg.js",
+   "stele": 11976,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-08-04",
+   "arhivat": false,
+   "descriere": "The lightweight library for manipulating and animating SVG",
+   "topicuri": [
+    "animation",
+    "javascript",
+    "svg",
+    "svgjs"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "alexfoxy/lax.js",
+   "stele": 10448,
+   "licenta": "MIT",
+   "ultimul_push": "2025-05-21",
+   "arhivat": true,
+   "descriere": "Simple & lightweight (<4kb gzipped) vanilla JavaScript library to create smooth & beautiful animations when you scroll.",
+   "topicuri": [
+    "animation",
+    "css",
+    "effects",
+    "parallax",
+    "scroll",
+    "transitions"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "ksky521/nodeppt",
+   "stele": 10328,
+   "licenta": "MIT",
+   "ultimul_push": "2021-01-25",
+   "arhivat": true,
+   "descriere": "This is probably the best web presentation tool so far!",
+   "topicuri": [
+    "animation",
+    "css3",
+    "html-presentation",
+    "html5",
+    "javascript",
+    "javascript-library",
+    "keynote",
+    "markdown"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "patch-gg/pixelfx",
+   "stele": 10313,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-13",
+   "arhivat": false,
+   "descriere": "244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own.",
+   "topicuri": [
+    "agent-skills",
+    "animation",
+    "canvas",
+    "claude-code-plugin",
+    "gamedev",
+    "pixel-art",
+    "sprite-sheet",
+    "vfx"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "oblador/react-native-animatable",
+   "stele": 9921,
+   "licenta": "MIT",
+   "ultimul_push": "2023-10-26",
+   "arhivat": false,
+   "descriere": "Standard set of easy to use animations and declarative transitions for React Native",
+   "topicuri": [
+    "animation",
+    "react-native",
+    "transition"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "kaomei/stickman-video-director",
+   "stele": 9374,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-30",
+   "arhivat": false,
+   "descriere": "AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, capt…",
+   "topicuri": [
+    "agent-skills",
+    "ai-animation-generator",
+    "ai-video-production",
+    "animation",
+    "claude-code",
+    "claude-skills",
+    "codex-skill",
+    "content-creation"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "jonobr1/two.js",
+   "stele": 8831,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-25",
+   "arhivat": false,
+   "descriere": "A renderer agnostic two-dimensional drawing api for the web",
+   "topicuri": [
+    "2d",
+    "animation",
+    "bitmap-graphics",
+    "canvas",
+    "es6",
+    "html5",
+    "javascript",
+    "renderer"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "alchaincyf/huashu-art-motion",
+   "stele": 8053,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-28",
+   "arhivat": false,
+   "descriere": "艺术动画skill:35种艺术风格、9种解说语法,用代码让画动起来。",
+   "topicuri": [
+    "agent-skills",
+    "animation",
+    "claude-code",
+    "claude-code-skills",
+    "claude-skills",
+    "codex",
+    "explainer-video",
+    "generative-art"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "kimmobrunfeldt/progressbar.js",
+   "stele": 7844,
+   "licenta": "MIT",
+   "ultimul_push": "2024-11-02",
+   "arhivat": false,
+   "descriere": "Responsive and slick progress bars",
+   "topicuri": [
+    "animation",
+    "javascript",
+    "progressbar"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "tengbao/vanta",
+   "stele": 7464,
+   "licenta": "MIT",
+   "ultimul_push": "2024-03-03",
+   "arhivat": false,
+   "descriere": "Animated 3D backgrounds for your website",
+   "topicuri": [
+    "3d",
+    "animation",
+    "animations",
+    "background",
+    "three-js",
+    "threejs"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "sghall/react-move",
+   "stele": 6539,
+   "licenta": "MIT",
+   "ultimul_push": "2023-01-07",
+   "arhivat": false,
+   "descriere": "React Move | Beautiful, data-driven animations for React",
+   "topicuri": [
+    "animate",
+    "animation",
+    "easing",
+    "interpolation",
+    "motion",
+    "move",
+    "movement",
+    "react"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "jvalen/pixel-art-react",
+   "stele": 6077,
+   "licenta": "MIT",
+   "ultimul_push": "2026-02-05",
+   "arhivat": false,
+   "descriere": "Pixel art animation and drawing web app powered by React",
+   "topicuri": [
+    "animation",
+    "css",
+    "draw",
+    "javascript",
+    "pixel-art",
+    "react",
+    "redux"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "bendc/animateplus",
+   "stele": 5944,
+   "licenta": "MIT",
+   "ultimul_push": "2018-07-10",
+   "arhivat": false,
+   "descriere": "A+ animation module for the modern web",
+   "topicuri": [
+    "animation",
+    "css",
+    "design",
+    "javascript",
+    "motion",
+    "svg"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "Rich-Harris/ramjet",
+   "stele": 5429,
+   "licenta": "MIT",
+   "ultimul_push": "2017-02-09",
+   "arhivat": false,
+   "descriere": "Morph DOM elements from one state to another with smooth animations and transitions",
+   "topicuri": [
+    "animation",
+    "css",
+    "dom",
+    "effects",
+    "fx",
+    "transitions"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "sachinchoolur/lightgallery.js",
+   "stele": 5316,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-02-17",
+   "arhivat": false,
+   "descriere": "Full featured JavaScript image & video gallery. No dependencies",
+   "topicuri": [
+    "animation",
+    "css-animations",
+    "gallery",
+    "html5-video",
+    "image-gallery",
+    "lightbox",
+    "lightbox-gallery-plugin",
+    "thumbnails"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "sarcadass/granim.js",
+   "stele": 5293,
+   "licenta": "MIT",
+   "ultimul_push": "2022-12-06",
+   "arhivat": false,
+   "descriere": "Create fluid and interactive gradient animations with this small javascript library.",
+   "topicuri": [
+    "animation",
+    "fluid",
+    "gradient"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "ant-design/ant-motion",
+   "stele": 4638,
+   "licenta": "MIT",
+   "ultimul_push": "2022-07-05",
+   "arhivat": false,
+   "descriere": ":bicyclist: Animate specification and components of Ant Design",
+   "topicuri": [
+    "animation",
+    "ant-motion",
+    "javascript",
+    "motion",
+    "motion-design",
+    "react",
+    "react-animate",
+    "react-components"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "patrickkunka/mixitup",
+   "stele": 4522,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2024-10-30",
+   "arhivat": true,
+   "descriere": "A high-performance, dependency-free library for animated filtering, sorting, insertion, removal and more",
+   "topicuri": [
+    "animation",
+    "dom-manipulation",
+    "filter",
+    "sort",
+    "vanilla-js"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "alyssaxuu/motionity",
+   "stele": 4159,
+   "licenta": "MIT",
+   "ultimul_push": "2022-09-12",
+   "arhivat": false,
+   "descriere": "The web-based motion graphics editor for everyone 📽",
+   "topicuri": [
+    "after-effects",
+    "animation",
+    "audio",
+    "canva",
+    "canvas",
+    "editor",
+    "fabric",
+    "fabricjs"
+   ]
+  },
+  {
+   "sursa": "anim-js",
+   "repo": "joshwcomeau/react-flip-move",
+   "stele": 4135,
+   "licenta": "MIT",
+   "ultimul_push": "2022-12-06",
+   "arhivat": false,
+   "descriere": "Effortless animation between DOM changes (eg. list reordering) using the FLIP technique.",
+   "topicuri": [
+    "animation",
+    "flip",
+    "hardware-acceleration",
+    "react",
+    "react-flip-move",
+    "reactjs",
+    "transition-animation"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "heygen-com/hyperframes",
+   "stele": 93703,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By He…",
+   "topicuri": [
+    "agent-skills",
+    "ai",
+    "ai-agents",
+    "ai-video",
+    "ai-video-editor",
+    "animation",
+    "claude-code",
+    "ffmpeg"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "motiondivision/motion",
+   "stele": 35932,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "A modern animation library for React and JavaScript",
+   "topicuri": [
+    "animation",
+    "animation-js",
+    "motion",
+    "react",
+    "reactanimations",
+    "spring"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "pmndrs/react-three-fiber",
+   "stele": 34058,
+   "licenta": "MIT",
+   "ultimul_push": "2026-10-21",
+   "arhivat": false,
+   "descriere": "🇨🇭 A React renderer for Three.js",
+   "topicuri": [
+    "3d",
+    "animation",
+    "fiber",
+    "react",
+    "renderer",
+    "threejs"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "motion-canvas/motion-canvas",
+   "stele": 20627,
+   "licenta": "MIT",
+   "ultimul_push": "2026-07-02",
+   "arhivat": false,
+   "descriere": "Visualize Your Ideas With Code",
+   "topicuri": [
+    "animation",
+    "presentation",
+    "visualization"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "nexu-io/openmotion",
+   "stele": 18011,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s for YouTube, YouTube S…",
+   "topicuri": [
+    "agent-skills",
+    "ai",
+    "ai-agents",
+    "animation",
+    "claude-code",
+    "codex",
+    "deepseek-harness",
+    "dsh"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "konvajs/konva",
+   "stele": 15081,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-11-30",
+   "arhivat": false,
+   "descriere": "Konva.js is an HTML5 Canvas JavaScript framework for interactive graphics, design editors, whiteboards, and diagrams. Scene graph with events, drag and drop, tr…",
+   "topicuri": [
+    "animation",
+    "canvas",
+    "canvas-editor",
+    "design-editor",
+    "drag-and-drop",
+    "graphics",
+    "html5-canvas",
+    "javascript"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "formkit/auto-animate",
+   "stele": 13982,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-24",
+   "arhivat": false,
+   "descriere": "A zero-config, drop-in animation utility that adds smooth transitions to your web app. You can use it with React, Vue, or any other JavaScript application.",
+   "topicuri": [
+    "animation",
+    "javascript",
+    "react",
+    "ui",
+    "vue"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "theatre-js/theatre",
+   "stele": 13192,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2024-08-14",
+   "arhivat": false,
+   "descriere": "Motion design editor for the web",
+   "topicuri": [
+    "animation",
+    "devtools",
+    "generative-art",
+    "motion-design",
+    "r3f",
+    "threejs"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "barbajs/barba",
+   "stele": 13013,
+   "licenta": "MIT",
+   "ultimul_push": "2024-12-02",
+   "arhivat": false,
+   "descriere": "Create badass, fluid and smooth transitions between your website’s pages",
+   "topicuri": [
+    "animation",
+    "barba",
+    "barbajs",
+    "css",
+    "fluid",
+    "library",
+    "page",
+    "page-transitions"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "antvis/G2",
+   "stele": 12678,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "📊 The concise and progressive visualization grammar.",
+   "topicuri": [
+    "animation",
+    "canvas",
+    "chart",
+    "grammar",
+    "graphics",
+    "hacktoberfest",
+    "interaction",
+    "svg"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "software-mansion/react-native-reanimated",
+   "stele": 11112,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "React Native's Animated library reimplemented",
+   "topicuri": [
+    "animation",
+    "gesture",
+    "javascript",
+    "multithreading",
+    "react-native",
+    "react-native-reanimated",
+    "react-native-worklets",
+    "worklets"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "tweenjs/tween.js",
+   "stele": 10167,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-11-27",
+   "arhivat": false,
+   "descriere": "JavaScript/TypeScript animation engine",
+   "topicuri": [
+    "animation",
+    "easing",
+    "easing-curves",
+    "easing-equations",
+    "easing-functions",
+    "interaction",
+    "interactive",
+    "javascript"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "barvian/number-flow",
+   "stele": 7855,
+   "licenta": "MIT",
+   "ultimul_push": "2026-09-20",
+   "arhivat": false,
+   "descriere": "An animated number component for React, Vue, Svelte, and TS/JS.",
+   "topicuri": [
+    "accessible",
+    "animation",
+    "odometer",
+    "react",
+    "svelte",
+    "vue"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "ibelick/motion-primitives",
+   "stele": 7077,
+   "licenta": "MIT",
+   "ultimul_push": "2026-09-28",
+   "arhivat": false,
+   "descriere": "UI kit to make beautiful, animated interfaces, faster. Customizable. Open Source.",
+   "topicuri": [
+    "animate",
+    "animated",
+    "animation",
+    "components",
+    "framer-motion",
+    "library",
+    "motion",
+    "tailwindcss"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "galacean/engine",
+   "stele": 5929,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "A typescript interactive engine, support 2D, 3D, animation, physics, built on WebGL and glTF.",
+   "topicuri": [
+    "2d",
+    "3d",
+    "animation",
+    "graphics",
+    "html5",
+    "input",
+    "javascript",
+    "physics"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "DavidHDev/canvas-ui",
+   "stele": 5733,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-11-26",
+   "arhivat": false,
+   "descriere": "A library of creative canvas components. Real HTML with WebGL effects running over it. React, Vue, Svelte, vanilla.",
+   "topicuri": [
+    "animation",
+    "canvas",
+    "component-library",
+    "components",
+    "creative-coding",
+    "design-engineering",
+    "frontend",
+    "glsl"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "react-native-modal/react-native-modal",
+   "stele": 5646,
+   "licenta": "MIT",
+   "ultimul_push": "2026-01-29",
+   "arhivat": false,
+   "descriere": "An enhanced, animated, customizable Modal for React Native.",
+   "topicuri": [
+    "android",
+    "animated",
+    "animation",
+    "backdrop",
+    "ios",
+    "modal",
+    "react",
+    "react-native"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "swup/swup",
+   "stele": 5259,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Versatile and extensible page transition library for server-rendered websites 🎉",
+   "topicuri": [
+    "animation",
+    "javascript",
+    "page-transitions",
+    "router",
+    "transition",
+    "view-transitions"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "lucasmarkes/hairline",
+   "stele": 4236,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-13",
+   "arhivat": false,
+   "descriere": "Isometric line figures that answer the pointer. For React and for anything with a DOM.",
+   "topicuri": [
+    "animation",
+    "isometric",
+    "react",
+    "shadcn",
+    "svg",
+    "typescript"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "kirillzyusko/react-native-keyboard-controller",
+   "stele": 3767,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-28",
+   "arhivat": false,
+   "descriere": "⌨ Keyboard manager which works in identical way on both iOS and Android",
+   "topicuri": [
+    "android",
+    "animation",
+    "avoiding-view",
+    "chat",
+    "extend-keyboard",
+    "focused-input",
+    "interactive",
+    "ios"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "gkurt/tegaki",
+   "stele": 3417,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-05",
+   "arhivat": false,
+   "descriere": "Handwriting animation for the web. Supports any font or text.",
+   "topicuri": [
+    "animation",
+    "calligraphy",
+    "cursive",
+    "font",
+    "handwriting",
+    "react",
+    "stroke-order",
+    "text-animation"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "romboHQ/tailwindcss-motion",
+   "stele": 3337,
+   "licenta": "MIT",
+   "ultimul_push": "2026-02-12",
+   "arhivat": false,
+   "descriere": "tailwindcss-motion is a Tailwind CSS Plugin made at RomboHQ. It’s a simple, yet powerful, animation library with a simple syntax.",
+   "topicuri": [
+    "animate",
+    "animation",
+    "css",
+    "design",
+    "motion",
+    "preset",
+    "tailwindcss",
+    "tailwindcss-plugin"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "danielpetho/fancy",
+   "stele": 3329,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-23",
+   "arhivat": false,
+   "descriere": null,
+   "topicuri": [
+    "animation",
+    "design",
+    "framer-motion",
+    "motion",
+    "tailwindcss",
+    "ui-components"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "guillermolg00/morphicons",
+   "stele": 3266,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-28",
+   "arhivat": false,
+   "descriere": "Any icon morphs into any other — universal morphing for stroke-based icons with spring physics. Zero dependencies, ~7 KB gzip.",
+   "topicuri": [
+    "animation",
+    "icons",
+    "morphing",
+    "react",
+    "svg",
+    "typescript"
+   ]
+  },
+  {
+   "sursa": "anim-ts",
+   "repo": "codse/animata",
+   "stele": 3029,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Bring your site to life with easy to use animation & interaction code. Copy. Paste. Animate.",
+   "topicuri": [
+    "animation",
+    "css-animations",
+    "hacktober",
+    "hacktoberfest",
+    "hacktoberfest-accepted",
+    "interaction",
+    "nextjs",
+    "react"
+   ]
+  },
+  {
+   "sursa": "animicons",
+   "repo": "icons8/titanic",
+   "stele": 2435,
+   "licenta": null,
+   "ultimul_push": "2026-06-30",
+   "arhivat": false,
+   "descriere": "A set of animated icons + code to insert them into the webpages",
+   "topicuri": [
+    "animated-icons",
+    "icons"
+   ]
+  },
+  {
+   "sursa": "animicons",
+   "repo": "kubai087/kubai-icons",
+   "stele": 1602,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-11-30",
+   "arhivat": false,
+   "descriere": "An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 2,600+ open-source icons for React,…",
+   "topicuri": [
+    "agent-skills",
+    "ai-agents",
+    "animated-icons",
+    "animation",
+    "claude",
+    "claude-skill",
+    "codex",
+    "design-system"
+   ]
+  },
+  {
+   "sursa": "animicons",
+   "repo": "Avijit07x/animateicons",
+   "stele": 1572,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-21",
+   "arhivat": false,
+   "descriere": "1,500 free, open source animated icons for React, Vue, Angular and plain JavaScript. Every animation is hand-crafted and tuned to feel smooth, and plays the sam…",
+   "topicuri": [
+    "angular",
+    "animated-icons",
+    "animation",
+    "framer-motion",
+    "hugeicons",
+    "icon-library",
+    "icons",
+    "javascript"
+   ]
+  },
+  {
+   "sursa": "animicons",
+   "repo": "alexjlockwood/adp-delightful-details",
+   "stele": 1080,
+   "licenta": "MIT",
+   "ultimul_push": "2020-09-06",
+   "arhivat": false,
+   "descriere": "This sample app accompanies a blog post I wrote on icon animations",
+   "topicuri": [
+    "android",
+    "animated-icons",
+    "animated-vector-drawables"
+   ]
+  },
+  {
+   "sursa": "animicons",
+   "repo": "ibhavikmakwana/FlutterPlayground",
+   "stele": 1058,
+   "licenta": "BSD-2-Clause",
+   "ultimul_push": "2023-04-07",
+   "arhivat": false,
+   "descriere": "Playground app for Flutter",
+   "topicuri": [
+    "animated-icons",
+    "animatedswitcher",
+    "animation",
+    "appbar",
+    "backdropfilter",
+    "bottom-navigation",
+    "button",
+    "dismissible"
+   ]
+  },
+  {
+   "sursa": "animicons",
+   "repo": "pkissling/clock-weather-card",
+   "stele": 927,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-30",
+   "arhivat": false,
+   "descriere": "An iOS-inspired clock and weather card for Home Assistant, with animated icons, hourly and daily forecasts, and a layout you build yourself.",
+   "topicuri": [
+    "animated-icons",
+    "animated-svg",
+    "clocks",
+    "dashboard",
+    "datetime",
+    "forecasts",
+    "hacs",
+    "hacs-default"
+   ]
+  },
+  {
+   "sursa": "animicons",
+   "repo": "cyberalien/line-md",
+   "stele": 382,
+   "licenta": "MIT",
+   "ultimul_push": "2026-03-03",
+   "arhivat": false,
+   "descriere": "Animated icons. Multiple formats to choose from: SVG animations, SVG with CSS animations, SVG rendered frame by frame.",
+   "topicuri": [
+    "animated-icons",
+    "animation",
+    "icon-set",
+    "icons",
+    "material-design",
+    "svg"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "twbs/bootstrap",
+   "stele": 175126,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+   "topicuri": [
+    "bootstrap",
+    "css",
+    "css-framework",
+    "html",
+    "javascript",
+    "sass",
+    "scss"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "tailwindlabs/tailwindcss",
+   "stele": 99041,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-27",
+   "arhivat": false,
+   "descriere": "A utility-first CSS framework for rapid UI development.",
+   "topicuri": [
+    "css",
+    "css-framework",
+    "functional-css",
+    "postcss",
+    "responsive",
+    "tailwindcss",
+    "utility-classes"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "Semantic-Org/Semantic-UI",
+   "stele": 50988,
+   "licenta": "MIT",
+   "ultimul_push": "2024-11-27",
+   "arhivat": false,
+   "descriere": "Semantic is a UI component framework based around useful principles from natural language.",
+   "topicuri": [
+    "button",
+    "css-framework",
+    "dropdown",
+    "flexbox",
+    "popup",
+    "semantic",
+    "sidebar",
+    "tooltip"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "jgthms/bulma",
+   "stele": 50026,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-24",
+   "arhivat": false,
+   "descriere": "Modern CSS framework based on Flexbox",
+   "topicuri": [
+    "css",
+    "css-framework",
+    "design",
+    "flexbox",
+    "html"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "saadeghi/daisyui",
+   "stele": 43059,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-26",
+   "arhivat": false,
+   "descriere": "🌼 🌼 🌼 🌼 🌼 The most popular, free and open-source Tailwind CSS component library",
+   "topicuri": [
+    "component",
+    "component-library",
+    "components",
+    "css",
+    "css-components",
+    "css-framework",
+    "daisyui",
+    "design-system"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "Dogfalo/materialize",
+   "stele": 38763,
+   "licenta": "MIT",
+   "ultimul_push": "2026-08-20",
+   "arhivat": false,
+   "descriere": "Materialize, a CSS Framework based on Material Design",
+   "topicuri": [
+    "css",
+    "css-framework",
+    "design",
+    "framework",
+    "javascript",
+    "material",
+    "material-design"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "nostalgic-css/NES.css",
+   "stele": 21871,
+   "licenta": "MIT",
+   "ultimul_push": "2024-01-17",
+   "arhivat": false,
+   "descriere": "NES-style CSS Framework | ファミコン風CSSフレームワーク",
+   "topicuri": [
+    "8bit",
+    "css",
+    "css-framework",
+    "nes",
+    "scss"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "picocss/pico",
+   "stele": 16798,
+   "licenta": "MIT",
+   "ultimul_push": "2026-10-04",
+   "arhivat": true,
+   "descriere": "Minimal CSS Framework for semantic HTML",
+   "topicuri": [
+    "css",
+    "css-framework",
+    "dark-mode",
+    "dark-theme",
+    "lightweight",
+    "minimal",
+    "minimalist",
+    "minimalistic"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "thomaspark/bootswatch",
+   "stele": 14751,
+   "licenta": "MIT",
+   "ultimul_push": "2026-06-06",
+   "arhivat": false,
+   "descriere": "Themes for Bootstrap",
+   "topicuri": [
+    "bootstrap",
+    "bootswatch",
+    "css",
+    "css-framework",
+    "theme"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "wenzhixin/bootstrap-table",
+   "stele": 11807,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "An extended table for integration with some of the most widely used CSS frameworks. (Supports Bootstrap, Semantic UI, Bulma, Material Design, Foundation, Vue.js…",
+   "topicuri": [
+    "bootstrap",
+    "bootstrap-table",
+    "bulma",
+    "checkbox",
+    "css",
+    "css-framework",
+    "datatables",
+    "foundation"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "picturepan2/spectre",
+   "stele": 11301,
+   "licenta": "MIT",
+   "ultimul_push": "2024-04-11",
+   "arhivat": false,
+   "descriere": "Spectre.css - A Lightweight, Responsive and Modern CSS Framework",
+   "topicuri": [
+    "css",
+    "css-framework",
+    "flexbox",
+    "lightweight",
+    "modern",
+    "responsive-grid",
+    "spectre",
+    "utilities"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "milligram/milligram",
+   "stele": 10213,
+   "licenta": "MIT",
+   "ultimul_push": "2026-09-01",
+   "arhivat": false,
+   "descriere": "A minimalist CSS framework.",
+   "topicuri": [
+    "amp",
+    "css",
+    "css-framework",
+    "design",
+    "flexbox",
+    "framework",
+    "hacktoberfest",
+    "html"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "troxler/awesome-css-frameworks",
+   "stele": 9606,
+   "licenta": null,
+   "ultimul_push": "2026-11-07",
+   "arhivat": false,
+   "descriere": "List of awesome CSS frameworks in 2026",
+   "topicuri": [
+    "awesome",
+    "awesome-list",
+    "collection",
+    "css",
+    "css-framework",
+    "framework",
+    "list",
+    "scss"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "CoreBunch/Instatic",
+   "stele": 9170,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-27",
+   "arhivat": false,
+   "descriere": "The open-source alternative to Webflow, Framer and WordPress. Agentic self-hosted visual CMS outputting clean static pages. Users, roles, plugins, content, data…",
+   "topicuri": [
+    "cms",
+    "css",
+    "css-framework",
+    "page-builder",
+    "static",
+    "website"
+   ]
+  },
+  {
+   "sursa": "cssfw",
+   "repo": "kognise/water.css",
+   "stele": 8655,
+   "licenta": "MIT",
+   "ultimul_push": "2024-02-11",
+   "arhivat": false,
+   "descriere": "A drop-in collection of CSS styles to make simple websites just a little nicer",
+   "topicuri": [
+    "css",
+    "css-framework",
+    "hacktoberfest",
+    "minimal",
+    "simple"
+   ]
+  },
+  {
+   "sursa": "iconlib",
+   "repo": "iconoir-icons/iconoir",
+   "stele": 4713,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-21",
+   "arhivat": false,
+   "descriere": "Free, open source (MIT) SVG icon library: 1,383 icons (1,671 SVGs with solid variants) for React, React Native, Vue, Solid, Flutter, CSS, Figma and Framer.",
+   "topicuri": [
+    "css",
+    "figma",
+    "flutter",
+    "framer",
+    "free-icons",
+    "icon",
+    "icon-library",
+    "icon-pack"
+   ]
+  },
+  {
+   "sursa": "iconlib",
+   "repo": "glincker/thesvg",
+   "stele": 3079,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "The open SVG brand library: 7,600+ brand logos and cloud icons (AWS, Azure, GCP) as official SVG. Search, copy, ship via npm, CDN, CLI, React, Vue, Svelte, Figm…",
+   "topicuri": [
+    "aws",
+    "brand-assets",
+    "brand-logos",
+    "cdn",
+    "cloud-icons",
+    "icon-library",
+    "icon-pack",
+    "icons"
+   ]
+  },
+  {
+   "sursa": "iconlib",
+   "repo": "Avijit07x/animateicons",
+   "stele": 1572,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-21",
+   "arhivat": false,
+   "descriere": "1,500 free, open source animated icons for React, Vue, Angular and plain JavaScript. Every animation is hand-crafted and tuned to feel smooth, and plays the sam…",
+   "topicuri": [
+    "angular",
+    "animated-icons",
+    "animation",
+    "framer-motion",
+    "hugeicons",
+    "icon-library",
+    "icons",
+    "javascript"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "FortAwesome/Font-Awesome",
+   "stele": 77070,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-07-15",
+   "arhivat": false,
+   "descriere": "The iconic SVG, font, and CSS toolkit",
+   "topicuri": [
+    "css",
+    "font",
+    "fontawesome",
+    "icons",
+    "svg-icons",
+    "svg-sprites",
+    "webfont"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "google/material-design-icons",
+   "stele": 54399,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2026-10-23",
+   "arhivat": false,
+   "descriere": "Material Design icons by Google (Material Symbols)",
+   "topicuri": [
+    "android",
+    "icons",
+    "ios",
+    "material",
+    "material-design",
+    "sprites",
+    "web"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "simple-icons/simple-icons",
+   "stele": 26303,
+   "licenta": "CC0-1.0",
+   "ultimul_push": "2026-11-29",
+   "arhivat": false,
+   "descriere": "SVG icons for popular brands",
+   "topicuri": [
+    "brand",
+    "brand-assets",
+    "brand-colors",
+    "branding",
+    "branding-assets",
+    "brands",
+    "company-brands",
+    "design"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "lucide-icons/lucide",
+   "stele": 26176,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and…",
+   "topicuri": [
+    "feather-icons",
+    "figma",
+    "icons",
+    "react",
+    "svg",
+    "svg-icons",
+    "svgs",
+    "ui-components"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "feathericons/feather",
+   "stele": 26048,
+   "licenta": "MIT",
+   "ultimul_push": "2025-03-11",
+   "arhivat": false,
+   "descriere": "Simply beautiful open-source icons",
+   "topicuri": [
+    "icons",
+    "javascript",
+    "svg"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "eza-community/eza",
+   "stele": 24171,
+   "licenta": "EUPL-1.2",
+   "ultimul_push": "2026-08-06",
+   "arhivat": false,
+   "descriere": "A modern alternative to ls",
+   "topicuri": [
+    "color",
+    "command-line",
+    "files",
+    "hacktoberfest",
+    "icons",
+    "ls",
+    "nerd-fonts",
+    "rust"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "tabler/tabler-icons",
+   "stele": 22895,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-30",
+   "arhivat": false,
+   "descriere": "A set of over 6500 free MIT-licensed high-quality SVG icons for you to use in your web projects.",
+   "topicuri": [
+    "bootstrap-icons",
+    "components",
+    "css",
+    "icon",
+    "icon-pack",
+    "icons",
+    "icons-pack",
+    "iconset"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "ionic-team/ionicons",
+   "stele": 18275,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-19",
+   "arhivat": false,
+   "descriere": "Premium hand-crafted icons built by Ionic, for Ionic apps and web apps everywhere 🌎",
+   "topicuri": [
+    "icon-pack",
+    "icons",
+    "iconset",
+    "ionic",
+    "ionicons",
+    "stenciljs",
+    "webcomponents"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "lsd-rs/lsd",
+   "stele": 16363,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2026-08-17",
+   "arhivat": false,
+   "descriere": "The next gen ls command",
+   "topicuri": [
+    "color",
+    "hacktoberfest",
+    "icons",
+    "ls",
+    "nerd-fonts",
+    "rust"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "neutraltone/awesome-stock-resources",
+   "stele": 14896,
+   "licenta": "CC0-1.0",
+   "ultimul_push": "2026-02-11",
+   "arhivat": false,
+   "descriere": ":city_sunrise: A collection of links for free stock photography, video and Illustration websites",
+   "topicuri": [
+    "awesome",
+    "awesome-list",
+    "font",
+    "free-photos",
+    "icon-font",
+    "icons",
+    "list",
+    "music"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "bootstrap-vue/bootstrap-vue",
+   "stele": 14402,
+   "licenta": "MIT",
+   "ultimul_push": "2026-04-02",
+   "arhivat": false,
+   "descriere": "MOVED to [link]",
+   "topicuri": [
+    "a11y",
+    "accessibility",
+    "accessible",
+    "bootstrap",
+    "bootstrapvue",
+    "component-library",
+    "components",
+    "icons"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "alexandresanlim/Badges4-README.md-Profile",
+   "stele": 13621,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-12",
+   "arhivat": false,
+   "descriere": ":octocat: Improve your README.md profile with these amazing badges.",
+   "topicuri": [
+    "awesome",
+    "awesome-list",
+    "awesome-readme",
+    "badge",
+    "badges",
+    "collection",
+    "github",
+    "github-pages"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "tandpfun/skill-icons",
+   "stele": 13490,
+   "licenta": "MIT",
+   "ultimul_push": "2026-02-27",
+   "arhivat": false,
+   "descriere": "Showcase your skills on your Github readme or resumé with ease ✨",
+   "topicuri": [
+    "github-profile",
+    "github-readme",
+    "icons",
+    "readme-stats"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "react-icons/react-icons",
+   "stele": 12702,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-10-23",
+   "arhivat": false,
+   "descriere": "svg react icons of popular icon packs",
+   "topicuri": [
+    "icons",
+    "react",
+    "svg-icons"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "devicons/devicon",
+   "stele": 11883,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Set of icons representing programming languages, designing & development tools",
+   "topicuri": [
+    "brands",
+    "devicon",
+    "font",
+    "hacktoberfest",
+    "icons",
+    "logos",
+    "stylesheet",
+    "svg"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "Templarian/MaterialDesign",
+   "stele": 11314,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2025-01-20",
+   "arhivat": false,
+   "descriere": "✒7000+ Material Design Icons from the Community",
+   "topicuri": [
+    "android",
+    "bootstrap",
+    "donations",
+    "google-material",
+    "icons",
+    "material-design",
+    "svg",
+    "webfonts"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "microsoft/fluentui-system-icons",
+   "stele": 11020,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-27",
+   "arhivat": false,
+   "descriere": "Fluent System Icons are a collection of familiar, friendly and modern icons from Microsoft.",
+   "topicuri": [
+    "android",
+    "design",
+    "fluent",
+    "flutter",
+    "icons",
+    "ios",
+    "react"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "astrit/css.gg",
+   "stele": 10057,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2024-08-26",
+   "arhivat": false,
+   "descriere": "700+ Pure CSS, SVG & Figma UI Icons, 6000+ glyphs, patterns, colors and layouts.",
+   "topicuri": [
+    "adobe-xd",
+    "api",
+    "css",
+    "css-icon",
+    "customizable",
+    "figma",
+    "figma-ui-icons",
+    "icons"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "homarr-labs/dashboard-icons",
+   "stele": 9192,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "3,400+ curated icons and logos for dashboards and AI agents. SVG, PNG and WEBP on a free CDN, plus an MCP server for Claude Code, Codex, ChatGPT, Cursor, Hermes…",
+   "topicuri": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "dashboard",
+    "dashboard-icons",
+    "dashy",
+    "docker",
+    "heimdall"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "bytedance/IconPark",
+   "stele": 9028,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2023-02-24",
+   "arhivat": true,
+   "descriere": "🍎Transform an SVG icon into multiple themes, and generate React icons,Vue icons,svg icons",
+   "topicuri": [
+    "fill",
+    "icon",
+    "icon-components",
+    "icons",
+    "multiple-themes",
+    "stroke",
+    "svg",
+    "svg-icon"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "akveo/eva-icons",
+   "stele": 8806,
+   "licenta": "MIT",
+   "ultimul_push": "2023-03-04",
+   "arhivat": false,
+   "descriere": "A pack of more than 480 beautifully crafted Open Source icons. SVG, Sketch, Web Font and Animations support.",
+   "topicuri": [
+    "icon",
+    "icon-font",
+    "icon-pack",
+    "icons"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "primer/octicons",
+   "stele": 8789,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-24",
+   "arhivat": false,
+   "descriere": "A scalable set of icons handcrafted with ❤ by GitHub",
+   "topicuri": [
+    "gem",
+    "icons",
+    "jekyll",
+    "nodejs",
+    "octicons",
+    "octicons-helper",
+    "primer",
+    "rails"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "PapirusDevelopmentTeam/papirus-icon-theme",
+   "stele": 8235,
+   "licenta": "GPL-3.0",
+   "ultimul_push": "2026-11-22",
+   "arhivat": false,
+   "descriere": "Pixel perfect icon theme for Linux",
+   "topicuri": [
+    "icon-theme",
+    "icons",
+    "linux",
+    "papirus",
+    "papirus-icon-theme",
+    "papirus-theme",
+    "theme"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "twbs/icons",
+   "stele": 8198,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-23",
+   "arhivat": false,
+   "descriere": "Official open source SVG icon library for Bootstrap.",
+   "topicuri": [
+    "bootstrap",
+    "font",
+    "icons",
+    "sprite",
+    "svg",
+    "woff",
+    "woff2"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "phosphor-icons/homepage",
+   "stele": 7888,
+   "licenta": "MIT",
+   "ultimul_push": "2026-08-26",
+   "arhivat": false,
+   "descriere": "The homepage of Phosphor Icons, a flexible icon family for everyone",
+   "topicuri": [
+    "icon-font",
+    "icon-pack",
+    "icons",
+    "phosphor",
+    "svgs"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "antfu-collective/icones",
+   "stele": 7517,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-30",
+   "arhivat": false,
+   "descriere": "⚡ Icon Explorer with Instant searching, powered by Iconify",
+   "topicuri": [
+    "icon-collections",
+    "icons",
+    "iconsets",
+    "searching",
+    "vite",
+    "vue3"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "iconify/iconify",
+   "stele": 6423,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-26",
+   "arhivat": false,
+   "descriere": "Universal icon framework. One syntax for FontAwesome, Material Design Icons, DashIcons, Feather Icons, EmojiOne, Noto Emoji and many other open source icon sets…",
+   "topicuri": [
+    "emoji",
+    "glyph-fonts",
+    "icons",
+    "svg",
+    "svg-framework",
+    "vector-icons"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "Shopify/polaris-react-archive",
+   "stele": 6143,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-09-11",
+   "arhivat": true,
+   "descriere": "Shopify's Polaris Design System - React implementation (Deprecated)",
+   "topicuri": [
+    "component-library",
+    "design-system",
+    "design-systems",
+    "design-tokens",
+    "figma-plugin",
+    "icons",
+    "react",
+    "shopify-polaris"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "alrra/browser-logos",
+   "stele": 6038,
+   "licenta": "MIT",
+   "ultimul_push": "2025-10-13",
+   "arhivat": false,
+   "descriere": "🗂 High resolution web browser logos",
+   "topicuri": [
+    "browser-logos",
+    "browsers",
+    "icons",
+    "iconset",
+    "iconsets",
+    "logo",
+    "logos",
+    "svg"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "ryanoasis/vim-devicons",
+   "stele": 5802,
+   "licenta": "MIT",
+   "ultimul_push": "2024-05-09",
+   "arhivat": false,
+   "descriere": "Adds file type icons to Vim plugins such as: NERDTree, vim-airline, CtrlP, unite, Denite, lightline, vim-startify and many more",
+   "topicuri": [
+    "eye-candy",
+    "filetype",
+    "glyph-icons",
+    "hacktoberfest",
+    "icons",
+    "nerd-fonts",
+    "nerdtree",
+    "powerline"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "athityakumar/colorls",
+   "stele": 5154,
+   "licenta": "MIT",
+   "ultimul_push": "2026-07-27",
+   "arhivat": false,
+   "descriere": "A Ruby gem that beautifies the terminal's ls command, with color and font-awesome icons. :tada:",
+   "topicuri": [
+    "cli",
+    "color",
+    "eye-candy",
+    "gem",
+    "icons",
+    "ls",
+    "ruby",
+    "terminal"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "evil-icons/evil-icons",
+   "stele": 5005,
+   "licenta": "MIT",
+   "ultimul_push": "2021-10-19",
+   "arhivat": false,
+   "descriere": "Simple and clean SVG icon pack with the code to support Rails, Sprockets, Node.js, Gulp, Grunt and CDN",
+   "topicuri": [
+    "evil-icons",
+    "icons",
+    "javascript",
+    "ruby",
+    "svg",
+    "svg-icons"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "unplugin/unplugin-icons",
+   "stele": 4961,
+   "licenta": "MIT",
+   "ultimul_push": "2026-09-11",
+   "arhivat": false,
+   "descriere": "🤹 Access thousands of icons as components on-demand universally.",
+   "topicuri": [
+    "iconify",
+    "icons",
+    "jsx",
+    "nuxt",
+    "react",
+    "unplugin",
+    "vite",
+    "vue"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "iconoir-icons/iconoir",
+   "stele": 4713,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-21",
+   "arhivat": false,
+   "descriere": "Free, open source (MIT) SVG icon library: 1,383 icons (1,671 SVGs with solid variants) for React, React Native, Vue, Solid, Flutter, CSS, Figma and Framer.",
+   "topicuri": [
+    "css",
+    "figma",
+    "flutter",
+    "framer",
+    "free-icons",
+    "icon",
+    "icon-library",
+    "icon-pack"
+   ]
+  },
+  {
+   "sursa": "icons",
+   "repo": "elrumo/macOS_Big_Sur_icons_replacements",
+   "stele": 4328,
+   "licenta": "GPL-3.0",
+   "ultimul_push": "2026-02-17",
+   "arhivat": false,
+   "descriere": "Replacement icons for popular apps in the style of macOS Big Sur",
+   "topicuri": [
+    "hacktoberfest",
+    "hacktoberfest2020",
+    "icons",
+    "macos",
+    "macos-big-sur",
+    "replacements-icons"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "airbnb/lottie-android",
+   "stele": 35788,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2026-02-15",
+   "arhivat": false,
+   "descriere": "Render After Effects animations natively on Android and iOS, Web, and React Native",
+   "topicuri": [
+    "after-effects",
+    "airbnb",
+    "android",
+    "animation",
+    "lottie"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "ChenYilong/CYLTabBarController",
+   "stele": 7077,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "[EN]It is an iOS UI module library for adding animation to iOS tabbar items and icons with Lottie, Liquid Glass and adding a bigger center UITabBar Item. [CN]【中…",
+   "topicuri": [
+    "animation",
+    "cocoapods",
+    "darkmode",
+    "estabbar",
+    "estabbarcontroller",
+    "estabbarcontroller-swift",
+    "ios",
+    "ios26-liquid-glass"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "LottieFiles/motion-design-skill",
+   "stele": 4004,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-23",
+   "arhivat": false,
+   "descriere": "Universal motion design principles for AI agents — timing, easing, choreography, and Disney animation principles adapted for UI",
+   "topicuri": [
+    "agent-skills",
+    "animation",
+    "lottie",
+    "motion-design",
+    "ui"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "thorvg/thorvg",
+   "stele": 1942,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "A production-ready C++ vector graphics engine supporting SVG and Lottie formats, featuring advanced rendering backends such as WebGPU for high-performance graph…",
+   "topicuri": [
+    "2d-graphics",
+    "animation",
+    "embedded",
+    "graphics-library",
+    "lottie",
+    "lottie-animation",
+    "opengl",
+    "otf"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "basmilius/meteocons",
+   "stele": 1704,
+   "licenta": "MIT",
+   "ultimul_push": "2026-04-12",
+   "arhivat": false,
+   "descriere": "Beautiful, hand-crafted animated weather icons that feel alive.",
+   "topicuri": [
+    "animations",
+    "figma",
+    "icon",
+    "icon-pack",
+    "icons",
+    "lottie",
+    "lottie-animation",
+    "meteocons"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "LottieFiles/lottie-player",
+   "stele": 1655,
+   "licenta": "MIT",
+   "ultimul_push": "2026-04-08",
+   "arhivat": true,
+   "descriere": "Lottie viewer/player as an easy to use web component! [link]",
+   "topicuri": [
+    "bodymovin",
+    "lit-element",
+    "lottie",
+    "lottie-web",
+    "web-component"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "chenqingspring/vue-lottie",
+   "stele": 1312,
+   "licenta": "MIT",
+   "ultimul_push": "2022-12-08",
+   "arhivat": false,
+   "descriere": "Render After Effects animations on Vue based on Bodymovin",
+   "topicuri": [
+    "bodymovin",
+    "lottie",
+    "lottie-animation",
+    "vue",
+    "vue-animate",
+    "vue-components",
+    "vuejs2"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "xvrh/lottie-flutter",
+   "stele": 1301,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-17",
+   "arhivat": false,
+   "descriere": "Render After Effects animations natively on Flutter. This package is a pure Dart implementation of a Lottie player.",
+   "topicuri": [
+    "dart",
+    "flutter",
+    "flutter-web",
+    "flutter-widget",
+    "lottie",
+    "lottie-android",
+    "lottie-animation",
+    "widget"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "useAnimations/react-useanimations",
+   "stele": 1297,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "React-useanimations is a collection of free animated open source icons for React.js.",
+   "topicuri": [
+    "animation",
+    "lottie",
+    "lottie-animation",
+    "micro-animations",
+    "micro-interactions",
+    "react"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "Baseflow/LottieXamarin",
+   "stele": 1211,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2024-04-05",
+   "arhivat": false,
+   "descriere": "Render After Effects animations natively on Android, iOS, MacOS and TvOS for Xamarin",
+   "topicuri": [
+    "airbnb",
+    "android",
+    "animation",
+    "baseflow",
+    "bodymovin",
+    "ios",
+    "json",
+    "lottie"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "iotjin/jh_flutter_demo",
+   "stele": 1103,
+   "licenta": "BSD-2-Clause",
+   "ultimul_push": "2026-11-18",
+   "arhivat": false,
+   "descriere": "flutter项目- 实现一些常用效果、封装通用组件和工具类",
+   "topicuri": [
+    "aes",
+    "alert",
+    "bar",
+    "dark-mode",
+    "dart",
+    "dialog",
+    "echarts",
+    "flutter"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "ed-asriyan/lottie-converter",
+   "stele": 1045,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-26",
+   "arhivat": false,
+   "descriere": "Converts Lottie Animations (.json / .lottie) and Telegram stickers (*.tgs) to GIF / PNG / APNG / WEBP / WEBM",
+   "topicuri": [
+    "animated-stickers",
+    "apng",
+    "gif",
+    "gifski",
+    "lottie",
+    "lottie-to-apng",
+    "lottie-to-gif",
+    "lottie-to-webm"
+   ]
+  },
+  {
+   "sursa": "lottie",
+   "repo": "margelo/react-native-skottie",
+   "stele": 1026,
+   "licenta": "MIT",
+   "ultimul_push": "2025-01-21",
+   "arhivat": false,
+   "descriere": "▶ Efficient lottie animations using Skia's Skottie module",
+   "topicuri": [
+    "animations",
+    "bodymovin",
+    "lottie",
+    "react-native",
+    "rive",
+    "skia",
+    "skottie"
+   ]
+  },
+  {
+   "sursa": "scroll",
+   "repo": "darkroomengineering/lenis",
+   "stele": 17577,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-30",
+   "arhivat": false,
+   "descriere": "Smooth scroll as it should be",
+   "topicuri": [
+    "darkroom-engineering",
+    "performance",
+    "react",
+    "scroll",
+    "smooth",
+    "smooth-scroll",
+    "snap",
+    "vanilla"
+   ]
+  },
+  {
+   "sursa": "scrollanim",
+   "repo": "nateherkai/scroll-craft",
+   "stele": 5618,
+   "licenta": "MIT",
+   "ultimul_push": "2026-09-30",
+   "arhivat": false,
+   "descriere": "An agent skill for building premium, immersive, scroll-driven websites. Works with Codex, Claude Code, and other coding agents. Also available as a Claude Code …",
+   "topicuri": [
+    "accessibility",
+    "agent-skills",
+    "ai-web-design",
+    "anthropic",
+    "claude-code",
+    "claude-code-plugin",
+    "creative-coding",
+    "design-system"
+   ]
+  },
+  {
+   "sursa": "scrollanim",
+   "repo": "oil-oil/oil-motion",
+   "stele": 3123,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-29",
+   "arhivat": false,
+   "descriere": "Web animation skill for Claude Code & Codex. 帮你做跟着滚动和鼠标动的网页动画。",
+   "topicuri": [
+    "agent-skill",
+    "agent-skills",
+    "ai-video",
+    "animation",
+    "claude-code",
+    "claude-skills",
+    "codex",
+    "codex-skill"
+   ]
+  },
+  {
+   "sursa": "scrollanim",
+   "repo": "awesome-reveal/awesome-reveal",
+   "stele": 1195,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Reveal-on-scroll animations for React, Vue, Astro and plain JavaScript, built on IntersectionObserver and the Web Animations API.",
+   "topicuri": [
+    "animate-on-scroll",
+    "animation",
+    "animations",
+    "astro",
+    "hacktoberfest",
+    "intersection-observer",
+    "javascript",
+    "react"
+   ]
+  },
+  {
+   "sursa": "svganim",
+   "repo": "rullerzhou-afk/clawd-on-desk",
+   "stele": 6849,
+   "licenta": "AGPL-3.0",
+   "ultimul_push": "2026-11-29",
+   "arhivat": false,
+   "descriere": "A pixel desktop pet that watches Claude Code, Codex, Cursor & other AI coding agents — so you don't have to.",
+   "topicuri": [
+    "claude-code",
+    "codex",
+    "copilot",
+    "cursor",
+    "desktop-pet",
+    "electron",
+    "gemini",
+    "pixel-art"
+   ]
+  },
+  {
+   "sursa": "svganim",
+   "repo": "nolangz/pixel2motion",
+   "stele": 2743,
+   "licenta": "MIT",
+   "ultimul_push": "2026-08-21",
+   "arhivat": false,
+   "descriere": "AI logo animation skill: turn raster logos into smooth SVG animation, animated HTML demos, GIF/video previews, and motion QA evidence.",
+   "topicuri": [
+    "ai-animation",
+    "ai-design-tools",
+    "animated-logo",
+    "brand-motion",
+    "claude-skill",
+    "codex-skill",
+    "creative-coding",
+    "generative-ai"
+   ]
+  },
+  {
+   "sursa": "svganim",
+   "repo": "jeremy-prt/bloub",
+   "stele": 2033,
+   "licenta": "MIT",
+   "ultimul_push": "2026-08-17",
+   "arhivat": false,
+   "descriere": "SVG recreation of the x.ai bot avatar. One shape morphing through 14 states, measured off the reference video frame by frame.",
+   "topicuri": [
+    "animation",
+    "avatar",
+    "morphing",
+    "svg",
+    "svg-animation",
+    "typescript",
+    "vue"
+   ]
+  },
+  {
+   "sursa": "svganim",
+   "repo": "JDhruv14/line-art-animation",
+   "stele": 1472,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-28",
+   "arhivat": false,
+   "descriere": "A Claude skill and TypeScript library for animated line-art SVG components: ink figures that walk and react, scenes with a day/night cycle.",
+   "topicuri": [
+    "claude-skill",
+    "line-art",
+    "svg-animation",
+    "typescript"
+   ]
+  },
+  {
+   "sursa": "svganim",
+   "repo": "alexeyw/lot-map",
+   "stele": 1224,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Lot Map for Claude Code: a live map beside the chat that shows what the agent is doing. Tool calls, model steps, hooks, skills and subagents light up as they ha…",
+   "topicuri": [
+    "agent-observability",
+    "ai-agents",
+    "claude",
+    "claude-code",
+    "claude-code-plugin",
+    "developer-tools",
+    "svg-animation",
+    "typescript"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "FortAwesome/Font-Awesome",
+   "stele": 77070,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-07-15",
+   "arhivat": false,
+   "descriere": "The iconic SVG, font, and CSS toolkit",
+   "topicuri": [
+    "css",
+    "font",
+    "fontawesome",
+    "icons",
+    "svg-icons",
+    "svg-sprites",
+    "webfont"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "simple-icons/simple-icons",
+   "stele": 26303,
+   "licenta": "CC0-1.0",
+   "ultimul_push": "2026-11-29",
+   "arhivat": false,
+   "descriere": "SVG icons for popular brands",
+   "topicuri": [
+    "brand",
+    "brand-assets",
+    "brand-colors",
+    "branding",
+    "branding-assets",
+    "brands",
+    "company-brands",
+    "design"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "lucide-icons/lucide",
+   "stele": 26176,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and…",
+   "topicuri": [
+    "feather-icons",
+    "figma",
+    "icons",
+    "react",
+    "svg",
+    "svg-icons",
+    "svgs",
+    "ui-components"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "tabler/tabler-icons",
+   "stele": 22895,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-30",
+   "arhivat": false,
+   "descriere": "A set of over 6500 free MIT-licensed high-quality SVG icons for you to use in your web projects.",
+   "topicuri": [
+    "bootstrap-icons",
+    "components",
+    "css",
+    "icon",
+    "icon-pack",
+    "icons",
+    "icons-pack",
+    "iconset"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "edent/SuperTinyIcons",
+   "stele": 15448,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-05-18",
+   "arhivat": false,
+   "descriere": "Under 1KB each! Super Tiny Icons are miniscule SVG versions of your favourite website and app logos",
+   "topicuri": [
+    "hacktoberfest",
+    "logo",
+    "social-media",
+    "svg",
+    "svg-icons",
+    "tiny-social-icons"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "react-icons/react-icons",
+   "stele": 12702,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-10-23",
+   "arhivat": false,
+   "descriere": "svg react icons of popular icon packs",
+   "topicuri": [
+    "icons",
+    "react",
+    "svg-icons"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "astrit/css.gg",
+   "stele": 10057,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2024-08-26",
+   "arhivat": false,
+   "descriere": "700+ Pure CSS, SVG & Figma UI Icons, 6000+ glyphs, patterns, colors and layouts.",
+   "topicuri": [
+    "adobe-xd",
+    "api",
+    "css",
+    "css-icon",
+    "customizable",
+    "figma",
+    "figma-ui-icons",
+    "icons"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "homarr-labs/dashboard-icons",
+   "stele": 9192,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "3,400+ curated icons and logos for dashboards and AI agents. SVG, PNG and WEBP on a free CDN, plus an MCP server for Claude Code, Codex, ChatGPT, Cursor, Hermes…",
+   "topicuri": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "dashboard",
+    "dashboard-icons",
+    "dashy",
+    "docker",
+    "heimdall"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "pheralb/svgl",
+   "stele": 6428,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "🧩 A beautiful library with SVG logos. Built with Sveltekit & Tailwind CSS.",
+   "topicuri": [
+    "hacktoberfest",
+    "logos",
+    "open-source",
+    "optimized",
+    "svelte",
+    "sveltekit",
+    "svg",
+    "svg-icons"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "alrra/browser-logos",
+   "stele": 6038,
+   "licenta": "MIT",
+   "ultimul_push": "2025-10-13",
+   "arhivat": false,
+   "descriere": "🗂 High resolution web browser logos",
+   "topicuri": [
+    "browser-logos",
+    "browsers",
+    "icons",
+    "iconset",
+    "iconsets",
+    "logo",
+    "logos",
+    "svg"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "evil-icons/evil-icons",
+   "stele": 5005,
+   "licenta": "MIT",
+   "ultimul_push": "2021-10-19",
+   "arhivat": false,
+   "descriere": "Simple and clean SVG icon pack with the code to support Rails, Sprockets, Node.js, Gulp, Grunt and CDN",
+   "topicuri": [
+    "evil-icons",
+    "icons",
+    "javascript",
+    "ruby",
+    "svg",
+    "svg-icons"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "iconoir-icons/iconoir",
+   "stele": 4713,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-21",
+   "arhivat": false,
+   "descriere": "Free, open source (MIT) SVG icon library: 1,383 icons (1,671 SVGs with solid variants) for React, React Native, Vue, Solid, Flutter, CSS, Figma and Framer.",
+   "topicuri": [
+    "css",
+    "figma",
+    "flutter",
+    "framer",
+    "free-icons",
+    "icon",
+    "icon-library",
+    "icon-pack"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "danklammer/bytesize-icons",
+   "stele": 3911,
+   "licenta": "MIT",
+   "ultimul_push": "2022-10-10",
+   "arhivat": false,
+   "descriere": "Tiny style-controlled SVG iconset (101 icons, 12kb)",
+   "topicuri": [
+    "icon-set",
+    "icons",
+    "iconset",
+    "inline-svg",
+    "lightweight",
+    "svg",
+    "svg-icons",
+    "web"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "box-icons/boxicons",
+   "stele": 3179,
+   "licenta": "MIT",
+   "ultimul_push": "2026-02-16",
+   "arhivat": false,
+   "descriere": "High Quality web friendly icons",
+   "topicuri": [
+    "icon-font",
+    "icon-pack",
+    "icons",
+    "svg",
+    "svg-icons"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "glincker/thesvg",
+   "stele": 3079,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "The open SVG brand library: 7,600+ brand logos and cloud icons (AWS, Azure, GCP) as official SVG. Search, copy, ship via npm, CDN, CLI, React, Vue, Svelte, Figm…",
+   "topicuri": [
+    "aws",
+    "brand-assets",
+    "brand-logos",
+    "cdn",
+    "cloud-icons",
+    "icon-library",
+    "icon-pack",
+    "icons"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "elizabetdev/react-kawaii",
+   "stele": 2960,
+   "licenta": "MIT",
+   "ultimul_push": "2025-09-28",
+   "arhivat": false,
+   "descriere": "Cute SVG React Components",
+   "topicuri": [
+    "components",
+    "cute",
+    "design",
+    "icons",
+    "illustration",
+    "kawaii",
+    "react-component",
+    "svg"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "spothq/cryptocurrency-icons",
+   "stele": 2758,
+   "licenta": "CC0-1.0",
+   "ultimul_push": "2024-08-19",
+   "arhivat": false,
+   "descriere": "A set of icons for all the main cryptocurrencies and altcoins, in a range of styles and sizes.",
+   "topicuri": [
+    "altcoin",
+    "altcoins",
+    "bitcoin",
+    "cc0",
+    "coin",
+    "crypto",
+    "cryptocurrencies",
+    "cryptocurrency"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "lobehub/lobe-icons",
+   "stele": 2753,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-30",
+   "arhivat": false,
+   "descriere": "🥨 Lobe Icons - Brings AI/LLM brand logos to your React & React Native apps — static SVG/PNG/WebP, no dependencies.",
+   "topicuri": [
+    "ai",
+    "ai-brands",
+    "ai-icons",
+    "brand-colors",
+    "brands",
+    "component",
+    "design",
+    "design-assets"
+   ]
+  },
+  {
+   "sursa": "svgicons",
+   "repo": "coreui/coreui-icons",
+   "stele": 2148,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-10-18",
+   "arhivat": false,
+   "descriere": "CoreUI Free Icons - Premium designed free icon set with marks in SVG, Webfont and raster formats",
+   "topicuri": [
+    "brand-icons",
+    "coreui-icons",
+    "font",
+    "icon-font",
+    "icon-pack",
+    "icon-set",
+    "iconfont",
+    "icons"
+   ]
+  },
+  {
+   "sursa": "textanim",
+   "repo": "gkurt/tegaki",
+   "stele": 3417,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-05",
+   "arhivat": false,
+   "descriere": "Handwriting animation for the web. Supports any font or text.",
+   "topicuri": [
+    "animation",
+    "calligraphy",
+    "cursive",
+    "font",
+    "handwriting",
+    "react",
+    "stroke-order",
+    "text-animation"
+   ]
+  },
+  {
+   "sursa": "textanim",
+   "repo": "alexmacarthur/typeit",
+   "stele": 3176,
+   "licenta": "GPL-3.0",
+   "ultimul_push": "2025-04-04",
+   "arhivat": false,
+   "descriere": "The most versatile JavaScript typewriter effect library on the planet.",
+   "topicuri": [
+    "animation",
+    "javascript",
+    "javascript-library",
+    "text-animation",
+    "text-effects",
+    "typewriter",
+    "typewriter-effect",
+    "typography"
+   ]
+  },
+  {
+   "sursa": "textanim",
+   "repo": "aagarwal1012/Animated-Text-Kit",
+   "stele": 1771,
+   "licenta": "MIT",
+   "ultimul_push": "2025-10-04",
+   "arhivat": false,
+   "descriere": "🔔 A flutter package to create cool and beautiful text animations. [Flutter Favorite Package]",
+   "topicuri": [
+    "animated-text-kit",
+    "animation",
+    "dart",
+    "flutter",
+    "flutter-package",
+    "material-design",
+    "text-animation"
+   ]
+  },
+  {
+   "sursa": "textanim",
+   "repo": "LeiQiaoZhi/Easy-Text-Effects-for-Unity",
+   "stele": 1087,
+   "licenta": "MIT",
+   "ultimul_push": "2026-03-12",
+   "arhivat": false,
+   "descriere": "An open-source Unity package for animating TextMeshPro text with customizable effects. Includes ready-to-use samples, real-time previews, and per-vertex animati…",
+   "topicuri": [
+    "game-development",
+    "text-animation",
+    "text-effects",
+    "textmeshpro",
+    "unity",
+    "unity-package"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "VoltAgent/awesome-design-md",
+   "stele": 130136,
+   "licenta": "MIT",
+   "ultimul_push": "2026-10-28",
+   "arhivat": false,
+   "descriere": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+   "topicuri": [
+    "awesome-list",
+    "design-md",
+    "design-system",
+    "design-tokens",
+    "figma",
+    "landing-page",
+    "vibe-coding",
+    "vibe-design"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "chakra-ui/panda",
+   "stele": 6264,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "🐼 Universal, Type-Safe, CSS-in-JS Framework for Design Systems ⚡",
+   "topicuri": [
+    "atomic-css",
+    "compiler",
+    "css",
+    "css-in-js",
+    "design-system",
+    "design-tokens",
+    "engine",
+    "framework-agnostic"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "Shopify/polaris-react-archive",
+   "stele": 6143,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-09-11",
+   "arhivat": true,
+   "descriere": "Shopify's Polaris Design System - React implementation (Deprecated)",
+   "topicuri": [
+    "component-library",
+    "design-system",
+    "design-systems",
+    "design-tokens",
+    "figma-plugin",
+    "icons",
+    "react",
+    "shopify-polaris"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "system-ui/theme-ui",
+   "stele": 5413,
+   "licenta": "MIT",
+   "ultimul_push": "2026-06-14",
+   "arhivat": false,
+   "descriere": "Build consistent, themeable React apps based on constraint-based design principles",
+   "topicuri": [
+    "color",
+    "design",
+    "design-system",
+    "design-tokens",
+    "emotion",
+    "layout",
+    "mdx",
+    "react"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "Manavarya09/design-extract",
+   "stele": 5245,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-25",
+   "arhivat": false,
+   "descriere": "Extract any website's complete design system with one command. DTCG tokens, semantic+primitive+composite, MCP server for Claude Code/Cursor/Windsurf, multi-plat…",
+   "topicuri": [
+    "accessibility",
+    "agent-skill",
+    "ai",
+    "chrome-extension",
+    "claude-code-plugin",
+    "cli",
+    "css",
+    "cursor"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "style-dictionary/style-dictionary",
+   "stele": 4907,
+   "licenta": "Apache-2.0",
+   "ultimul_push": "2026-11-03",
+   "arhivat": false,
+   "descriere": "A build system for creating cross-platform styles.",
+   "topicuri": [
+    "build-system",
+    "build-tool",
+    "cross-platform",
+    "design-systems",
+    "design-tokens",
+    "design-tools",
+    "style",
+    "style-tokens"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "dembrandt/dembrandt",
+   "stele": 4112,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-28",
+   "arhivat": false,
+   "descriere": "Extract any website’s design system into tokens in seconds: logo, colors, typography, borders & more. One command.",
+   "topicuri": [
+    "brand-audits",
+    "claude-code",
+    "cli",
+    "css",
+    "design-engineering",
+    "design-md",
+    "design-ops",
+    "design-system"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "plugin87/ux-ui-agent-skills",
+   "stele": 3258,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-18",
+   "arhivat": false,
+   "descriere": "Design-system skills for Claude Code, Codex, Cursor, Copilot and Gemini CLI: DTCG tokens, WCAG 2.2 AA to AAA, 2,144 design systems, 26 skills, any-framework cod…",
+   "topicuri": [
+    "accessibility",
+    "ai-agents",
+    "claude",
+    "claude-code",
+    "claude-skills",
+    "component-library",
+    "design-system",
+    "design-to-code"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "itmeo/webgradients",
+   "stele": 2505,
+   "licenta": "MIT",
+   "ultimul_push": "2026-08-03",
+   "arhivat": false,
+   "descriere": "180 free CSS3, Figma, Sketch & PSD gradients — plus a JSON dataset for design tools, generators, and AI agents.",
+   "topicuri": [
+    "ai-agents",
+    "background",
+    "colors",
+    "css",
+    "css-gradients",
+    "dataset",
+    "design",
+    "design-tokens"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "design-tokens/community-group",
+   "stele": 2193,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-11-01",
+   "arhivat": false,
+   "descriere": "This is the official DTCG repository for the design tokens site and specification.",
+   "topicuri": [
+    "design-system",
+    "design-systems",
+    "design-tokens"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "zanwei/design-dna",
+   "stele": 2181,
+   "licenta": "MIT",
+   "ultimul_push": "2026-08-28",
+   "arhivat": false,
+   "descriere": "Turn reference UIs (images, screenshots, URLs) into quantified Design DNA JSON—tokens, qualitative style, visual effects—then generate matching UI from your con…",
+   "topicuri": [
+    "agent-skills",
+    "claude-skills",
+    "codex-skills",
+    "cursor-skills",
+    "design-dna",
+    "design-system",
+    "design-tokens",
+    "skills-cli"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "salesforce-ux/theo",
+   "stele": 1989,
+   "licenta": "BSD-3-Clause",
+   "ultimul_push": "2025-06-09",
+   "arhivat": true,
+   "descriere": "Theo is a an abstraction for transforming and formatting Design Tokens",
+   "topicuri": [
+    "design-systems",
+    "design-tokens"
+   ]
+  },
+  {
+   "sursa": "tokens",
+   "repo": "tokens-studio/figma-plugin",
+   "stele": 1633,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Official repository of the plugin 'Tokens Studio for Figma' (Figma Tokens)",
+   "topicuri": [
+    "design-tokens",
+    "figma",
+    "styles",
+    "tokens"
+   ]
+  },
+  {
+   "sursa": "transitions",
+   "repo": "barbajs/barba",
+   "stele": 13013,
+   "licenta": "MIT",
+   "ultimul_push": "2024-12-02",
+   "arhivat": false,
+   "descriere": "Create badass, fluid and smooth transitions between your website’s pages",
+   "topicuri": [
+    "animation",
+    "barba",
+    "barbajs",
+    "css",
+    "fluid",
+    "library",
+    "page",
+    "page-transitions"
+   ]
+  },
+  {
+   "sursa": "transitions",
+   "repo": "swup/swup",
+   "stele": 5259,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Versatile and extensible page transition library for server-rendered websites 🎉",
+   "topicuri": [
+    "animation",
+    "javascript",
+    "page-transitions",
+    "router",
+    "transition",
+    "view-transitions"
+   ]
+  },
+  {
+   "sursa": "transitions",
+   "repo": "sdras/page-transitions-travelapp",
+   "stele": 1713,
+   "licenta": null,
+   "ultimul_push": "2023-10-17",
+   "arhivat": false,
+   "descriere": "Travel App, Native-like Page Transitions",
+   "topicuri": [
+    "animations",
+    "native-like-transitions",
+    "nuxt",
+    "page-transitions",
+    "page-transitions-nuxt",
+    "page-transitions-vue",
+    "vue",
+    "vuejs"
+   ]
+  },
+  {
+   "sursa": "transitions",
+   "repo": "illinois/next-page-transitions",
+   "stele": 544,
+   "licenta": "MIT",
+   "ultimul_push": "2023-03-10",
+   "arhivat": true,
+   "descriere": "Simple and customizable page transitions for Next.js apps",
+   "topicuri": [
+    "nextjs",
+    "page-transitions",
+    "page-transitions-next",
+    "react",
+    "reactjs"
+   ]
+  },
+  {
+   "sursa": "uianim",
+   "repo": "ibelick/motion-primitives",
+   "stele": 7077,
+   "licenta": "MIT",
+   "ultimul_push": "2026-09-28",
+   "arhivat": false,
+   "descriere": "UI kit to make beautiful, animated interfaces, faster. Customizable. Open Source.",
+   "topicuri": [
+    "animate",
+    "animated",
+    "animation",
+    "components",
+    "framer-motion",
+    "library",
+    "motion",
+    "tailwindcss"
+   ]
+  },
+  {
+   "sursa": "uianim",
+   "repo": "starc007/ui-components",
+   "stele": 2056,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Free animated components for React, Next.js and React Native.",
+   "topicuri": [
+    "animated-components",
+    "animation",
+    "beui",
+    "component-library",
+    "expo",
+    "framer-motion",
+    "motion",
+    "nextjs"
+   ]
+  },
+  {
+   "sursa": "webgl",
+   "repo": "lemomo-ai/lemo-opuscar",
+   "stele": 23444,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2026-11-26",
+   "arhivat": false,
+   "descriere": "A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Cla…",
+   "topicuri": [
+    "agent-skills",
+    "ai-agents",
+    "ai-short-film",
+    "ai-video",
+    "animation",
+    "canvas",
+    "claude",
+    "claude-code"
+   ]
+  },
+  {
+   "sursa": "webgl",
+   "repo": "antvis/G2",
+   "stele": 12678,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "📊 The concise and progressive visualization grammar.",
+   "topicuri": [
+    "animation",
+    "canvas",
+    "chart",
+    "grammar",
+    "graphics",
+    "hacktoberfest",
+    "interaction",
+    "svg"
+   ]
+  },
+  {
+   "sursa": "webgl",
+   "repo": "jonobr1/two.js",
+   "stele": 8831,
+   "licenta": "MIT",
+   "ultimul_push": "2026-11-25",
+   "arhivat": false,
+   "descriere": "A renderer agnostic two-dimensional drawing api for the web",
+   "topicuri": [
+    "2d",
+    "animation",
+    "bitmap-graphics",
+    "canvas",
+    "es6",
+    "html5",
+    "javascript",
+    "renderer"
+   ]
+  },
+  {
+   "sursa": "webgl",
+   "repo": "galacean/engine",
+   "stele": 5929,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "A typescript interactive engine, support 2D, 3D, animation, physics, built on WebGL and glTF.",
+   "topicuri": [
+    "2d",
+    "3d",
+    "animation",
+    "graphics",
+    "html5",
+    "input",
+    "javascript",
+    "physics"
+   ]
+  },
+  {
+   "sursa": "webgl",
+   "repo": "bradley/Blotter",
+   "stele": 3085,
+   "licenta": "NOASSERTION",
+   "ultimul_push": "2020-07-28",
+   "arhivat": false,
+   "descriere": "A JavaScript API for drawing unconventional text effects on the web.",
+   "topicuri": [
+    "animation",
+    "creative-coding",
+    "css",
+    "design",
+    "glsl",
+    "glsl-shaders",
+    "javascript",
+    "lsd"
+   ]
+  },
+  {
+   "sursa": "webgl",
+   "repo": "thorvg/thorvg",
+   "stele": 1942,
+   "licenta": "MIT",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "A production-ready C++ vector graphics engine supporting SVG and Lottie formats, featuring advanced rendering backends such as WebGPU for high-performance graph…",
+   "topicuri": [
+    "2d-graphics",
+    "animation",
+    "embedded",
+    "graphics-library",
+    "lottie",
+    "lottie-animation",
+    "opengl",
+    "otf"
+   ]
+  },
+  {
+   "sursa": "webgl",
+   "repo": "HaD0Yun/CozyClay",
+   "stele": 1870,
+   "licenta": "AGPL-3.0",
+   "ultimul_push": "2026-12-01",
+   "arhivat": false,
+   "descriere": "Open source previs software in the browser: block a scene, pose characters, author camera moves and cuts, then take the same shots to an AI video model.",
+   "topicuri": [
+    "3d",
+    "3d-animation",
+    "ai",
+    "ai-video",
+    "animation",
+    "blender",
+    "camera-control",
+    "llm-agent"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+/* Ecranul de pontaj — Samsung T24D390 (60 cm, 1920x1080), fara touch, pornit non-stop.
+   Stil: culori pline si puternice, luciu ca de sticla, compozitie simpla.
+   Pi 2 randeaza fara placa video: tot luciul e din gradiente STATICE (pictate o data),
+   miscarea doar prin transform/opacity, fara filter/backdrop-filter. */
+
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: block;
+  src: url(fonts/inter-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: block;
+  src: url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --bg: #050507;
+  --white: #ffffff;
+  --muted: rgba(255, 255, 255, 0.55);
+  --line: rgba(255, 255, 255, 0.16);
+  --ok: #2ee88a;
+  --warn: #ffb020;
+  --brand: #ff2e45;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: "Inter", "DejaVu Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font);
+  font-feature-settings: "cv11", "ss01";
+  cursor: none;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------------ asteptare */
+.idle {
+  position: fixed; inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 4.4vh 4.6vw 6vh;
+  background:
+    radial-gradient(ellipse 70% 38% at 50% -6%, rgba(255, 255, 255, 0.10), transparent 70%),      /* luciu sus */
+    radial-gradient(ellipse 65% 45% at 50% 112%, rgba(255, 46, 69, 0.42), transparent 70%),        /* culoare jos */
+    radial-gradient(ellipse 45% 35% at 88% 105%, rgba(255, 140, 50, 0.20), transparent 70%),
+    linear-gradient(170deg, #17181d 0%, #0a0a0d 55%, var(--bg) 100%);
+  transition: filter 2s ease;
+}
+body.night .idle { filter: brightness(0.4); }
+body.showing .idle { visibility: hidden; transition: none; }
+
+.idle > * { transition: transform 3s ease; transform: translate(var(--sx, 0), var(--sy, 0)); }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; }
+.place { font-size: 1.9vh; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); }
+
+.status {
+  display: flex; align-items: center; gap: 1.1vh;
+  font-size: 1.8vh; font-weight: 500; color: var(--muted);
+  padding: 0.9vh 1.9vh; border-radius: 99px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.status .dot { width: 1vh; height: 1vh; border-radius: 50%; background: var(--ok); box-shadow: 0 0 1.2vh var(--ok); }
+.status.offline { color: var(--warn); }
+.status.offline .dot { background: var(--warn); box-shadow: 0 0 1.2vh var(--warn); animation: blink 1.6s steps(2) infinite; }
+
+.hero { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.clock {
+  font-size: 30vh; font-weight: 250; line-height: 0.92; letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffffff 30%, #b9bec8 100%);     /* luciu metalic pe cifre */
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+/* culoare proprie: pe Pi, textul luciu (background-clip) nu se aplica elementelor pozitionate */
+.clock .colon { margin: 0 0.01em; position: relative; top: -0.07em; color: rgba(255, 255, 255, 0.5); -webkit-text-fill-color: rgba(255, 255, 255, 0.5); }
+.date { margin-top: 3vh; font-size: 2.6vh; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+.holiday {
+  margin-top: 2.8vh; font-size: 2.4vh; font-weight: 600; color: #fff;
+  padding: 1vh 2.8vh; border-radius: 99px;
+  background: linear-gradient(180deg, #ff5a6c, #d4142c);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1vh 3vh rgba(212, 20, 44, 0.35);
+}
+
+.prompt { display: flex; justify-content: center; }
+.pill {
+  position: relative;
+  display: flex; align-items: center; gap: 2vh;
+  padding: 2vh 4vh 2vh 3.2vh; border-radius: 99px;
+  font-size: 2.8vh; font-weight: 500; letter-spacing: 0.01em;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 52%, rgba(255, 255, 255, 0.03) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 2vh 5vh rgba(0, 0, 0, 0.45);
+}
+.pill::after {                                   /* halou care respira: doar opacitate, ieftin */
+  content: ""; position: absolute; inset: -0.8vh; border-radius: 99px;
+  box-shadow: 0 0 0 1px rgba(255, 46, 69, 0.6), 0 0 3vh rgba(255, 46, 69, 0.35);
+  opacity: 0; animation: breathe 3.2s steps(8) infinite; will-change: opacity;   /* in pasi: ~2,5 repictari/s, nu 60 */
+}
+.pill .card { width: 5.4vh; height: 3.7vh; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+.pill .nfc { stroke: var(--brand); animation: nfc 2.2s steps(4) infinite; }
+
+/* ------------------------------------------------------------------ rezultat */
+.result {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -12%, rgba(255, 255, 255, 0.38), transparent 62%),      /* reflexia de sus */
+    linear-gradient(112deg, transparent 38%, rgba(255, 255, 255, 0.07) 46%, transparent 54%),        /* dunga de luciu */
+    radial-gradient(ellipse 110% 60% at 50% 118%, rgba(0, 0, 0, 0.35), transparent 70%),              /* adancime jos */
+    linear-gradient(165deg, var(--c1) 0%, var(--c2) 50%, var(--c3) 100%);
+}
+.result[hidden] { display: none; }
+
+/* culori pline; --tint = accentul desenelor pe fundalul colorat */
+.result.in       { --c1: #27e58f; --c2: #00a656; --c3: #005c30; --tint: #d6ffe9; --hand: rgba(255,255,255,0.16); }
+.result.out      { --c1: #29d3f0; --c2: #0a8fc2; --c3: #064a78; --tint: #d8f6ff; --hand: rgba(255,255,255,0.16); }
+.result.birthday { --c1: #ffd23f; --c2: #ff8a1f; --c3: #d63a5e; --tint: #fff4cf; --hand: rgba(255,255,255,0.16); }
+.result.dup      { --c1: #5fe3a5; --c2: #1f9e67; --c3: #0d5a3a; --tint: #e0fff0; --hand: rgba(255,255,255,0.16); }
+.result.offline  { --c1: #ffc53d; --c2: #f08c00; --c3: #9a4a00; --tint: #fff1cc; --hand: rgba(255,255,255,0.16); }
+.result.problem  { --c1: #ff5a67; --c2: #e0112b; --c3: #7a0615; --tint: #ffe0e3; --hand: rgba(255,255,255,0.16); }
+.result { --accent: var(--tint); --soft: rgba(255, 255, 255, 0.22); }
+
+#confetti { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+
+.result-inner {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: 86vw;
+}
+
+/* bila de sticla cu animatia */
+.orb {
+  position: relative;
+  width: 24vh; height: 24vh; border-radius: 50%;
+  display: grid; place-items: center;
+  margin-bottom: 3.8vh;
+  background: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.10) 52%, rgba(255, 255, 255, 0.05) 75%);
+  box-shadow:
+    inset 0 0.25vh 0 rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 -2.5vh 4vh rgba(0, 0, 0, 0.10),
+    0 3vh 6vh rgba(0, 0, 0, 0.22);
+}
+.orb::before {                                   /* reflexia lucioasa */
+  content: ""; position: absolute; left: 20%; right: 20%; top: 4%; height: 28%; border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+}
+.anim { position: relative; width: 18.5vh; height: 18.5vh; color: #fff; will-change: transform; }
+.anim svg { width: 100%; height: 100%; overflow: visible; }
+
+.chip {
+  font-size: 1.9vh; font-weight: 650; letter-spacing: 0.26em; text-transform: uppercase;
+  padding: 1vh 2.4vh; border-radius: 99px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.12));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.greeting { margin-top: 2.6vh; font-size: 5vh; font-weight: 400; line-height: 1.1; color: rgba(255, 255, 255, 0.92); }
+.name {
+  margin-top: 0.3vh;
+  font-size: 14vh; font-weight: 750; line-height: 1.02; letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.name:empty { display: none; }
+.message { margin-top: 2.8vh; font-size: 3.5vh; font-weight: 450; line-height: 1.4; max-width: 42ch; color: rgba(255, 255, 255, 0.95); }
+.extra {
+  margin-top: 2.4vh; font-size: 2.5vh; font-weight: 600; color: #fff;
+  padding: 0.9vh 2.4vh; border-radius: 99px;
+  background: rgba(0, 0, 0, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.extra:empty { display: none; }
+.extra.mono { font-variant-numeric: tabular-nums; letter-spacing: 0.2em; }
+
+.result-inner > * { opacity: 0; transform: translateY(1.4vh); will-change: transform, opacity; }
+.result.visible .result-inner > * { animation: rise-in 0.7s var(--ease) forwards; }
+/* modul lite (Pi 2): textul apare direct; ramane doar animatia din bila si confetti */
+.lite .result-inner > *, .lite.result-inner > * { opacity: 1 !important; transform: none !important; animation: none !important; will-change: auto; }
+.result.visible .result-inner > :nth-child(2) { animation-delay: 0.1s; }
+.result.visible .result-inner > :nth-child(3) { animation-delay: 0.16s; }
+.result.visible .result-inner > :nth-child(4) { animation-delay: 0.22s; }
+.result.visible .result-inner > :nth-child(5) { animation-delay: 0.36s; }
+.result.visible .result-inner > :nth-child(6) { animation-delay: 0.46s; }
+
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 0.5vh; background: rgba(0, 0, 0, 0.18); }
+.progress span { display: block; height: 100%; width: 100%; background: rgba(255, 255, 255, 0.85); transform-origin: left; }
+
+.balloon {
+  position: absolute; bottom: -22vh; z-index: 0;
+  width: 8vh; height: 10vh; border-radius: 50% 50% 48% 48%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.75), transparent 26%), var(--c);
+  opacity: 0.9; will-change: transform;
+  animation: balloon var(--t) cubic-bezier(0.3, 0.1, 0.4, 1) var(--d) forwards;
+}
+.balloon::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 8vh; background: rgba(255, 255, 255, 0.5); }
+
+/* ------------------------------------------------------------------ se inregistreaza */
+.reading {
+  position: fixed; left: 50%; bottom: 6vh; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 1.4vh;
+  font-size: 2.4vh; font-weight: 500; padding: 1.4vh 3vh; border-radius: 99px;
+  background: linear-gradient(180deg, #2a2c33, #16171b);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1vh 3vh rgba(0, 0, 0, 0.5);
+}
+.reading[hidden] { display: none; }
+.spinner { width: 2.2vh; height: 2.2vh; border-radius: 50%; border: 0.35vh solid rgba(255, 255, 255, 0.2); border-top-color: #fff; animation: spin 0.8s linear infinite; }
+
+.fps { position: fixed; top: 1vh; left: 1vh; z-index: 20; font: 600 2vh/1 monospace; color: #0f0; background: #000; padding: 0.6vh; }
+.fps[hidden] { display: none; }
+.demo-help { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; font-size: 1.6vh; text-align: center; padding: 0.8vh; color: #000; background: #ffb020; }
+.demo-help[hidden] { display: none; }
+
+@keyframes breathe { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+/* ------------------------------------------------------------------ desen SVG */
+.anim .accent { stroke: var(--accent); }
+.anim .soft { opacity: 0.45; }
+.anim .fill-soft { fill: var(--soft); }
+.anim .fill-accent { fill: var(--accent); }
+.anim .fill-hand { fill: var(--hand); stroke-width: 5; }
+
+.anim .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.8s var(--ease) forwards; }
+.anim .pop { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.anim .spark { opacity: 0; transform-origin: 100px 100px; animation: spark 0.7s ease-out forwards; stroke: var(--accent); stroke-width: 5; }
+.anim .rise { animation: sunrise 1.6s var(--ease) forwards; transform: translateY(60px); }
+.anim .rays { stroke: var(--accent); stroke-width: 5; opacity: 0; animation: fade-in 0.8s ease 1s forwards; }
+.anim .spin-slow { transform-origin: 100px 140px; animation: fade-in 0.8s ease 1s forwards, spin 24s linear infinite; }
+.anim .steam { opacity: 0; stroke-width: 5; animation: steam 2.4s ease-in-out infinite; }
+.anim .grow { transform-box: fill-box; transform-origin: bottom center; transform: scaleY(0); animation: grow 0.7s var(--ease) forwards; }
+.anim .leaf { opacity: 0; color: var(--accent); animation: leaf 2.6s ease-in forwards; }
+.anim .wave-hand { transform-origin: 100px 160px; animation: wave 1.6s ease-in-out 0.1s 2; }
+.anim .motion { opacity: 0; stroke: var(--accent); stroke-width: 5; animation: blink 0.8s ease-in-out infinite; }
+.anim .sink { transform: translateY(-46px); animation: sink 3.2s var(--ease) forwards; }
+.anim .bird { opacity: 0; stroke-width: 4; animation: bird 3s ease-out forwards; }
+.anim .window { fill: var(--accent); opacity: 0; animation: lights 0.3s steps(2) forwards; }
+.anim .smoke { opacity: 0; transform-box: fill-box; transform-origin: center; animation: smoke 2.4s ease-out infinite; }
+.anim .float { animation: float 3.2s ease-in-out infinite; }
+.anim .twinkle { stroke: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: center; animation: twinkle 1.8s ease-in-out infinite; }
+.anim .flame { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: bottom center; animation: fade-in 0.3s ease forwards, flicker 0.5s ease-in-out infinite alternate; }
+.anim .shake { animation: shake 0.55s ease 0.35s; }
+.anim .pulse-dash { stroke: var(--accent); animation: dash 1s linear infinite; }
+
+/* dupa regulile de mai sus: shorthand-ul `animation` ar reseta intarzierea */
+.anim [style*="--d"] { animation-delay: var(--d); }
+
+@keyframes draw    { to { stroke-dashoffset: 0; } }
+@keyframes pop     { to { transform: scale(1); } }
+@keyframes spark   { 0% { opacity: 0; transform: scale(0.7); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
+@keyframes sunrise { to { transform: translateY(0); } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes steam   { 0% { opacity: 0; transform: translateY(12px); } 40% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-16px); } }
+@keyframes grow    { to { transform: scaleY(1); } }
+@keyframes leaf    { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(-30px, 100px) rotate(160deg); } }
+@keyframes wave    { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-16deg); } 35% { transform: rotate(14deg); } 55% { transform: rotate(-12deg); } 75% { transform: rotate(10deg); } }
+@keyframes blink   { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+@keyframes sink    { to { transform: translateY(18px); } }
+@keyframes bird    { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 0.8; } 100% { opacity: 0; transform: translate(40px, -18px); } }
+@keyframes lights  { to { opacity: 1; } }
+@keyframes smoke   { 0% { opacity: 0.45; transform: translateY(0) scale(0.6); } 100% { opacity: 0; transform: translateY(-40px) scale(1.7); } }
+@keyframes float   { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(5px); } }
+@keyframes twinkle { 0%, 100% { opacity: 0.1; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes flicker { from { transform: scale(1, 1); } to { transform: scale(0.85, 1.12); } }
+@keyframes shake   { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+@keyframes dash    { to { stroke-dashoffset: -28; } }
+@keyframes rise-in { to { opacity: 1; transform: none; } }
+@keyframes nfc     { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+@keyframes ring    { 0% { opacity: 0.55; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes balloon { 0% { transform: translate(0, 0) rotate(-4deg); } 50% { transform: translate(var(--sway), -60vh) rotate(4deg); } 100% { transform: translate(0, -135vh) rotate(-3deg); } }
+@keyframes progress { from { transform: scaleX(1); } to { transform: scaleX(0); } }

@@ -1,0 +1,1419 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeria de animații · biblioteca de design</title>
+<style>
+/* ═══════════ PAGINA (cadrul galeriei: alb calm, un accent) ═══════════ */
+:root{--bg:#F5F5F3;--card:#fff;--ink:#161616;--ink2:#66665F;--line:#E1E1DC;--acc:#EB6A1C;--acc-t:#B4470C;--r:16px;
+  --ease:cubic-bezier(.16,1,.3,1);--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sys);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.bara{position:sticky;top:0;z-index:50;background:rgba(245,245,243,.82);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);border-bottom:1px solid var(--line)}
+.bara-in{max-width:1320px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.bara b{font-size:15px;font-weight:650;letter-spacing:-.01em}
+.bara nav{display:flex;gap:4px;flex-wrap:wrap}
+.bara nav a{font-size:13.5px;color:var(--ink2);text-decoration:none;padding:6px 12px;border-radius:999px;transition:background .25s var(--ease),color .25s}
+.bara nav a:hover{background:rgba(22,22,22,.06);color:var(--ink)}
+.bara .dr{margin-left:auto;display:flex;gap:8px}
+.btn-p{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:550;cursor:pointer;transition:border-color .25s,transform .2s var(--ease)}
+.btn-p:hover{border-color:var(--ink)}
+.btn-p:active{transform:scale(.97)}
+.btn-p[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-p svg{width:16px;height:16px}
+main{max-width:1320px;margin:0 auto;padding:40px 32px 96px}
+.cap h1{margin:0;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:600}
+.cap p{margin:12px 0 0;max-width:720px;color:var(--ink2);font-size:17px}
+.leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13.5px;color:var(--ink2)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.sec{margin-top:64px}
+.sec-cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-bottom:20px}
+.sec-cap h2{margin:0;font-size:26px;letter-spacing:-.02em;font-weight:600}
+.sec-cap p{margin:4px 0 0;color:var(--ink2);font-size:14.5px;max-width:760px}
+.cale{font:12px/1.45 var(--mono);color:var(--ink2);word-break:break-word}
+.eti{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.eti.ok{background:rgba(235,106,28,.12);color:var(--acc-t)}
+.eti.uz{background:rgba(22,22,22,.06);color:var(--ink2)}
+.eti.lab{background:rgba(22,22,22,.04);color:var(--ink2);border:1px dashed #C9C9C2}
+.grila{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.lat{grid-column:1/-1}
+.t{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
+.st{position:relative;min-height:230px;display:grid;place-items:center;padding:24px;overflow:hidden;isolation:isolate}
+.info{padding:14px 16px 16px;border-top:1px solid var(--line);display:grid;gap:6px;background:var(--card)}
+.info .r{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.info h3{margin:0;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.info p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.45}
+.rp{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;transition:border-color .2s,transform .5s var(--ease)}
+.rp:hover{border-color:var(--ink)}
+.rp:active{transform:rotate(-180deg) scale(.92)}
+.rp svg{width:15px;height:15px}
+.hint{font-size:12.5px;color:var(--ink2);font-style:normal}
+/* pauză când nu se vede / mod ușor: nimic nu rulează în gol */
+.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+.ascuns .demo *,.ascuns .demo *::before,.ascuns .demo *::after{animation-play-state:paused!important}
+/* mod ușor = regula din FABRICA: totul sare direct la starea finală, fără blur; nimic nu rămâne ascuns */
+html.usor .demo *,html.usor .demo *::before,html.usor .demo *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
+html.usor .demo *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lipsa{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.lipsa li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:4px}
+.lipsa b{font-size:14.5px;font-weight:600}
+.lipsa span{font-size:13.5px;color:var(--ink2)}
+.lab-cadru{width:100%;height:78vh;border:0;border-radius:12px;background:#fff}
+@media (max-width:760px){.bara{position:static}.st-hdr{min-height:300px}main{padding:28px 16px 64px}.bara-in{padding:10px 16px}.grila{grid-template-columns:minmax(0,1fr)}.bara nav{display:none}}
+
+/* ═══════════ 1 · STICLA LICHIDĂ — FABRICA (CSS copiat din sticla-lichida.md §4) ═══════════ */
+.sticla-ui{--st-fond:#1a130e;--st-sticla:rgba(255,248,240,.085);--st-sticla-2:rgba(255,248,240,.13);--st-muchie:rgba(255,255,255,.14);--st-muchie-sus:rgba(255,255,255,.30);
+  --st-text:#fbf7f2;--st-text-2:rgba(251,247,242,.72);--st-text-3:rgba(251,247,242,.50);--st-arc:cubic-bezier(.32,1.42,.58,1);--st-lin:cubic-bezier(.22,.8,.24,1);
+  position:relative;isolation:isolate;border-radius:28px;overflow:hidden;padding:28px;background:var(--st-fond);color:var(--st-text);font-family:"Geist",var(--sys)}
+.sticla-ui .hala{position:absolute;inset:0;z-index:-1;pointer-events:none;background:#1a130e url(galerie-poze/hala.jpg) center 40%/cover no-repeat}
+.sticla-ui .hala::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(24,16,10,.66) 0%,rgba(24,16,10,.46) 35%,rgba(20,13,8,.64) 70%,rgba(14,9,6,.88) 100%),
+  radial-gradient(120% 80% at 50% 40%,transparent 40%,rgba(10,7,5,.55) 100%)}
+.sticla-ui .card{position:relative;border-radius:24px;border:1px solid var(--st-muchie);border-top-color:var(--st-muchie-sus);
+  background:linear-gradient(180deg,rgba(255,248,240,.10),rgba(255,248,240,.05)),rgba(30,21,15,.30);
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 60px -30px rgba(0,0,0,.7),0 2px 6px -2px rgba(0,0,0,.35)}
+.sticla-ui .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,236,214,.09),transparent 60%)}
+.sticla-ui .card:hover::after{opacity:1}
+.sticla-ui .card-hover:hover{transform:translateY(-3px);background:linear-gradient(180deg,rgba(255,248,240,.14),rgba(255,248,240,.07)),rgba(30,21,15,.30)}
+.sticla-ui .card-hover{transition:transform .45s var(--st-arc),background .3s}
+html.usor .sticla-ui .card{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(48,36,27,.92)}
+.sticla-ui .eticheta{letter-spacing:.04em;font-size:12.5px;color:var(--st-text-3)}
+.sticla-ui .titlu-card{color:var(--st-text);font-size:15px;font-weight:600}
+.sticla-ui .kpi-val{font-size:36px;letter-spacing:-.035em;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.sticla-ui .kpi-sub{color:var(--st-text-3);font-size:12.5px}
+.sticla-ui .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border:1px solid transparent;font-size:14px;font-weight:600;cursor:pointer;border-radius:999px;transition:transform .25s var(--st-arc)}
+.sticla-ui .btn:active{transform:scale(.95)}
+.sticla-ui .btn-sec{background:rgba(255,248,240,.08);border-color:rgba(255,255,255,.16);color:var(--st-text)}
+.sticla-ui .btn-prim{color:#2a1505;background:linear-gradient(180deg,#ffb066,#ff7a1a);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 24px -10px rgba(255,122,26,.95)}
+.pill-ui{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--st-text-2);
+  border:1px solid var(--st-muchie);border-top-color:var(--st-muchie-sus);background:var(--st-sticla);
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
+.pill-ui b{color:var(--st-text);font-weight:600}
+.punct-ui{position:relative;width:8px;height:8px;border-radius:50%;background:#5ee08f}
+.punct-ui::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #5ee08f;opacity:0;animation:val-ui 2.4s var(--st-lin) infinite}
+@keyframes val-ui{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.rotund-ui{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--st-text);cursor:pointer;
+  border:1px solid var(--st-muchie);border-top-color:var(--st-muchie-sus);background:var(--st-sticla);transition:transform .25s var(--st-arc),background .2s}
+.rotund-ui:hover{background:var(--st-sticla-2)}
+.rotund-ui:active{transform:scale(.92)}
+.rotund-ui[aria-pressed="true"]{background:rgba(255,122,26,.22);border-color:rgba(255,160,90,.55)}
+.rotund-ui svg{width:18px;height:18px}
+.tab-uri-ui{position:relative;display:inline-flex;align-items:center;gap:0;padding:5px;max-width:100%;overflow-x:auto;scrollbar-width:none;border-radius:999px;
+  border:1px solid var(--st-muchie);border-top-color:var(--st-muchie-sus);background:var(--st-sticla);
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
+.tab-uri-ui::-webkit-scrollbar{display:none}
+.tab-ui{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;white-space:nowrap;text-decoration:none;
+  font-size:14px;font-weight:500;color:var(--st-text-2);transition:color .35s var(--st-lin)}
+.tab-ui svg{width:17px;height:17px}
+.tab-ui:hover{color:var(--st-text)}
+.tab-ui[aria-current="page"]{color:#24160c}
+.tab-uri-ui.misca .tab-ui[aria-current="page"]{color:var(--st-text-2)}
+.tab-uri-ui.mic .tab-ui{height:34px;padding:0 14px;font-size:13px}
+.pastila-ui{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background-color:rgba(251,246,240,1);
+  box-shadow:0 1px 0 #fff inset,0 -6px 10px -6px rgba(120,80,40,.18) inset,0 10px 22px -10px rgba(255,122,26,.9),0 2px 6px rgba(0,0,0,.25);
+  transition:left .62s var(--st-arc),width .62s var(--st-arc),background-color .3s,transform .5s var(--st-arc)}
+.tab-uri-ui.portocaliu .pastila-ui{background-color:#ff8a2e;background-image:linear-gradient(180deg,rgba(255,200,140,.55),rgba(255,122,26,0))}
+.tab-uri-ui.portocaliu .tab-ui[aria-current="page"]{color:#2a1505}
+.pastila-ui.curge,.pastila-ui.strange{background-color:rgba(255,255,255,.3);background-image:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 1px rgba(255,255,255,.35) inset,0 8px 20px -10px rgba(0,0,0,.5);transform:scaleY(.86);
+  -webkit-backdrop-filter:blur(3px) saturate(180%);backdrop-filter:blur(3px) saturate(180%)}
+.pastila-ui.curge{transition:left .2s cubic-bezier(.3,0,.2,1),width .2s cubic-bezier(.3,0,.2,1),background-color .05s,box-shadow .05s,transform .2s}
+.pastila-ui.strange{transition:left .5s var(--st-arc),width .5s var(--st-arc),background-color .05s,box-shadow .05s,transform .5s var(--st-arc)}
+.tab-uri-ui.fix .pastila-ui{transition:none!important}
+.cap-ui h1{margin:0;font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.02em;animation:clar-ui .8s var(--st-lin) both}
+.cap-ui p{margin:4px 0 0;color:var(--st-text-3);font-size:13px}
+.continut-ui>*{animation:urca-ui .5s var(--st-lin) both}
+.continut-ui>*:nth-child(2){animation-delay:.05s}.continut-ui>*:nth-child(3){animation-delay:.1s}.continut-ui>*:nth-child(4){animation-delay:.15s}
+@keyframes urca-ui{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes clar-ui{from{opacity:0;filter:blur(12px);letter-spacing:.02em}to{opacity:1;filter:none;letter-spacing:-.02em}}
+.bara-ritm{transform-box:fill-box;transform-origin:50% 100%;animation:creste-ui .9s var(--st-lin) both}
+@keyframes creste-ui{from{transform:scaleY(0);opacity:.3}}
+.inel-arc{animation:inel-ui 1.6s var(--st-lin) both}
+@keyframes inel-ui{from{stroke-dashoffset:515.2}}
+/* plăcile galeriei, în secțiunea de sticlă */
+.sticla-ui .sec-cap{border-top-color:rgba(255,255,255,.14)}
+.sticla-ui .sec-cap p,.sticla-ui .cale{color:var(--st-text-3)}
+.sticla-ui .eti.ok{background:rgba(255,122,26,.22);color:#ffd3a6}
+.sticla-ui .t{background:transparent;border:0;overflow:visible}
+.sticla-ui .t>.card{display:flex;flex-direction:column;height:100%}
+.sticla-ui .st{min-height:240px}
+.sticla-ui .info{background:transparent;border-top:1px solid rgba(255,255,255,.08)}
+.sticla-ui .info p{color:var(--st-text-2)}
+.sticla-ui .rp{background:var(--st-sticla);border:1px solid var(--st-muchie);border-top-color:var(--st-muchie-sus);color:var(--st-text)}
+.sticla-ui .rp:hover{background:var(--st-sticla-2)}
+.kpi-rand{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.kpi-rand .card{padding:16px}
+.mini{padding:12px 14px;border-radius:16px!important;font-size:13px;color:var(--st-text-2)}
+
+/* ═══════════ 2 · SITE — S07 Premium + adaosurile live (CSS din RaSystem.tsx și SiteHeader.tsx) ═══════════ */
+.ra{--ink:#161616;--ink2:#66665F;--bg:#F5F5F3;--bg2:#FFFFFF;--bg3:#EEEEEA;--acc:#EB6A1C;--acc-t:#B4470C;--acc-h:#F7832F;--line:#E1E1DC;--r:10px;--r-s:8px;
+  --ease:cubic-bezier(.16,1,.3,1);--display:"Instrument Sans",var(--sys);--mono2:"JetBrains Mono",var(--mono);font-family:var(--display);color:var(--ink)}
+.ra .st{background:var(--bg)}
+.ra-d{margin:0;font-family:var(--display);font-size:34px;line-height:1.08;letter-spacing:-0.025em;font-weight:500;text-wrap:balance}
+.ra-m{font-family:var(--mono2);font-size:12px;line-height:1.45;letter-spacing:.01em;color:var(--ink2)}
+.ra-rv{transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--rv-i,0) * 70ms)}
+.ra-rv--wait{opacity:0;transform:translateY(18px)}
+.ra-rv .ra-d,.ra-rv h2{clip-path:inset(-20% -4% -30% -4%);transition:clip-path 1.1s var(--ease),transform 1.1s var(--ease)}
+.ra-rv--wait .ra-d,.ra-rv--wait h2{clip-path:inset(-20% -4% 100% -4%);transform:translateY(.3em)}
+.ra-media{position:relative;overflow:hidden;border-radius:var(--r-s);background:var(--bg3);aspect-ratio:4/3}
+.ra-media img{display:block;width:100%;height:100%;object-fit:cover}
+.ra-rv .ra-media img{transition:opacity 1s var(--ease),transform 1.6s var(--ease),clip-path 1.3s var(--ease)}
+.ra-rv--wait .ra-media img{opacity:0;transform:scale(1.08);clip-path:inset(7% 7% 7% 7%)}
+.ra-rv--in .ra-media img{clip-path:inset(0 0 0 0)}
+.ra-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-top:20px;border-top:1px solid transparent;position:relative;width:100%}
+.ra-hd::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ink);transform-origin:0 50%;transition:transform 1.2s var(--ease)}
+.ra-rv--wait.ra-hd::before{transform:scaleX(0)}
+.ra-enter{display:grid;gap:12px;justify-items:start;width:100%}
+.ra-enter>*:not(h1){animation:ra-in 1s var(--ease) both}
+.ra-enter>*:nth-child(1){animation-delay:.05s}.ra-enter>*:nth-child(3){animation-delay:.18s}.ra-enter>*:nth-child(4){animation-delay:.28s}
+.ra-enter h1{margin:0;font-size:30px;line-height:1.05;letter-spacing:-.03em;font-weight:500;animation:ra-up 1.1s var(--ease) both}
+.ra-enter p{margin:0;color:var(--ink2);font-size:15px;max-width:34ch}
+@keyframes ra-in{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes ra-up{from{translate:0 22px}to{translate:0 0}}
+.ra-card{display:grid;gap:16px;align-content:start;padding:12px 12px 24px;border-radius:var(--r);background:var(--bg2);text-decoration:none;color:inherit;width:100%;max-width:300px;
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.ra-card .ra-media img{transition:transform 1.4s var(--ease)}
+.ra-card:hover .ra-media img{transform:scale(1.035)}
+.ra-card:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(22,22,22,.04),0 14px 34px rgba(22,22,22,.07)}
+.ra-card__body{display:grid;gap:4px;padding:0 12px}
+.ra-card__body b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.ra-link{color:var(--acc-t);font-weight:500;text-decoration:none;justify-self:start;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .6s var(--ease)}
+.ra-link:hover,.ra-card:hover .ra-link{background-size:100% 2px}
+.ra-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:var(--r-s);font-size:16px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  transition:background-color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+.ra-btn__ic{display:grid;place-items:center;width:18px;height:18px;transition:transform .5s var(--ease)}
+.ra-btn:hover .ra-btn__ic{transform:translateX(3px)}
+.ra-btn--primary{background:var(--acc);color:var(--ink)}
+.ra-btn--primary:hover{background:var(--acc-h)}
+.ra-btn--ghost{border-color:var(--ink);background:transparent;color:var(--ink)}
+/* ArrowButton (H4) și DrawLink (H3) — stilurile inline din componente */
+.arrowbtn{position:relative;display:inline-flex;align-items:center;gap:16px;height:52px;padding:0 6px 0 24px;border-radius:999px;background:#EB6A1C;color:#161616;border:1px solid transparent;
+  text-decoration:none;white-space:nowrap;font:600 17px/1.5 Inter,var(--sys)}
+.arrowbtn.outline{background:transparent;border-color:#7E7E79}
+.arrowbtn .o{width:40px;height:40px;border-radius:999px;background:#161616;color:#fff;display:grid;place-items:center;font-size:17px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.arrowbtn:hover .o,.arrowbtn:focus-visible .o{transform:translateX(4px) rotate(-45deg)}
+.drawlink{position:relative;display:inline-block;color:#B4470C;text-decoration:none;padding-bottom:4px;font:600 17px/1.5 Inter,var(--sys);white-space:nowrap;
+  background-image:linear-gradient(#B4470C,#B4470C);background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;transition:background-size .45s cubic-bezier(.2,.7,.2,1)}
+.drawlink:hover,.drawlink:focus-visible{background-size:100% 2px}
+.countup{display:grid;gap:4px;justify-items:start}
+.countup span{font-size:40px;font-weight:600;line-height:1.1;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.countup small{font-size:15px;color:#5B5B57}
+/* ProductRibbon (X6) */
+.ribbon{display:flex;align-items:center;gap:12px;width:100%}
+.ribbon .fer{overflow:hidden;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ribbon .sir{display:flex;width:max-content;animation:rbn 40s linear infinite}
+.ribbon .sir span{font-size:32px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;padding-right:40px}
+.ribbon .sir span i{font-style:normal;color:#EB6A1C;padding-left:40px}
+@keyframes rbn{to{transform:translateX(-50%)}}
+.ribbon button{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:12px}
+/* Bara de sticlă (SiteHeader M3, 30.10) */
+.hdr{--ink:#141414;--ink2:#4F4F4B;--acc:#EB6A1C;--acc-t:#B4470C;--acc-h:#F7832F;--e:cubic-bezier(.2,.8,.2,1);--sp:cubic-bezier(.3,1.45,.55,1);position:relative;width:100%;max-width:1080px;font:17px/1.5 Inter,var(--sys);color:var(--ink)}
+.hdr .bar{position:relative;isolation:isolate;height:62px;border-radius:31px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 9px;
+  background:rgba(255,255,255,.74);-webkit-backdrop-filter:saturate(160%) blur(22px);backdrop-filter:saturate(160%) blur(22px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 0 0 1px rgba(20,20,20,.07),0 1px 2px rgba(20,20,20,.05),0 8px 20px -8px rgba(20,20,20,.10)}
+.hdr .bar::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 52%)}
+.hdr .marca{justify-self:start;margin-left:14px;font-weight:700;letter-spacing:-.01em;font-size:16px}
+.hdr nav{position:relative;display:flex;align-items:center;gap:2px;justify-self:center}
+.hdr .hl{position:absolute;left:0;right:0;top:0;height:44px;border-radius:22px;background:rgba(20,20,20,.065);pointer-events:none;opacity:0;
+  clip-path:inset(0 calc(100% - var(--r,0px)) 0 var(--l,0px) round 22px);transition:clip-path .42s var(--e),opacity .22s ease,background-color .2s ease}
+.hdr nav[data-hl="on"] .hl{opacity:1}
+.hdr nav[data-press="on"] .hl{clip-path:inset(3px calc(100% - var(--r,0px) + 3px) 3px calc(var(--l,0px) + 3px) round 19px);background:rgba(20,20,20,.12);transition:clip-path .14s ease,opacity .22s ease,background-color .14s ease}
+.hdr nav[data-press="rel"] .hl{transition:clip-path .6s var(--sp),opacity .22s ease,background-color .4s ease}
+.hdr .nl{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 16px;border:0;border-radius:22px;background:none;cursor:pointer;text-decoration:none;font-size:16px;font-weight:600;letter-spacing:-.011em;color:var(--ink2);white-space:nowrap;transition:color .25s ease}
+.hdr .nl:hover,.hdr .nl[aria-expanded="true"],.hdr .nl[data-on="true"]{color:var(--ink)}
+.hdr .lbl{position:relative;display:inline-flex;align-items:center;gap:6px;transition:transform .5s var(--sp)}
+.hdr .nl:active .lbl{transform:scale(.94);transition:transform .14s ease}
+.hdr .lbl::after{content:"";position:absolute;left:50%;bottom:-7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--acc);opacity:0;transform:scale(.3);transition:opacity .4s ease,transform .5s var(--sp)}
+.hdr .nl[data-on="true"] .lbl::after{opacity:1;transform:none}
+.hdr .chev{transition:transform .35s var(--e)}
+.hdr .nl[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.hdr .end{justify-self:end;display:flex;align-items:center}
+.hdr .cta{position:relative;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 6px 0 20px;border-radius:22px;background:var(--acc);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(120,40,0,.10),0 1px 2px rgba(180,71,12,.22),0 6px 14px -6px rgba(235,106,28,.55);transition:background-color .2s ease,transform .45s var(--sp),box-shadow .3s ease}
+.hdr .cta .ic{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .35s var(--e)}
+.hdr .cta:hover{background:var(--acc-h)}
+.hdr .cta:hover .ic{transform:translateX(3px)}
+.hdr .cta:active{transform:scale(.97);transition:transform .12s ease}
+.hdr .panel{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;padding:12px;border-radius:32px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:saturate(130%) blur(30px);backdrop-filter:saturate(130%) blur(30px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(20,20,20,.07),0 2px 6px rgba(20,20,20,.05),0 28px 64px -16px rgba(20,20,20,.24);
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.985);transform-origin:50% 0;transition:opacity .18s ease,transform .22s var(--e),visibility 0s linear .22s}
+.hdr .panel[data-open="true"]{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .3s var(--e),visibility 0s}
+.hdr .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.hdr .tile{position:relative;display:grid;gap:12px;align-content:start;padding:8px 8px 16px;border-radius:20px;text-decoration:none;color:var(--ink);transition:background-color .25s ease,box-shadow .3s ease,transform .4s var(--e),scale .45s var(--sp)}
+.hdr .tile:hover{background:#fff;box-shadow:0 1px 2px rgba(20,20,20,.06),0 10px 24px -14px rgba(20,20,20,.22);transform:translateY(-2px)}
+.hdr .tile:active{scale:.98}
+.hdr .timg{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;isolation:isolate;background:#EFEBE2}
+.hdr .timg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
+.hdr .timg::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;background:linear-gradient(158deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 36%,rgba(255,255,255,0) 72%,rgba(20,20,20,.05) 100%);box-shadow:inset 0 0 0 1px rgba(20,20,20,.07),inset 0 1px 0 rgba(255,255,255,.55)}
+.hdr .timg::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-70%;width:45%;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 100%);transform:translateX(0) skewX(-14deg)}
+.hdr .tile:hover .timg img{transform:scale(1.045)}
+.hdr .tile:hover .timg::after{opacity:1;transform:translateX(420%) skewX(-14deg);transition:transform 1s var(--e),opacity .25s ease}
+.hdr .chip{position:absolute;top:8px;right:8px;z-index:3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--acc-t);font-size:14px;
+  box-shadow:0 0 0 1px rgba(20,20,20,.06),0 4px 10px -4px rgba(20,20,20,.25);opacity:0;transform:translate(-4px,4px) scale(.85);transition:opacity .25s ease,transform .4s var(--e)}
+.hdr .tile:hover .chip{opacity:1;transform:none}
+.hdr .u{font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding:0 4px 1px;justify-self:start;transition:background-size .4s var(--e)}
+.hdr .tile:hover .u{background-size:100% 1.5px}
+.st-hdr{min-height:420px;place-items:start center;padding-top:36px;background:center/cover no-repeat url(galerie-poze/panza-in-alb.jpg)!important}
+@media (max-width:760px){.hdr nav,.hdr .cta span{display:none}.hdr .bar{grid-template-columns:1fr auto}.hdr .tiles{grid-template-columns:1fr}}
+
+/* ═══════════ 3 · ECRAN PONTAJ TV (style.css din kiosk; aici în px în loc de vh) ═══════════ */
+.tv{--ease:cubic-bezier(0.22,1,0.36,1);--accent:var(--tint);--soft:rgba(255,255,255,0.22);color:#fff;font-family:"Inter",var(--sys);
+  background:radial-gradient(ellipse 90% 55% at 50% -12%,rgba(255,255,255,.38),transparent 62%),linear-gradient(112deg,transparent 38%,rgba(255,255,255,.07) 46%,transparent 54%),
+  radial-gradient(ellipse 110% 60% at 50% 118%,rgba(0,0,0,.35),transparent 70%),linear-gradient(165deg,var(--c1) 0%,var(--c2) 50%,var(--c3) 100%)}
+.tv.in{--c1:#27e58f;--c2:#00a656;--c3:#005c30;--tint:#d6ffe9;--hand:rgba(255,255,255,0.16)}
+.tv.out{--c1:#29d3f0;--c2:#0a8fc2;--c3:#064a78;--tint:#d8f6ff;--hand:rgba(255,255,255,0.16)}
+.tv.birthday{--c1:#ffd23f;--c2:#ff8a1f;--c3:#d63a5e;--tint:#fff4cf;--hand:rgba(255,255,255,0.16)}
+.tv.dup{--c1:#5fe3a5;--c2:#1f9e67;--c3:#0d5a3a;--tint:#e0fff0;--hand:rgba(255,255,255,0.16)}
+.tv.offline{--c1:#ffc53d;--c2:#f08c00;--c3:#9a4a00;--tint:#fff1cc;--hand:rgba(255,255,255,0.16)}
+.tv.problem{--c1:#ff5a67;--c2:#e0112b;--c3:#7a0615;--tint:#ffe0e3;--hand:rgba(255,255,255,0.16)}
+.tv .orb{position:relative;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.34),rgba(255,255,255,.10) 52%,rgba(255,255,255,.05) 75%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -16px 26px rgba(0,0,0,.10),0 20px 40px rgba(0,0,0,.22)}
+.tv .orb::before{content:"";position:absolute;left:20%;right:20%;top:4%;height:28%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
+.tv .orb.mic{width:118px;height:118px}
+.tv .anim{position:relative;width:116px;height:116px;color:#fff}
+.tv .orb.mic .anim{width:90px;height:90px}
+.tv .anim svg{width:100%;height:100%;overflow:visible}
+.tv .anim .accent{stroke:var(--accent)}
+.tv .anim .soft{opacity:.45}
+.tv .anim .fill-soft{fill:var(--soft)}
+.tv .anim .fill-accent{fill:var(--accent)}
+.tv .anim .fill-hand{fill:var(--hand);stroke-width:5}
+.tv .anim .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s var(--ease) forwards}
+.tv .anim .pop{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .6s cubic-bezier(.34,1.56,.64,1) forwards}
+.tv .anim .spark{opacity:0;transform-origin:100px 100px;animation:spark .7s ease-out forwards;stroke:var(--accent);stroke-width:5}
+.tv .anim .rise{animation:sunrise 1.6s var(--ease) forwards;transform:translateY(60px)}
+.tv .anim .rays{stroke:var(--accent);stroke-width:5;opacity:0;animation:fade-in .8s ease 1s forwards}
+.tv .anim .spin-slow{transform-origin:100px 140px;animation:fade-in .8s ease 1s forwards,spin 24s linear infinite}
+.tv .anim .steam{opacity:0;stroke-width:5;animation:steam 2.4s ease-in-out infinite}
+.tv .anim .grow{transform-box:fill-box;transform-origin:bottom center;transform:scaleY(0);animation:grow .7s var(--ease) forwards}
+.tv .anim .leaf{opacity:0;color:var(--accent);animation:leaf 2.6s ease-in forwards}
+.tv .anim .wave-hand{transform-origin:100px 160px;animation:wave 1.6s ease-in-out .1s 2}
+.tv .anim .motion{opacity:0;stroke:var(--accent);stroke-width:5;animation:blink .8s ease-in-out infinite}
+.tv .anim .sink{transform:translateY(-46px);animation:sink 3.2s var(--ease) forwards}
+.tv .anim .bird{opacity:0;stroke-width:4;animation:bird 3s ease-out forwards}
+.tv .anim .window{fill:var(--accent);opacity:0;animation:lights .3s steps(2) forwards}
+.tv .anim .smoke{opacity:0;transform-box:fill-box;transform-origin:center;animation:smoke 2.4s ease-out infinite}
+.tv .anim .float{animation:float 3.2s ease-in-out infinite}
+.tv .anim .twinkle{stroke:var(--accent);opacity:0;transform-box:fill-box;transform-origin:center;animation:twinkle 1.8s ease-in-out infinite}
+.tv .anim .flame{fill:var(--accent);opacity:0;transform-box:fill-box;transform-origin:bottom center;animation:fade-in .3s ease forwards,flicker .5s ease-in-out infinite alternate}
+.tv .anim .shake{animation:shake .55s ease .35s}
+.tv .anim .pulse-dash{stroke:var(--accent);animation:dash 1s linear infinite}
+.tv .anim [style*="--d"]{animation-delay:var(--d)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes spark{0%{opacity:0;transform:scale(.7)}40%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes sunrise{to{transform:translateY(0)}}
+@keyframes fade-in{to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(12px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes grow{to{transform:scaleY(1)}}
+@keyframes leaf{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(-30px,100px) rotate(160deg)}}
+@keyframes wave{0%,100%{transform:rotate(0)}15%{transform:rotate(-16deg)}35%{transform:rotate(14deg)}55%{transform:rotate(-12deg)}75%{transform:rotate(10deg)}}
+@keyframes blink{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes sink{to{transform:translateY(18px)}}
+@keyframes bird{0%{opacity:0;transform:translate(0,0)}20%{opacity:.8}100%{opacity:0;transform:translate(40px,-18px)}}
+@keyframes lights{to{opacity:1}}
+@keyframes smoke{0%{opacity:.45;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-40px) scale(1.7)}}
+@keyframes float{0%,100%{transform:translateY(-5px)}50%{transform:translateY(5px)}}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+@keyframes flicker{from{transform:scale(1,1)}to{transform:scale(.85,1.12)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes dash{to{stroke-dashoffset:-28}}
+@keyframes rise-in{to{opacity:1;transform:none}}
+@keyframes balloon{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(var(--sway),-260px) rotate(4deg)}100%{transform:translate(0,-620px) rotate(-3deg)}}
+@keyframes progress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.tv .ecran{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.tv .ecran>*{opacity:0;transform:translateY(10px);animation:rise-in .7s var(--ease) forwards}
+.tv .ecran>:nth-child(2){animation-delay:.1s}.tv .ecran>:nth-child(3){animation-delay:.16s}.tv .ecran>:nth-child(4){animation-delay:.22s}.tv .ecran>:nth-child(5){animation-delay:.36s}
+.tv .ecran .orb{margin-bottom:22px}
+.tv .chip{font-size:12px;font-weight:650;letter-spacing:.26em;text-transform:uppercase;padding:7px 16px;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.25)}
+.tv .greeting{margin-top:16px;font-size:26px;line-height:1.1;color:rgba(255,255,255,.92)}
+.tv .name{font-size:58px;font-weight:750;line-height:1.02;letter-spacing:-.035em}
+.tv .name:empty{display:none}
+.tv .message{margin-top:14px;font-size:18px;font-weight:450;line-height:1.4;max-width:42ch;color:rgba(255,255,255,.95)}
+.tv .progress{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.18)}
+.tv .progress span{display:block;height:100%;width:100%;background:rgba(255,255,255,.85);transform-origin:left;animation:progress 6s linear forwards}
+.tv .balloon{position:absolute;bottom:-90px;z-index:0;width:52px;height:64px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),transparent 26%),var(--c);opacity:.9;
+  animation:balloon var(--t) cubic-bezier(.3,.1,.4,1) var(--d) forwards}
+.tv .balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:50px;background:rgba(255,255,255,.5)}
+.st-tv{min-height:520px;padding:40px 24px 48px}
+.comut{display:flex;gap:6px;flex-wrap:wrap}
+.orbs{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.orbs button{display:grid;justify-items:center;gap:10px;padding:18px 8px 14px;border:0;border-radius:14px;cursor:pointer}
+.orbs button em{font-style:normal;font-size:13px;font-weight:600}
+
+/* ═══════════ 4 · ÎN APLICAȚIILE ÎN UZ (PinoHub, AHC) ═══════════ */
+.sk{display:grid;gap:10px;width:100%}
+.skeleton-shimmer{position:relative;overflow:hidden;height:14px;border-radius:8px;background:color-mix(in oklab,#0f172a 6%,transparent)}
+.skeleton-shimmer::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent 20%,color-mix(in oklab,#0f172a 7%,transparent) 50%,transparent 80%);animation:skeleton-sweep 1.7s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes skeleton-sweep{to{transform:translateX(200%)}}
+.kb{position:absolute;inset:0;overflow:hidden}
+.kb img{width:100%;height:100%;object-fit:cover;animation:ken-burns 38s ease-in-out infinite alternate}
+@keyframes ken-burns{0%{transform:scale(1) translate3d(0,0,0)}100%{transform:scale(1.07) translate3d(.8%,-1%,0)}}
+.aur{position:absolute;inset:0;background:#0b1020;overflow:hidden}
+.aur i{position:absolute;width:320px;height:320px;border-radius:50%;bottom:-30%;left:-10%;filter:blur(58px);opacity:.55;
+  background:radial-gradient(circle at 60% 40%,rgba(139,92,246,.5),transparent 62%),radial-gradient(circle at 30% 70%,rgba(34,211,238,.4),transparent 58%);animation:aurora-drift-2 38s ease-in-out infinite}
+.aur i+i{bottom:auto;top:-30%;left:auto;right:-10%;animation-duration:30s;animation-direction:reverse}
+@keyframes aurora-drift-2{0%{transform:translate3d(6%,6%,0) scale(1.04)}50%{transform:translate3d(-8%,-5%,0) scale(.98)}100%{transform:translate3d(6%,6%,0) scale(1.04)}}
+.puls{display:flex;gap:28px;align-items:center}
+.puls span{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.puls .amb{width:12px;height:12px;border-radius:50%;background:#f59e0b;animation:amber-pulse 2.4s ease-in-out infinite}
+@keyframes amber-pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in oklab,#f59e0b 55%,transparent)}50%{box-shadow:0 0 12px 2px color-mix(in oklab,#f59e0b 70%,transparent)}}
+.puls .ai{width:8px;height:8px;border-radius:50%;background:#66E3FF;box-shadow:0 0 8px #66E3FF;animation:aipulse 2.2s ease-in-out infinite}
+@keyframes aipulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.ahc{background:#07090F!important;color:#F2F4F8;perspective:900px}
+.ahc-card{width:100%;max-width:300px;border-radius:20px;background:linear-gradient(180deg,#0f1424,#0B0F1A);border:1px solid rgba(255,255,255,.13);padding:18px 20px;display:grid;gap:12px;animation:card3d .3s cubic-bezier(.2,.9,.3,1.15)}
+.ahc-card.lent{animation:lgIn .9s cubic-bezier(.2,.8,.25,1.1) both}
+.ahc-card b{font-family:"Playfair Display",Georgia,serif;font-size:17px;font-weight:800}
+.ahc-card b::after{content:"";display:block;width:48px;height:2px;margin-top:8px;background:linear-gradient(90deg,#F5D488,transparent);border-radius:2px}
+.ahc-card small{color:#8D96A9;font-size:13px}
+@keyframes card3d{from{opacity:0;transform:rotateX(8deg) translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes lgIn{from{opacity:0;transform:rotateX(16deg) translateY(60px) scale(.9)}to{opacity:1;transform:none}}
+.btn-aur{position:relative;overflow:hidden;display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:12px;border:0;font-weight:700;color:#1F1500;background:linear-gradient(180deg,#F5D488,#E8B84B 55%,#C89227)}
+.btn-aur::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.55) 48%,transparent 65%);transform:translateX(-130%);animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{0%,72%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
+
+/* ═══════════ 5 · BIBLIOTECI EXTERNE (copii sterilizate din 7-externe/) ═══════════ */
+.ext .st{background:#fff}
+.tag-lib{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font:600 11.5px/1 var(--sys);background:rgba(22,22,22,.06);color:var(--ink2);white-space:nowrap}
+.tag-lib.rec{background:rgba(235,106,28,.12);color:var(--acc-t)}
+.tag-lib.atn{background:rgba(179,38,30,.10);color:#9b2019}
+.info .r .tags{display:flex;gap:6px;align-items:center}
+.split-t{margin:0;font-size:40px;line-height:1.05;letter-spacing:-.03em;font-weight:600;max-width:13ch}
+.st-flux{display:block!important;padding:0!important}
+.cutie{width:100%;height:300px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;position:relative}
+.cutie .sp{height:190px;display:grid;place-items:center;color:var(--ink2);font-size:13.5px;text-align:center;padding:0 24px}
+.cutie .ram{position:relative;margin:0 24px;height:230px;border-radius:12px;overflow:hidden}
+.cutie .ram img{width:100%;height:100%;object-fit:cover;display:block}
+.prog{position:absolute;left:0;right:0;top:0;height:3px;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:3}
+.flip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.flip-grid.lista{grid-template-columns:minmax(0,1fr)}
+.flip-grid .fc{display:flex;flex-direction:column;gap:6px;background:var(--bg);border-radius:10px;padding:6px;font-size:12.5px;font-weight:600;min-width:0}
+.flip-grid.lista .fc{flex-direction:row;align-items:center;gap:12px}
+.flip-grid .fc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.flip-grid.lista .fc img{width:52px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.col{display:grid;gap:14px;justify-items:center;width:100%}
+.draw-ic{display:flex;gap:24px}
+.draw-ic svg{width:60px;height:60px;color:var(--ink)}
+.morph svg{width:230px;height:160px;cursor:pointer}
+.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;width:100%;max-width:330px}
+.dots i{display:block;aspect-ratio:1;border-radius:50%;background:var(--ink);cursor:pointer}
+.bars-tl{display:flex;align-items:flex-end;gap:12px;height:150px}
+.bars-tl figure{margin:0;display:grid;justify-items:center;gap:6px}
+.bars-tl div{width:26px;border-radius:8px 8px 4px 4px;background:var(--acc);transform-origin:50% 100%}
+.bars-tl span{font-size:11px;color:var(--ink2)}
+.seg{position:relative;display:inline-flex;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.seg button{position:relative;z-index:1;border:0;background:none;height:36px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink2);cursor:pointer;transition:color .25s}
+.seg button[aria-pressed="true"]{color:#fff}
+.seg .pil{position:absolute;top:4px;left:0;height:36px;width:0;border-radius:999px;background:var(--ink)}
+.mcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.mcards div{height:80px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:13px;cursor:pointer;user-select:none}
+.nf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.nf>div{display:grid;gap:2px;min-width:0}
+.nf small{font-size:12.5px;color:var(--ink2)}
+.nf number-flow{font-size:26px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.aa{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:100%}
+.aa li{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px;cursor:pointer}
+.aa li small{color:var(--ink2)}
+.ease-l{display:grid;gap:10px;width:100%}
+.ease-r{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:10px;font:12px/1.2 var(--mono);color:var(--ink2)}
+.pista{position:relative;height:18px;border-bottom:1px dashed var(--line);container-type:inline-size}
+.pista i{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--acc);transition:transform 1.3s var(--e,ease)}
+.ease-go .pista i{transform:translateX(calc(100cqw - 18px))}
+.umbre{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;width:100%;padding:8px}
+.umbre div{height:70px;border-radius:12px;background:#fff;display:grid;place-items:center;font:12px var(--mono);color:var(--ink2)}
+.rx{display:grid;gap:5px;width:100%;overflow-x:auto}
+.rx .r{display:grid;grid-template-columns:70px repeat(12,minmax(22px,1fr));gap:3px;align-items:center;font:12px var(--mono);color:var(--ink2);min-width:420px}
+.rx .r i{display:block;height:28px;border-radius:5px}
+.rx .r b{font-weight:500;text-align:center}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.icg{display:grid;grid-template-columns:130px repeat(12,minmax(26px,1fr));gap:10px 8px;align-items:center;width:100%;min-width:560px}
+.icg img{width:26px;height:26px;justify-self:center;transition:transform .25s var(--ease)}
+.icg img:hover{transform:translateY(-2px) scale(1.12)}
+.icg span{font-size:12.5px;font-weight:600}
+.rul{width:100%;overflow-x:auto}
+.inertie-cutie{width:100%;height:300px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.inertie-cutie .bloc{margin:12px 24px;height:120px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;color:var(--ink2)}
+@media (max-width:760px){.split-t{font-size:32px}.umbre{grid-template-columns:repeat(3,1fr)}.nf{grid-template-columns:1fr}}
+
+/* ═══════════ 6 · FONTURI, LUCIDE ANIMATED, ÎNREGISTRĂRI DE PE SITE ═══════════ */
+.st-video{padding:0!important;display:block!important;background:#f4f4f2;min-height:0}
+.st-video video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#f4f4f2}
+.fnt{display:grid;gap:14px;width:100%}
+.fnt .fr{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.fnt .fr:last-child{border-bottom:0}
+.fnt .fr b{font-size:14px;font-weight:600}
+.fnt .fr small{display:block;font:12px/1.4 var(--mono);color:var(--ink2)}
+.fnt .ex{font-size:26px;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+.fnt .ex em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:.8em}
+.fnt label{display:flex;align-items:center;gap:10px;margin-top:8px;font:12px var(--mono);color:var(--ink2)}
+.fnt input[type=range]{width:220px;accent-color:var(--acc)}
+.la{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;width:100%}
+.la div{display:grid;justify-items:center;gap:8px;padding:16px 6px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);cursor:pointer;font-size:12px;color:var(--ink2);user-select:none}
+.la svg{width:36px;height:36px;color:var(--ink);overflow:visible}
+@media (max-width:760px){.fnt .fr{grid-template-columns:1fr}.fnt .ex{font-size:22px}}
+</style>
+<link rel="stylesheet" href="7-externe/fonturi/fonturi.css">
+<link rel="stylesheet" href="7-externe/biblioteci/open-props@1.7.23/easings.min.css">
+<link rel="stylesheet" href="7-externe/biblioteci/open-props@1.7.23/shadows.min.css">
+<link rel="stylesheet" href="7-externe/biblioteci/radix-colors@3.0.0/gray.css">
+<link rel="stylesheet" href="7-externe/biblioteci/radix-colors@3.0.0/orange.css">
+<link rel="stylesheet" href="7-externe/biblioteci/radix-colors@3.0.0/amber.css">
+<link rel="stylesheet" href="7-externe/biblioteci/radix-colors@3.0.0/grass.css">
+<link rel="stylesheet" href="7-externe/biblioteci/radix-colors@3.0.0/red.css">
+<link rel="stylesheet" href="7-externe/biblioteci/radix-colors@3.0.0/blue.css">
+</head>
+<body>
+
+<header class="bara">
+  <div class="bara-in">
+    <b>Galeria de animații</b>
+    <nav aria-label="Secțiuni">
+      <a href="#aplicatii">Aplicații</a><a href="#site">Site</a><a href="#tv">Ecran TV</a><a href="#in-uz">În uz</a><a href="#externe">Externe</a><a href="#laborator">Laborator</a><a href="#doar-site">Doar pe site</a>
+    </nav>
+    <div class="dr">
+      <button class="btn-p" id="tot" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Repornește tot</button>
+      <button class="btn-p" id="usor" type="button" aria-pressed="false" title="Fără blur și fără mișcare continuă, pentru laptopul lent">Mod ușor</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="cap">
+    <h1>Toate mișcările noastre, live</h1>
+    <p>Fiecare animație rulează cu codul ei original, luat din proiect sau din copiile verificate din <span class="cale">7-externe/</span>. Apeși ↻ ca s-o revezi. La cele de hover treci cu mouse-ul. Sub fiecare scrie unde e codul în bibliotecă.</p>
+    <div class="leg"><span><i class="eti ok">⭐ aprobat</i> i-a plăcut lui Rafael, cu data</span><span><i class="eti uz">în uz</i> merge în aplicații, fără verdict de stil</span><span><i class="eti lab">laborator</i> arătat, neales</span></div>
+  </div>
+
+  <!-- ═════════ 1 · APLICAȚII — STICLA LICHIDĂ ═════════ -->
+  <section class="sec sticla-ui demo" id="aplicatii">
+    <div class="hala" aria-hidden="true"></div>
+    <div class="sec-cap">
+      <div><h2>Aplicații · sticla lichidă FABRICA</h2>
+        <p>„Vreau grafica exact cum mi-ai făcut în artifact.” Sticlă clară peste poza reală a halei, un singur accent portocaliu și două curbe de mișcare.</p></div>
+      <i class="eti ok">⭐ aprobat 16.11</i>
+    </div>
+    <div class="grila">
+
+      <article class="t" data-demo="pastila"><div class="card">
+        <div class="st" style="gap:14px;align-content:center">
+          <nav class="tab-uri-ui" data-pastila aria-label="Meniu demo">
+            <span class="pastila-ui" aria-hidden="true"></span>
+            <a class="tab-ui" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>Panou</a>
+            <a class="tab-ui" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>Producție</a>
+            <a class="tab-ui" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Rapoarte</a>
+          </nav>
+          <nav class="tab-uri-ui mic portocaliu" data-pastila aria-label="Perioade demo">
+            <span class="pastila-ui" aria-hidden="true"></span>
+            <a class="tab-ui" href="#" aria-current="page">Ultima zi</a><a class="tab-ui" href="#">7 zile</a><a class="tab-ui" href="#">30 de zile</a>
+          </nav>
+        </div>
+        <div class="info"><div class="r"><h3>Pastila care curge între file</h3><button class="rp" type="button" aria-label="Revezi"></button></div>
+          <p>Se întinde mată peste ambele file (200 ms), apoi se strânge cu arc pe cea nouă (500 ms). Apasă pe o filă.</p>
+          <span class="cale">01-sticla-lichida-FABRICA/sticla-lichida.md §4–5 · fabrica-input.css</span></div>
+      </div></article>
+
+      <article class="t" data-demo="cifre"><div class="card">
+        <div class="st">
+          <div class="kpi-rand">
+            <div class="card"><div class="eticheta">Buni</div><div class="kpi-val" data-numar="1284">1.284 <small style="font-size:16px">m</small></div><div class="kpi-sub">exemplu</div></div>
+            <div class="card"><div class="eticheta">Finger joint</div><div class="kpi-val" data-numar="356">356 <small style="font-size:16px">m</small></div><div class="kpi-sub">exemplu</div></div>
+          </div>
+        </div>
+        <div class="info"><div class="r"><h3>Cifrele care cresc</h3><button class="rp" type="button" aria-label="Revezi"></button></div>
+          <p>De la 0 la valoarea reală, deja scrisă în HTML: 700 ms, cu încetinire spre final. Fără JS, valoarea e acolo.</p>
+          <span class="cale">01-sticla-lichida-FABRICA/sticla-lichida.md §5</span></div>
+      </div></article>
+
+      <article class="t" data-demo="inel"><div class="card">
+        <div class="st" style="grid-template-columns:150px 1fr;gap:18px;align-items:center">
+          <div style="position:relative;width:150px;aspect-ratio:1">
+            <svg viewBox="0 0 200 200" style="width:100%;height:100%;transform:rotate(-90deg);overflow:visible" aria-hidden="true"><defs>
+              <linearGradient id="gr-inel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ffd3a6"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient>
+              <filter id="aura-inel" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+              <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="15"/>
+              <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="15"/>
+              <circle cx="100" cy="100" r="82" fill="none" stroke="#ff9a4a" stroke-opacity=".5" stroke-width="15" stroke-linecap="round" stroke-dasharray="515.2" stroke-dashoffset="113.3" filter="url(#aura-inel)" class="inel-arc"/>
+              <circle cx="100" cy="100" r="82" fill="none" stroke="url(#gr-inel)" stroke-width="15" stroke-linecap="round" stroke-dasharray="515.2" stroke-dashoffset="113.3" class="inel-arc"/>
+            </svg>
+            <div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center"><b style="font-size:30px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums">78%</b><small style="font-size:11px;color:var(--st-text-3)">exemplu</small></div>
+          </div>
+          <svg viewBox="0 0 180 130" style="width:100%;height:130px" aria-hidden="true"><defs>
+            <linearGradient id="tub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.42)"/><stop offset=".6" stop-color="rgba(255,255,255,.14)"/><stop offset="1" stop-color="rgba(255,255,255,.04)"/></linearGradient>
+            <linearGradient id="tub-sus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9b0"/><stop offset=".5" stop-color="#ff9a4a"/><stop offset="1" stop-color="rgba(255,122,26,.35)"/></linearGradient>
+            <linearGradient id="luciu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,0)"/><stop offset=".3" stop-color="rgba(255,255,255,.35)"/><stop offset=".55" stop-color="rgba(255,255,255,0)"/></linearGradient></defs>
+            <line x1="0" x2="180" y1="122" y2="122" stroke="rgba(255,255,255,.12)"/>
+            <line x1="0" x2="180" y1="52" y2="52" stroke="rgba(255,255,255,.3)" stroke-dasharray="2 5"/>
+            <g id="bare"></g>
+          </svg>
+        </div>
+        <div class="info"><div class="r"><h3>Inelul și barele de sticlă</h3><button class="rp" type="button" aria-label="Revezi"></button></div>
+          <p>Inelul se umple în 1,6 s. Barele cresc de jos, pe rând (55 ms decalaj); cele peste medie sunt portocalii.</p>
+          <span class="cale">01-sticla-lichida-FABRICA/sticla-lichida.md §6</span></div>
+      </div></article>
+
+      <article class="t" data-demo="cascada"><div class="card">
+        <div class="st" style="align-content:center;justify-items:stretch;gap:14px">
+          <div class="cap-ui"><h1>Producție</h1><p>Salvador · ultima zi</p></div>
+          <div class="continut-ui" style="display:grid;gap:8px">
+            <div class="card mini">Bloc 1: conținutul urcă 10 px și apare</div>
+            <div class="card mini">Bloc 2: decalat cu 50 ms</div>
+            <div class="card mini">Bloc 3: decalat cu 100 ms</div>
+          </div>
+        </div>
+        <div class="info"><div class="r"><h3>Titlul iese din blur, conținutul în cascadă</h3><button class="rp" type="button" aria-label="Revezi"></button></div>
+          <p>Titlul: blur 12 px → 0, literele se strâng (0,8 s). Blocurile intră pe rând.</p>
+          <span class="cale">01-sticla-lichida-FABRICA/sticla-lichida.md §1 (p. 8) și §4</span></div>
+      </div></article>
+
+      <article class="t" data-demo="lumina"><div class="card card-hover">
+        <div class="st"><div style="text-align:center;display:grid;gap:6px"><b style="font-size:20px;font-weight:600">Treci cu mouse-ul</b><span style="color:var(--st-text-2);font-size:14px">lumina caldă urmează cursorul</span></div></div>
+        <div class="info"><div class="r"><h3>Lumina pe sticlă + cardul se ridică</h3><i class="hint" style="color:var(--st-text-3)">hover</i></div>
+          <p>Cerc cald de 420 px, la 9% opacitate, doar la hover. Cardul urcă 3 px cu arc.</p>
+          <span class="cale">01-sticla-lichida-FABRICA/sticla-lichida.md §4–5</span></div>
+      </div></article>
+
+      <article class="t" data-demo="antet"><div class="card">
+        <div class="st" style="gap:14px;align-content:center;justify-items:center">
+          <span class="pill-ui"><span class="punct-ui"></span>live, la 5 min</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="rotund-ui" type="button" aria-label="Setări"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <button class="rotund-ui" type="button" aria-pressed="true" aria-label="Apăsat">✓</button>
+            <button class="btn btn-sec" type="button">Anulează</button>
+            <button class="btn btn-prim" type="button">Exportă</button>
+          </div>
+        </div>
+        <div class="info"><div class="r"><h3>Punctul „live” și butoanele de sticlă</h3><i class="hint" style="color:var(--st-text-3)">apasă</i></div>
+          <p>Punctul verde respiră (2,4 s). Butoanele rotunde se strâng la apăsare; cel principal are gradient cald.</p>
+          <span class="cale">01-sticla-lichida-FABRICA/sticla-lichida.md §4</span></div>
+      </div></article>
+
+    </div>
+  </section>
+
+  <!-- ═════════ 2 · SITE ═════════ -->
+  <section class="sec ra demo" id="site">
+    <div class="sec-cap">
+      <div><h2>Site rafaeloartist.com · live + S07 Premium</h2>
+        <p>Pe site, mișcarea rulează o singură dată, lent, și folosește doar opacity, transform și clip-path. Bara de sticlă, butoanele și link-urile sunt adaosurile aprobate pe 05.11. Apariția titlurilor și a pozelor e din S07 Premium (29.10).</p></div>
+      <i class="eti ok">⭐ aprobat 09.10 · 29.10 · 05.11</i>
+    </div>
+    <div class="grila">
+
+      <article class="t lat" data-demo="header">
+        <div class="st st-hdr">
+          <div class="hdr">
+            <div class="bar">
+              <span class="marca">Rafaelo Art</span>
+              <nav data-hl="off"><span class="hl" aria-hidden="true"></span>
+                <button class="nl" type="button" aria-expanded="false" data-on="true"><span class="lbl">Products <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+                <a class="nl" href="#"><span class="lbl">About</span></a>
+                <a class="nl" href="#"><span class="lbl">Contact</span></a>
+              </nav>
+              <div class="end"><a class="cta" href="#"><span>Request samples</span><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
+            </div>
+            <div class="panel" data-open="false">
+              <div class="tiles">
+                <a class="tile" href="#"><span class="timg"><img src="galerie-poze/panza-in-alb.jpg" alt="Pânză de in, grunduită alb pe jumătate"></span><span class="chip">↗</span><span class="u">Stretched canvas</span></a>
+                <a class="tile" href="#"><span class="timg"><img src="galerie-poze/panza-cruda.jpg" alt="Pânză de bumbac crudă și grunduită"></span><span class="chip">↗</span><span class="u">Canvas fabric</span></a>
+                <a class="tile" href="#"><span class="timg"><img src="galerie-poze/colt-panza.jpg" alt="Colțul pânzelor pe șasiu, văzut din spate"></span><span class="chip">↗</span><span class="u">Stretcher bars</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info"><div class="r"><h3>Bara de sticlă: pastila care urmărește mouse-ul, apăsarea, meniul derulant</h3><i class="hint">hover · apasă „Products”</i></div>
+          <p>Capsula e albă și translucidă, cu lumină sus. Pastila gri alunecă sub categoria pe care stai și se strânge când apeși. Plăcile din meniu se ridică, iar peste poză trece o dungă de luciu.</p>
+          <span class="cale">02-site-rafaeloartist-live/componente/SiteHeader.tsx</span></div>
+      </article>
+
+      <article class="t" data-demo="titlu">
+        <div class="st"><div class="ra-rv ra-rv--wait" style="width:100%"><h2 class="ra-d">Stretched canvas and stretcher bars, made in Romania</h2></div></div>
+        <div class="info"><div class="r"><h3>Titlul urcă din fantă</h3><button class="rp" type="button" aria-label="Revezi"></button></div>
+          <p>Se descoperă de jos în sus (clip-path) și urcă 0,3 em, în 1,1 s, pe curba expo-out.</p>
+          <span class="cale">03-S07-premium/componente/RaSystem.tsx · stratul v5.1</span></div>
+      </article>
+
+      <article class="t" data-demo="cortina">
+        <div class="st"><div class="ra-rv ra-rv--wait" style="width:100%;max-width:340px"><div class="ra-media"><img src="galerie-poze/panza-neagra.jpg" alt="Pânză de in crudă și pânză grunduită negru"></div></div></div>
+        <div class="info"><div class="r"><h3>Poza se deschide ca o cortină</h3><button class="rp" type="button" aria-label="Revezi"></button></div>
+          <p>Cortina se deschide din margini (7% → 0) și poza iese încet din zoom (1,08 → 1, 1,6 s).</p>
+          <span class="cale">03-S07-premium/componente/RaSystem.tsx · stratul v5.1</span></div>
+      </article>
+
+      <article class="t" data-demo="intrare">
+        <div class="st" style="align-content:center">
+          <div style="width:100%;display:grid;gap:22px">
+            <div class="ra-enter"><span class="ra-m">Stretched canvas</span><h1>Wholesale stretched canvas</h1><p>Making canvas since 2003.</p><a class="ra-btn ra-btn--primary" href="#">Request samples <span class="ra-btn__ic">→</span></a></div>
+            <div class="ra-hd ra-rv ra-rv--wait"><span class="ra-m">Linia de deasupra secțiunii se trasează de la stânga</span></div>
+          </div>
+        </div>
+        <div class="info"><div class="r"><h3>Intrarea paginii pe rând + linia trasată</h3><button class="rp" type="button" aria-label="Revezi"></button></div>
+          <p>Eticheta, textul și butonul urcă unul după altul, sub titlu. Linia secțiunii se trasează în 1,2 s.</p>
+          <span class="cale">03-S07-premium/componente/RaSystem.tsx · .ra-enter, .ra-hd</span></div>
+      </article>
+
+      <article class="t" data-demo="card-calm">
+        <div class="st"><a class="ra-card" href="#"><div class="ra-media"><img src="galerie-poze/panza-cruda.jpg" alt="Pânză de bumbac crudă și grunduită"></div><div class="ra-card__body"><b>Canvas fabric</b><span class="ra-link">View →</span></div></a></div>
+        <div class="info"><div class="r"><h3>Hover calm pe card</h3><i class="hint">hover</i></div>
+          <p>Poza se apropie doar 3,5%, cardul urcă 2 px cu o umbră fină, iar link-ul se subliniază.</p>
+          <span class="cale">03-S07-premium/componente/RaSystem.tsx · .ra-card</span></div>
+      </article>
+
+      <article class="t" data-demo="butoane">
+        <div class="st" style="gap:18px;justify-items:center;align-content:center">
+          <a class="arrowbtn" href="#">Request samples <span class="o" aria-hidden="true">→</span></a>
+          <a class="arrowbtn outline" href="#">See the factory <span class="o" aria-hidden="true">→</span></a>
+          <a class="drawlink" href="#">About our factory →</a>
+        </div>
+        <div class="info"><div class="r"><h3>Butonul cu săgeată și link-ul care se desenează</h3><i class="hint">hover</i></div>
+          <p>Cercul alunecă 4 px și se rotește la 45°. Sublinierea se trasează de la stânga (0,45 s).</p>
+          <span class="cale">02-site-rafaeloartist-live/componente/ArrowButton.tsx · DrawLink.tsx</span></div>
+      </article>
+
+      <article class="t" data-demo="countup">
+        <div class="st" style="grid-template-columns:1fr 1fr;gap:16px;justify-items:start">
+          <div class="countup"><span data-de="1990" data-la="2003">2003</span><small>Making canvas since</small></div>
+          <div class="countup"><span data-de="2000" data-la="2015">2015</span><small>Exporting since</small></div>
+        </div>
+        <div class="info"><div class="r"><h3>Cifra care crește (an)</h3><button class="rp" type="button" aria-label="Revezi"></button></div>
+          <p>1,4 s, cu încetinire spre final, o singură dată când apare. Doar cifre confirmate (F-15, F-18 din fapte-firma.md).</p>
+          <span class="cale">02-site-rafaeloartist-live/componente/CountUp.tsx</span></div>
+      </article>
+
+      <article class="t lat" data-demo="banda">
+        <div class="st" style="min-height:150px">
+          <div class="ribbon">
+            <div class="fer"><div class="sir">
+              <span>Stretched canvas<i>·</i></span><span>Canvas fabric<i>·</i></span><span>Stretcher bars<i>·</i></span><span>Canvas pads<i>·</i></span><span>Ovals<i>·</i></span><span>Frames and easels<i>·</i></span>
+              <span aria-hidden="true">Stretched canvas<i>·</i></span><span aria-hidden="true">Canvas fabric<i>·</i></span><span aria-hidden="true">Stretcher bars<i>·</i></span><span aria-hidden="true">Canvas pads<i>·</i></span><span aria-hidden="true">Ovals<i>·</i></span><span aria-hidden="true">Frames and easels<i>·</i></span>
+            </div></div>
+            <button type="button" aria-pressed="false" aria-label="Pauză">❚❚</button>
+          </div>
+        </div>
+        <div class="info"><div class="r"><h3>Banda cu liniile de produse</h3><i class="hint">buton de pauză</i></div>
+          <p>Bandă lentă (o tură în 40 s), cu marginile estompate și buton de pauză (WCAG 2.2.2).</p>
+          <span class="cale">02-site-rafaeloartist-live/componente/ProductRibbon.tsx</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═════════ 3 · ECRAN TV ═════════ -->
+  <section class="sec demo" id="tv">
+    <div class="sec-cap">
+      <div><h2>Ecran public · pontaj pe TV</h2>
+        <p>„Glossy, powerful colors but simple”: o bilă de sticlă cu un desen care se trasează, o culoare pentru fiecare stare și mesaje calde. Desenele vin direct din <span class="cale">animations.js</span>.</p></div>
+      <i class="eti ok">⭐ aprobat 26.09 · 21.10</i>
+    </div>
+    <div class="grila">
+      <article class="t lat" data-demo="tv-ecran">
+        <div class="st st-tv tv in" id="tv-ecran"></div>
+        <div class="info"><div class="r"><h3>Ecranul după pontare</h3>
+          <div class="comut" role="group" aria-label="Starea">
+            <button class="btn-p" type="button" data-stare="in" aria-pressed="true">Intrare</button><button class="btn-p" type="button" data-stare="out" aria-pressed="false">Ieșire</button><button class="btn-p" type="button" data-stare="birthday" aria-pressed="false">La mulți ani</button><button class="btn-p" type="button" data-stare="problem" aria-pressed="false">Eroare</button>
+          </div></div>
+          <p>Textul urcă pe rând. Bara de jos arată cât mai stă ecranul. La aniversare urcă baloane. Mesajele sunt cele reale, din <span class="cale">messages.js</span>.</p>
+          <span class="cale">1-aprobate/04-pontaj-TV/style.css · animations.js · messages.js</span></div>
+      </article>
+      <article class="t lat" data-demo="tv-bile">
+        <div class="st" style="display:block;padding:16px"><div class="orbs" id="orbs"></div></div>
+        <div class="info"><div class="r"><h3>Toate cele 12 desene</h3><i class="hint">apasă pe o bilă ca s-o revezi</i></div>
+          <p>Liniile se trasează, cercul plin crește cu arc, scânteile pleacă, aburul și stelele rulează în buclă.</p>
+          <span class="cale">1-aprobate/04-pontaj-TV/animations.js (window.PontajAnimations)</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════ 4 · ÎN UZ ═════════ -->
+  <section class="sec demo" id="in-uz">
+    <div class="sec-cap">
+      <div><h2>În aplicațiile în uz · PinoHub, Rezervări AHC</h2>
+        <p>Merg în aplicații, dar Rafael nu le-a judecat ca stil. Bune pentru stări (se încarcă, live, nou), nu ca direcție de design.</p></div>
+      <i class="eti uz">în uz</i>
+    </div>
+    <div class="grila">
+      <article class="t" data-demo="schelet">
+        <div class="st"><div class="sk"><div class="skeleton-shimmer" style="width:60%"></div><div class="skeleton-shimmer"></div><div class="skeleton-shimmer" style="width:85%"></div><div class="skeleton-shimmer" style="width:40%;height:28px"></div></div></div>
+        <div class="info"><div class="r"><h3>Se încarcă (schelet)</h3><i class="eti uz">PinoHub</i></div>
+          <p>O dungă de lumină trece peste rânduri, la 1,7 s.</p><span class="cale">2-aplicatii-in-uz/pinohub/styles.css · skeleton-shimmer</span></div>
+      </article>
+      <article class="t" data-demo="puls">
+        <div class="st"><div class="puls"><span><i class="amb"></i>atenție</span><span style="background:#07090F;color:#F2F4F8;padding:8px 14px;border-radius:999px"><i class="ai"></i>AI live</span></div></div>
+        <div class="info"><div class="r"><h3>Puls de stare</h3><i class="eti uz">PinoHub · AHC</i></div>
+          <p>Aură care pulsează (2,4 s) și punct care respiră (2,2 s).</p><span class="cale">pinohub/styles.css · amber-pulse — rezervari-ahc/stiluri.css · aipulse</span></div>
+      </article>
+      <article class="t" data-demo="kenburns">
+        <div class="st"><div class="kb"><img src="galerie-poze/atelier-2003.jpg" alt="Atelierul, 2003, fotografie alb-negru"></div></div>
+        <div class="info"><div class="r"><h3>Ken Burns (zoom foarte lent)</h3><i class="eti uz">PinoHub</i></div>
+          <p>Poza se apropie 7% în 38 s, dus-întors. Abia se vede, intenționat.</p><span class="cale">2-aplicatii-in-uz/pinohub/styles.css · ken-burns</span></div>
+      </article>
+      <article class="t" data-demo="aurora">
+        <div class="st"><div class="aur"><i></i><i></i></div><b style="position:relative;color:#fff;font-size:15px;font-weight:600">fundal „aurora”</b></div>
+        <div class="info"><div class="r"><h3>Fundal aurora care plutește</h3><i class="eti uz">PinoHub</i></div>
+          <p>Pete de culoare încețoșate (blur 58 px) care se mișcă în 30–38 s.</p><span class="cale">2-aplicatii-in-uz/pinohub/styles.css · aurora-orb</span></div>
+      </article>
+      <article class="t" data-demo="card3d">
+        <div class="st ahc" style="gap:14px"><div class="ahc-card"><b>Rezervare nouă</b><small>exemplu · automată · diesel</small></div><button class="btn-aur" type="button">Confirmă</button></div>
+        <div class="info"><div class="r"><h3>Card care intră în 3D + luciu pe buton</h3><button class="rp" type="button" aria-label="Revezi"></button></div>
+          <p>Cardul se înclină 8° și urcă (0,3 s). Peste butonul auriu trece o dungă de luciu la 4,5 s.</p><span class="cale">2-aplicatii-in-uz/rezervari-ahc/stiluri.css · card3d, sheen</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════ 5 · BIBLIOTECI EXTERNE ═════════ -->
+  <section class="sec ext demo" id="externe">
+    <div class="sec-cap">
+      <div><h2>Biblioteci externe premium · verificate</h2>
+        <p>Rulează din copiile sterilizate din <span class="cale">7-externe/</span>: amprentă sha512, scanare de cod, SHA-256. Nimic nu e instalat în proiecte. Pe plăci: <span class="tag-lib rec">recomandat</span> = ce să folosim, <span class="tag-lib atn">atenție</span> = contrazice o regulă. Detaliile sunt în <span class="cale">7-externe/CATALOG.md</span>.</p></div>
+      <i class="eti uz">externe · 01.12</i>
+    </div>
+    <div class="grila">
+
+      <article class="t" data-demo="g-split" data-ext>
+        <div class="st" style="justify-items:start"><h3 class="split-t">Making canvas since 2003</h3></div>
+        <div class="info"><div class="r"><h3>GSAP SplitText · titlul urcă pe rânduri</h3><div class="tags"><span class="tag-lib rec">site</span><button class="rp" type="button" aria-label="Revezi"></button></div></div>
+          <p>Fiecare rând urcă din propria mască (1,1 s, expo.out), decalat cu 0,09 s. Este mișcarea-semn a site-urilor premiate.</p>
+          <span class="cale">7-externe/biblioteci/gsap@3.15.1/ · SplitText.min.js</span></div>
+      </article>
+
+      <article class="t" data-demo="g-scroll" data-ext>
+        <div class="st st-flux"><span class="prog"></span>
+          <div class="cutie"><div class="cutie-in">
+            <div class="sp">Derulează în casetă ↓<br>poza se deschide odată cu derularea</div>
+            <div class="ram"><img src="galerie-poze/atelier-2003.jpg" alt="Atelierul, 2003, fotografie alb-negru"></div>
+            <div class="sp">bara portocalie de sus = cât ai derulat</div>
+          </div></div>
+        </div>
+        <div class="info"><div class="r"><h3>GSAP ScrollTrigger · legat de derulare</h3><div class="tags"><span class="tag-lib rec">site</span><button class="rp" type="button" aria-label="Revezi"></button></div></div>
+          <p>Poza se deschide și iese din zoom exact cât derulezi (scrub). Merge și unde nu există <span class="cale">animation-timeline</span>, cum e site-ul publicat Framer.</p>
+          <span class="cale">gsap@3.15.1/ScrollTrigger.min.js</span></div>
+      </article>
+
+      <article class="t" data-demo="g-flip" data-ext>
+        <div class="st"><div class="col">
+          <div class="flip-grid">
+            <div class="fc"><img src="galerie-poze/panza-in-alb.jpg" alt="">Pânză de in</div>
+            <div class="fc"><img src="galerie-poze/panza-cruda.jpg" alt="">Bumbac crud</div>
+            <div class="fc"><img src="galerie-poze/panza-neagra.jpg" alt="">Grund negru</div>
+            <div class="fc"><img src="galerie-poze/colt-panza.jpg" alt="">Colț de șasiu</div>
+            <div class="fc"><img src="galerie-poze/atelier-2003.jpg" alt="">Atelier</div>
+            <div class="fc"><img src="galerie-poze/hala.jpg" alt="">Hala</div>
+          </div>
+          <div class="btns"><button class="btn-p" type="button" data-flip="aspect">Grilă ↔ listă</button><button class="btn-p" type="button" data-flip="amesteca">Amestecă</button></div>
+        </div></div>
+        <div class="info"><div class="r"><h3>GSAP Flip · aranjarea se schimbă lin</h3><div class="tags"><span class="tag-lib rec">site · aplicații</span></div></div>
+          <p>Ține minte unde era fiecare element și îl duce lin în noua poziție. E bun pentru filtre, sortare, grilă/listă.</p>
+          <span class="cale">gsap@3.15.1/Flip.min.js</span></div>
+      </article>
+
+      <article class="t" data-demo="g-draw" data-ext>
+        <div class="st"><div class="draw-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+        </div></div>
+        <div class="info"><div class="r"><h3>GSAP DrawSVG · iconițele Lucide se desenează</h3><div class="tags"><span class="tag-lib">opțiune</span><button class="rp" type="button" aria-label="Revezi"></button></div></div>
+          <p>Liniile iconițelor noastre (Lucide) se trasează pe rând. Se potrivește la stări goale sau la confirmări.</p>
+          <span class="cale">gsap@3.15.1/DrawSVGPlugin.min.js</span></div>
+      </article>
+
+      <article class="t" data-demo="g-morph" data-ext>
+        <div class="st"><div class="morph"><svg viewBox="0 0 200 150" aria-label="Pânză dreptunghiulară care devine ovală">
+          <path id="mf-forma" d="M180,75 L180,130 L20,130 L20,20 L180,20 Z" fill="#F5F5F3" stroke="#161616" stroke-width="2"/>
+          <path id="mf-oval" d="M180,75 C180,105.4 144.2,130 100,130 C55.8,130 20,105.4 20,75 C20,44.6 55.8,20 100,20 C144.2,20 180,44.6 180,75 Z" fill="none" style="visibility:hidden"/>
+        </svg></div></div>
+        <div class="info"><div class="r"><h3>GSAP MorphSVG · o formă devine alta</h3><div class="tags"><span class="tag-lib">opțiune</span><button class="rp" type="button" aria-label="Revezi"></button></div></div>
+          <p>Pânza dreptunghiulară devine ovală și înapoi. Apasă pe formă.</p>
+          <span class="cale">gsap@3.15.1/MorphSVGPlugin.min.js</span></div>
+      </article>
+
+      <article class="t" data-demo="a-grila" data-ext>
+        <div class="st"><div class="dots" id="dots"></div></div>
+        <div class="info"><div class="r"><h3>Anime.js v4 · val pe grilă</h3><div class="tags"><span class="tag-lib rec">FABRICA · TV</span><button class="rp" type="button" aria-label="Revezi"></button></div></div>
+          <p>Mișcarea pornește din centru sau din punctul pe care apeși și se propagă în val (stagger pe grilă).</p>
+          <span class="cale">7-externe/biblioteci/animejs@4.5.0/anime.umd.min.js</span></div>
+      </article>
+
+      <article class="t" data-demo="a-timeline" data-ext>
+        <div class="st"><div class="bars-tl">
+          <figure><div style="height:60px"></div><span>L</span></figure><figure><div style="height:96px"></div><span>Ma</span></figure><figure><div style="height:120px"></div><span>Mi</span></figure>
+          <figure><div style="height:84px"></div><span>J</span></figure><figure><div style="height:132px"></div><span>V</span></figure><figure><div style="height:40px"></div><span>S</span></figure>
+        </div></div>
+        <div class="info"><div class="r"><h3>Anime.js v4 · cronologie</h3><div class="tags"><span class="tag-lib rec">FABRICA · TV</span><button class="rp" type="button" aria-label="Revezi"></button></div></div>
+          <p>Barele cresc pe rând, apoi etichetele apar suprapus (−600 ms). Toată secvența e o singură cronologie. Valorile sunt de exemplu.</p>
+          <span class="cale">animejs@4.5.0 · createTimeline, stagger</span></div>
+      </article>
+
+      <article class="t" data-demo="m-carduri" data-ext>
+        <div class="st"><div class="mcards"><div>Panou</div><div>Producție</div><div>Stoc</div><div>Comenzi</div><div>Rapoarte</div><div>Setări</div></div></div>
+        <div class="info"><div class="r"><h3>Motion · intrare cu arc + apăsare</h3><div class="tags"><span class="tag-lib rec">React (PinoHub)</span><button class="rp" type="button" aria-label="Revezi"></button></div></div>
+          <p>Cardurile intră cu arc fizic (spring), pe rând. Apasă unul: se strânge și revine elastic.</p>
+          <span class="cale">7-externe/biblioteci/motion@14.14.0/motion.js · animate, stagger, press</span></div>
+      </article>
+
+      <article class="t" data-demo="m-pastila" data-ext>
+        <div class="st"><div class="seg" role="group" aria-label="Perioada"><span class="pil" aria-hidden="true"></span><button type="button" aria-pressed="true">Azi</button><button type="button" aria-pressed="false">7 zile</button><button type="button" aria-pressed="false">30 de zile</button><button type="button" aria-pressed="false">An</button></div></div>
+        <div class="info"><div class="r"><h3>Motion · pastilă cu arc fizic</h3><div class="tags"><span class="tag-lib">comparație</span></div></div>
+          <p>Aceeași idee ca pastila FABRICA, dar cu fizică de arc (stiffness 500, damping 32). Apasă pe perioade.</p>
+          <span class="cale">motion@14.14.0 · animate type: spring</span></div>
+      </article>
+
+      <article class="t" data-demo="nf-kpi" data-ext>
+        <div class="st"><div class="col">
+          <div class="nf"><div><small>Buni azi</small><number-flow id="nf-m"></number-flow></div><div><small>Randament</small><number-flow id="nf-p"></number-flow></div><div><small>Încasat azi</small><number-flow id="nf-l"></number-flow></div></div>
+          <button class="btn-p" type="button" id="nf-act">Actualizează (exemplu)</button>
+        </div></div>
+        <div class="info"><div class="r"><h3>NumberFlow · cifrele se rotesc</h3><div class="tags"><span class="tag-lib rec">PinoHub · FABRICA</span><button class="rp" type="button" aria-label="Revezi"></button></div></div>
+          <p>La fiecare schimbare, doar cifrele care se schimbă se rotesc, în format românesc: 1.284 m · 78,4 % · lei. Valorile sunt de exemplu.</p>
+          <span class="cale">7-externe/biblioteci/number-flow@0.6.2 · prin module-galerie.js</span></div>
+      </article>
+
+      <article class="t" data-demo="aa-lista" data-ext>
+        <div class="st"><div class="col">
+          <ul class="aa" id="aa-l"><li><b>Pânză 30×40 cm</b><small>exemplu</small></li><li><b>Pânză 50×70 cm</b><small>exemplu</small></li><li><b>Șasiu 40×60 cm</b><small>exemplu</small></li></ul>
+          <div class="btns"><button class="btn-p" type="button" data-aa="adauga">Adaugă</button><button class="btn-p" type="button" data-aa="sorteaza">Sortează</button></div>
+        </div></div>
+        <div class="info"><div class="r"><h3>AutoAnimate · lista se rearanjează singură</h3><div class="tags"><span class="tag-lib rec">aplicații</span></div></div>
+          <p>Adaugi, sortezi sau ștergi (apasă pe un rând), iar lista se mișcă lin. Nu trebuie cod de animație.</p>
+          <span class="cale">7-externe/biblioteci/auto-animate@0.11.0 · prin module-galerie.js</span></div>
+      </article>
+
+      <article class="t" data-demo="lenis" data-ext>
+        <div class="st st-flux"><div class="inertie-cutie"><div class="inertie-in">
+          <div class="bloc">Derulează aici cu rotița ↓</div><div class="bloc">derularea are „greutate”</div><div class="bloc">se oprește lin, nu brusc</div><div class="bloc">comparați cu caseta GSAP</div><div class="bloc">sfârșit</div>
+        </div></div></div>
+        <div class="info"><div class="r"><h3>Lenis · derulare cu inerție</h3><div class="tags"><span class="tag-lib atn">contrazice „zero JS la derulare”</span></div></div>
+          <p>E derularea site-urilor premiate, aici doar în casetă. Pe site ar însemna JavaScript la fiecare derulare, deci o folosim numai dacă decizi tu.</p>
+          <span class="cale">7-externe/biblioteci/lenis@1.3.29/lenis.min.js</span></div>
+      </article>
+
+      <article class="t lat" data-demo="op-ease" data-ext>
+        <div class="st" style="min-height:0;padding:28px"><div class="ease-l" id="ease-l">
+          <div class="ease-r"><span>--ease-out-3</span><div class="pista" style="--e:var(--ease-out-3)"><i></i></div></div>
+          <div class="ease-r"><span>--ease-in-out-3</span><div class="pista" style="--e:var(--ease-in-out-3)"><i></i></div></div>
+          <div class="ease-r"><span>--ease-spring-3</span><div class="pista" style="--e:var(--ease-spring-3)"><i></i></div></div>
+          <div class="ease-r"><span>--ease-elastic-out-3</span><div class="pista" style="--e:var(--ease-elastic-out-3)"><i></i></div></div>
+          <div class="ease-r"><span>--ease-squish-3</span><div class="pista" style="--e:var(--ease-squish-3)"><i></i></div></div>
+          <div class="ease-r"><span>--ease-bounce-3</span><div class="pista" style="--e:var(--ease-bounce-3)"><i></i></div></div>
+        </div></div>
+        <div class="info"><div class="r"><h3>Open Props · curbele de mișcare (doar CSS)</h3><div class="tags"><span class="tag-lib rec">tokeni</span><button class="rp" type="button" aria-label="Revezi"></button></div></div>
+          <p>Curbe gata făcute, ca variabile CSS. Arcurile sunt făcute cu <span class="cale">linear()</span>, fără JavaScript. Regula ta: alegem două, de exemplu out-3 pentru apariții și spring-3 pentru ce „aterizează”.</p>
+          <span class="cale">7-externe/biblioteci/open-props@1.7.23/easings.min.css</span></div>
+      </article>
+
+      <article class="t lat" data-demo="op-umbre" data-ext>
+        <div class="st" style="min-height:0;padding:28px;background:var(--bg)!important"><div class="umbre">
+          <div style="box-shadow:var(--shadow-1)">--shadow-1</div><div style="box-shadow:var(--shadow-2)">--shadow-2</div><div style="box-shadow:var(--shadow-3)">--shadow-3</div>
+          <div style="box-shadow:var(--shadow-4)">--shadow-4</div><div style="box-shadow:var(--shadow-5)">--shadow-5</div><div style="box-shadow:var(--shadow-6)">--shadow-6</div>
+        </div></div>
+        <div class="info"><div class="r"><h3>Open Props · scara de umbre</h3><div class="tags"><span class="tag-lib">tokeni</span></div></div>
+          <p>Șase trepte de umbră, în straturi. Pentru „umbre fine” (gustul tău) se folosesc doar 1–3.</p>
+          <span class="cale">open-props@1.7.23/shadows.min.css</span></div>
+      </article>
+
+      <article class="t lat" data-demo="rx-culori" data-ext>
+        <div class="st" style="min-height:0;padding:24px;display:block"><div class="rx" id="rx"></div>
+          <div class="legenda"><span>1–2 fundal</span><span>3–5 componente (normal / hover / apăsat)</span><span>6–8 borduri</span><span>9–10 culoare plină (butoane)</span><span>11–12 text</span></div></div>
+        <div class="info"><div class="r"><h3>Radix Colors · 12 trepte pe culoare</h3><div class="tags"><span class="tag-lib rec">culori</span></div></div>
+          <p>Fiecare treaptă are un rol fix. Așa vrea și regula din <span class="cale">design-app</span> („11–12 trepte”). Arăt 6 din cele 31 de culori, în varianta deschisă.</p>
+          <span class="cale">7-externe/biblioteci/radix-colors@3.0.0/ (gray, orange, amber, grass, red, blue)</span></div>
+      </article>
+
+      <article class="t lat" data-demo="iconite" data-ext>
+        <div class="st" style="min-height:0;padding:24px;display:block"><div class="rul"><div class="icg" id="icg"></div></div></div>
+        <div class="info"><div class="r"><h3>Iconițe · Lucide (al nostru) față de Phosphor</h3><div class="tags"><span class="tag-lib rec">Lucide rămâne</span></div></div>
+          <p>Aceleași 12 sensuri în patru variante, inclusiv Hugeicons, setul gratuit. Phosphor are 6 greutăți, inclusiv duotone, dar se ia doar ca înlocuitor complet (o singură familie). Varianta animată a Lucide („Lucide Animated”) e pentru React și e trecută în catalog.</p>
+          <span class="cale">7-externe/iconite/*/galerie/ · seturile complete sunt în arhivele zip de lângă</span></div>
+      </article>
+      <article class="t lat" data-demo="la-iconite" data-ext>
+        <div class="st" style="min-height:0;padding:24px;display:block"><div class="la" id="la"></div></div>
+        <div class="info"><div class="r"><h3>Lucide Animated · iconițele noastre, animate la hover</h3><div class="tags"><span class="tag-lib rec">aceeași familie</span><button class="rp" type="button" aria-label="Revezi"></button></div></div>
+          <p>Treci cu mouse-ul peste o iconiță. Originalul e pentru React. Aici e reprodus cu Motion vanilla, cu aceleași valori din fișierele lor: arc, durate, unghiuri.</p>
+          <span class="cale">7-externe/iconite/lucide-animated@0f99209/ (zip cu 469 de componente React, MIT)</span></div>
+      </article>
+
+      <article class="t lat" data-demo="fonturi" data-ext>
+        <div class="st" style="min-height:0;padding:24px 28px;display:block"><div class="fnt">
+          <div class="fr"><div><b>Archivo</b><small>site live · titluri (lățime 112)</small></div><div><div class="ex" id="ex-archivo" style="font-family:'Archivo Variable';font-weight:600;font-variation-settings:'wdth' 112">Șasiu, pânză și țesătură — ăâîșț ĂÂÎȘȚ</div>
+            <label>lățime <input type="range" id="wdth" min="62" max="125" value="112"> <span id="wdth-v">112</span></label></div></div>
+          <div class="fr"><div><b>Instrument Sans</b><small>S07 Premium · text</small></div><div class="ex" style="font-family:'Instrument Sans Variable';font-weight:500">Șasiu, pânză și țesătură — ăâîșț ĂÂÎȘȚ <em>1.284,50 lei</em></div></div>
+          <div class="fr"><div><b>JetBrains Mono</b><small>S07 · etichete</small></div><div class="ex" style="font-family:'JetBrains Mono Variable';font-size:20px">Profil 1,7 × 3,5 cm · ăâîșț ĂÂÎȘȚ</div></div>
+          <div class="fr"><div><b>Geist</b><small>FABRICA · aplicații</small></div><div class="ex" style="font-family:'Geist Variable';font-weight:600">Producție · Salvador · ăâîșț ĂÂÎȘȚ <em>1.284 m · 78,4 %</em></div></div>
+          <div class="fr"><div><b>Geist Mono</b><small>FABRICA · cifre</small></div><div class="ex" style="font-family:'Geist Mono Variable';font-size:22px">1.284,50 · 0123456789 · ăâîșț</div></div>
+          <div class="fr"><div><b>Inter</b><small>butoanele site-ului · rezervă</small></div><div class="ex" style="font-family:'Inter Variable';font-weight:600;font-size:22px">Request samples · Șasiu, pânză · ăâîșț ĂÂÎȘȚ</div></div>
+        </div></div>
+        <div class="info"><div class="r"><h3>Fonturile noastre · locale, cu diacritice</h3><div class="tags"><span class="tag-lib rec">fără Google Fonts</span></div></div>
+          <p>Șase fonturi variabile, servite de pe disc (latin + latin-ext). Fiecare are ă â î ș ț. Trage glisorul: Archivo se lățește ca titlurile de pe site.</p>
+          <span class="cale">7-externe/fonturi/fonturi.css · @fontsource-variable 5.3.0 · OFL-1.1</span></div>
+      </article>
+
+
+    </div>
+  </section>
+
+  <!-- ═════════ 6 · LABORATOR ═════════ -->
+  <section class="sec" id="laborator">
+    <div class="sec-cap">
+      <div><h2>Laborator · cele 8 mișcări A1–A8</h2>
+        <p>Arătate pe 27.10, nealese ca direcție. A1 (cortina) și A2 (titlul din mască) au intrat apoi în S07 Premium, deci sunt și mai sus.</p></div>
+      <i class="eti lab">laborator</i>
+    </div>
+    <div class="t">
+      <div class="st" id="lab" style="min-height:120px">
+        <button class="btn-p" type="button" id="deschide-lab">Deschide laboratorul aici</button>
+      </div>
+      <div class="info"><p>A1 cortină + zoom · A2 titlu din mască · A3 derulare cu inerție · A4 secțiune fixată · A5 hover + cursor-punct · A6 galerie trasă · A7 poze din ceață · A8 literă care se lățește.</p>
+        <span class="cale">3-laborator-neales/animatii-A1-A8/index.html · atlasul de stiluri: 3-laborator-neales/atlas-17-stiluri/index.html</span></div>
+    </div>
+  </section>
+
+  <!-- ═════════ 7 · DOAR PE SITE (înregistrări) ═════════ -->
+  <section class="sec" id="doar-site">
+    <div class="sec-cap">
+      <div><h2>Doar pe site · înregistrări</h2>
+        <p>Rulează doar în site-ul Framer (React + datele produselor). Le-am înregistrat din bancul de măsură local al site-ului, din build-ul integrat din 05.11: aceleași componente ca pe MAIN, nepublicate. Paginile sunt Studio 250 și prima pagină. Codul e în <span class="cale">1-aprobate/02-site-rafaeloartist-live/componente/</span>.</p></div>
+      <i class="eti ok">⭐ aprobat 09.10 · 05.11</i>
+    </div>
+    <div class="grila">
+      <article class="t"><div class="st st-video"><video data-galerie src="galerie-video/ambalare-europalet.mp4" poster="galerie-video/ambalare-europalet.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="info"><div class="r"><h3>Cutii → europalet</h3><i class="eti ok">⭐ 05.11</i></div><p>Pânzele intră în cutii de carton, cutiile se așază pe palet. O singură dată, la apariție.</p><span class="cale">RaPacking.tsx</span></div></article>
+      <article class="t"><div class="st st-video"><video data-galerie src="galerie-video/textura-linia.mp4" poster="galerie-video/textura-linia.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="info"><div class="r"><h3>Spate crud ↔ față grunduită</h3><i class="eti ok">⭐ 05.11</i></div><p>O singură poză macro reală. Glisorul arată spatele crud și fața grunduită.</p><span class="cale">RaMacro.tsx · MacroCompare</span></div></article>
+      <article class="t"><div class="st st-video"><video data-galerie src="galerie-video/profil-la-scara.mp4" poster="galerie-video/profil-la-scara.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="info"><div class="r"><h3>Profilul șasiului, la scară</h3><i class="eti ok">⭐ 05.11</i></div><p>Secțiunea desenată vectorial: buza rotunjită, pânza peste ea, cotele în cm.</p><span class="cale">RaProfile.tsx · ProfileCinema</span></div></article>
+      <article class="t"><div class="st st-video"><video data-galerie src="galerie-video/panza-3d.mp4" poster="galerie-video/panza-3d.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="info"><div class="r"><h3>Pânza 3D (față, lateral, spate)</h3><i class="eti ok">⭐ 09.10</i></div><p>Modelul three.js din dimensiunile reale, cu textura din poza macro. Se rotește cu mouse-ul sau cu butoanele.</p><span class="cale">RaModel3D.tsx · CanvasModel</span></div></article>
+      <article class="t"><div class="st st-video"><video data-galerie src="galerie-video/lupa-textura.mp4" poster="galerie-video/lupa-textura.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="info"><div class="r"><h3>Lupa pe textură</h3><i class="eti ok">⭐ 09.10</i></div><p>Lupa urmărește mouse-ul pe pânza crudă și pe cea grunduită. Pe telefon, unde atingi.</p><span class="cale">TextureLoupe.tsx</span></div></article>
+      <article class="t"><div class="st st-video"><video data-galerie src="galerie-video/constructie-panza.mp4" poster="galerie-video/constructie-panza.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="info"><div class="r"><h3>Cum se construiește o pânză</h3><i class="eti lab">de confirmat</i></div><p>Cele 30 de cadre Blender ale secvenței legate de derulare. Componenta nu e pusă pe nicio pagină. Sunt randări: regula ta cere șasiuri în poze reale.</p><span class="cale">RaBuild.tsx · design/blender/final/</span></div></article>
+    </div>
+  </section>
+</main>
+
+<script src="7-externe/biblioteci/gsap@3.15.1/gsap.min.js"></script>
+<script src="7-externe/biblioteci/gsap@3.15.1/SplitText.min.js"></script>
+<script src="7-externe/biblioteci/gsap@3.15.1/ScrollTrigger.min.js"></script>
+<script src="7-externe/biblioteci/gsap@3.15.1/Flip.min.js"></script>
+<script src="7-externe/biblioteci/gsap@3.15.1/DrawSVGPlugin.min.js"></script>
+<script src="7-externe/biblioteci/gsap@3.15.1/MorphSVGPlugin.min.js"></script>
+<script src="7-externe/biblioteci/animejs@4.5.0/anime.umd.min.js"></script>
+<script src="7-externe/biblioteci/motion@14.14.0/motion.js"></script>
+<script src="7-externe/biblioteci/lenis@1.3.29/lenis.min.js"></script>
+<script src="7-externe/biblioteci/module-galerie.js"></script>
+<script src="1-aprobate/04-pontaj-TV/animations.js"></script>
+<script>
+(function () {
+  "use strict";
+  var I_RP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
+  document.querySelectorAll(".rp").forEach(function (b) { b.innerHTML = I_RP; });
+  var root = document.documentElement;
+  function sigur(f) { try { return f(); } catch (e) { return null; } }
+
+  /* ── mod ușor (ținut minte; pornit singur la „reduced motion”) ── */
+  var usor = document.getElementById("usor");
+  var pref = sigur(function () { return localStorage.getItem("galerie-usor"); });
+  var on0 = pref === null ? !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) : pref === "1";
+  root.classList.toggle("usor", on0); usor.setAttribute("aria-pressed", on0 ? "true" : "false");
+  usor.addEventListener("click", function () {
+    var on = !root.classList.contains("usor"); root.classList.toggle("usor", on);
+    usor.setAttribute("aria-pressed", on ? "true" : "false");
+    sigur(function () { localStorage.setItem("galerie-usor", on ? "1" : "0"); });
+  });
+
+  /* ── 1 · pastila lichidă (JS din sticla-lichida.md §5, fără navigare) ── */
+  function aseaza(g, cu) {
+    var a = g.querySelector('[aria-current="page"]'), p = g.querySelector(".pastila-ui");
+    if (!p || !a) return;
+    if (!cu) g.classList.add("fix");
+    p.style.left = a.offsetLeft + "px"; p.style.width = a.offsetWidth + "px";
+    if (!cu) { void p.offsetWidth; requestAnimationFrame(function () { g.classList.remove("fix"); }); }
+  }
+  function curge(g, tinta) {
+    var p = g.querySelector(".pastila-ui"), din = g.querySelector('[aria-current="page"]');
+    if (!p || !din || din === tinta) return;
+    var L = tinta.offsetLeft, W = tinta.offsetWidth;
+    var x0 = Math.min(din.offsetLeft, L), x1 = Math.max(din.offsetLeft + din.offsetWidth, L + W);
+    g.classList.add("misca"); p.classList.add("curge");
+    p.style.left = x0 + "px"; p.style.width = (x1 - x0) + "px";
+    din.removeAttribute("aria-current"); tinta.setAttribute("aria-current", "page");
+    setTimeout(function () {
+      p.classList.remove("curge"); p.classList.add("strange"); p.style.left = L + "px"; p.style.width = W + "px";
+      setTimeout(function () { p.classList.remove("strange"); g.classList.remove("misca"); }, 520);
+    }, 200);
+  }
+
+  /* ── cifre care cresc (sticla-lichida.md §5) ── */
+  function cifre(st) {
+    st.querySelectorAll("[data-numar]").forEach(function (el) {
+      var tinta = parseFloat(el.getAttribute("data-numar")), t0 = performance.now(), dur = 700, html = el.innerHTML;
+      function pas(t) { var k = Math.min(1, (t - t0) / dur), v = tinta * (1 - Math.pow(1 - k, 3));
+        if (k < 1) { el.textContent = Math.round(v).toLocaleString("ro-RO"); requestAnimationFrame(pas); } else el.innerHTML = html; }
+      requestAnimationFrame(pas);
+    });
+  }
+
+  /* ── barele de sticlă: 9 ore, exemplu ── */
+  var ORE = [430, 610, 700, 655, 520, 690, 735, 580, 640], H = 122, MAX = 800, lat = 13, pasX = 20;
+  function bare(st) {
+    var g = st.querySelector("#bare"); if (!g) return;
+    var s = "";
+    ORE.forEach(function (v, i) {
+      var x = i * pasX + (pasX - lat) / 2, y = H - v / MAX * H, peste = v >= 628;
+      s += '<g class="bara-ritm" style="animation-delay:' + (i * 55) + 'ms">' +
+        '<rect x="' + x + '" y="' + y.toFixed(1) + '" width="' + lat + '" height="' + (H - y).toFixed(1) + '" rx="' + (lat / 2) + '" fill="url(#' + (peste ? "tub-sus" : "tub") + ')" stroke="rgba(255,255,255,' + (peste ? .5 : .2) + ')"/>' +
+        '<rect x="' + (x + lat * .14).toFixed(1) + '" y="' + (y + 6).toFixed(1) + '" width="' + (lat * .36).toFixed(1) + '" height="' + Math.max(0, H - y - 12).toFixed(1) + '" rx="' + (lat * .18).toFixed(1) + '" fill="url(#luciu)"/></g>';
+    });
+    g.innerHTML = s;
+  }
+
+  /* ── S07: apariția .ra-rv (useReveal din RaSystem) ── */
+  function arata(st) {
+    var el = st.querySelectorAll(".ra-rv");
+    el.forEach(function (x) { x.classList.remove("ra-rv--in"); x.classList.add("ra-rv--wait"); });
+    void st.offsetWidth;
+    setTimeout(function () { el.forEach(function (x) { x.classList.remove("ra-rv--wait"); x.classList.add("ra-rv--in"); }); }, 120);
+  }
+
+  /* ── CountUp (1,4 s, ease-out cubic) ── */
+  function an(st) {
+    st.querySelectorAll("[data-la]").forEach(function (el) {
+      var de = +el.getAttribute("data-de"), la = +el.getAttribute("data-la"), t0 = performance.now(), d = 1400;
+      (function pas(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(de + (la - de) * e); if (k < 1) requestAnimationFrame(pas); })(t0);
+    });
+  }
+
+  /* ── bara de sticlă: pastila de hover, apăsarea, panoul ── */
+  function antet(st) {
+    if (st._legat) return; st._legat = 1;
+    var nav = st.querySelector(".hdr nav"), panel = st.querySelector(".panel"), prod = st.querySelector('.nl[aria-expanded]');
+    nav.querySelectorAll(".nl").forEach(function (n) {
+      n.addEventListener("pointerenter", function () { nav.style.setProperty("--l", n.offsetLeft + "px"); nav.style.setProperty("--r", (n.offsetLeft + n.offsetWidth) + "px"); nav.setAttribute("data-hl", "on"); });
+      n.addEventListener("click", function (e) { e.preventDefault(); });
+    });
+    nav.addEventListener("pointerleave", function () { nav.setAttribute("data-hl", "off"); nav.removeAttribute("data-press"); });
+    nav.addEventListener("pointerdown", function () { nav.setAttribute("data-press", "on"); });
+    nav.addEventListener("pointerup", function () { nav.setAttribute("data-press", "rel"); });
+    prod.addEventListener("click", function () {
+      var o = prod.getAttribute("aria-expanded") !== "true";
+      prod.setAttribute("aria-expanded", o ? "true" : "false"); panel.setAttribute("data-open", o ? "true" : "false");
+    });
+  }
+
+  /* ── ecranul TV ── */
+  var A = window.PontajAnimations || {};
+  var TV = {
+    in: { anim: "check", chip: "Pontaj · 07:52", gr: "Pontaj înregistrat,", nume: "coleg!", msg: "Mulțumim! O zi frumoasă." },
+    out: { anim: "sunset", chip: "Ieșire · 16:31", gr: "La revedere,", nume: "coleg!", msg: "Drum bun spre casă și odihnă plăcută!" },
+    birthday: { anim: "cake", chip: "Intrare · 08:02", gr: "La mulți ani,", nume: "coleg!", msg: "Azi e ziua ta — să fie una frumoasă, de dimineață până seara." },
+    problem: { anim: "error", chip: "Eroare · 08:10", gr: "Pontajul nu s-a înregistrat", nume: "", msg: "Încercați din nou. Dacă se repetă, anunțați administratorul." }
+  };
+  var stareTV = "in";
+  function ecran() {
+    var el = document.getElementById("tv-ecran"), s = TV[stareTV];
+    el.className = "st st-tv tv " + stareTV;
+    var h = '<div class="ecran"><div class="orb"><div class="anim">' + (A[s.anim] || "") + '</div></div>' +
+      '<div class="chip">' + s.chip + '</div><div class="greeting">' + s.gr + '</div><div class="name">' + s.nume + '</div><div class="message">' + s.msg + '</div></div>' +
+      '<div class="progress"><span></span></div>';
+    if (stareTV === "birthday") {
+      var c = ["#ff5a67", "#29d3f0", "#27e58f", "#ffd23f", "#b47cff", "#ff8a1f"];
+      for (var i = 0; i < 9; i++) h += '<i class="balloon" style="left:' + (6 + i * 10.5) + '%;--c:' + c[i % c.length] + ';--t:' + (6 + (i % 3)) + 's;--d:' + (i * .25).toFixed(2) + 's;--sway:' + ((i % 2 ? 1 : -1) * (20 + i * 4)) + 'px"></i>';
+    }
+    el.innerHTML = h;
+  }
+  document.querySelectorAll("[data-stare]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      stareTV = b.getAttribute("data-stare");
+      document.querySelectorAll("[data-stare]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      ecran();
+    });
+  });
+  var BILE = [["check", "Bifă", "in"], ["sunrise", "Răsărit", "in"], ["coffee", "Cafea", "in"], ["tree", "Copac", "in"], ["wave", "Salut", "out"], ["sunset", "Apus", "out"],
+    ["home", "Acasă", "out"], ["moon", "Lună", "out"], ["cake", "Tort", "birthday"], ["cloud", "Nor (fără rețea)", "offline"], ["unknown", "Card necunoscut", "problem"], ["error", "Eroare", "problem"]];
+  function bile() {
+    var o = document.getElementById("orbs"); o.innerHTML = "";
+    BILE.forEach(function (b) {
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "tv " + b[2];
+      btn.innerHTML = '<span class="orb mic"><span class="anim">' + (A[b[0]] || "") + '</span></span><em>' + b[1] + '</em>';
+      btn.addEventListener("click", function () { var a = btn.querySelector(".anim"); a.innerHTML = A[b[0]] || ""; });
+      o.appendChild(btn);
+    });
+  }
+
+  /* ── banda: pauză ── */
+  document.querySelectorAll(".ribbon button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = b.getAttribute("aria-pressed") !== "true", s = b.parentNode.querySelector(".sir");
+      b.setAttribute("aria-pressed", p ? "true" : "false"); b.textContent = p ? "▶" : "❚❚"; b.setAttribute("aria-label", p ? "Pornește" : "Pauză");
+      s.style.animationPlayState = p ? "paused" : "";
+    });
+  });
+
+  /* ── lumina pe sticlă urmează cursorul ── */
+  document.addEventListener("pointermove", function (e) {
+    var k = e.target.closest && e.target.closest(".sticla-ui .card"); if (!k) return;
+    var r = k.getBoundingClientRect();
+    k.style.setProperty("--mx", (e.clientX - r.left) + "px"); k.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+
+  /* ── 5 · biblioteci externe (din 7-externe/, verificate) ── */
+  var EXT = { gsap: !!window.gsap, anime: !!window.anime, motion: !!window.Motion, lenis: !!window.Lenis, mod: !!window.ModuleGalerie };
+  if (EXT.gsap) gsap.registerPlugin(SplitText, ScrollTrigger, Flip, DrawSVGPlugin, MorphSVGPlugin);
+  function lipsa(st, n) { st.innerHTML = '<p class="hint">Biblioteca ' + n + ' nu s-a încărcat: lipsește din 7-externe/biblioteci.</p>'; }
+  var stScroll = [], lenisInst = null;
+  function lenisPorneste(st) {
+    if (!EXT.lenis || lenisInst || root.classList.contains("usor")) return;
+    var t = document.querySelector('[data-demo="lenis"]'), w = t && t.querySelector(".inertie-cutie"), c = t && t.querySelector(".inertie-in");
+    if (!w || !c) return;
+    lenisInst = new Lenis({ wrapper: w, content: c, eventsTarget: w, autoRaf: true, lerp: 0.09, smoothWheel: true });
+    window.__galerieLenis = lenisInst;   // doar pentru verificare
+  }
+  function lenisOpreste() { if (lenisInst) { lenisInst.destroy(); lenisInst = null; } }
+  var EXT_DEMO = {
+    "g-split": function (st) {
+      if (!EXT.gsap) return lipsa(st, "GSAP");
+      SplitText.create(st.querySelector(".split-t"), { type: "lines,words", mask: "lines", autoSplit: true,
+        onSplit: function (s) { return gsap.from(s.lines, { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.09 }); } });
+    },
+    "g-scroll": function (st) {
+      if (!EXT.gsap) return lipsa(st, "GSAP");
+      stScroll.forEach(function (x) { x && x.kill(); }); stScroll = [];
+      var box = st.querySelector(".cutie"), ram = st.querySelector(".ram"), img = ram.querySelector("img");
+      box.scrollTop = 0;
+      var a = gsap.fromTo(img, { clipPath: "inset(22% 22% 22% 22% round 12px)", scale: 1.25 }, { clipPath: "inset(0% 0% 0% 0% round 12px)", scale: 1, ease: "none",
+        scrollTrigger: { trigger: ram, scroller: box, start: "top 92%", end: "bottom 75%", scrub: true } });
+      var b = gsap.fromTo(st.querySelector(".prog"), { scaleX: 0 }, { scaleX: 1, ease: "none",
+        scrollTrigger: { trigger: st.querySelector(".cutie-in"), scroller: box, start: "top top", end: "bottom bottom", scrub: true } });
+      stScroll.push(a.scrollTrigger, b.scrollTrigger); ScrollTrigger.refresh();
+    },
+    "g-flip": function (st) {
+      if (!EXT.gsap) return lipsa(st, "GSAP");
+      if (st._legat) return; st._legat = 1;
+      var g = st.querySelector(".flip-grid");
+      function flip(fn) { var s = Flip.getState(g.children); fn(); Flip.from(s, { duration: 0.7, ease: "power3.inOut", stagger: 0.025, absolute: true }); }
+      st.querySelector('[data-flip="aspect"]').addEventListener("click", function () { flip(function () { g.classList.toggle("lista"); }); });
+      st.querySelector('[data-flip="amesteca"]').addEventListener("click", function () { flip(function () {
+        var c = Array.prototype.slice.call(g.children); for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = c[i]; c[i] = c[j]; c[j] = t; }
+        c.forEach(function (x) { g.appendChild(x); }); }); });
+    },
+    "g-draw": function (st) {
+      if (!EXT.gsap) return lipsa(st, "GSAP");
+      gsap.fromTo(st.querySelectorAll(".draw-ic svg > *"), { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.3, ease: "power2.inOut", stagger: 0.12 });
+    },
+    "g-morph": function (st) {
+      if (!EXT.gsap) return lipsa(st, "GSAP");
+      var f = st.querySelector("#mf-forma"), o = st.querySelector("#mf-oval"), drept = f.getAttribute("d"), oval = false;
+      gsap.to(f, { morphSVG: o, duration: 1, ease: "expo.inOut", repeat: 1, yoyo: true, repeatDelay: 0.6 });
+      st.querySelector("svg").addEventListener("click", function () { oval = !oval; gsap.to(f, { morphSVG: oval ? o : drept, duration: 0.9, ease: "expo.inOut" }); });
+    },
+    "a-grila": function (st) {
+      if (!EXT.anime) return lipsa(st, "Anime.js");
+      var d = st.querySelector("#dots");
+      if (!d.children.length) for (var i = 0; i < 72; i++) d.appendChild(document.createElement("i"));
+      function val(from) {
+        anime.animate(d.children, { scale: [{ to: 0.35, ease: "outSine", duration: 280 }, { to: 1, ease: "inOutQuad", duration: 900 }],
+          translateY: [{ to: -10, ease: "outSine", duration: 280 }, { to: 0, ease: "inOutQuad", duration: 900 }],
+          delay: anime.stagger(55, { grid: [12, 6], from: from }) });
+      }
+      if (!d._legat) { d._legat = 1; d.addEventListener("click", function (e) { var i = Array.prototype.indexOf.call(d.children, e.target); if (i >= 0) val(i); }); }
+      val("center");
+    },
+    "a-timeline": function (st) {
+      if (!EXT.anime) return lipsa(st, "Anime.js");
+      anime.createTimeline({ defaults: { ease: "outExpo", duration: 900 } })
+        .add(st.querySelectorAll(".bars-tl div"), { scaleY: [0, 1], delay: anime.stagger(70) })
+        .add(st.querySelectorAll(".bars-tl span"), { opacity: [0, 1], translateY: [6, 0], delay: anime.stagger(50) }, "-=600");
+    },
+    "m-carduri": function (st) {
+      if (!EXT.motion) return lipsa(st, "Motion");
+      var c = st.querySelectorAll(".mcards div");
+      Motion.animate(c, { opacity: [0, 1], y: [28, 0], scale: [0.94, 1] }, { delay: Motion.stagger(0.07), type: "spring", bounce: 0.3, duration: 0.8 });
+      c.forEach(function (el) { Motion.press(el, function () { Motion.animate(el, { scale: 0.92 }, { type: "spring", stiffness: 600, damping: 24 });
+        return function () { Motion.animate(el, { scale: 1 }, { type: "spring", stiffness: 500, damping: 15 }); }; }); });
+    },
+    "m-pastila": function (st) {
+      if (!EXT.motion) return lipsa(st, "Motion");
+      var seg = st.querySelector(".seg"), pil = seg.querySelector(".pil"), bs = seg.querySelectorAll("button");
+      function muta(b, rapid) { bs.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        Motion.animate(pil, { x: b.offsetLeft, width: b.offsetWidth }, rapid ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 32 }); }
+      muta(seg.querySelector('[aria-pressed="true"]'), true);
+      if (!seg._legat) { seg._legat = 1; bs.forEach(function (b) { b.addEventListener("click", function () { muta(b); }); }); }
+    },
+    "nf-kpi": function (st) {
+      if (!EXT.mod) return lipsa(st, "NumberFlow");
+      window.ModuleGalerie.numberFlow().then(function () {
+        var m = st.querySelector("#nf-m"), p = st.querySelector("#nf-p"), l = st.querySelector("#nf-l");
+        [m, p, l].forEach(function (x) { x.locales = "ro-RO"; });
+        m.format = { maximumFractionDigits: 0 }; m.numberSuffix = " m";
+        p.format = { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 };
+        l.format = { style: "currency", currency: "RON", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 };
+        function pune(a, b, c) { m.update(a); p.update(b); l.update(c); }
+        pune(0, 0, 0); setTimeout(function () { pune(1284, 0.784, 12450); }, 250);
+        var btn = st.querySelector("#nf-act");
+        if (!btn._legat) { btn._legat = 1; btn.addEventListener("click", function () {
+          pune(1200 + Math.round(Math.random() * 300), 0.7 + Math.random() * 0.15, 9000 + Math.round(Math.random() * 7000)); }); }
+      }).catch(function () { lipsa(st, "NumberFlow"); });
+    },
+    "aa-lista": function (st) {
+      if (!EXT.mod) return lipsa(st, "AutoAnimate");
+      var ul = st.querySelector("#aa-l");
+      if (ul._legat) return; ul._legat = 1;
+      window.ModuleGalerie.autoAnimate().then(function (mod) {
+        mod.autoAnimate(ul, { duration: 250, easing: "cubic-bezier(.22,.8,.24,1)" });
+        var n = 0, mari = ["20×30", "60×80", "70×100", "35×45", "24×30"];
+        st.querySelector('[data-aa="adauga"]').addEventListener("click", function () {
+          var li = document.createElement("li"); li.innerHTML = "<b>Pânză " + mari[n++ % mari.length] + " cm</b><small>exemplu</small>"; ul.insertBefore(li, ul.firstChild); });
+        st.querySelector('[data-aa="sorteaza"]').addEventListener("click", function () {
+          var c = Array.prototype.slice.call(ul.children).sort(function (a, b) { return a.textContent.localeCompare(b.textContent, "ro", { numeric: true }); });
+          c.forEach(function (x) { ul.appendChild(x); }); });
+        ul.addEventListener("click", function (e) { var li = e.target.closest("li"); if (li && ul.children.length > 1) li.remove(); });
+      }).catch(function () { lipsa(st, "AutoAnimate"); });
+    },
+    "lenis": lenisPorneste,
+    "op-ease": function (st) {
+      var l = st.querySelector("#ease-l");
+      l.querySelectorAll(".pista i").forEach(function (i) { i.style.transition = "none"; });
+      l.classList.remove("ease-go"); void l.offsetWidth;
+      l.querySelectorAll(".pista i").forEach(function (i) { i.style.transition = ""; });
+      setTimeout(function () { l.classList.add("ease-go"); }, 60);
+    },
+    "rx-culori": function (st) {
+      var rx = st.querySelector("#rx"); if (rx.children.length) return;
+      var h = '<div class="r"><span></span>'; for (var k = 1; k <= 12; k++) h += "<b>" + k + "</b>"; h += "</div>";
+      ["gray", "orange", "amber", "grass", "red", "blue"].forEach(function (c) {
+        h += '<div class="r"><span>' + c + "</span>"; for (var k = 1; k <= 12; k++) h += '<i style="background:var(--' + c + "-" + k + ')" title="--' + c + "-" + k + '"></i>'; h += "</div>"; });
+      rx.innerHTML = h;
+    },
+    "iconite": function (st) {
+      var g = st.querySelector("#icg"); if (g.children.length) return;
+      var L = ["factory", "package", "truck", "chart-column", "settings", "clock", "check", "x", "ruler", "scissors", "layers", "bell"];
+      var P = ["factory", "package", "truck", "chart-bar", "gear", "clock", "check", "x", "ruler", "scissors", "stack", "bell"];
+      var h = "<span>Lucide</span>" + L.map(function (n) { return '<img src="7-externe/iconite/lucide-static@1.85.0/galerie/' + n + '.svg" alt="' + n + '" title="lucide: ' + n + '">'; }).join("");
+      h += "<span>Phosphor regular</span>" + P.map(function (n) { return '<img src="7-externe/iconite/phosphor@2.1.1/galerie/regular/' + n + '.svg" alt="' + n + '" title="phosphor: ' + n + '">'; }).join("");
+      h += "<span>Phosphor duotone</span>" + P.map(function (n) { return '<img src="7-externe/iconite/phosphor@2.1.1/galerie/duotone/' + n + '-duotone.svg" alt="' + n + '" title="phosphor duotone: ' + n + '">'; }).join("");
+      var HG = ["factory", "package", "truck", "chart-column", "settings-01", "clock-01", "tick-02", "cancel-01", "ruler", "scissor", "layers-01", "notification-01"];
+      h += "<span>Hugeicons (gratuit)</span>" + HG.map(function (n) { return '<img src="7-externe/iconite/hugeicons-free@d6da3bb/galerie/' + n + '.svg" alt="' + n + '" title="hugeicons: ' + n + '">'; }).join("");
+      g.innerHTML = h;
+    }
+  };
+
+  /* ── 6 · Lucide Animated (reproducere cu Motion vanilla, valorile din fișierele lor) + fonturi ── */
+  var SVGA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+  var SP = { type: "spring" };
+  function arc(k, d, m) { return { type: "spring", stiffness: k, damping: d, mass: m || 1 }; }
+  var LA = [
+    { n: "bell", s: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+      on: function (v) { Motion.animate(v, { rotate: [0, -10, 10, -10, 0] }, { duration: 0.5, ease: "easeInOut" }); }, off: function (v) { Motion.animate(v, { rotate: 0 }, { duration: 0.5, ease: "easeInOut" }); } },
+    { n: "settings", s: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+      on: function (v) { Motion.animate(v, { rotate: 180 }, arc(50, 10)); }, off: function (v) { Motion.animate(v, { rotate: 0 }, arc(50, 10)); } },
+    { n: "check", s: '<path d="M4 12 9 17L20 6"/>',
+      on: function (v) { Motion.animate(v.querySelector("path"), { pathLength: [0, 1], opacity: [0, 1], scale: [0.5, 1] }, { duration: 0.4, opacity: { duration: 0.1 } }); }, off: function () {} },
+    { n: "download", s: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><g><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></g>',
+      on: function (v) { Motion.animate(v.querySelector("g"), { y: 2 }, arc(200, 10, 1)); }, off: function (v) { Motion.animate(v.querySelector("g"), { y: 0 }, arc(200, 10, 1)); } },
+    { n: "refresh-cw", s: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+      on: function (v) { Motion.animate(v, { rotate: 50 }, arc(250, 25)); }, off: function (v) { Motion.animate(v, { rotate: 0 }, arc(250, 25)); } },
+    { n: "arrow-right", s: '<path class="ax" d="M5 12h14"/><path class="vf" d="m12 5 7 7-7 7"/>',
+      on: function (v) { var p = v.querySelector(".ax"), f = function (x) { p.setAttribute("d", "M5 12h" + x.toFixed(2)); };
+        Motion.animate(14, 9, { duration: 0.2, onUpdate: f }).then(function () { Motion.animate(9, 14, { duration: 0.2, onUpdate: f }); });
+        Motion.animate(v.querySelector(".vf"), { x: [0, -3, 0] }, { duration: 0.4 }); }, off: function () {} },
+    { n: "truck", s: '<g class="tr"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/></g>' +
+        '<g class="tr"><g class="roata"><circle cx="7" cy="18" r="2"/><line stroke-width="1.5" x1="7" x2="7" y1="16.5" y2="19.5"/><line stroke-width="1.5" x1="5.5" x2="8.5" y1="18" y2="18"/></g></g>' +
+        '<g class="tr"><g class="roata"><circle cx="17" cy="18" r="2"/><line stroke-width="1.5" x1="17" x2="17" y1="16.5" y2="19.5"/><line stroke-width="1.5" x1="15.5" x2="18.5" y1="18" y2="18"/></g></g>',
+      on: function (v) { v._a = [Motion.animate(v.querySelectorAll(".tr"), { y: [0, -1, 0, -0.5, 0] }, { duration: 0.4, ease: "easeInOut", repeat: Infinity }),
+          Motion.animate(v.querySelectorAll(".roata"), { rotate: 360 }, { duration: 0.5, ease: "linear", repeat: Infinity })]; },
+      off: function (v) { (v._a || []).forEach(function (a) { a.stop(); }); Motion.animate(v.querySelectorAll(".tr"), { y: 0 }, { duration: 0.2 }); Motion.animate(v.querySelectorAll(".roata"), { rotate: 0 }, { duration: 0.2 }); } },
+    { n: "clock", s: '<circle cx="12" cy="12" r="10"/><g class="h"><line x1="12" x2="12" y1="12" y2="6"/><line x1="12" x2="12" y1="12" y2="18" stroke="none"/></g><g class="m"><line x1="12" x2="16" y1="12" y2="12"/><line x1="12" x2="8" y1="12" y2="12" stroke="none"/></g>',
+      on: function (v) { Motion.animate(v.querySelector(".h"), { rotate: 360 }, { duration: 0.6, ease: [0.4, 0, 0.2, 1] }); Motion.animate(v.querySelector(".m"), { rotate: 45 }, { duration: 0.5, ease: "easeInOut" }); },
+      off: function (v) { Motion.animate(v.querySelector(".h"), { rotate: 0 }, { duration: 0.6, ease: [0.4, 0, 0.2, 1] }); Motion.animate(v.querySelector(".m"), { rotate: 0 }, { duration: 0.5, ease: "easeInOut" }); } },
+    { n: "gauge", s: '<path class="ac" d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+      on: function (v) { Motion.animate(v.querySelector(".ac"), { x: 0.5, y: 3, rotate: 72 }, arc(160, 17)); }, off: function (v) { Motion.animate(v.querySelector(".ac"), { x: 0, y: 0, rotate: 0 }, arc(160, 17)); } },
+    { n: "layers", s: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path class="l1" d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path class="l2" d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+      on: function (v) { var t = arc(100, 14), a = v.querySelector(".l1"), b = v.querySelector(".l2");
+        Promise.all([Motion.animate(a, { y: -9 }, t), Motion.animate(b, { y: -5 }, t)]).then(function () { Motion.animate(a, { y: 0 }, t); Motion.animate(b, { y: 0 }, t); }); }, off: function () {} }
+  ];
+  EXT_DEMO["la-iconite"] = function (st) {
+    if (!EXT.motion) return lipsa(st, "Motion");
+    var g = st.querySelector("#la");
+    if (!g.children.length) LA.forEach(function (o) {
+      var c = document.createElement("div"); c.innerHTML = SVGA + o.s + "</svg><span>" + o.n + "</span>"; g.appendChild(c);
+      var v = c.querySelector("svg"); c.addEventListener("mouseenter", function () { o.on(v); }); c.addEventListener("mouseleave", function () { o.off(v); });
+      c._o = o; c._v = v;
+    });
+    if (root.classList.contains("usor")) return;
+    Array.prototype.forEach.call(g.children, function (c, i) { setTimeout(function () { c._o.on(c._v); setTimeout(function () { c._o.off(c._v); }, 900); }, i * 180); });
+  };
+  EXT_DEMO["fonturi"] = function (st) {
+    var r = st.querySelector("#wdth"); if (!r || r._legat) return; r._legat = 1;
+    r.addEventListener("input", function () { st.querySelector("#ex-archivo").style.fontVariationSettings = "'wdth' " + r.value; st.querySelector("#wdth-v").textContent = r.value; });
+  };
+
+  /* ── demo-urile: ce face fiecare la pornire / la ↻ ── */
+  var DEMO = {
+    pastila: function (st) {
+      st.querySelectorAll("[data-pastila]").forEach(function (g) {
+        var tab = g.querySelectorAll(".tab-ui");
+        tab.forEach(function (a, i) { if (i === 0) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+        aseaza(g, false);
+        if (!g._legat) { g._legat = 1; g.addEventListener("click", function (e) { var a = e.target.closest("a.tab-ui"); if (!a) return; e.preventDefault(); curge(g, a); }); }
+      });
+      setTimeout(function () { st.querySelectorAll("[data-pastila]").forEach(function (g) { curge(g, g.querySelectorAll(".tab-ui")[1]); }); }, 650);
+    },
+    cifre: cifre, inel: bare, titlu: arata, cortina: arata, intrare: arata, countup: an, header: antet,
+    "tv-ecran": ecran, "tv-bile": bile
+  };
+  var CU_HTML = { cifre: 1, inel: 1, cascada: 1, titlu: 1, cortina: 1, intrare: 1, countup: 1, card3d: 1,
+    "g-split": 1, "g-scroll": 1, "g-draw": 1, "g-morph": 1, "a-timeline": 1, "m-carduri": 1 };
+  Object.keys(EXT_DEMO).forEach(function (k) { DEMO[k] = EXT_DEMO[k]; });
+
+  var placi = Array.prototype.slice.call(document.querySelectorAll("[data-demo]"));
+  placi.forEach(function (t) { var st = t.querySelector(".st"); t._st = st; t._html = st.innerHTML; });
+  function porneste(t) {
+    var id = t.getAttribute("data-demo"), st = t._st;
+    if (CU_HTML[id]) st.innerHTML = t._html;           // repornește animațiile CSS de la zero
+    if (DEMO[id]) DEMO[id](st);
+  }
+  placi.forEach(function (t) {
+    var b = t.querySelector(".rp"); if (b) b.addEventListener("click", function () { porneste(t); });
+  });
+  document.getElementById("tot").addEventListener("click", function () { placi.forEach(porneste); });
+
+  /* pornește fiecare demo prima dată când apare pe ecran; pune pauză când iese */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var t = e.target;
+        t.classList.toggle("off", !e.isIntersecting);
+        if (t.getAttribute("data-demo") === "lenis") { if (e.isIntersecting) lenisPorneste(t._st); else lenisOpreste(); }
+        if (e.isIntersecting && !t._pornit) { t._pornit = 1; if (t.hasAttribute("data-ext") && root.classList.contains("usor") && !/^(rx-culori|iconite|fonturi|la-iconite)$/.test(t.getAttribute("data-demo"))) return; porneste(t); }
+      });
+    }, { threshold: 0.25 });
+    placi.forEach(function (t) { io.observe(t); });
+  } else placi.forEach(porneste);
+  document.addEventListener("visibilitychange", function () { root.classList.toggle("ascuns", document.hidden); });
+  /* înregistrările de pe site: rulează doar cât se văd și nu în mod ușor */
+  var vids = Array.prototype.slice.call(document.querySelectorAll("video[data-galerie]"));
+  if ("IntersectionObserver" in window) {
+    var vio = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (e.isIntersecting && !root.classList.contains("usor")) { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); } else e.target.pause(); }); }, { threshold: 0.4 });
+    vids.forEach(function (v) { vio.observe(v); });
+  }
+  usor.addEventListener("click", function () { if (root.classList.contains("usor")) vids.forEach(function (v) { v.pause(); }); });
+  window.addEventListener("resize", function () { document.querySelectorAll("[data-pastila]").forEach(function (g) { aseaza(g, false); }); });
+
+  /* ── laboratorul, în aceeași pagină ── */
+  document.getElementById("deschide-lab").addEventListener("click", function () {
+    document.getElementById("lab").innerHTML = '<iframe class="lab-cadru" src="3-laborator-neales/animatii-A1-A8/index.html" title="Laboratorul de animații A1–A8"></iframe>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S11 · Tipografie cinetică — Rafaelo Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* S11 · TIPOGRAFIE CINETICĂ — litera e eroul: Archivo (fontul pe care îl avem) se întinde pe lățime și greutate la încărcare,
+   la derulare și la trecerea mouse-ului. Ca la Obys / Mat Voyce, dar fără ecran de intrare: conținutul e acolo din prima. */
+:root{--bg:#FFFFFF;--ink:#0E0E0E;--mute:#666;--acc:#EB6A1C;--acc-t:#B4470C;--hair:#E6E6E6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,sans-serif;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.k{font-family:Archivo,sans-serif;text-transform:uppercase;line-height:.8;letter-spacing:-.02em;white-space:nowrap}
+header{display:flex;align-items:center;gap:28px;padding:16px 28px}
+header img{height:40px;width:auto}header nav{display:flex;gap:24px;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.04em}header .sp{flex:1}
+header .cta{background:var(--ink);color:#fff;padding:10px 16px;font-weight:700;font-size:14px;text-transform:uppercase}
+.hero{padding:6vh 28px 0}
+.big{font-size:16.4vw;font-weight:900;font-variation-settings:"wdth" 125;margin-left:-.6vw}
+.mo .big{font-variation-settings:"wdth" 62;font-weight:300;animation:st 2.2s cubic-bezier(.2,.8,.2,1) .2s forwards}
+@keyframes st{to{font-variation-settings:"wdth" 125;font-weight:900}}
+.row{display:flex;flex-wrap:wrap;row-gap:6px;justify-content:space-between;gap:16px;border-top:2px solid var(--ink);margin-top:2vh;padding:14px 0;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.04em}
+.row span:nth-child(odd){color:var(--acc-t)}
+.verbs{position:relative;height:300vh}
+.pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:7fr 5fr;align-items:center;gap:28px;padding:0 28px;overflow:hidden}
+.pin .v{font-size:13vw;font-weight:900}
+.pin #vd{color:var(--mute);max-width:380px;margin-top:20px;font-size:19px}
+.pin figure{height:72vh;overflow:hidden}.pin figure img{width:100%;height:100%;object-fit:cover}
+.lines{padding:12vh 28px}
+.lines h2{font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.06em;color:var(--mute);margin-bottom:16px}
+.lines a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid var(--ink);padding:10px 0}
+.lines a:last-child{border-bottom:1px solid var(--ink)}
+.lines .k{font-size:clamp(34px,5vw,80px);font-weight:800;font-variation-settings:"wdth" 62;transition:font-variation-settings .7s cubic-bezier(.2,.8,.2,1),color .3s}
+.lines a:hover .k{font-variation-settings:"wdth" 125;color:var(--acc)}
+.lines span.s{font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+.peek{position:fixed;width:300px;aspect-ratio:4/5;object-fit:cover;pointer-events:none;opacity:0;z-index:5;transform:translate(-50%,-50%) rotate(-3deg);transition:opacity .3s}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:0 28px 12vh}
+.nums div{border-top:2px solid var(--ink);padding-top:10px}
+.nums b{display:block;font-size:12vw;font-weight:900;line-height:.85;font-variation-settings:"wdth" 70}
+.nums span{font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.05em}
+.samp{display:block;padding:4vh 28px 6vh;border-top:2px solid var(--ink)}
+.samp .k{font-size:9.4vw;font-weight:900;font-variation-settings:"wdth" 62;transition:font-variation-settings .9s cubic-bezier(.2,.8,.2,1),color .3s}
+.samp:hover .k{font-variation-settings:"wdth" 125;color:var(--acc)}
+.samp p{font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 28px 36px;font-weight:600;font-size:13px;text-transform:uppercase}
+.still .verbs{height:auto}.still .pin{position:relative;height:auto;padding:10vh 28px}.still .pin figure{height:60vh}
+.mob{display:none}
+@media (max-width:820px){header nav,header .cta{display:none}.mob{display:block;font-weight:700}.pin{grid-template-columns:1fr;align-content:center}.pin figure{height:36vh}
+ .lines a{flex-direction:column;gap:2px}.nums{grid-template-columns:1fr}.nums b{font-size:26vw}}
+</style>
+<body><div id="app"></div>
+<script src="date.js"></script>
+<script>
+const R = RA, I = IMG
+const V = [["Cut", "We cut and join the stretcher bars in finger-jointed fir and pine.", "bars"], ["Stretch", "We stretch cotton and linen over our own bars.", "stack"], ["Fold", "Every corner is folded by hand, then stapled on the back.", "back"]]
+app.innerHTML = `
+<header><img src="${I("logo")}" alt="Rafaelo Artist"><nav>${R.nav.map((n) => `<a>${n}</a>`).join("")}</nav><span class="sp"></span><a class="cta">${R.cta}</a><span class="mob">Menu</span></header>
+<section class="hero"><h1 class="k big">Canvas</h1>
+ <div class="row"><span>Stretched</span><span>Bars</span><span>Rolls</span><span>Pads</span><span>Rounds</span><span>Frames</span><span>Bacău · since ${R.since}</span></div></section>
+<section class="verbs"><div class="pin"><div><p class="k v" id="vv">Cut</p><p id="vd">${V[0][1]}</p></div><figure><img id="vi" src="${I("bars")}" alt=""></figure></div></section>
+<section class="lines"><h2>The range</h2>${R.lines.map((l) => `<a data-img="${I(l.img)}"><span class="k">${l.n}</span><span class="s">${l.s}</span></a>`).join("")}<img class="peek" src="${I("stack")}" alt=""></section>
+<section class="nums"><div><b class="cnt" data-to="${R.since}">${R.since}</b><span>Making canvas since</span></div><div><b class="cnt" data-to="30">30</b><span>People in Bacău</span></div><div><b class="cnt" data-to="6">6</b><span>Product lines</span></div></section>
+<a class="samp"><span class="k">Samples →</span><p>Free, sent from the factory</p></a>
+<footer><span>${R.legal}</span><span>${R.city}</span></footer>`
+if (window.MO !== false && !location.search.includes("static")) {
+  // verbele: cuvântul se lățește pe măsură ce derulezi prin secțiune; la fiecare treime se schimbă verbul și poza
+  const sec = document.querySelector(".verbs"), vv = document.getElementById("vv"), vd = document.getElementById("vd"), vi = document.getElementById("vi")
+  let cur = -1
+  const tick = () => {
+    const r = sec.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)))
+    const k = Math.min(2, Math.floor(p * 3)), local = p * 3 - k
+    vv.style.fontVariationSettings = `"wdth" ${(62 + 63 * local).toFixed(1)}`
+    if (k !== cur) { cur = k; vv.textContent = V[k][0]; vd.textContent = V[k][1]; vi.src = I(V[k][2]) }
+  }
+  addEventListener("scroll", () => requestAnimationFrame(tick), { passive: true }); tick()
+  // cifrele se numără o singură dată, la intrarea în ecran
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target)
+    const el = e.target, to = +el.dataset.to, from = to > 100 ? to - 40 : 0, t0 = performance.now()
+    const st = (t) => { const q = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(st) }; requestAnimationFrame(st) }), { threshold: .5 })
+  document.querySelectorAll(".cnt").forEach((c) => io.observe(c))
+  const peek = document.querySelector(".peek")
+  if (matchMedia("(hover:hover)").matches) document.querySelectorAll(".lines a").forEach((a) => {
+    a.addEventListener("pointerenter", () => { peek.src = a.dataset.img; peek.style.opacity = 1 })
+    a.addEventListener("pointerleave", () => { peek.style.opacity = 0 })
+    a.addEventListener("pointermove", (e) => { peek.style.left = e.clientX + "px"; peek.style.top = e.clientY + "px" })
+  })
+}
+</script>
+<script src="motion.js"></script>

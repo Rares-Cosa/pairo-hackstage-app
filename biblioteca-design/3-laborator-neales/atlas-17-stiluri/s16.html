@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S16 · Minimalism japonez — Rafaelo Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500&family=M+PLUS+1p:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* S16 · MINIMALISM JAPONEZ (MA) — golul ca element: text mic, imagini mici și precise, linii fine, text vertical pe margine,
+   o singură pecete roșie. Ca la nendo, minä perhonen, KINTO. Liniște maximă; cere disciplină la fiecare cuvânt.
+   Fonturile japoneze clasice (Zen Kaku Gothic, Shippori Mincho) NU au ă/ș/ț — verificat vizual pe 27.10: M PLUS 1p și Noto Serif le au. */
+:root{--bg:#FAFAF8;--ink:#2A2A28;--mute:#6B6B66;--hair:#E3E3DE;--seal:#C23B22}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:300 15px/1.9 "M PLUS 1p",sans-serif;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.mi{font-family:"Noto Serif",serif;font-weight:400;letter-spacing:.02em}
+header{display:flex;align-items:center;justify-content:space-between;padding:28px 48px}
+header img{height:34px;width:auto;opacity:.92}
+header nav{display:flex;gap:30px;font-size:13px;text-transform:lowercase}
+.v{position:fixed;right:30px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:12px;letter-spacing:.3em;color:var(--mute)}
+.hero{min-height:calc(100vh - 90px);display:grid;place-items:center;text-align:center;padding:40px 0 80px}
+.hero figure{width:min(340px,70vw);margin:0 auto}
+.hero figure img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.hero h1{font-size:30px;line-height:1.5;margin-top:56px}
+.hero p{font-size:13px;color:var(--mute);margin-top:14px}
+.seal{display:inline-grid;place-items:center;width:44px;height:44px;background:var(--seal);color:#fff;font:500 15px/1 "Noto Serif",serif;letter-spacing:0;margin-top:36px}
+.mo .hero figure img{opacity:0;filter:blur(6px);transition:opacity 2s ease,filter 2s ease}.mo .hero.in figure img{opacity:1;filter:none}
+.list{max-width:880px;margin:0 auto;padding:120px 48px}
+.list h2{font-size:13px;font-weight:400;color:var(--mute);margin-bottom:28px}
+.row{display:grid;grid-template-columns:60px 1fr 140px;gap:30px;align-items:center;padding:30px 0;border-top:1px solid var(--hair)}
+.row:last-child{border-bottom:1px solid var(--hair)}
+.row .n{font-size:12px;color:var(--mute)}
+.row b{display:block;font:400 22px/1.4 "Noto Serif",serif;letter-spacing:.02em}
+.row span{font-size:13px;color:var(--mute)}
+.row img{width:140px;aspect-ratio:4/3;object-fit:cover;opacity:.92;transition:opacity .8s}
+.row:hover img{opacity:1}
+.make{display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:980px;margin:0 auto;padding:60px 48px 140px;align-items:center}
+.make img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.make h2{font-size:26px;line-height:1.6}
+.make p{color:var(--mute);margin-top:20px;font-size:14px}
+.word{text-align:center;padding:40px 48px 160px}
+.word p{font:400 20px/2 "Noto Serif",serif;max-width:620px;margin:0 auto}
+.word a{display:inline-block;margin-top:44px;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:4px}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 48px 48px;font-size:12px;color:var(--mute);border-top:1px solid var(--hair)}
+.mo .rv{opacity:0;transition:opacity 1.8s ease}.mo .rv.in{opacity:1}
+@media (max-width:820px){header{padding:20px}header nav{gap:16px}.v{display:none}.list,.make,.word{padding-left:22px;padding-right:22px}
+ .row{grid-template-columns:36px 1fr;gap:16px}.row img{grid-column:2;width:100%}.make{grid-template-columns:1fr;gap:36px}}
+</style>
+<body><div id="app"></div>
+<script src="date.js"></script>
+<script>
+const R = RA, I = IMG
+app.innerHTML = `
+<header><img src="${I("logo")}" alt="Rafaelo Artist"><nav><a>canvas</a><a>bars</a><a>story</a><a>contact</a></nav></header>
+<p class="v">Bacău · since ${R.since} · Rafaelo Artist</p>
+<section class="hero rv"><div><figure><img src="${I("m-linen3")}" alt="Linen canvas beside its primed side"></figure>
+ <h1 class="mi">Canvas, quietly made.</h1><p>Cotton and linen, stretched by hand in Bacău.</p><span class="seal">RA</span></div></section>
+<section class="list"><h2 class="rv">— the range</h2>
+ ${R.lines.map((l, i) => `<a class="row rv"><span class="n">0${i + 1}</span><div><b>${l.n}</b><span>${l.s}</span></div><img src="${I(l.img === "p-pads" ? "m-cotton2" : l.img === "p-round" ? "m-linen" : l.img === "p-frame" ? "m-twill" : l.img)}" alt=""></a>`).join("")}</section>
+<section class="make"><img class="rv" src="${I("back")}" alt="The back of a stretched canvas"><div class="rv"><h2 class="mi">The side nobody sees<br>is the side we check twice.</h2>
+ <p>${R.steps[3].d} ${R.steps[4].d}</p></div></section>
+<section class="word rv"><p>${R.motto}</p><a>${R.cta.toLowerCase()} →</a></section>
+<footer><span>${R.legal}</span><span>${R.city}</span></footer>`
+</script>
+<script src="motion.js"></script>

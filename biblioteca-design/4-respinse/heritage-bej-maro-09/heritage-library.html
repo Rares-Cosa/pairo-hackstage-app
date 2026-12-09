@@ -1,0 +1,1457 @@
+<title>Biblioteca Vitrine Heritage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Cinzel:wght@400..700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Courier+Prime:ital@0;1&family=Crimson+Pro:ital,wght@0,400..700;1,400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Figtree:wght@400..700&family=Gilda+Display&family=Hanken+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&family=Ibarra+Real+Nova:ital,wght@0,400..700;1,400..700&family=Instrument+Sans:wght@400..700&family=Josefin+Sans:wght@400..700&family=Jost:wght@400..700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&family=Tenor+Sans&display=swap">
+<style>
+  :root {
+    --bg: #f3eadb;
+    --surface: #fbf6ec;
+    --ink: #2b1d14;
+    --sub: #6b5646;
+    --line: #e2d5bf;
+    --accent: #8c5a2b;
+    --rule-gold: #b8893e;
+    --chip: #efe4d2;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-io: cubic-bezier(0.6, 0, 0.2, 1);
+    /* scenele „vitrină” rămân mereu în nuc închis, ca obiectul expus */
+    --v-bg: radial-gradient(120% 100% at 78% 0%, #4a3020 0%, #2a1c14 48%, #1a120d 100%);
+    --v-solid: #1e1510;
+    --v-ink: #f1e6d3;
+    --v-sub: #bfae97;
+    --v-gold: #d7b46a;
+    --v-glass: rgba(255, 240, 220, 0.07);
+    --v-glass-line: rgba(255, 240, 220, 0.17);
+    --f-display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+    --f-text: "Libre Caslon Text", Georgia, serif;
+    --f-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17110d;
+      --surface: #221912;
+      --ink: #f1e6d3;
+      --sub: #bfae97;
+      --line: #3a2b21;
+      --accent: #d7b46a;
+      --rule-gold: #a8823f;
+      --chip: #2e2219;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17110d;
+    --surface: #221912;
+    --ink: #f1e6d3;
+    --sub: #bfae97;
+    --line: #3a2b21;
+    --accent: #d7b46a;
+    --rule-gold: #a8823f;
+    --chip: #2e2219;
+  }
+
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font: 15.5px/1.6 var(--f-body); }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { text-wrap: balance; }
+  .eyebrow { margin: 0; font: 500 12px/1.3 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sub); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  code { font: 0.88em var(--f-mono); background: var(--chip); padding: 1px 6px; border-radius: 6px; }
+
+  /* antet document */
+  .hero { padding: 64px 0 28px; }
+  .hero h1 { font: 400 clamp(38px, 5.4vw, 72px)/1.06 var(--f-display); letter-spacing: -0.01em; margin: 14px 0 18px; max-width: 16ch; }
+  .hero h1 em { font-family: var(--f-text); font-style: italic; color: var(--accent); }
+  .hero .lead { font-size: 18px; color: var(--sub); max-width: 64ch; margin: 0; }
+  .ornament { display: flex; align-items: center; gap: 14px; margin: 26px 0 0; color: var(--rule-gold); }
+  .ornament::before, .ornament::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--rule-gold)); }
+  .ornament::after { background: linear-gradient(90deg, var(--rule-gold), transparent); }
+  .ornament span { font: 400 18px/1 var(--f-display); letter-spacing: 0.3em; }
+
+  .toc { position: sticky; top: 10px; z-index: 20; margin: 22px auto 0; }
+  .toc ul {
+    display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 7px;
+    border-radius: 999px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 16px 34px -26px rgba(43, 29, 20, 0.5);
+  }
+  .toc a { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .toc a:hover { background: var(--chip); }
+  .toc b { font: 400 15px/1 var(--f-display); color: var(--accent); }
+
+  /* capitole */
+  .chapter { padding: 72px 0 12px; scroll-margin-top: 70px; }
+  .chapter-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 26px; align-items: end; margin-bottom: 28px; }
+  .numeral { grid-row: span 2; font: 400 clamp(64px, 9vw, 112px)/0.9 var(--f-display); color: var(--rule-gold); }
+  .chapter-head h2 { font: 400 clamp(30px, 3.8vw, 46px)/1.08 var(--f-display); margin: 6px 0 0; }
+  .chapter-head p { margin: 0; color: var(--sub); max-width: 70ch; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .item { display: flex; flex-direction: column; border-radius: 26px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+  .demo {
+    position: relative; isolation: isolate; overflow: hidden; min-height: 250px;
+    display: grid; place-items: center; padding: 26px;
+    background: var(--v-bg); color: var(--v-ink); font-family: var(--f-body);
+  }
+  .demo.tall { min-height: 320px; }
+  .item-body { padding: 20px 24px 24px; display: grid; gap: 12px; }
+  .item-title { display: flex; align-items: baseline; gap: 12px; margin: 0; }
+  .item-title span { font: 500 12px/1 var(--f-mono); letter-spacing: 0.08em; color: var(--accent); }
+  .item-title h3 { font: 400 25px/1.15 var(--f-display); margin: 0; }
+  .doc { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 14.5px; }
+  .doc dt { font: 500 11px/1.5 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); padding-top: 2px; }
+  .doc dd { margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .chips li { font: 12px/1 var(--f-mono); padding: 7px 10px; border-radius: 999px; background: var(--chip); color: var(--sub); }
+  .chips li.good { color: var(--ink); }
+
+  .glass-v {
+    background: var(--v-glass); border: 1px solid var(--v-glass-line);
+    -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 240, 220, 0.12);
+  }
+  .replay {
+    position: absolute; top: 14px; right: 14px; z-index: 5;
+    min-height: 34px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+    font: 500 12px/1 var(--f-mono); letter-spacing: 0.04em; color: var(--v-ink);
+    background: var(--v-glass); border: 1px solid var(--v-glass-line);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .replay:hover { border-color: var(--v-gold); }
+  .hint { position: absolute; left: 16px; bottom: 12px; font: 11px/1 var(--f-mono); letter-spacing: 0.06em; color: var(--v-sub); }
+
+  .table-wrap { overflow-x: auto; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); }
+  table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14.5px; }
+  th, td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  thead th { font: 500 11.5px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .note-box { margin-top: 20px; padding: 18px 22px; border-radius: 20px; border: 1px dashed var(--rule-gold); color: var(--sub); }
+  .note-box strong { color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .chapter-head { grid-template-columns: 1fr; }
+    .numeral { grid-row: auto; }
+    .doc { grid-template-columns: 1fr; gap: 2px; }
+    .doc dd { margin-bottom: 8px; }
+    .toc { position: static; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .demo *, .demo *::before, .demo *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+<style>
+  .story-wrap { overflow-x: auto; padding-bottom: 6px; }
+  .story { display: grid; grid-template-columns: repeat(5, minmax(210px, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; min-width: 1080px; }
+  .story li {
+    position: relative; border-radius: 24px; padding: 22px 20px 20px; overflow: hidden;
+    background: var(--v-bg); color: var(--v-ink); display: grid; gap: 10px; align-content: start;
+  }
+  .story li::before {
+    content: ""; position: absolute; inset: 10px; border-radius: 16px; pointer-events: none;
+    border: 1px solid rgba(215, 180, 106, 0.28);
+  }
+  .story .rn { font: 400 44px/1 var(--f-display); color: var(--v-gold); }
+  .story h3 { font: 400 22px/1.15 var(--f-display); margin: 0; }
+  .story p { margin: 0; font-size: 14px; color: var(--v-sub); }
+  .story dl { margin: 6px 0 0; display: grid; gap: 6px; font-size: 13px; }
+  .story dt { font: 500 10.5px/1.3 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--v-gold); }
+  .story dd { margin: 0 0 4px; color: var(--v-ink); }
+  .anchors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; list-style: none; margin: 22px 0 0; padding: 0; }
+  .anchors li { border-top: 1px solid var(--line); padding-top: 12px; }
+  .anchors b { display: block; font: 400 19px/1.25 var(--f-display); margin-bottom: 4px; }
+  .anchors span { color: var(--sub); font-size: 14.5px; }
+  @media (max-width: 900px) { .anchors { grid-template-columns: 1fr; } }
+</style>
+
+<header class="wrap hero">
+  <p class="eyebrow">Rafaelo ARTIST · direcția Vitrine, în bej și maro · 15 septembrie 2026</p>
+  <h1>Vitrine <em>heritage</em>: biblioteca de design</h1>
+  <p class="lead">Tema aleasă (sticlă, colțuri aurite, sigiliu, lumină caldă), refăcută în bej și maro și construită pe o poveste. Pentru fiecare categorie sunt 10 variante cu demo live, cum se face, unde se mai vede și ce înseamnă pentru site. Tu alegi numerele, eu construiesc.</p>
+  <p class="ornament" aria-hidden="true"><span>✦ BACĂU ✦</span></p>
+</header>
+
+<nav class="wrap toc" aria-label="Cuprins">
+  <ul>
+    <li><a href="#poveste"><b>I</b>Povestea</a></li>
+    <li><a href="#stiluri"><b>II</b>10 stiluri</a></li>
+    <li><a href="#animatii"><b>III</b>10 animații</a></li>
+    <li><a href="#hover"><b>IV</b>10 hover-uri</a></li>
+    <li><a href="#fonturi"><b>V</b>10 fonturi</a></li>
+    <li><a href="#palete"><b>VI</b>10 palete</a></li>
+    <li><a href="#surse"><b>VII</b>Suport și surse</a></li>
+    <li><a href="#propunere"><b>VIII</b>Propunerea</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<section class="chapter" id="poveste" aria-labelledby="h-poveste">
+  <div class="chapter-head">
+    <span class="numeral" aria-hidden="true">I</span>
+    <p class="eyebrow">Capitolul I</p>
+    <h2 id="h-poveste">Povestea pe care o spune site-ul</h2>
+  </div>
+  <p style="max-width:74ch;color:var(--sub);margin:0 0 24px">Brandurile vechi de materiale de artă își spun istoria prin ani, capitole și proces: Fabriano pornește din 1264, Lefranc Bourgeois din 1720, Claessens explică apa râului Leie. Rafaelo nu are secole, dar are ce ei nu mai arată: <strong>fabrica vie de azi</strong>. Povestea site-ului e drumul unei pânze, de la lemn până la pictor. Fiecare capitol devine o secțiune a primei pagini.</p>
+
+  <div class="story-wrap" tabindex="0" aria-label="Cele cinci capitole ale poveștii">
+    <ol class="story">
+      <li>
+        <span class="rn" aria-hidden="true">I</span>
+        <h3>Lemnul</h3>
+        <p>Totul începe cu o șipcă de lemn, rindeluită și profilată în atelierul din Bacău.</p>
+        <dl><dt>Pe site</dt><dd>Deschiderea și profilele desenate la scară</dd><dt>Material necesar</dt><dd>Foto macro cu lemnul și profilarea</dd></dl>
+      </li>
+      <li>
+        <span class="rn" aria-hidden="true">II</span>
+        <h3>Rama</h3>
+        <p>Șipcile sunt tăiate și îmbinate, cu traverse acolo unde formatul o cere.</p>
+        <dl><dt>Pe site</dt><dd>Listele de formate cu traverse</dd><dt>Material necesar</dt><dd>Clip scurt de la asamblare</dd></dl>
+      </li>
+      <li>
+        <span class="rn" aria-hidden="true">III</span>
+        <h3>Pânza</h3>
+        <p>Pânza grunduită e întinsă uniform, capsată și verificată.</p>
+        <dl><dt>Pe site</dt><dd>Animația de semnătură „întinderea pânzei”</dd><dt>Material necesar</dt><dd>Foto la întindere, capse, control</dd></dl>
+      </li>
+      <li>
+        <span class="rn" aria-hidden="true">IV</span>
+        <h3>Atelierul</h3>
+        <p>Cinci linii de pânză pentru cinci feluri de a picta.</p>
+        <dl><dt>Pe site</dt><dd>Cardurile liniilor și paginile lor</dd><dt>Material necesar</dt><dd>Lucrări pictate pe pânzele voastre, cu acordul artiștilor</dd></dl>
+      </li>
+      <li>
+        <span class="rn" aria-hidden="true">V</span>
+        <h3>Drumul</h3>
+        <p>Pe palet, din Bacău spre magazinele și distribuitorii din Europa.</p>
+        <dl><dt>Pe site</dt><dd>Pentru distribuitori, contact, harta livrărilor</dd><dt>Material necesar</dt><dd>Foto depozit, paleți, încărcare</dd></dl>
+      </li>
+    </ol>
+  </div>
+
+  <h3 style="font:400 26px/1.2 var(--f-display);margin:40px 0 0">Ancorele de heritage pe care le putem folosi cinstit</h3>
+  <ul class="anchors">
+    <li><b>Anul de pe sigiliu</b><span>Registrul comerțului arată 2010 pentru firmă (J04/973/2010). Dacă activitatea e mai veche, ne trebuie o dovadă: acte sau poze vechi.</span></li>
+    <li><b>Arhiva foto „atunci și acum”</b><span>Primele utilaje sau prima hală lângă fabrica de azi. Hahnemühle își construiește toată cronologia din poze de arhivă.</span></li>
+    <li><b>Procesul, arătat pas cu pas</b><span>Sennelier arată cum macină culoarea pe placa de granit, Fabriano arată fabricarea hârtiei. La noi: profilare, asamblare, întindere, control.</span></li>
+    <li><b>Originea materialului</b><span>Claessens își leagă pânza de râul Leie. Pentru noi: de unde vin lemnul și pânza, doar după ce confirmăm furnizorii (sarcina 1.2).</span></li>
+    <li><b>Semnătura celui care verifică</b><span>O semnătură scrisă de mână pe eticheta de control, cu acordul omului. Dă chip fabricii, fără titluri inventate.</span></li>
+    <li><b>Vizita în fabrică</b><span>Old Holland are tur de fabrică și muzeu. Noi putem invita distribuitorii la Bacău, cu un formular dedicat.</span></li>
+  </ul>
+  <p class="note-box"><strong>Ce nu punem pe site:</strong> ani, premii, clienți celebri sau certificări pe care nu le putem dovedi. Heritage-ul brandurilor de mai sus funcționează tocmai pentru că fiecare an are o sursă.</p>
+</section>
+<style>
+  .cls { position: relative; width: 100%; max-width: 480px; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 44px -26px rgba(0, 0, 0, 0.8); }
+  /* 1 · Vitrina */
+  .c1 { background: radial-gradient(90% 90% at 70% 10%, #5a3a24, #24170f 60%, #150e0a); }
+  .c1-glow { position: absolute; width: 60%; aspect-ratio: 1; left: 30%; top: -30%; border-radius: 50%; background: #d7a95e; filter: blur(50px); opacity: 0.35; }
+  .c1-case { position: absolute; left: 8%; top: 12%; width: 46%; height: 72%; border-radius: 14px; display: grid; place-items: center; }
+  .c1-corners { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+  .c1-corners path { fill: none; stroke: #d7b46a; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .c1-canvas { width: 58%; aspect-ratio: 4 / 5; border-radius: 2px; background: repeating-linear-gradient(0deg, #e5dccb 0 1px, transparent 1px 5px), repeating-linear-gradient(90deg, #e5dccb 0 1px, transparent 1px 5px), #f6f1e6; box-shadow: 6px 6px 0 #9a6b3f, 0 18px 30px -12px rgba(0, 0, 0, 0.6); }
+  .c1-label { position: absolute; right: 7%; bottom: 12%; padding: 10px 14px; border-radius: 12px; display: grid; gap: 3px; font: 11px/1.3 var(--f-mono); color: var(--v-sub); }
+  .c1-label b { font: 500 11.5px/1.2 var(--f-mono); letter-spacing: 0.14em; color: var(--v-gold); }
+  .c1-label em { font-style: normal; color: var(--v-ink); }
+  .c1-title { position: absolute; right: 7%; top: 13%; margin: 0; max-width: 40%; text-align: right; font: 400 30px/1.05 var(--f-display); color: var(--v-ink); }
+  /* 2 · Atelierul */
+  .c2 { background: #efe6d4; color: #2b1d14; }
+  .c2-smudge { position: absolute; border-radius: 50%; filter: blur(18px); }
+  .c2 .s1 { width: 34%; aspect-ratio: 1; left: -6%; top: -12%; background: #c89a52; opacity: 0.55; }
+  .c2 .s2 { width: 22%; aspect-ratio: 1; left: 24%; bottom: -12%; background: #8a4b2a; opacity: 0.35; }
+  .c2 .s3 { width: 18%; aspect-ratio: 1; right: 32%; top: 6%; background: #6b7f5a; opacity: 0.3; }
+  .c2-easel { position: absolute; right: 8%; bottom: 6%; height: 84%; }
+  .c2-easel path { fill: none; stroke: #7a5134; stroke-width: 3; stroke-linecap: round; }
+  .c2-easel rect { fill: #fbf7ee; stroke: #7a5134; stroke-width: 2; }
+  .c2-text { position: absolute; left: 8%; top: 50%; transform: translateY(-50%); max-width: 52%; }
+  .c2-kicker { margin: 0; font: italic 400 15px/1.2 "EB Garamond", serif; color: #7a5134; }
+  .c2-title { margin: 6px 0 0; font: 500 31px/1.05 "EB Garamond", serif; }
+  .c2-title i { color: #8c5a2b; }
+  .c2-note { margin: 10px 0 0; font: 24px/1 "Pinyon Script", cursive; color: #7a5134; }
+  /* 3 · Arhiva */
+  .c3 { background: #e9dcc3; color: #35261b; display: grid; place-items: center; }
+  .c3-plate { width: 86%; height: 78%; padding: 12px 16px; display: grid; grid-template-rows: auto 1fr auto; background: #f1e6d3; border: 1px solid #6e4e31; outline: 1px solid #6e4e31; outline-offset: 4px; }
+  .c3-head { display: flex; justify-content: space-between; margin: 0; padding-bottom: 6px; border-bottom: 1px solid #6e4e31; font: 400 11px/1 "Old Standard TT", serif; letter-spacing: 0.12em; text-transform: uppercase; }
+  .c3-figs { display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; gap: 8px; padding-bottom: 8px; }
+  .c3-figs figure { margin: 0; display: grid; justify-items: center; gap: 8px; }
+  .c3-figs i { width: var(--w); height: var(--h); border: 1.2px solid #35261b; background: repeating-linear-gradient(135deg, #6e4e31 0 1px, transparent 1px 4px); }
+  .c3-figs figcaption { font: italic 400 11px/1.2 "Old Standard TT", serif; white-space: nowrap; }
+  .c3-foot { margin: 0; padding-top: 6px; border-top: 1px solid #6e4e31; text-align: center; font: italic 400 11px/1 "Old Standard TT", serif; }
+  /* 4 · Eticheta și sigiliul */
+  .c4 { background: radial-gradient(80% 80% at 30% 20%, #9a6b45, #5a3a22); display: grid; place-items: center; }
+  .c4-label { width: 54%; height: 82%; display: grid; align-content: center; gap: 4px; padding: 12px; text-align: center; color: #3a2616; background: #f3e9d6; border-radius: 10px; box-shadow: inset 0 0 0 7px #f3e9d6, inset 0 0 0 8.5px #3a2616, inset 0 0 0 11px #f3e9d6, inset 0 0 0 12px #3a2616, 0 20px 30px -14px rgba(0, 0, 0, 0.5); }
+  .c4-top, .c4-bottom { margin: 0; font: 600 9.5px/1 "Cinzel", serif; letter-spacing: 0.22em; text-transform: uppercase; }
+  .c4-rule { margin: 0; color: #8c5a2b; font-size: 12px; }
+  .c4-main { margin: 2px 0; font: 700 25px/1 "Cinzel", serif; letter-spacing: 0.04em; text-transform: uppercase; }
+  .c4-sub { margin: 0 0 4px; font: italic 400 13px/1.2 "Libre Caslon Text", serif; color: #6b4526; }
+  .c4-seal { position: absolute; right: 9%; bottom: 9%; width: 23%; transform: rotate(-12deg); filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.4)); }
+  /* 5 · Capitole editoriale */
+  .c5 { background: #f4ecdf; color: #2a1a12; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 18px; padding: 22px 24px; align-items: center; }
+  .c5-num { margin: 0; font: 400 66px/0.9 "Ibarra Real Nova", serif; color: #9a6a3e; }
+  .c5-kicker { margin: 8px 0 0; font: italic 400 13px/1 "Ibarra Real Nova", serif; color: #6f5645; }
+  .c5-title { margin: 4px 0 0; font: 600 36px/1 "Ibarra Real Nova", serif; }
+  .c5-text { font: 400 14px/1.5 "Ibarra Real Nova", serif; }
+  .c5-text p { margin: 0; }
+  .c5-drop { float: left; margin: 5px 6px 0 0; font: 600 46px/0.8 "Ibarra Real Nova", serif; color: #8c5a2b; }
+  .c5-text blockquote { margin: 12px 0 0; padding-left: 12px; border-left: 2px solid #b8893e; font-style: italic; font-size: 15px; }
+</style>
+
+<section class="chapter" id="stiluri" aria-labelledby="h-stiluri">
+  <div class="chapter-head">
+    <span class="numeral" aria-hidden="true">II</span>
+    <p class="eyebrow">Capitolul II · clase de design</p>
+    <h2 id="h-stiluri">10 stiluri heritage, toate compatibile cu Vitrine</h2>
+  </div>
+  <p style="max-width:74ch;color:var(--sub);margin:0 0 24px">Un stil e limbajul vizual al unei secțiuni. Site-ul poate avea un stil de bază (recomand 1 · Vitrina) și 2–3 stiluri de accent pentru pagini anume. Referințele au fost verificate pe 15.09.2026; unde am văzut doar textul paginii, nu și aspectul, scrie „neverificat vizual”.</p>
+  <div class="grid">
+
+    <article class="item">
+      <div class="demo"><div class="cls c1">
+        <span class="c1-glow"></span>
+        <div class="c1-case glass-v"><svg class="c1-corners" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14V2h12M86 2h12v12M2 86v12h12M98 86v12H86"/></svg><div class="c1-canvas"></div></div>
+        <p class="c1-title">Pânză pe șasiu</p>
+        <div class="c1-label glass-v"><span>Nr. 04</span><b>PROFESSIONAL</b><em>2 × 4 cm · bumbac</em></div>
+      </div></div>
+      <div class="item-body">
+        <p class="item-title"><span>S1</span></p><h3 style="font:400 25px/1.15 var(--f-display);margin:-8px 0 0">Vitrina de muzeu</h3>
+        <dl class="doc">
+          <dt>Ce este</dt><dd>Produsul expus ca obiect de colecție: sticlă fumurie, colțuri aurite, etichetă de muzeu cu numărul exponatului.</dd>
+          <dt>Unde se vede</dt><dd><a href="https://buly1803.com/">buly1803.com</a> (apotecar din 1803, produse ca într-un cabinet de curiozități) · <a href="https://www.deyrolle.com/">deyrolle.com</a> (secțiunea „Cabinet de curiosités”)</dd>
+          <dt>Pe site</dt><dd>Stilul de bază: deschiderea, cardurile liniilor, pagina fiecărei linii.</dd>
+          <dt>Cum se face</dt><dd><code>backdrop-filter</code> pe panouri, colțuri SVG, etichete în font mono.</dd>
+          <dt>Risc</dt><dd>Pe fundal închis, tabelele lungi obosesc ochiul, așa că le punem pe panouri deschise.</dd>
+        </dl>
+        <ul class="chips"><li class="good">recomandat ca bază</li><li>efort mediu</li><li>CSS + SVG</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo"><div class="cls c2">
+        <span class="c2-smudge s1"></span><span class="c2-smudge s2"></span><span class="c2-smudge s3"></span>
+        <svg class="c2-easel" viewBox="0 0 120 150" aria-hidden="true"><path d="M60 8L22 146M60 8l38 138M60 8v138M30 112h60"/><rect x="26" y="28" width="68" height="62" rx="2"/></svg>
+        <div class="c2-text"><p class="c2-kicker">Din atelierul din Bacău</p><p class="c2-title">Pânza începe în <i>atelier</i></p><p class="c2-note">profilat, îmbinat, întins</p></div>
+      </div></div>
+      <div class="item-body">
+        <p class="item-title"><span>S2</span></p><h3 style="font:400 25px/1.15 var(--f-display);margin:-8px 0 0">Atelierul pictorului</h3>
+        <dl class="doc">
+          <dt>Ce este</dt><dd>Lumina de zi a unui atelier: urme de pigment, șevalet, note scurte scrise de mână.</dd>
+          <dt>Unde se vede</dt><dd><a href="https://www.sennelier.fr/Savoir-faire_55.html">sennelier.fr</a> (culoarea măcinată pe placă de granit, ca în 1887) · <a href="https://www.oldholland.com/academy/experience-how-we-make-your-colours-visit-our-factory-and-museum/">oldholland.com</a> (tur de fabrică și muzeu)</dd>
+          <dt>Pe site</dt><dd>Pagina Fabrica și secțiunea „pentru ce e făcută” de la fiecare linie.</dd>
+          <dt>Cum se face</dt><dd>Pete de culoare cu <code>filter: blur()</code>, desene de linie SVG, font de mână doar la note.</dd>
+          <dt>Risc</dt><dd>Poate părea magazin de hobby; îl ținem departe de paginile B2B cu cifre.</dd>
+        </dl>
+        <ul class="chips"><li>accent</li><li>efort mic</li><li>CSS + SVG</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo"><div class="cls c3">
+        <div class="c3-plate">
+          <p class="c3-head"><span>Pl. XII</span><span>Profile de șasiu</span><span>Rafaelo</span></p>
+          <div class="c3-figs">
+            <figure><i style="--w:35px;--h:17px"></i><figcaption>Fig. 1 · 1,7 × 3,5</figcaption></figure>
+            <figure><i style="--w:40px;--h:20px"></i><figcaption>Fig. 2 · 2 × 4</figcaption></figure>
+            <figure><i style="--w:60px;--h:30px"></i><figcaption>Fig. 3 · 3 × 6</figcaption></figure>
+            <figure><i style="--w:40px;--h:40px"></i><figcaption>Fig. 4 · 4 × 4</figcaption></figure>
+          </div>
+          <p class="c3-foot">Secțiuni la scară, 1 px = 1 mm</p>
+        </div>
+      </div></div>
+      <div class="item-body">
+        <p class="item-title"><span>S3</span></p><h3 style="font:400 25px/1.15 var(--f-display);margin:-8px 0 0">Catalogul de arhivă</h3>
+        <dl class="doc">
+          <dt>Ce este</dt><dd>Planșe numerotate ca în cataloagele vechi: „Pl. XII”, „Fig. 3”, chenar dublu, legende în italic.</dd>
+          <dt>Unde se vede</dt><dd><a href="https://www.deyrolle.com/">deyrolle.com</a>, colecția „Planches pédagogiques” (de exemplu planșa „Botanique 51”)</dd>
+          <dt>Pe site</dt><dd>Ghidul de dimensiuni și profile, fișele tehnice PDF, pagina de șasiuri.</dd>
+          <dt>Cum se face</dt><dd>Grid CSS, chenar cu <code>outline-offset</code>, desene la scară în milimetri.</dd>
+          <dt>Risc</dt><dd>Linii subțiri și text mic: pe mobil trebuie verificate contrastul și mărimea.</dd>
+        </dl>
+        <ul class="chips"><li>accent</li><li>efort mic</li><li>CSS</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo"><div class="cls c4">
+        <div class="c4-label">
+          <p class="c4-top">Rafaelo Artist</p><p class="c4-rule" aria-hidden="true">✦</p>
+          <p class="c4-main">Pânză<br>pe șasiu</p><p class="c4-sub">Professional · 50 × 70 cm</p>
+          <p class="c4-bottom">Bacău · România</p>
+        </div>
+        <svg class="c4-seal" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><path id="c4p" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs>
+          <path d="M50 3c8 0 10 5 17 7s12 0 16 6 1 11 4 17 8 9 8 17-5 10-8 17 0 12-4 17-9 3-16 6-9 7-17 7-10-5-17-7-12 0-16-6-1-11-4-17-8-9-8-17 5-10 8-17 0-12 4-17 9-3 16-6 9-7 17-7z" fill="#7b2e22"/>
+          <circle cx="50" cy="50" r="27" fill="none" stroke="#f3d9b0" stroke-width="0.8" opacity=".7"/>
+          <text font-size="8" letter-spacing="1.4" fill="#f3d9b0" font-family="Cinzel, serif"><textPath href="#c4p">RAFAELO · BACĂU · RAFAELO · BACĂU ·</textPath></text>
+          <text x="50" y="58" text-anchor="middle" font-size="24" fill="#f3d9b0" font-family="Cinzel, serif">R</text>
+        </svg>
+      </div></div>
+      <div class="item-body">
+        <p class="item-title"><span>S4</span></p><h3 style="font:400 25px/1.15 var(--f-display);margin:-8px 0 0">Eticheta și sigiliul</h3>
+        <dl class="doc">
+          <dt>Ce este</dt><dd>Limbajul ambalajelor vechi de culori: chenar ornamental, majuscule romane, sigiliu de ceară.</dd>
+          <dt>Unde se vede</dt><dd><a href="https://buly1803.com/">buly1803.com</a> (etichete ca la farmaciile vechi) · <a href="https://trudon.com/eu_en/world-of-trudon/history.html">trudon.com</a> (marca „Trudon1643”; sigiliul neverificat vizual)</dd>
+          <dt>Pe site</dt><dd>Pagina Private label, etichetele produselor, sigiliul din subsol.</dd>
+          <dt>Cum se face</dt><dd><code>box-shadow</code> în straturi pentru chenar, Cinzel pentru majuscule, sigiliu SVG cu text pe cerc.</dd>
+          <dt>Risc</dt><dd>Folosit peste tot devine costum de epocă; îl păstrăm pentru etichete și sigilii.</dd>
+        </dl>
+        <ul class="chips"><li class="good">accent recomandat</li><li>efort mic</li><li>CSS + SVG</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo"><div class="cls c5">
+        <div><p class="c5-num">III</p><p class="c5-kicker">Capitolul trei</p><p class="c5-title">Pânza</p></div>
+        <div class="c5-text">
+          <p><span class="c5-drop">P</span>ânza grunduită e întinsă uniform pe ramă, capsată și verificată înainte să plece spre ambalare.</p>
+          <blockquote>Întinsă uniform, verificată bucată cu bucată.</blockquote>
+        </div>
+      </div></div>
+      <div class="item-body">
+        <p class="item-title"><span>S5</span></p><h3 style="font:400 25px/1.15 var(--f-display);margin:-8px 0 0">Capitole editoriale</h3>
+        <dl class="doc">
+          <dt>Ce este</dt><dd>Pagina se citește ca o carte: numeral roman, inițială mare, citat scos în evidență.</dd>
+          <dt>Unde se vede</dt><dd><a href="https://eu.lefrancbourgeois.com/pages/history">lefrancbourgeois.com</a> (capitole pe ani, 1720 → 1922) · <a href="https://fabriano.com/en/history/">fabriano.com</a> (din 1264 până azi, cu foto de arhivă)</dd>
+          <dt>Pe site</dt><dd>Prima pagină spusă în cele 5 capitole și pagina Despre noi.</dd>
+          <dt>Cum se face</dt><dd>Secțiuni cu numeral, inițială mare, <code>text-wrap: balance</code> pe titluri.</dd>
+          <dt>Risc</dt><dd>Paginile devin lungi, deci fiecare capitol are nevoie de buton de contact și cuprins.</dd>
+        </dl>
+        <ul class="chips"><li class="good">structura recomandată</li><li>efort mediu</li><li>CSS</li></ul>
+      </div>
+    </article>
+<style>
+  /* 6 · Art Nouveau */
+  .c6 { background: radial-gradient(80% 90% at 50% 30%, #4d3322, #22160f); display: grid; place-content: center; text-align: center; }
+  .c6-orn { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .c6-orn path { fill: none; stroke: #d7b46a; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .c6-title { position: relative; margin: 30px 0 0; font: italic 400 34px/1 "Cormorant Garamond", serif; color: #f1e6d3; }
+  .c6-sub { position: relative; margin: 12px 0 0; font: 500 10px/1 "Cinzel", serif; letter-spacing: 0.3em; text-transform: uppercase; color: #d7b46a; }
+  /* 7 · Art Deco */
+  .c7 { background: linear-gradient(180deg, #2a1c14, #120c08); display: grid; place-items: center; }
+  .c7-sun { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .c7-sun path { fill: none; stroke: rgba(215, 180, 106, 0.35); stroke-width: 1; }
+  .c7-frame { position: relative; padding: 18px 38px; text-align: center; background: #1c130d; border: 1.5px solid #d7b46a; outline: 1px solid rgba(215, 180, 106, 0.6); outline-offset: 6px; }
+  .c7-frame::before, .c7-frame::after { content: "◆"; position: absolute; top: 50%; transform: translateY(-50%); font-size: 9px; color: #d7b46a; }
+  .c7-frame::before { left: 12px; }
+  .c7-frame::after { right: 12px; }
+  .c7-top, .c7-sub { margin: 0; font: 400 10px/1 "Josefin Sans", sans-serif; letter-spacing: 0.34em; text-transform: uppercase; }
+  .c7-top { color: #d7b46a; }
+  .c7-sub { color: #bfae97; }
+  .c7-title { margin: 10px 0; font: 500 30px/1 "Bodoni Moda", serif; color: #f1e6d3; }
+  /* 8 · Planșa tehnică */
+  .c8 { background-color: #e8dbc2; background-image: linear-gradient(rgba(110, 78, 49, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(110, 78, 49, 0.1) 1px, transparent 1px), linear-gradient(rgba(110, 78, 49, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(110, 78, 49, 0.2) 1px, transparent 1px); background-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px; }
+  .c8 svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .c8 .prof { fill: url(#c8h); stroke: #3a2616; stroke-width: 1.6; }
+  .c8 .dim { fill: none; stroke: #6e4e31; stroke-width: 1; }
+  .c8 text { font-family: "Courier Prime", monospace; fill: #4b3526; font-size: 13px; }
+  .c8 .t-big { font-size: 12px; letter-spacing: 0.08em; }
+  /* 9 · Album sepia */
+  .c9 { background: #2b211a; background-image: radial-gradient(rgba(255, 240, 220, 0.05) 1px, transparent 1px); background-size: 6px 6px; display: grid; place-items: center; }
+  .c9-photo { position: relative; margin: 0; width: 56%; padding: 8px 8px 30px; background: #efe3cc; transform: rotate(-3deg); box-shadow: 0 16px 28px -12px rgba(0, 0, 0, 0.7); }
+  .c9-photo svg { display: block; width: 100%; height: auto; filter: sepia(0.9) contrast(0.95); }
+  .c9-corner { position: absolute; width: 16px; height: 16px; background: #1c140f; }
+  .c9-corner.tl { left: -4px; top: -4px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+  .c9-corner.tr { right: -4px; top: -4px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+  .c9-corner.bl { left: -4px; bottom: -4px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+  .c9-corner.br { right: -4px; bottom: -4px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  .c9-cap { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font: 19px/1 "Pinyon Script", cursive; color: #4b3526; }
+  .c9-side { position: absolute; right: 7%; bottom: 12%; margin: 0; font: 500 10px/1.5 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #bfae97; text-align: right; }
+  /* 10 · Salon */
+  .c10 { background: #4a2a22; background-image: radial-gradient(circle at 50% 50%, rgba(255, 220, 180, 0.06) 2px, transparent 3px); background-size: 22px 22px; }
+  .c10 svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .c10 .fr { fill: url(#c10w); stroke: #c9a15a; stroke-width: 4; }
+  .c10 .fr-in { fill: none; stroke: #7a5a2c; stroke-width: 1; }
+  .c10-plaque { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); margin: 0; padding: 6px 14px; border-radius: 4px; white-space: nowrap; font: 600 9px/1 "Cinzel", serif; letter-spacing: 0.16em; text-transform: uppercase; color: #2a1a10; background: linear-gradient(180deg, #e2c27f, #b18a45); box-shadow: 0 4px 8px -4px rgba(0, 0, 0, 0.6); }
+</style>
+
+    <article class="item">
+      <div class="demo"><div class="cls c6">
+        <svg class="c6-orn" viewBox="0 0 480 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M150 280V124c0-84 180-84 180 0v156"/><path d="M136 280V122c0-100 208-100 208 0v158"/>
+          <path d="M24 280c40-80 16-160 80-190 30-14 22-50 46-62"/><path d="M456 280c-40-80-16-160-80-190-30-14-22-50-46-62"/>
+          <path d="M24 280h432"/><path d="M200 70c20-14 60-14 80 0"/>
+        </svg>
+        <p class="c6-title">Pânză<br>pe șasiu</p><p class="c6-sub">Rafaelo · Bacău</p>
+      </div></div>
+      <div class="item-body">
+        <p class="item-title"><span>S6</span></p><h3 style="font:400 25px/1.15 var(--f-display);margin:-8px 0 0">Art Nouveau</h3>
+        <dl class="doc">
+          <dt>Ce este</dt><dd>Linii organice, arcade și vrejuri aurite, ca în arhitectura de la 1900.</dd>
+          <dt>Unde se vede</dt><dd><a href="https://architect-opinion.art">architect-opinion.art</a> (proiect Gobelins pentru Musée d'Orsay, mențiune Awwwards) · <a href="https://senteursdailleurs.com/gb/">senteursdailleurs.com</a> (ilustrații ornamentale, neverificat vizual)</dd>
+          <dt>Pe site</dt><dd>Doar accente: chenarul unei secțiuni sau o pagină de campanie.</dd>
+          <dt>Cum se face</dt><dd>Path-uri SVG cu <code>vector-effect: non-scaling-stroke</code>, animate din <code>stroke-dashoffset</code>.</dd>
+          <dt>Risc</dt><dd>Cel mai ușor alunecă în kitsch și nu se împacă cu tabelele tehnice.</dd>
+        </dl>
+        <ul class="chips"><li>accent rar</li><li>efort mediu</li><li>SVG</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo"><div class="cls c7">
+        <svg class="c7-sun" viewBox="0 0 480 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M240 300L0 120M240 300L40 30M240 300L120 0M240 300L190 0M240 300V0M240 300L290 0M240 300L360 0M240 300L440 30M240 300L480 120"/>
+          <path d="M60 300V250h40v-30h280v30h40v50"/>
+        </svg>
+        <div class="c7-frame"><p class="c7-top">Rafaelo Artist</p><p class="c7-title">Pânză pe șasiu</p><p class="c7-sub">Bacău · România</p></div>
+      </div></div>
+      <div class="item-body">
+        <p class="item-title"><span>S7</span></p><h3 style="font:400 25px/1.15 var(--f-display);margin:-8px 0 0">Art Deco aurit</h3>
+        <dl class="doc">
+          <dt>Ce este</dt><dd>Geometrie simetrică: raze, trepte și chenare duble, luxul anilor ’20.</dd>
+          <dt>Unde se vede</dt><dd>Niciun site de brand verificat. Singurul exemplu găsit e o temă de restaurant (<a href="https://qodeinteractive.com/wordpress-theme/laurent-elegant-restaurant-theme/">Qode „Laurent”</a>), nu un brand.</dd>
+          <dt>Pe site</dt><dd>Eventual landing-uri pentru reclame sau un catalog anual, nu tot site-ul.</dd>
+          <dt>Cum se face</dt><dd>Raze SVG, chenar dublu din <code>border</code> + <code>outline-offset</code>, Bodoni Moda cu Josefin Sans.</dd>
+          <dt>Risc</dt><dd>Duce spre hotel sau restaurant de lux, nu spre fabrică: e un heritage împrumutat.</dd>
+        </dl>
+        <ul class="chips"><li>nerecomandat</li><li>efort mic</li><li>CSS + SVG</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo"><div class="cls c8">
+        <svg viewBox="0 0 480 300" aria-hidden="true">
+          <defs><pattern id="c8h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#8a6a4a" stroke-width="1"/></pattern></defs>
+          <rect class="prof" x="152" y="106" width="176" height="88"/>
+          <path class="dim" d="M152 84h176M152 76v16M328 76v16M350 106v88M342 106h16M342 194h16M152 106l-24-24M328 194l24 24"/>
+          <text x="240" y="72" text-anchor="middle">40 mm</text>
+          <text x="364" y="155">20 mm</text>
+          <text class="t-big" x="24" y="272">PROFIL 2 × 4 · SECȚIUNE A–A</text>
+          <text class="t-big" x="456" y="272" text-anchor="end">DESEN · RAFAELO · BACĂU</text>
+        </svg>
+      </div></div>
+      <div class="item-body">
+        <p class="item-title"><span>S8</span></p><h3 style="font:400 25px/1.15 var(--f-display);margin:-8px 0 0">Planșa tehnică de atelier</h3>
+        <dl class="doc">
+          <dt>Ce este</dt><dd>Desen de atelier pe hârtie kraft: cote, secțiuni hașurate, legende ca la mașina de scris.</dd>
+          <dt>Unde se vede</dt><dd><a href="https://www.rotring.com/heritage.html">rotring.com</a> (pixuri tehnice din 1928; pagina a blocat accesul, neverificat vizual) · <a href="https://www.faber-castell.com/corporate/history">faber-castell.com</a> (secțiunea despre fabricarea creionului de-a lungul timpului)</dd>
+          <dt>Pe site</dt><dd>Șasiuri și șipci, formate speciale, profilele de pe pagina fiecărei linii.</dd>
+          <dt>Cum se face</dt><dd>Grilă din gradienți CSS, cote SVG, Courier Prime pentru etichete.</dd>
+          <dt>Risc</dt><dd>Rece dacă e folosit singur; merge ca strat tehnic peste Vitrine.</dd>
+        </dl>
+        <ul class="chips"><li class="good">accent recomandat</li><li>efort mic</li><li>CSS + SVG</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo"><div class="cls c9">
+        <figure class="c9-photo">
+          <svg viewBox="0 0 200 128" aria-hidden="true">
+            <defs><linearGradient id="c9s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cbb0"/><stop offset="1" stop-color="#a89478"/></linearGradient></defs>
+            <rect width="200" height="128" fill="url(#c9s)"/>
+            <path d="M0 96h200v32H0z" fill="#6f5a45"/>
+            <path d="M24 96V58l40-20 40 20v38zM104 96V66h72v30z" fill="#4a3a2c"/>
+            <path d="M112 72h10v10h-10zM130 72h10v10h-10zM148 72h10v10h-10zM56 70h16v26H56z" fill="#c9b89a"/>
+            <path d="M184 96c-6-22 2-40 8-46 6 10 10 30 4 46z" fill="#3b2e24"/>
+          </svg>
+          <i class="c9-corner tl"></i><i class="c9-corner tr"></i><i class="c9-corner bl"></i><i class="c9-corner br"></i>
+          <figcaption class="c9-cap">Hala de producție, Bacău</figcaption>
+        </figure>
+        <p class="c9-side">Atunci<br>și acum</p>
+      </div></div>
+      <div class="item-body">
+        <p class="item-title"><span>S9</span></p><h3 style="font:400 25px/1.15 var(--f-display);margin:-8px 0 0">Albumul sepia</h3>
+        <dl class="doc">
+          <dt>Ce este</dt><dd>Fotografii de arhivă cu colțare, tonuri sepia și legende scrise de mână.</dd>
+          <dt>Unde se vede</dt><dd><a href="https://www.hahnemuehle.com/en/about-us/440-years-of-hahnemuehle.html">hahnemuehle.com</a> (cronologie din poze și documente de arhivă) · <a href="https://www.myclaessens.com/en/about-us">myclaessens.com</a> (muzeu virtual cu fotografii istorice)</dd>
+          <dt>Pe site</dt><dd>Despre noi, cronologia fabricii, secțiunea „atunci și acum”.</dd>
+          <dt>Cum se face</dt><dd><code>filter: sepia()</code>, colțare din <code>clip-path</code>, rotire ușoară, font de mână doar la legende.</dd>
+          <dt>Risc</dt><dd>Fără poze vechi reale nu funcționează. Desenul de aici e doar schiță; nu folosim imagini de stoc sau generate.</dd>
+        </dl>
+        <ul class="chips"><li>depinde de arhivă</li><li>efort mic</li><li>CSS</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo"><div class="cls c10">
+        <svg viewBox="0 0 480 300" aria-hidden="true">
+          <defs><pattern id="c10w" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#efe6d4"/><path d="M0 2.5h5M2.5 0v5" stroke="#ddd2bd" stroke-width=".8"/></pattern></defs>
+          <rect class="fr" x="170" y="26" width="140" height="210"/><rect class="fr-in" x="176" y="32" width="128" height="198"/>
+          <rect class="fr" x="70" y="56" width="70" height="105"/>
+          <rect class="fr" x="336" y="30" width="42" height="56"/>
+          <rect class="fr" x="396" y="30" width="35" height="49"/>
+          <rect class="fr" x="336" y="112" width="21" height="28"/>
+          <rect class="fr" x="374" y="118" width="14" height="14"/>
+          <rect class="fr" x="404" y="104" width="28" height="28"/>
+          <rect class="fr" x="92" y="186" width="21" height="28"/>
+          <rect class="fr" x="28" y="178" width="42" height="42"/>
+          <rect class="fr" x="344" y="162" width="70" height="49"/>
+        </svg>
+        <p class="c10-plaque">Formatele gamei la aceeași scară</p>
+      </div></div>
+      <div class="item-body">
+        <p class="item-title"><span>S10</span></p><h3 style="font:400 25px/1.15 var(--f-display);margin:-8px 0 0">Salonul de pictură</h3>
+        <dl class="doc">
+          <dt>Ce este</dt><dd>Perete de salon cu rame aurite așezate dens, plăcuțe de alamă, pereți în culori închise.</dd>
+          <dt>Unde se vede</dt><dd><a href="https://www.wallacecollection.org/">wallacecollection.org</a> (agățare „salon” densă, rame aurite, damasc roșu) · <a href="https://www.arnoldwiggins.com/">arnoldwiggins.com</a> (ramer cu Royal Warrant la Londra; imagini neverificate)</dd>
+          <dt>Pe site</dt><dd>„Peretele formatelor”: gama la aceeași scară, de la 20 × 20 la 200 × 300 cm, pe pagina Pânză pe șasiu.</dd>
+          <dt>Cum se face</dt><dd>SVG cu dreptunghiuri generate din <code>formate.json</code>, ramă aurită din <code>stroke</code>.</dd>
+          <dt>Risc</dt><dd>Ramele sugerează că vindem rame, deci plăcuța trebuie să spună clar „pânză pe șasiu”.</dd>
+        </dl>
+        <ul class="chips"><li class="good">accent recomandat</li><li>efort mediu</li><li>SVG + date</li></ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+<style>
+  @property --r { syntax: "<percentage>"; inherits: false; initial-value: 150%; }
+  @keyframes k-draw { from { stroke-dashoffset: 800; } to { stroke-dashoffset: 0; } }
+  @keyframes k-draw100 { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @keyframes k-draw1 { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes k-tension { from { transform: scale(0.9) skewX(3deg); opacity: 0.5; } to { transform: none; opacity: 1; } }
+  @keyframes k-fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes k-pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
+  @keyframes k-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* A1 */
+  .a1-svg { width: min(100%, 360px); height: auto; }
+  .a1 .frm { fill: none; stroke: #d7b46a; stroke-width: 3; stroke-dasharray: 800; }
+  .a1 .fab { transform-box: fill-box; transform-origin: center; }
+  .a1 .wr { fill: none; stroke: #d8cfbb; stroke-width: 2.5; opacity: 0; }
+  .a1 .st { fill: #bfae97; transform-box: fill-box; transform-origin: center; }
+  .run.a1 .frm { animation: k-draw 700ms var(--ease-io) both; }
+  .run.a1 .fab { animation: k-tension 800ms 350ms var(--ease) both; }
+  .run.a1 .wr { animation: k-fade-out 800ms 350ms var(--ease) both; }
+  .run.a1 .st { animation: k-pop 220ms var(--ease) both; animation-delay: calc(1000ms + var(--i) * 45ms); }
+  /* A2 */
+  .a2-box { position: relative; width: min(80%, 320px); aspect-ratio: 4 / 3; border-radius: 18px; display: grid; place-content: center; text-align: center; }
+  .a2-c { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); }
+  .a2-c path { fill: none; stroke: #d7b46a; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 100; }
+  .run.a2 .a2-c path { animation: k-draw100 900ms var(--ease) both; }
+  .run.a2 .a2-c path:nth-child(2) { animation-delay: 120ms; }
+  .run.a2 .a2-c path:nth-child(3) { animation-delay: 240ms; }
+  .run.a2 .a2-c path:nth-child(4) { animation-delay: 360ms; }
+  .a2-t { margin: 0; font: 400 28px/1.1 var(--f-display); }
+  .a2-s { margin: 8px 0 0; font: 500 11px/1 var(--f-mono); letter-spacing: 0.14em; color: var(--v-gold); }
+  .run.a2 .a2-t, .run.a2 .a2-s { animation: k-rise 600ms 550ms var(--ease) both; }
+  /* A3 */
+  .a3-wrap { position: relative; width: 132px; aspect-ratio: 1; }
+  .a3-seal { width: 100%; height: 100%; transform: rotate(-8deg); filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.5)); }
+  .a3-ring { position: absolute; inset: 8%; border-radius: 50%; border: 2px solid rgba(215, 180, 106, 0.7); opacity: 0; }
+  .run.a3 .a3-seal { animation: k-press 700ms cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  .run.a3 .a3-ring { animation: k-ring 900ms 380ms ease-out both; }
+  @keyframes k-press { 0% { transform: scale(1.6) rotate(-25deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1) rotate(-8deg); opacity: 1; } }
+  @keyframes k-ring { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(1.7); opacity: 0; } }
+  /* A4 */
+  .a4-h { margin: 0; text-align: center; font: 400 clamp(28px, 3.2vw, 40px)/1.08 var(--f-display); }
+  .a4-h span { display: block; overflow: hidden; padding-bottom: 0.1em; }
+  .a4-h i { display: block; font-style: normal; }
+  .a4-h em { font-family: var(--f-text); color: var(--v-gold); }
+  .run.a4 .a4-h i { animation: k-line 800ms var(--ease) both; }
+  .run.a4 .a4-h span:nth-child(2) i { animation-delay: 110ms; }
+  .run.a4 .a4-h span:nth-child(3) i { animation-delay: 220ms; }
+  @keyframes k-line { from { transform: translateY(105%); } to { transform: none; } }
+  /* A5 */
+  .a5-card {
+    max-width: 340px; padding: 26px 30px; border-radius: 18px; background: #f1e6d3; color: #2b1d14;
+    -webkit-mask-image: radial-gradient(circle at 22% 58%, #000 var(--r), transparent calc(var(--r) + 14%));
+    mask-image: radial-gradient(circle at 22% 58%, #000 var(--r), transparent calc(var(--r) + 14%));
+  }
+  .a5-q { margin: 0; font: italic 400 26px/1.2 var(--f-text); }
+  .a5-q em { color: #8c5a2b; }
+  .a5-s { margin: 12px 0 0; font: 500 11px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: #6b5646; }
+  .run.a5 .a5-card { animation: k-ink 1500ms var(--ease) both; }
+  @keyframes k-ink { from { --r: 0%; } to { --r: 150%; } }
+  /* A6 */
+  .a6-l { position: absolute; border-radius: 50%; filter: blur(40px); }
+  .a6 .l1 { width: 55%; aspect-ratio: 1; left: 40%; top: -30%; background: #e0a959; opacity: 0.45; animation: k-drift1 14s ease-in-out infinite alternate; }
+  .a6 .l2 { width: 40%; aspect-ratio: 1; left: -10%; top: 45%; background: #8a3f2a; opacity: 0.4; animation: k-drift2 18s ease-in-out infinite alternate; }
+  .a6 .l3 { width: 26%; aspect-ratio: 1; left: 62%; top: 58%; background: #f0cf8e; opacity: 0.3; animation: k-flicker 5s ease-in-out infinite; }
+  @keyframes k-drift1 { to { transform: translate(-18%, 14%) scale(1.1); } }
+  @keyframes k-drift2 { to { transform: translate(22%, -10%) scale(0.92); } }
+  @keyframes k-flicker { 0%, 100% { opacity: 0.3; } 45% { opacity: 0.44; } 55% { opacity: 0.26; } }
+  .a6-t { position: relative; margin: 0; max-width: 270px; padding: 16px 20px; border-radius: 16px; text-align: center; font: 400 21px/1.3 var(--f-display); }
+  /* A7 */
+  .a7-scroll { position: relative; width: min(100%, 380px); height: 210px; overflow-y: auto; border-radius: 16px; background: rgba(255, 240, 220, 0.04); border: 1px solid var(--v-glass-line); scroll-timeline: --a7 block; }
+  .a7-ruler { position: sticky; top: 0; z-index: 1; height: 16px; background: repeating-linear-gradient(90deg, rgba(215, 180, 106, 0.55) 0 1px, transparent 1px 10px) 0 0 / 100% 7px no-repeat, #24170f; }
+  .a7-ruler i { display: block; height: 3px; margin-top: 10px; background: #d7b46a; transform-origin: left; transform: scaleX(var(--p, 0)); }
+  @supports (animation-timeline: scroll()) {
+    .a7-ruler i { animation: k-grow linear both; animation-timeline: --a7; }
+  }
+  @keyframes k-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .a7-scroll section { height: 110px; display: flex; align-items: center; gap: 14px; padding: 0 22px; font: 400 24px/1 var(--f-display); border-bottom: 1px solid rgba(255, 240, 220, 0.08); }
+  .a7-scroll section b { width: 42px; font-weight: 400; color: #d7b46a; }
+  /* A8 */
+  .a8-count { display: flex; gap: 6px; }
+  .a8-d { display: block; height: 1.1em; overflow: hidden; padding: 0 12px; border-radius: 14px; font: 400 72px/1.1 var(--f-display); background: var(--v-glass); border: 1px solid var(--v-glass-line); }
+  .a8-d i { display: block; font-style: normal; text-align: center; transform: translateY(calc(var(--n) * -1.1em)); }
+  .run.a8 .a8-d i { animation: k-odo 1500ms var(--ease) both; animation-delay: var(--dl); }
+  @keyframes k-odo { from { transform: translateY(-9.9em); } }
+  .a8-l { margin: 12px 0 0; text-align: center; font: 500 12px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--v-sub); }
+  /* A9 */
+  .a9-svg { width: min(100%, 340px); height: auto; }
+  .a9 .wp, .a9 .wf { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
+  .a9 .wp { stroke: #e9dcc3; }
+  .a9 .wf { stroke: #d7b46a; }
+  .run.a9 .wp { animation: k-draw1 600ms var(--ease) both; animation-delay: calc(var(--i) * 40ms); }
+  .run.a9 .wf { animation: k-draw1 700ms var(--ease) both; animation-delay: calc(520ms + var(--i) * 70ms); }
+  /* A10 */
+  .a10-photo { position: relative; margin: 0; width: min(86%, 340px); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 34px -18px rgba(0, 0, 0, 0.8); }
+  .a10-photo svg { display: block; width: 100%; height: auto; }
+  .a10-grain { position: absolute; inset: -50%; pointer-events: none; opacity: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px); background-size: 3px 3px; }
+  .run.a10 .a10-photo svg { animation: k-develop 2200ms ease-out both; }
+  .run.a10 .a10-grain { animation: k-grain 0.4s steps(4) 6, k-fade-out 2400ms both; }
+  @keyframes k-develop { 0% { filter: sepia(1) brightness(1.6) contrast(0.6) blur(3px); } 55% { filter: sepia(0.9) brightness(1.05) contrast(0.9) blur(0); } 100% { filter: none; } }
+  @keyframes k-grain { 25% { transform: translate(-2%, 1%); } 50% { transform: translate(1%, -2%); } 75% { transform: translate(2%, 2%); } }
+  h3.t { font: 400 25px/1.15 var(--f-display); margin: -8px 0 0; }
+</style>
+
+<section class="chapter" id="animatii" aria-labelledby="h-animatii">
+  <div class="chapter-head">
+    <span class="numeral" aria-hidden="true">III</span>
+    <p class="eyebrow">Capitolul III · mișcare</p>
+    <h2 id="h-animatii">10 animații care spun povestea</h2>
+  </div>
+  <p style="max-width:74ch;color:var(--sub);margin:0 0 24px">Regula casei: fiecare animație pornește dintr-o stare deja vizibilă, animă doar <code>transform</code>, <code>opacity</code> sau trasări SVG și dispare complet la „mișcare redusă”. Pe o pagină folosim cel mult 2–3, nu toate. Apasă „Reia” ca să le vezi din nou.</p>
+  <div class="grid">
+
+    <article class="item">
+      <div class="demo tall a1 run" id="a1">
+        <button type="button" class="replay" data-replay="a1">Reia</button>
+        <svg class="a1-svg" viewBox="0 0 300 220" role="img" aria-label="Pânză întinsă pe o ramă de lemn">
+          <defs><pattern id="a1w" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f6f1e6"/><path d="M0 3h6M3 0v6" stroke="#e4dccb" stroke-width="1"/></pattern></defs>
+          <path d="M250 20l14 10v160l-14-10z" fill="#9a6b3f"/><path d="M40 190l14 10h210l-14-10z" fill="#6b4526"/>
+          <rect class="fab" x="40" y="20" width="210" height="170" fill="url(#a1w)"/>
+          <path class="wr" d="M60 60q40 18 90 4t90 12M56 110q60 20 120 0t70 6M70 160q50-14 110 4"/>
+          <rect class="frm" x="40" y="20" width="210" height="170"/>
+          <rect class="st" x="68" y="17" width="14" height="4" rx="1" style="--i:0"/><rect class="st" x="113" y="17" width="14" height="4" rx="1" style="--i:1"/><rect class="st" x="158" y="17" width="14" height="4" rx="1" style="--i:2"/><rect class="st" x="203" y="17" width="14" height="4" rx="1" style="--i:3"/>
+          <rect class="st" x="68" y="188" width="14" height="4" rx="1" style="--i:4"/><rect class="st" x="113" y="188" width="14" height="4" rx="1" style="--i:5"/><rect class="st" x="158" y="188" width="14" height="4" rx="1" style="--i:6"/><rect class="st" x="203" y="188" width="14" height="4" rx="1" style="--i:7"/>
+        </svg>
+      </div>
+      <div class="item-body">
+        <p class="item-title"><span>A1</span></p><h3 class="t">Întinderea pânzei</h3>
+        <dl class="doc">
+          <dt>Ce face</dt><dd>Rama se desenează, pânza trece din încrețită în întinsă, apoi apar capsele.</dd>
+          <dt>În poveste</dt><dd>Capitolul III, Pânza. Semnătura brandului.</dd>
+          <dt>Pe site</dt><dd>Deschiderea primei pagini, o singură dată la încărcare.</dd>
+          <dt>Tehnică</dt><dd>SVG + <code>@keyframes</code>: <code>stroke-dashoffset</code>, <code>transform</code>; circa 1,2 s, fără JavaScript.</dd>
+          <dt>Suport</dt><dd>Toate browserele. La mișcare redusă apare direct pânza întinsă.</dd>
+        </dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo tall a2 run" id="a2">
+        <button type="button" class="replay" data-replay="a2">Reia</button>
+        <div class="a2-box glass-v">
+          <svg class="a2-c" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0 30V0h30"/><path pathLength="100" d="M70 0h30v30"/><path pathLength="100" d="M100 70v30H70"/><path pathLength="100" d="M30 100H0V70"/></svg>
+          <p class="a2-t">LINEN</p><p class="a2-s">NR. 04 · IN · 2 × 4 CM</p>
+        </div>
+      </div>
+      <div class="item-body">
+        <p class="item-title"><span>A2</span></p><h3 class="t">Colțurile aurite</h3>
+        <dl class="doc">
+          <dt>Ce face</dt><dd>Colțurile aurite se trasează în jurul panoului de sticlă, apoi urcă eticheta.</dd>
+          <dt>În poveste</dt><dd>Vitrina care își prezintă exponatul.</dd>
+          <dt>Pe site</dt><dd>Cardurile liniilor și etichetele de specificații, când intră în ecran.</dd>
+          <dt>Tehnică</dt><dd><code>pathLength="100"</code> + <code>stroke-dasharray</code>, întârzieri eșalonate, pornire cu IntersectionObserver.</dd>
+          <dt>Suport</dt><dd>Toate browserele.</dd>
+        </dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS + JS mic</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo tall a3 run" id="a3">
+        <button type="button" class="replay" data-replay="a3">Reia</button>
+        <div class="a3-wrap">
+          <span class="a3-ring"></span>
+          <svg class="a3-seal" viewBox="0 0 100 100" role="img" aria-label="Sigiliu Rafaelo">
+            <defs><path id="a3p" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs>
+            <path d="M50 3c8 0 10 5 17 7s12 0 16 6 1 11 4 17 8 9 8 17-5 10-8 17 0 12-4 17-9 3-16 6-9 7-17 7-10-5-17-7-12 0-16-6-1-11-4-17-8-9-8-17 5-10 8-17 0-12 4-17 9-3 16-6 9-7 17-7z" fill="#7b2e22"/>
+            <circle cx="50" cy="50" r="27" fill="none" stroke="#f3d9b0" stroke-width=".8" opacity=".7"/>
+            <text font-size="8" letter-spacing="1.3" fill="#f3d9b0" font-family="Cinzel, serif"><textPath href="#a3p">VERIFICAT · BACĂU · VERIFICAT · BACĂU ·</textPath></text>
+            <text x="50" y="58" text-anchor="middle" font-size="24" fill="#f3d9b0" font-family="Cinzel, serif">R</text>
+          </svg>
+        </div>
+      </div>
+      <div class="item-body">
+        <p class="item-title"><span>A3</span></p><h3 class="t">Sigiliul de ceară</h3>
+        <dl class="doc">
+          <dt>Ce face</dt><dd>Sigiliul cade, se așază cu un mic recul, iar un inel auriu se împrăștie.</dd>
+          <dt>În poveste</dt><dd>Semnătura fabricii: „verificat în Bacău”.</dd>
+          <dt>Pe site</dt><dd>Pagina de mulțumire după formular, Private label, subsolul.</dd>
+          <dt>Tehnică</dt><dd><code>cubic-bezier(0.3, 1.4, 0.5, 1)</code> pentru recul; doar <code>transform</code> și <code>opacity</code>.</dd>
+          <dt>Suport</dt><dd>Toate browserele.</dd>
+        </dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo tall a4 run" id="a4">
+        <button type="button" class="replay" data-replay="a4">Reia</button>
+        <p class="a4-h"><span><i>Pânză pe șasiu</i></span><span><i>din <em>fabrica</em> noastră</i></span><span><i>din Bacău</i></span></p>
+      </div>
+      <div class="item-body">
+        <p class="item-title"><span>A4</span></p><h3 class="t">Rândurile de tipar</h3>
+        <dl class="doc">
+          <dt>Ce face</dt><dd>Rândurile titlului urcă pe rând din spatele unei măști.</dd>
+          <dt>În poveste</dt><dd>Ca literele de plumb așezate în culegar.</dd>
+          <dt>Pe site</dt><dd>Titlurile de capitol de pe prima pagină și Despre noi.</dd>
+          <dt>Tehnică</dt><dd>Un <code>span</code> cu <code>overflow: hidden</code> pe rând, <code>translateY</code> eșalonat; spațiu jos pentru ș și ț.</dd>
+          <dt>Suport</dt><dd>Toate browserele; textul rămâne întreg pentru cititoarele de ecran.</dd>
+        </dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo tall a5 run" id="a5">
+        <button type="button" class="replay" data-replay="a5">Reia</button>
+        <div class="a5-card"><p class="a5-q">Totul începe cu o <em>șipcă</em> de lemn.</p><p class="a5-s">Capitolul I · Lemnul</p></div>
+      </div>
+      <div class="item-body">
+        <p class="item-title"><span>A5</span></p><h3 class="t">Cerneala care se întinde</h3>
+        <dl class="doc">
+          <dt>Ce face</dt><dd>Textul apare ca o pată de cerneală care se lărgește pe hârtie.</dd>
+          <dt>În poveste</dt><dd>Începutul fiecărui capitol, scris ca într-un jurnal de atelier.</dd>
+          <dt>Pe site</dt><dd>Cel mult un citat pe pagină.</dd>
+          <dt>Tehnică</dt><dd><code>mask-image: radial-gradient()</code> cu raza animată prin <code>@property --r</code>.</dd>
+          <dt>Suport</dt><dd>Chrome, Safari 16.4+, Firefox 128+ (pentru <code>@property</code>).</dd>
+        </dl>
+        <ul class="chips"><li>accent</li><li>CSS</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo tall a6" id="a6">
+        <span class="a6-l l1"></span><span class="a6-l l2"></span><span class="a6-l l3"></span>
+        <p class="a6-t glass-v">Lumina caldă se mișcă lent în spatele sticlei</p>
+        <span class="hint">continuu, ambiental</span>
+      </div>
+      <div class="item-body">
+        <p class="item-title"><span>A6</span></p><h3 class="t">Lumina lămpii</h3>
+        <dl class="doc">
+          <dt>Ce face</dt><dd>Două-trei lumini calde plutesc lent în spatele panourilor de sticlă; una pâlpâie discret.</dd>
+          <dt>În poveste</dt><dd>Lumina din vitrină sau de pe bancul de lucru.</dd>
+          <dt>Pe site</dt><dd>Fundalul deschiderii și al paginii Fabrica.</dd>
+          <dt>Tehnică</dt><dd>Pete cu <code>filter: blur()</code> și bucle <code>transform</code> de 14–18 s, deci consum mic de procesor.</dd>
+          <dt>Suport</dt><dd>Toate browserele; se oprește la mișcare redusă.</dd>
+        </dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo tall a7" id="a7">
+        <div class="a7-scroll" tabindex="0" aria-label="Exemplu: rigla se umple pe măsură ce derulezi">
+          <div class="a7-ruler"><i></i></div>
+          <section><b>I</b>Lemnul</section><section><b>II</b>Rama</section><section><b>III</b>Pânza</section><section><b>IV</b>Atelierul</section><section><b>V</b>Drumul</section>
+        </div>
+        <span class="hint">derulează în chenar</span>
+      </div>
+      <div class="item-body">
+        <p class="item-title"><span>A7</span></p><h3 class="t">Rigla capitolelor</h3>
+        <dl class="doc">
+          <dt>Ce face</dt><dd>O riglă aurie se umple pe măsură ce derulezi prin capitole.</dd>
+          <dt>În poveste</dt><dd>Drumul de la lemn la pictor, măsurat în centimetri.</dd>
+          <dt>Pe site</dt><dd>Sus pe prima pagină și pe Despre noi.</dd>
+          <dt>Tehnică</dt><dd><code>animation-timeline: scroll()</code>; în Firefox, câteva linii de JavaScript ca rezervă.</dd>
+          <dt>Suport</dt><dd>Chrome 115+, Safari 26+; Firefox doar în Nightly, deci cu rezerva JS.</dd>
+        </dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS + rezervă JS</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo tall a8 run" id="a8">
+        <button type="button" class="replay" data-replay="a8">Reia</button>
+        <div>
+          <div class="a8-count" role="img" aria-label="440">
+            <span class="a8-d" style="--n:4;--dl:0ms"><i>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</i></span>
+            <span class="a8-d" style="--n:4;--dl:140ms"><i>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</i></span>
+            <span class="a8-d" style="--n:0;--dl:280ms"><i>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</i></span>
+          </div>
+          <p class="a8-l">formate standard</p>
+        </div>
+      </div>
+      <div class="item-body">
+        <p class="item-title"><span>A8</span></p><h3 class="t">Contorul mecanic</h3>
+        <dl class="doc">
+          <dt>Ce face</dt><dd>Cifrele se rotesc ca la un contor vechi și se opresc pe numărul real.</dd>
+          <dt>În poveste</dt><dd>Precizia fabricii, spusă prin cifre verificabile.</dd>
+          <dt>Pe site</dt><dd>Banda de cifre: 5 linii, 6 profile, 440 de formate, 200 × 300 cm.</dd>
+          <dt>Tehnică</dt><dd>Coloane de cifre cu <code>translateY</code> eșalonat; numărul real stă în <code>aria-label</code>.</dd>
+          <dt>Suport</dt><dd>Toate browserele.</dd>
+        </dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo tall a9 run" id="a9">
+        <button type="button" class="replay" data-replay="a9">Reia</button>
+        <svg class="a9-svg" viewBox="0 0 240 160" role="img" aria-label="Fire de pânză țesute">
+          <path class="wp" pathLength="1" d="M20 10v140" style="--i:0"/><path class="wp" pathLength="1" d="M38 10v140" style="--i:1"/><path class="wp" pathLength="1" d="M56 10v140" style="--i:2"/><path class="wp" pathLength="1" d="M74 10v140" style="--i:3"/><path class="wp" pathLength="1" d="M92 10v140" style="--i:4"/><path class="wp" pathLength="1" d="M110 10v140" style="--i:5"/><path class="wp" pathLength="1" d="M128 10v140" style="--i:6"/><path class="wp" pathLength="1" d="M146 10v140" style="--i:7"/><path class="wp" pathLength="1" d="M164 10v140" style="--i:8"/><path class="wp" pathLength="1" d="M182 10v140" style="--i:9"/><path class="wp" pathLength="1" d="M200 10v140" style="--i:10"/><path class="wp" pathLength="1" d="M218 10v140" style="--i:11"/>
+          <path class="wf" pathLength="1" d="M10 22h220" style="--i:0"/><path class="wf" pathLength="1" d="M10 39h220" style="--i:1"/><path class="wf" pathLength="1" d="M10 56h220" style="--i:2"/><path class="wf" pathLength="1" d="M10 73h220" style="--i:3"/><path class="wf" pathLength="1" d="M10 90h220" style="--i:4"/><path class="wf" pathLength="1" d="M10 107h220" style="--i:5"/><path class="wf" pathLength="1" d="M10 124h220" style="--i:6"/><path class="wf" pathLength="1" d="M10 141h220" style="--i:7"/>
+        </svg>
+      </div>
+      <div class="item-body">
+        <p class="item-title"><span>A9</span></p><h3 class="t">Țesătura</h3>
+        <dl class="doc">
+          <dt>Ce face</dt><dd>Firele de urzeală se trasează vertical, apoi bătătura orizontal, până apare pânza.</dd>
+          <dt>În poveste</dt><dd>Pânza ca material, capitolul III.</dd>
+          <dt>Pe site</dt><dd>Trecerea spre secțiunea liniilor sau deschiderea paginii unei linii.</dd>
+          <dt>Tehnică</dt><dd>SVG cu <code>pathLength="1"</code>, <code>stroke-dashoffset</code>, întârziere pe fiecare fir.</dd>
+          <dt>Suport</dt><dd>Toate browserele.</dd>
+        </dl>
+        <ul class="chips"><li>accent</li><li>CSS + SVG</li></ul>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="demo tall a10 run" id="a10">
+        <button type="button" class="replay" data-replay="a10">Reia</button>
+        <figure class="a10-photo">
+          <svg viewBox="0 0 200 128" role="img" aria-label="Schiță: hala fabricii">
+            <defs><linearGradient id="a10s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd9dd"/><stop offset="1" stop-color="#e9e2d0"/></linearGradient></defs>
+            <rect width="200" height="128" fill="url(#a10s)"/><path d="M0 96h200v32H0z" fill="#7d8b5a"/>
+            <path d="M24 96V58l40-20 40 20v38zM104 96V66h72v30z" fill="#8a5a3a"/><path d="M24 58l40-20 40 20" fill="none" stroke="#5a3a24" stroke-width="3"/>
+            <path d="M112 72h10v10h-10zM130 72h10v10h-10zM148 72h10v10h-10zM56 70h16v26H56z" fill="#f3e3b8"/>
+            <path d="M184 96c-6-22 2-40 8-46 6 10 10 30 4 46z" fill="#4f6b3a"/>
+          </svg>
+          <span class="a10-grain"></span>
+        </figure>
+      </div>
+      <div class="item-body">
+        <p class="item-title"><span>A10</span></p><h3 class="t">Developarea din sepia</h3>
+        <dl class="doc">
+          <dt>Ce face</dt><dd>O fotografie se developează din sepia în culoare, iar granulația dispare.</dd>
+          <dt>În poveste</dt><dd>„Atunci și acum”: fabrica veche devine fabrica de azi.</dd>
+          <dt>Pe site</dt><dd>Despre noi și Fabrica, doar cu fotografii reale.</dd>
+          <dt>Tehnică</dt><dd><code>filter: sepia() brightness() blur()</code> animat, strat de granulație cu <code>steps()</code>.</dd>
+          <dt>Suport</dt><dd>Toate browserele; <code>filter</code> pe imagini mari costă, deci 1–2 imagini pe pagină.</dd>
+        </dl>
+        <ul class="chips"><li>depinde de poze</li><li>CSS</li></ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+<style>
+  /* H1 */
+  .hb-gold { position: relative; overflow: hidden; display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: #d7b46a; color: #1e1510; font: 600 16px/1 var(--f-body); text-decoration: none; box-shadow: 0 14px 28px -14px rgba(215, 180, 106, 0.7); transition: transform 300ms var(--ease); }
+  .hb-gold::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%); transform: translateX(-120%); transition: transform 800ms var(--ease); }
+  .hb-gold:hover, .hb-gold:focus-visible { transform: translateY(-2px); }
+  .hb-gold:hover::after, .hb-gold:focus-visible::after { transform: translateX(120%); }
+  /* H2 */
+  .h2d { perspective: 900px; }
+  .tilt { position: relative; overflow: hidden; width: min(80%, 300px); padding: 26px; border-radius: 22px; transform: rotateX(calc(var(--ty, 0) * -8deg)) rotateY(calc(var(--tx, 0) * 10deg)); transition: transform 400ms var(--ease); }
+  .tilt-shine { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 300ms; background: radial-gradient(circle at calc(50% + var(--tx, 0) * 50%) calc(50% + var(--ty, 0) * 50%), rgba(255, 240, 220, 0.3), transparent 55%); }
+  .tilt:hover .tilt-shine { opacity: 1; }
+  .v-name { margin: 0; font: 500 11.5px/1 var(--f-mono); letter-spacing: 0.16em; color: var(--v-gold); }
+  .v-title { margin: 10px 0 0; font: 400 24px/1.15 var(--f-display); }
+  .v-meta { margin: 12px 0 0; font: 12px/1.3 var(--f-mono); color: var(--v-sub); }
+  /* H3 */
+  .loupe { position: relative; width: min(84%, 340px); aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; cursor: crosshair; box-shadow: 10px 10px 0 #9a6b3f, 0 24px 40px -18px rgba(0, 0, 0, 0.7); }
+  .loupe-base { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, #e4dccb 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, #e4dccb 0 1px, transparent 1px 4px), #f6f1e6; }
+  .loupe-zoom { position: absolute; inset: 0; clip-path: circle(0 at var(--lx, 50%) var(--ly, 50%)); transition: clip-path 250ms var(--ease); background: repeating-linear-gradient(0deg, rgba(150, 128, 98, 0.55) 0 3px, transparent 3px 16px), repeating-linear-gradient(90deg, rgba(170, 148, 118, 0.5) 0 3px, transparent 3px 16px), #efe7d6; }
+  .loupe-ring { position: absolute; left: var(--lx, 50%); top: var(--ly, 50%); width: 124px; height: 124px; translate: -50% -50%; border-radius: 50%; border: 2px solid #d7b46a; box-shadow: 0 0 0 4px rgba(30, 21, 16, 0.25); opacity: 0; transition: opacity 250ms; pointer-events: none; }
+  .loupe:hover .loupe-zoom { clip-path: circle(62px at var(--lx, 50%) var(--ly, 50%)); }
+  .loupe:hover .loupe-ring { opacity: 1; }
+  /* H4 */
+  .h4p { margin: 0; max-width: 380px; text-align: center; font: 400 24px/1.55 var(--f-display); }
+  .ul-gold { position: relative; color: var(--v-ink); text-decoration: none; padding-bottom: 2px; background: linear-gradient(#d7b46a, #d7b46a) 0 100% / 0 1.5px no-repeat; transition: background-size 500ms var(--ease); }
+  .ul-gold::after { content: "◆"; position: absolute; left: 100%; top: 50%; margin: -0.3em 0 0 3px; font-size: 0.45em; line-height: 1; color: #d7b46a; opacity: 0; transform: translateX(-6px); transition: opacity 400ms var(--ease), transform 400ms var(--ease); }
+  /* indicația de jos nu se mai suprapune peste demo */
+  .demo:has(> .hint) { padding-bottom: 44px; }
+  .ul-gold:hover, .ul-gold:focus-visible { background-size: 100% 1.5px; }
+  .ul-gold:hover::after, .ul-gold:focus-visible::after { opacity: 1; transform: none; }
+  /* H5 */
+  .corner-card { position: relative; display: grid; gap: 8px; width: min(80%, 300px); padding: 30px 28px; border-radius: 18px; background: var(--v-glass); border: 1px solid var(--v-glass-line); color: var(--v-ink); text-decoration: none; transition: transform 400ms var(--ease); }
+  .corner-card::before, .corner-card::after, .corner-card i::before, .corner-card i::after { content: ""; position: absolute; width: 22px; height: 22px; border: 0 solid #d7b46a; opacity: 0; transition: opacity 400ms var(--ease), transform 400ms var(--ease); }
+  .corner-card::before { left: 10px; top: 10px; border-width: 1.5px 0 0 1.5px; transform: translate(8px, 8px); }
+  .corner-card::after { right: 10px; bottom: 10px; border-width: 0 1.5px 1.5px 0; transform: translate(-8px, -8px); }
+  .corner-card i::before { right: 10px; top: 10px; border-width: 1.5px 1.5px 0 0; transform: translate(-8px, 8px); }
+  .corner-card i::after { left: 10px; bottom: 10px; border-width: 0 0 1.5px 1.5px; transform: translate(8px, -8px); }
+  .corner-card:hover, .corner-card:focus-visible { transform: translateY(-4px); }
+  .corner-card:hover::before, .corner-card:hover::after, .corner-card:hover i::before, .corner-card:hover i::after,
+  .corner-card:focus-visible::before, .corner-card:focus-visible::after, .corner-card:focus-visible i::before, .corner-card:focus-visible i::after { opacity: 1; transform: none; }
+  /* H6 */
+  .flip { width: min(76%, 280px); aspect-ratio: 4 / 3; perspective: 900px; border-radius: 18px; }
+  .flip-in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 800ms var(--ease); }
+  .flip:hover .flip-in, .flip:focus-visible .flip-in { transform: rotateY(180deg); }
+  .flip-f, .flip-b { position: absolute; inset: 0; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; place-content: center; text-align: center; padding: 18px; }
+  .flip-f { background: rgba(255, 240, 220, 0.08); border: 1px solid var(--v-glass-line); }
+  .flip-b { transform: rotateY(180deg); background: #f1e6d3; color: #2b1d14; }
+  .flip-b dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; text-align: left; font: 13px/1.35 var(--f-mono); }
+  .flip-b dt { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #6b5646; padding-top: 2px; }
+  .flip-b dd { margin: 0; }
+  /* H7 */
+  .sep { margin: 0; width: min(86%, 340px); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 34px -18px rgba(0, 0, 0, 0.8); }
+  .sep svg { display: block; width: 100%; height: auto; filter: sepia(0.95) contrast(0.9) brightness(1.05); transition: filter 900ms var(--ease); }
+  .sep:hover svg { filter: none; }
+  .sep figcaption { padding: 10px 14px; background: #f1e6d3; color: #4b3526; font: 21px/1 "Pinyon Script", cursive; text-align: center; }
+  /* H8 */
+  .ink-btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; border: 1.5px solid #d7b46a; color: #d7b46a; font: 600 16px/1 var(--f-body); text-decoration: none; transition: color 350ms var(--ease); }
+  .ink-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #d7b46a; clip-path: circle(0 at var(--ix, 50%) var(--iy, 50%)); transition: clip-path 550ms var(--ease); }
+  .ink-btn:hover, .ink-btn:focus-visible { color: #1e1510; }
+  .ink-btn:hover::before, .ink-btn:focus-visible::before { clip-path: circle(150% at var(--ix, 50%) var(--iy, 50%)); }
+  /* H9 */
+  .h9d { align-items: end; padding-bottom: 48px; }
+  .sz { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .sz li { position: relative; }
+  .sz button { min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer; font: 13px/1 var(--f-mono); color: var(--v-ink); background: var(--v-glass); border: 1px solid var(--v-glass-line); }
+  .sz button:hover, .sz button:focus-visible { border-color: #d7b46a; }
+  .sz-tip { position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 6px; opacity: 0; pointer-events: none; padding: 10px; border-radius: 12px; background: rgba(30, 21, 16, 0.92); border: 1px solid var(--v-glass-line); transition: opacity 300ms var(--ease), translate 300ms var(--ease); }
+  .sz-tip i { display: block; width: calc(var(--w) * 0.45px); height: calc(var(--h) * 0.45px); background: repeating-linear-gradient(0deg, #e4dccb 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, #e4dccb 0 1px, transparent 1px 4px), #f6f1e6; box-shadow: 3px 3px 0 #9a6b3f; }
+  .sz-tip::after { content: "1 m"; display: block; width: 45px; margin-top: 8px; padding-top: 3px; border-top: 2px solid #d7b46a; font: 10px/1 var(--f-mono); color: var(--v-sub); }
+  .sz li:hover .sz-tip, .sz li:focus-within .sz-tip { opacity: 1; translate: -50% 0; }
+  /* H10 */
+  .pp { position: relative; margin: 0; width: min(62%, 230px); padding-bottom: 28px; }
+  .pp-mat { padding: 16px; background: #efe6d4; box-shadow: 0 0 0 8px #c9a15a, 0 0 0 9px #7a5a2c, 0 22px 40px -18px rgba(0, 0, 0, 0.8); }
+  .pp-img { overflow: hidden; aspect-ratio: 3 / 4; }
+  .pp-img svg { display: block; width: 100%; height: 100%; transition: transform 1200ms var(--ease); }
+  .pp:hover .pp-img svg, .pp:focus-visible .pp-img svg { transform: scale(1.12); }
+  .pp-plaque { position: absolute; left: 50%; bottom: 0; translate: -50% 8px; opacity: 0; white-space: nowrap; padding: 5px 12px; border-radius: 3px; font: 600 9px/1 "Cinzel", serif; letter-spacing: 0.14em; color: #2a1a10; background: linear-gradient(180deg, #e2c27f, #b18a45); transition: opacity 500ms var(--ease), translate 500ms var(--ease); }
+  .pp:hover .pp-plaque, .pp:focus-visible .pp-plaque { opacity: 1; translate: -50% 0; }
+  @media (hover: none) { .pp-plaque { opacity: 1; translate: -50% 0; } }
+</style>
+
+<section class="chapter" id="hover" aria-labelledby="h-hover">
+  <div class="chapter-head">
+    <span class="numeral" aria-hidden="true">IV</span>
+    <p class="eyebrow">Capitolul IV · interacțiune</p>
+    <h2 id="h-hover">10 hover-uri care se simt ca obiecte</h2>
+  </div>
+  <p style="max-width:74ch;color:var(--sub);margin:0 0 24px">Treci cu mouse-ul sau cu Tab peste fiecare demo. Pe telefon nu există hover, așa că fiecare are o variantă la atingere, iar nicio informație importantă nu stă doar în hover.</p>
+  <div class="grid">
+
+    <article class="item"><div class="demo"><a class="hb-gold" href="#hover">Cere mostre</a><span class="hint">treci cu mouse-ul</span></div>
+      <div class="item-body"><p class="item-title"><span>H1</span></p><h3 class="t">Luciul de aur</h3>
+        <dl class="doc"><dt>Ce face</dt><dd>O dungă de lumină trece peste butonul auriu, care se ridică puțin.</dd><dt>Pe site</dt><dd>Butonul principal „Cere mostre”, cel mult unul pe ecran.</dd><dt>Tehnică</dt><dd><code>::after</code> cu gradient mutat din <code>transform</code>; pornește și la focus de tastatură.</dd><dt>Pe telefon</dt><dd>Butonul arată la fel; lucirea poate rula o dată la apăsare.</dd></dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS</li></ul></div></article>
+
+    <article class="item"><div class="demo h2d"><div class="tilt glass-v" data-tilt><span class="tilt-shine"></span><p class="v-name">PROFESSIONAL</p><p class="v-title">Bumbac pentru lucrări finite</p><p class="v-meta">Bumbac · 137 de formate standard</p></div><span class="hint">mișcă mouse-ul pe panou</span></div>
+      <div class="item-body"><p class="item-title"><span>H2</span></p><h3 class="t">Sticla înclinată</h3>
+        <dl class="doc"><dt>Ce face</dt><dd>Panoul se înclină după cursor și o reflexie caldă urmărește mâna.</dd><dt>Pe site</dt><dd>Cardurile liniilor de pe prima pagină.</dd><dt>Tehnică</dt><dd>Variabile CSS setate la <code>pointermove</code>, <code>rotateX/Y</code> de maximum 10°.</dd><dt>Pe telefon</dt><dd>Dezactivat; merge doar cu mouse-ul.</dd></dl>
+        <ul class="chips"><li>accent</li><li>CSS + JS mic</li></ul></div></article>
+
+    <article class="item"><div class="demo"><div class="loupe" data-loupe><div class="loupe-base"></div><div class="loupe-zoom"></div><span class="loupe-ring"></span></div><span class="hint">mută mouse-ul pe pânză</span></div>
+      <div class="item-body"><p class="item-title"><span>H3</span></p><h3 class="t">Lupa pe țesătură</h3>
+        <dl class="doc"><dt>Ce face</dt><dd>O lupă arată țesătura mărită exact unde ții cursorul.</dd><dt>Pe site</dt><dd>Pagina fiecărei linii. Cu poze macro reale ale pânzei, e cel mai convingător argument de calitate.</dd><dt>Tehnică</dt><dd>Două straturi, al doilea tăiat cu <code>clip-path: circle()</code> la poziția cursorului.</dd><dt>Pe telefon</dt><dd>Buton „Vezi țesătura de aproape” care deschide poza macro.</dd></dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS + JS mic</li></ul></div></article>
+
+    <article class="item"><div class="demo"><p class="h4p">Vezi <a class="ul-gold" href="#hover">pagina liniei LINEN</a> sau <a class="ul-gold" href="#hover">toate formatele</a>.</p></div>
+      <div class="item-body"><p class="item-title"><span>H4</span></p><h3 class="t">Sublinierea aurită</h3>
+        <dl class="doc"><dt>Ce face</dt><dd>O linie aurie se trage sub link, cu un romb mic la capăt.</dd><dt>Pe site</dt><dd>Toate linkurile din text.</dd><dt>Tehnică</dt><dd><code>background-size</code> de la 0 la 100%, fără să miște textul.</dd><dt>Pe telefon</dt><dd>Linkurile rămân marcate discret, fără efect.</dd></dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS</li></ul></div></article>
+
+    <article class="item"><div class="demo"><a class="corner-card" href="#hover"><i></i><span class="v-name">STUDIO</span><span class="v-title">Pânza de zi cu zi pentru studii și cursuri</span></a></div>
+      <div class="item-body"><p class="item-title"><span>H5</span></p><h3 class="t">Colțurile ramei</h3>
+        <dl class="doc"><dt>Ce face</dt><dd>Patru colțuri aurite apar și se strâng spre card, iar cardul se ridică.</dd><dt>Pe site</dt><dd>Cardurile liniilor și ale tipurilor de clienți.</dd><dt>Tehnică</dt><dd>Patru pseudo-elemente cu bordură pe două laturi, <code>transform</code> + <code>opacity</code>.</dd><dt>Pe telefon</dt><dd>Colțurile pot sta permanent pe cardul apăsat.</dd></dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS</li></ul></div></article>
+
+    <article class="item"><div class="demo"><div class="flip" tabindex="0" aria-label="Eticheta liniei BLACK; specificațiile sunt pe spate"><div class="flip-in"><div class="flip-f"><p class="v-name">NR. 05</p><p class="v-title">BLACK</p><p class="v-meta">întoarce eticheta</p></div><div class="flip-b"><dl><dt>Țesătură</dt><dd>Pânză neagră</dd><dt>Profil</dt><dd>1,7 × 3,5 cm</dd><dt>Pentru</dt><dd>Neon, metalizate, markere</dd></dl></div></div></div></div>
+      <div class="item-body"><p class="item-title"><span>H6</span></p><h3 class="t">Eticheta care se întoarce</h3>
+        <dl class="doc"><dt>Ce face</dt><dd>Eticheta de muzeu se întoarce și arată specificațiile pe spate.</dd><dt>Pe site</dt><dd>Formate speciale sau un joc de descoperire, niciodată pentru informații esențiale.</dd><dt>Tehnică</dt><dd><code>transform-style: preserve-3d</code>, <code>backface-visibility</code>; merge și cu Tab.</dd><dt>Pe telefon</dt><dd>Întoarcere la atingere. Specificațiile trebuie să existe și în pagină (SEO, accesibilitate).</dd></dl>
+        <ul class="chips"><li>cu grijă</li><li>CSS</li></ul></div></article>
+
+    <article class="item"><div class="demo"><figure class="sep"><svg viewBox="0 0 200 128" role="img" aria-label="Schiță: hala fabricii"><defs><linearGradient id="h7s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd9dd"/><stop offset="1" stop-color="#e9e2d0"/></linearGradient></defs><rect width="200" height="128" fill="url(#h7s)"/><path d="M0 96h200v32H0z" fill="#7d8b5a"/><path d="M24 96V58l40-20 40 20v38zM104 96V66h72v30z" fill="#8a5a3a"/><path d="M112 72h10v10h-10zM130 72h10v10h-10zM148 72h10v10h-10zM56 70h16v26H56z" fill="#f3e3b8"/><path d="M184 96c-6-22 2-40 8-46 6 10 10 30 4 46z" fill="#4f6b3a"/></svg><figcaption>atunci și acum</figcaption></figure></div>
+      <div class="item-body"><p class="item-title"><span>H7</span></p><h3 class="t">Din sepia în culoare</h3>
+        <dl class="doc"><dt>Ce face</dt><dd>Fotografia trece lent din sepia în culorile de azi.</dd><dt>Pe site</dt><dd>Galeria fabricii, secțiunea „atunci și acum”.</dd><dt>Tehnică</dt><dd><code>transition</code> pe <code>filter</code>.</dd><dt>Pe telefon</dt><dd>Se developează la derulare (vezi A10).</dd></dl>
+        <ul class="chips"><li>depinde de poze</li><li>CSS</li></ul></div></article>
+
+    <article class="item"><div class="demo"><a class="ink-btn" href="#hover" data-ink>Devino distribuitor</a><span class="hint">intră cu mouse-ul din colțuri diferite</span></div>
+      <div class="item-body"><p class="item-title"><span>H8</span></p><h3 class="t">Picătura de cerneală</h3>
+        <dl class="doc"><dt>Ce face</dt><dd>Auriul umple butonul pornind din punctul pe unde intră cursorul.</dd><dt>Pe site</dt><dd>Butoanele secundare, de exemplu „Devino distribuitor”.</dd><dt>Tehnică</dt><dd><code>clip-path: circle()</code> pornit de la coordonatele cursorului.</dd><dt>Pe telefon</dt><dd>Umplere din centru la apăsare.</dd></dl>
+        <ul class="chips"><li>accent</li><li>CSS + JS mic</li></ul></div></article>
+
+    <article class="item"><div class="demo tall h9d"><ul class="sz">
+        <li style="--w:30;--h:40"><button type="button">30 × 40</button><span class="sz-tip" aria-hidden="true"><i></i></span></li>
+        <li style="--w:50;--h:70"><button type="button">50 × 70</button><span class="sz-tip" aria-hidden="true"><i></i></span></li>
+        <li style="--w:100;--h:150"><button type="button">100 × 150</button><span class="sz-tip" aria-hidden="true"><i></i></span></li>
+        <li style="--w:200;--h:300"><button type="button">200 × 300</button><span class="sz-tip" aria-hidden="true"><i></i></span></li>
+      </ul></div>
+      <div class="item-body"><p class="item-title"><span>H9</span></p><h3 class="t">Formatul desenat la scară</h3>
+        <dl class="doc"><dt>Ce face</dt><dd>Peste chip apare pânza la scară, cu o riglă de 1 m lângă ea.</dd><dt>Pe site</dt><dd>Listele de formate de pe paginile liniilor. Cel mai util pentru cumpărători.</dd><dt>Tehnică</dt><dd>Dimensiunile vin din date: <code>calc(var(--w) * 0.45px)</code>; apare și la focus.</dd><dt>Pe telefon</dt><dd>La atingere.</dd></dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS + date</li></ul></div></article>
+
+    <article class="item"><div class="demo tall"><figure class="pp" tabindex="0"><div class="pp-mat"><div class="pp-img"><svg viewBox="0 0 90 120" role="img" aria-label="Schiță: peisaj pictat"><rect width="90" height="120" fill="#e9c98f"/><circle cx="62" cy="34" r="12" fill="#f4e2b3"/><path d="M0 70c20-14 34-10 50-2s28 4 40-4v56H0z" fill="#a8744a"/><path d="M0 88c24-10 40-6 58 2s22 2 32-2v34H0z" fill="#6b4526"/><path d="M0 104c30-6 60 0 90-4v20H0z" fill="#3f2a1a"/></svg></div></div><figcaption class="pp-plaque">LINEN · IN · 2 × 4 CM</figcaption></figure></div>
+      <div class="item-body"><p class="item-title"><span>H10</span></p><h3 class="t">Passe-partout și plăcuța</h3>
+        <dl class="doc"><dt>Ce face</dt><dd>Imaginea se apropie lent în passe-partout, iar plăcuța de alamă urcă sub ramă.</dd><dt>Pe site</dt><dd>Galeria cu lucrări pictate pe pânzele Rafaelo, cu acordul artiștilor.</dd><dt>Tehnică</dt><dd><code>overflow: hidden</code> + <code>scale(1.12)</code> în 1,2 s.</dd><dt>Pe telefon</dt><dd>Plăcuța e mereu vizibilă (<code>@media (hover: none)</code>).</dd></dl>
+        <ul class="chips"><li class="good">recomandat</li><li>CSS</li></ul></div></article>
+
+  </div>
+</section>
+<style>
+  .fcard { border-radius: 26px; background: var(--surface); border: 1px solid var(--line); padding: 24px 26px; display: grid; gap: 12px; align-content: start; }
+  .f-sample { margin: 0; font-size: 46px; line-height: 1.1; overflow-wrap: anywhere; }
+  .f-alt { margin: 0; font-size: 21px; line-height: 1.3; color: var(--accent); }
+  .f-body { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--sub); }
+  .excluded { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; list-style: none; margin: 14px 0 0; padding: 0; }
+  .excluded li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .excluded code { background: none; color: var(--sub); }
+  @media (max-width: 900px) { .excluded { grid-template-columns: 1fr; } }
+</style>
+
+<section class="chapter" id="fonturi" aria-labelledby="h-fonturi">
+  <div class="chapter-head">
+    <span class="numeral" aria-hidden="true">V</span>
+    <p class="eyebrow">Capitolul V · tipografie</p>
+    <h2 id="h-fonturi">10 fonturi cu istorie, verificate pentru română și germană</h2>
+  </div>
+  <p style="max-width:74ch;color:var(--sub);margin:0 0 24px">Toate sunt gratuite pe Google Fonts, deci merg direct în Next.js. Pe 15.09.2026 am descărcat fișierul fiecărui font și am verificat că are <code>ș ț ă â î Ș Ț Ă Â Î ß ä ö ü „ ” × –</code>. Origine = descrierea oficială din <a href="https://github.com/google/fonts">google/fonts</a>.</p>
+  <div class="grid">
+
+    <article class="fcard">
+      <p class="item-title"><span>F1</span></p><h3 class="t">Libre Caslon Display + Figtree</h3>
+      <p class="f-sample" style="font-family:'Libre Caslon Display',serif">Pânză pe șasiu</p>
+      <p class="f-alt" style="font-family:'Libre Caslon Text',serif;font-style:italic">Keilrahmen · Größen · îți întindem pânza</p>
+      <p class="f-body" style="font-family:'Figtree',sans-serif">Figtree pentru text: cinci linii de pânză pe șase profile, 440 de formate standard.</p>
+      <dl class="doc"><dt>Origine</dt><dd>Caslon desenat anume pentru titluri pe web; celelalte reînvieri pornesc de la specimenele lui William Caslon I, sec. XVIII.</dd><dt>Rol</dt><dd>Titluri; italicul din Libre Caslon Text pentru cuvântul accentuat.</dd><dt>Verificat</dt><dd>diacritice ✓ · italic: doar în Text</dd></dl>
+      <ul class="chips"><li class="good">recomandat (e deja în Vitrine)</li></ul>
+    </article>
+
+    <article class="fcard">
+      <p class="item-title"><span>F2</span></p><h3 class="t">Cormorant Garamond + Hanken Grotesk</h3>
+      <p class="f-sample" style="font-family:'Cormorant Garamond',serif;font-weight:600">Pânză pe șasiu</p>
+      <p class="f-alt" style="font-family:'Cormorant Garamond',serif;font-style:italic">Keilrahmen · Größen · îți întindem pânza</p>
+      <p class="f-body" style="font-family:'Hanken Grotesk',sans-serif">Hanken Grotesk pentru text: cinci linii de pânză pe șase profile, 440 de formate standard.</p>
+      <dl class="doc"><dt>Origine</dt><dd>Familie display de Christian Thalmann (Catharsis Fonts), 9 stiluri, între care Garamond și Small Caps.</dd><dt>Rol</dt><dd>Citate și titluri mari, foarte elegante; prea subțire sub 20 px.</dd><dt>Verificat</dt><dd>diacritice ✓ · italic ✓</dd></dl>
+      <ul class="chips"><li>alternativă</li></ul>
+    </article>
+
+    <article class="fcard">
+      <p class="item-title"><span>F3</span></p><h3 class="t">EB Garamond + Instrument Sans</h3>
+      <p class="f-sample" style="font-family:'EB Garamond',serif;font-weight:500">Pânză pe șasiu</p>
+      <p class="f-alt" style="font-family:'EB Garamond',serif;font-style:italic">Keilrahmen · Größen · îți întindem pânza</p>
+      <p class="f-body" style="font-family:'Instrument Sans',sans-serif">Instrument Sans pentru text: cinci linii de pânză pe șase profile, 440 de formate standard.</p>
+      <dl class="doc"><dt>Origine</dt><dd>Reînvierea literelor lui Claude Garamont (mijlocul sec. XVI), după specimenul Berner din 1592.</dd><dt>Rol</dt><dd>Text lung de poveste (Despre noi), cu aer de carte.</dd><dt>Verificat</dt><dd>diacritice ✓ · italic ✓</dd></dl>
+      <ul class="chips"><li>pentru text lung</li></ul>
+    </article>
+
+    <article class="fcard">
+      <p class="item-title"><span>F4</span></p><h3 class="t">Bodoni Moda + Jost</h3>
+      <p class="f-sample" style="font-family:'Bodoni Moda',serif;font-weight:500">Pânză pe șasiu</p>
+      <p class="f-alt" style="font-family:'Bodoni Moda',serif;font-style:italic">Keilrahmen · Größen · îți întindem pânza</p>
+      <p class="f-body" style="font-family:'Jost',sans-serif">Jost pentru text: cinci linii de pânză pe șase profile, 440 de formate standard.</p>
+      <dl class="doc"><dt>Origine</dt><dd>Bodoni „fără compromisuri”, cu mărimi optice, de Owen Earl; Jost e inspirat de fonturile germane fără serife din anii 1920.</dd><dt>Rol</dt><dd>Aer de lux și de modă; contrastul mare cere dimensiuni generoase.</dd><dt>Verificat</dt><dd>diacritice ✓ · italic ✓</dd></dl>
+      <ul class="chips"><li>lux, risc de modă</li></ul>
+    </article>
+
+    <article class="fcard">
+      <p class="item-title"><span>F5</span></p><h3 class="t">Gilda Display + Tenor Sans</h3>
+      <p class="f-sample" style="font-family:'Gilda Display',serif">Pânză pe șasiu</p>
+      <p class="f-alt" style="font-family:'Tenor Sans',sans-serif">Keilrahmen · Größen · îți întindem pânza</p>
+      <p class="f-body" style="font-family:'Tenor Sans',sans-serif">Tenor Sans pentru text: cinci linii de pânză pe șase profile, 440 de formate standard.</p>
+      <dl class="doc"><dt>Origine</dt><dd>Gilda: proporții clasice și contrast mare, gândit pentru modă, bijuterii, lux. Tenor Sans: umanist, de Denis Masharov.</dd><dt>Rol</dt><dd>Titluri de campanie; o singură greutate, fără italic.</dd><dt>Verificat</dt><dd>diacritice ✓ · italic ✗</dd></dl>
+      <ul class="chips"><li>campanii</li></ul>
+    </article>
+
+    <article class="fcard">
+      <p class="item-title"><span>F6</span></p><h3 class="t">Cinzel + Crimson Pro</h3>
+      <p class="f-sample" style="font-family:'Cinzel',serif;font-weight:600;letter-spacing:.04em">PÂNZĂ PE ȘASIU</p>
+      <p class="f-alt" style="font-family:'Crimson Pro',serif;font-style:italic">Keilrahmen · Größen · îți întindem pânza</p>
+      <p class="f-body" style="font-family:'Crimson Pro',serif">Crimson Pro pentru text: cinci linii de pânză pe șase profile, 440 de formate standard.</p>
+      <dl class="doc"><dt>Origine</dt><dd>Cinzel pornește de la inscripțiile romane din secolul I; Crimson Pro e un Garalde gândit pentru lectură lungă.</dd><dt>Rol</dt><dd>Doar majuscule: sigilii, etichete, supratitluri scurte.</dd><dt>Verificat</dt><dd>diacritice ✓ · italic: doar Crimson Pro</dd></dl>
+      <ul class="chips"><li class="good">recomandat pentru sigilii</li></ul>
+    </article>
+
+    <article class="fcard">
+      <p class="item-title"><span>F7</span></p><h3 class="t">IM Fell English + Courier Prime</h3>
+      <p class="f-sample" style="font-family:'IM Fell English',serif">Pânză pe șasiu</p>
+      <p class="f-alt" style="font-family:'IM Fell English',serif;font-style:italic">Keilrahmen · Größen · îți întindem pânza</p>
+      <p class="f-body" style="font-family:'Courier Prime',monospace">Courier Prime pentru legende: profil 2 × 4 cm, 50 × 70 cm.</p>
+      <dl class="doc"><dt>Origine</dt><dd>Fell Types: cele mai vechi poansoane păstrate în Anglia, lăsate Universității Oxford de John Fell (m. 1686). Courier Prime reface Courier-ul IBM din 1956.</dd><dt>Rol</dt><dd>Planșe de arhivă și citate; textura neregulată merge doar mare.</dd><dt>Verificat</dt><dd>diacritice ✓ · italic ✓</dd></dl>
+      <ul class="chips"><li>arhivă</li></ul>
+    </article>
+
+    <article class="fcard">
+      <p class="item-title"><span>F8</span></p><h3 class="t">Old Standard TT + Josefin Sans</h3>
+      <p class="f-sample" style="font-family:'Old Standard TT',serif">Pânză pe șasiu</p>
+      <p class="f-alt" style="font-family:'Old Standard TT',serif;font-style:italic">Keilrahmen · Größen · îți întindem pânza</p>
+      <p class="f-body" style="font-family:'Josefin Sans',sans-serif">Josefin Sans pentru text: cinci linii de pânză pe șase profile, 440 de formate standard.</p>
+      <dl class="doc"><dt>Origine</dt><dd>Stilul „Modern” din edițiile de la sfârșitul sec. XIX și începutul sec. XX. Josefin: geometric, cu aer vintage din anii 1920.</dd><dt>Rol</dt><dd>Planșe de catalog și legende.</dd><dt>Verificat</dt><dd>diacritice ✓ · italic ✓</dd></dl>
+      <ul class="chips"><li>catalog</li></ul>
+    </article>
+
+    <article class="fcard">
+      <p class="item-title"><span>F9</span></p><h3 class="t">Ibarra Real Nova + Figtree</h3>
+      <p class="f-sample" style="font-family:'Ibarra Real Nova',serif;font-weight:600">Pânză pe șasiu</p>
+      <p class="f-alt" style="font-family:'Ibarra Real Nova',serif;font-style:italic">Keilrahmen · Größen · îți întindem pânza</p>
+      <p class="f-body" style="font-family:'Figtree',sans-serif">Figtree pentru text: cinci linii de pânză pe șase profile, 440 de formate standard.</p>
+      <dl class="doc"><dt>Origine</dt><dd>Literele lui Gerónimo Gil pentru „Don Quijote” tipărit de Joaquín Ibarra în 1780, recuperate de Calcografía Nacional Española.</dd><dt>Rol</dt><dd>Capitole editoriale, cu o poveste tipografică proprie.</dd><dt>Verificat</dt><dd>diacritice ✓ · italic ✓</dd></dl>
+      <ul class="chips"><li>alternativă editorială</li></ul>
+    </article>
+
+    <article class="fcard">
+      <p class="item-title"><span>F10</span></p><h3 class="t">Pinyon Script (doar accent)</h3>
+      <p class="f-sample" style="font-family:'Pinyon Script',cursive">Verificat în Bacău</p>
+      <p class="f-alt" style="font-family:'Pinyon Script',cursive;font-size:28px">atunci și acum</p>
+      <p class="f-body">Folosit la 1–3 cuvinte, niciodată pentru text sau butoane.</p>
+      <dl class="doc"><dt>Origine</dt><dd>Scriere caligrafică „round hand”, cu contrast mare și înclinare puternică, potrivită doar la dimensiuni mari.</dd><dt>Rol</dt><dd>Semnătura de pe eticheta de control, legendele din album.</dd><dt>Verificat</dt><dd>diacritice ✓</dd></dl>
+      <ul class="chips"><li>opțional</li></ul>
+    </article>
+
+  </div>
+
+  <div class="note-box">
+    <strong>Excluse: pică testul de diacritice.</strong> Pe site, literele lipsă ar apărea într-un alt font.
+    <ul class="excluded">
+      <li><span>Marcellus</span><code>lipsă ș ț</code></li><li><span>Italiana</span><code>lipsă ș ț ă</code></li>
+      <li><span>Prata</span><code>lipsă ș ț</code></li><li><span>Rufina</span><code>lipsă ș ț ă</code></li>
+      <li><span>Mrs Saint Delafield</span><code>lipsă ș ț ă</code></li><li><span>Special Elite</span><code>lipsă ș ț</code></li>
+      <li><span>Quattrocento</span><code>lipsă ș ț ă</code></li><li><span>Quattrocento Sans</span><code>lipsă ș ț ă</code></li>
+    </ul>
+    <p style="margin:14px 0 0">Au trecut testul și pot înlocui oricare din cele 10: Brygada 1918, Fraunces, Newsreader, Castoro, Libre Bodoni, Spectral, Alegreya, Linden Hill, Sorts Mill Goudy, Gloock, DM Serif Display, Young Serif, Vollkorn, Lora, Source Serif 4, Cinzel Decorative, Italianno.</p>
+  </div>
+</section>
+<style>
+  .pal { display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+  .pal-ui { padding: 26px 26px 24px; background: var(--g); color: var(--i); display: grid; gap: 10px; }
+  .pal-eb { margin: 0; font: 500 11px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--m); }
+  .pal-h { margin: 0; font: 400 30px/1.1 var(--f-display); }
+  .pal-h em { font-family: var(--f-text); color: var(--a); }
+  .pal-t { margin: 0; font-size: 15px; color: var(--m); }
+  .pal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+  .pal-btn { display: inline-flex; align-items: center; min-height: 42px; padding: 0 20px; border-radius: 999px; background: var(--b); color: var(--bi); font-weight: 600; font-size: 14px; }
+  .pal-chip { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 999px; background: var(--s); color: var(--i); font: 12px/1 var(--f-mono); box-shadow: inset 0 -2px 0 var(--a); }
+  .pal-card { margin-top: 4px; padding: 14px 16px; border-radius: 16px; background: var(--s); color: var(--i); font-size: 14px; }
+  .pal-card b { color: var(--a); font: 500 11px/1 var(--f-mono); letter-spacing: 0.14em; display: block; margin-bottom: 4px; }
+  .pal .item-body { gap: 10px; }
+  .sw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .sw li { display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; align-items: center; }
+  .sw i { grid-row: span 2; width: 30px; height: 30px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.35); }
+  .sw b { font-size: 13px; font-weight: 600; line-height: 1.2; }
+  .sw code { background: none; padding: 0; font-size: 11.5px; color: var(--sub); }
+  .pal-cr { margin: 0; font: 12.5px/1.5 var(--f-mono); color: var(--sub); }
+  .pal-cr strong { color: var(--ink); font-weight: 500; }
+  @media (max-width: 560px) { .sw { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+
+<section class="chapter" id="palete" aria-labelledby="h-palete">
+  <div class="chapter-head">
+    <span class="numeral" aria-hidden="true">VI</span>
+    <p class="eyebrow">Capitolul VI · culoare</p>
+    <h2 id="h-palete">10 palete bej și maro, numite după pigmenți</h2>
+  </div>
+  <p style="max-width:74ch;color:var(--sub);margin:0 0 24px">Culorile au nume de pigmenți de pictură, pentru că asta e lumea clienților noștri. Contrastul e calculat după formula WCAG 2.x, nu estimat din ochi: tot ce e text trece de 4,5 : 1 (nivel AA). Paletele închise sunt „vitrina”, cele deschise sunt paginile de citit; recomand o pereche, câte una din fiecare.</p>
+  <div class="grid">
+
+    <article class="pal" style="--g:#1E1510;--s:#2A1E17;--i:#F1E6D3;--m:#BFAE97;--a:#D7B46A;--b:#D7B46A;--bi:#1E1510">
+      <div class="pal-ui" aria-hidden="true"><p class="pal-eb">Capitolul III · Pânza</p><p class="pal-h">Pânză pe șasiu <em>din Bacău</em></p><p class="pal-t">Cinci linii pe șase profile, 440 de formate standard.</p><div class="pal-row"><span class="pal-btn">Cere mostre</span><span class="pal-chip">50 × 70</span></div><div class="pal-card"><b>PROFESSIONAL</b>Bumbac pentru lucrări finite</div></div>
+      <div class="item-body"><p class="item-title"><span>P1 · închisă</span></p><h3 class="t">Umbră arsă și foiță de aur</h3>
+        <p class="f-body">Vitrine tradus direct în maro: fundal de umbră arsă, text de os, auriul foiței de pe rame.</p>
+        <ul class="sw"><li><i style="background:#1E1510"></i><b>Umbră arsă</b><code>#1E1510 · fundal</code></li><li><i style="background:#2A1E17"></i><b>Nuc</b><code>#2A1E17 · panouri</code></li><li><i style="background:#F1E6D3"></i><b>Os</b><code>#F1E6D3 · text</code></li><li><i style="background:#BFAE97"></i><b>In</b><code>#BFAE97 · secundar</code></li><li><i style="background:#D7B46A"></i><b>Foiță de aur</b><code>#D7B46A · accent</code></li></ul>
+        <p class="pal-cr"><strong>Contrast:</strong> text 14,5 · secundar 8,3 · accent 9,1 · buton 9,1 : 1</p>
+        <ul class="chips"><li class="good">recomandat: vitrina</li></ul></div></article>
+
+    <article class="pal" style="--g:#F3EADB;--s:#FBF6EC;--i:#2B1D14;--m:#6B5646;--a:#8C5A2B;--b:#5A3A22;--bi:#F7EEDF">
+      <div class="pal-ui" aria-hidden="true"><p class="pal-eb">Capitolul III · Pânza</p><p class="pal-h">Pânză pe șasiu <em>din Bacău</em></p><p class="pal-t">Cinci linii pe șase profile, 440 de formate standard.</p><div class="pal-row"><span class="pal-btn">Cere mostre</span><span class="pal-chip">50 × 70</span></div><div class="pal-card"><b>PROFESSIONAL</b>Bumbac pentru lucrări finite</div></div>
+      <div class="item-body"><p class="item-title"><span>P2 · deschisă</span></p><h3 class="t">Pergament și sepia</h3>
+        <p class="f-body">Sepia e cerneala din sepie, folosită la desenele vechi. Paleta acestui document.</p>
+        <ul class="sw"><li><i style="background:#F3EADB"></i><b>Pergament</b><code>#F3EADB · fundal</code></li><li><i style="background:#FBF6EC"></i><b>Hârtie</b><code>#FBF6EC · panouri</code></li><li><i style="background:#2B1D14"></i><b>Sepia închis</b><code>#2B1D14 · text</code></li><li><i style="background:#6B5646"></i><b>Sepia</b><code>#6B5646 · secundar</code></li><li><i style="background:#8C5A2B"></i><b>Bistru</b><code>#8C5A2B · accent</code></li><li><i style="background:#5A3A22"></i><b>Umbră</b><code>#5A3A22 · buton</code></li></ul>
+        <p class="pal-cr"><strong>Contrast:</strong> text 13,7 · secundar 5,8 · accent 4,9 · buton 8,8 : 1</p>
+        <ul class="chips"><li>pagini de citit</li></ul></div></article>
+
+    <article class="pal" style="--g:#2A1C14;--s:#37261B;--i:#EFE3CF;--m:#BCA68A;--a:#C9A15A;--b:#C9A15A;--bi:#20150E">
+      <div class="pal-ui" aria-hidden="true"><p class="pal-eb">Capitolul III · Pânza</p><p class="pal-h">Pânză pe șasiu <em>din Bacău</em></p><p class="pal-t">Cinci linii pe șase profile, 440 de formate standard.</p><div class="pal-row"><span class="pal-btn">Cere mostre</span><span class="pal-chip">50 × 70</span></div><div class="pal-card"><b>PROFESSIONAL</b>Bumbac pentru lucrări finite</div></div>
+      <div class="item-body"><p class="item-title"><span>P3 · închisă</span></p><h3 class="t">Nuc și alamă</h3>
+        <p class="f-body">Vitrinele de nuc și plăcuțele de alamă din muzee. Mai caldă și mai deschisă decât P1.</p>
+        <ul class="sw"><li><i style="background:#2A1C14"></i><b>Nuc</b><code>#2A1C14 · fundal</code></li><li><i style="background:#37261B"></i><b>Nuc lustruit</b><code>#37261B · panouri</code></li><li><i style="background:#EFE3CF"></i><b>Fildeș</b><code>#EFE3CF · text</code></li><li><i style="background:#BCA68A"></i><b>Cânepă</b><code>#BCA68A · secundar</code></li><li><i style="background:#C9A15A"></i><b>Alamă</b><code>#C9A15A · accent</code></li></ul>
+        <p class="pal-cr"><strong>Contrast:</strong> text 13,0 · secundar 7,0 · accent 6,8 · buton 7,4 : 1</p>
+        <ul class="chips"><li>alternativă vitrină</li></ul></div></article>
+
+    <article class="pal" style="--g:#EDE3D1;--s:#F7F0E4;--i:#2F2118;--m:#6E5A49;--a:#7F532D;--b:#6B4526;--bi:#F7F0E4">
+      <div class="pal-ui" aria-hidden="true"><p class="pal-eb">Capitolul III · Pânza</p><p class="pal-h">Pânză pe șasiu <em>din Bacău</em></p><p class="pal-t">Cinci linii pe șase profile, 440 de formate standard.</p><div class="pal-row"><span class="pal-btn">Cere mostre</span><span class="pal-chip">50 × 70</span></div><div class="pal-card"><b>PROFESSIONAL</b>Bumbac pentru lucrări finite</div></div>
+      <div class="item-body"><p class="item-title"><span>P4 · deschisă</span></p><h3 class="t">In crud și stejar</h3>
+        <p class="f-body">Culoarea pânzei de in netratate și a lemnului de șasiu: cea mai „a noastră” dintre palete.</p>
+        <ul class="sw"><li><i style="background:#EDE3D1"></i><b>In crud</b><code>#EDE3D1 · fundal</code></li><li><i style="background:#F7F0E4"></i><b>Gesso</b><code>#F7F0E4 · panouri</code></li><li><i style="background:#2F2118"></i><b>Cerneală</b><code>#2F2118 · text</code></li><li><i style="background:#6E5A49"></i><b>Scoarță</b><code>#6E5A49 · secundar</code></li><li><i style="background:#7F532D"></i><b>Stejar</b><code>#7F532D · accent</code></li><li><i style="background:#6B4526"></i><b>Stejar închis</b><code>#6B4526 · buton</code></li></ul>
+        <p class="pal-cr"><strong>Contrast:</strong> text 12,2 · secundar 5,1 · accent 5,2 · buton 7,4 : 1</p>
+        <ul class="chips"><li class="good">recomandat: pagini de citit</li></ul></div></article>
+
+    <article class="pal" style="--g:#F2E8DA;--s:#FAF4EA;--i:#2A1A12;--m:#6F5645;--a:#9A4E2A;--b:#9A4E2A;--bi:#FFF7EC">
+      <div class="pal-ui" aria-hidden="true"><p class="pal-eb">Capitolul III · Pânza</p><p class="pal-h">Pânză pe șasiu <em>din Bacău</em></p><p class="pal-t">Cinci linii pe șase profile, 440 de formate standard.</p><div class="pal-row"><span class="pal-btn">Cere mostre</span><span class="pal-chip">50 × 70</span></div><div class="pal-card"><b>PROFESSIONAL</b>Bumbac pentru lucrări finite</div></div>
+      <div class="item-body"><p class="item-title"><span>P5 · deschisă</span></p><h3 class="t">Siena arsă și os</h3>
+        <p class="f-body">Pământul de Siena calcinat dă accentul roșcat. Cea mai caldă, dar aproape de clișeul „teracotă”.</p>
+        <ul class="sw"><li><i style="background:#F2E8DA"></i><b>Os</b><code>#F2E8DA · fundal</code></li><li><i style="background:#FAF4EA"></i><b>Hârtie</b><code>#FAF4EA · panouri</code></li><li><i style="background:#2A1A12"></i><b>Brun</b><code>#2A1A12 · text</code></li><li><i style="background:#6F5645"></i><b>Umbră</b><code>#6F5645 · secundar</code></li><li><i style="background:#9A4E2A"></i><b>Siena arsă</b><code>#9A4E2A · accent</code></li></ul>
+        <p class="pal-cr"><strong>Contrast:</strong> text 13,8 · secundar 5,6 · accent 5,0 · buton 5,7 : 1</p>
+        <ul class="chips"><li>risc de clișeu</li></ul></div></article>
+
+    <article class="pal" style="--g:#231812;--s:#2F2219;--i:#F0E5D2;--m:#B9A68E;--a:#D5B06B;--b:#D5B06B;--bi:#231812">
+      <div class="pal-ui" aria-hidden="true"><p class="pal-eb">Capitolul III · Pânza</p><p class="pal-h">Pânză pe șasiu <em>din Bacău</em></p><p class="pal-t">Cinci linii pe șase profile, <span style="color:#8E9BF0">440 de formate standard</span>.</p><div class="pal-row"><span class="pal-btn">Cere mostre</span><span class="pal-chip">50 × 70</span></div><div class="pal-card"><b>PROFESSIONAL</b>Bumbac pentru lucrări finite</div></div>
+      <div class="item-body"><p class="item-title"><span>P6 · închisă</span></p><h3 class="t">Brun Van Dyck și ultramarin</h3>
+        <p class="f-body">Brunul numit după Anthony van Dyck, cu o urmă de ultramarin pentru linkuri: legătura cu albastrul din primul plan.</p>
+        <ul class="sw"><li><i style="background:#231812"></i><b>Van Dyck</b><code>#231812 · fundal</code></li><li><i style="background:#2F2219"></i><b>Cafeniu</b><code>#2F2219 · panouri</code></li><li><i style="background:#F0E5D2"></i><b>Os</b><code>#F0E5D2 · text</code></li><li><i style="background:#B9A68E"></i><b>In</b><code>#B9A68E · secundar</code></li><li><i style="background:#D5B06B"></i><b>Aur</b><code>#D5B06B · accent</code></li><li><i style="background:#8E9BF0"></i><b>Ultramarin</b><code>#8E9BF0 · linkuri</code></li></ul>
+        <p class="pal-cr"><strong>Contrast:</strong> text 13,9 · secundar 7,4 · accent 8,5 · buton 8,5 · linkuri 6,7 : 1</p>
+        <ul class="chips"><li>legătura cu brandul vechi</li></ul></div></article>
+
+    <article class="pal" style="--g:#EFE2C4;--s:#F7EEDA;--i:#231A14;--m:#65533E;--a:#7A520F;--b:#231A14;--bi:#EFE2C4">
+      <div class="pal-ui" aria-hidden="true"><p class="pal-eb">Capitolul III · Pânza</p><p class="pal-h">Pânză pe șasiu <em>din Bacău</em></p><p class="pal-t">Cinci linii pe șase profile, 440 de formate standard.</p><div class="pal-row"><span class="pal-btn">Cere mostre</span><span class="pal-chip">50 × 70</span></div><div class="pal-card"><b>PROFESSIONAL</b>Bumbac pentru lucrări finite</div></div>
+      <div class="item-body"><p class="item-title"><span>P7 · deschisă</span></p><h3 class="t">Ocru și cerneală ferogalică</h3>
+        <p class="f-body">Ocrul galben și cerneala neagră-maronie a manuscriselor vechi: aer de arhivă, cu butoane aproape negre.</p>
+        <ul class="sw"><li><i style="background:#EFE2C4"></i><b>Ocru pal</b><code>#EFE2C4 · fundal</code></li><li><i style="background:#F7EEDA"></i><b>Velin</b><code>#F7EEDA · panouri</code></li><li><i style="background:#231A14"></i><b>Ferogalică</b><code>#231A14 · text, buton</code></li><li><i style="background:#65533E"></i><b>Pământ</b><code>#65533E · secundar</code></li><li><i style="background:#7A520F"></i><b>Ocru ars</b><code>#7A520F · accent</code></li></ul>
+        <p class="pal-cr"><strong>Contrast:</strong> text 13,3 · secundar 5,7 · accent 5,4 · buton 13,3 : 1 <span>(accentul a fost închis de la 4,4)</span></p>
+        <ul class="chips"><li>arhivă</li></ul></div></article>
+
+    <article class="pal" style="--g:#1B1411;--s:#271C18;--i:#EFE4D4;--m:#B8A593;--a:#D2A866;--b:#D2A866;--bi:#1B1411">
+      <div class="pal-ui" aria-hidden="true"><p class="pal-eb">Capitolul III · Pânza</p><p class="pal-h">Pânză pe șasiu <em>din Bacău</em></p><p class="pal-t">Cinci linii pe șase profile, 440 de formate standard.</p><div class="pal-row"><span class="pal-btn">Cere mostre</span><span class="pal-chip" style="box-shadow:inset 0 -2px 0 #D0677D">sigiliu</span></div><div class="pal-card"><b>PROFESSIONAL</b>Bumbac pentru lucrări finite</div></div>
+      <div class="item-body"><p class="item-title"><span>P8 · închisă</span></p><h3 class="t">Espresso și lac de garanță</h3>
+        <p class="f-body">Garanța e roșul din rădăcina de roibă. Aici apare doar la sigilii, ca ceara.</p>
+        <ul class="sw"><li><i style="background:#1B1411"></i><b>Espresso</b><code>#1B1411 · fundal</code></li><li><i style="background:#271C18"></i><b>Cafea</b><code>#271C18 · panouri</code></li><li><i style="background:#EFE4D4"></i><b>Smântână</b><code>#EFE4D4 · text</code></li><li><i style="background:#B8A593"></i><b>Cenușă caldă</b><code>#B8A593 · secundar</code></li><li><i style="background:#D2A866"></i><b>Aur</b><code>#D2A866 · accent</code></li><li><i style="background:#D0677D"></i><b>Garanță</b><code>#D0677D · sigilii</code></li></ul>
+        <p class="pal-cr"><strong>Contrast:</strong> text 14,5 · secundar 7,7 · accent 8,3 · buton 8,3 · garanță 5,1 : 1</p>
+        <ul class="chips"><li>cea mai dramatică</li></ul></div></article>
+
+    <article class="pal" style="--g:#F1EBDF;--s:#FAF6EE;--i:#2C2019;--m:#6C5B4D;--a:#2F6B5C;--b:#2C2019;--bi:#F1EBDF">
+      <div class="pal-ui" aria-hidden="true"><p class="pal-eb">Capitolul III · Pânza</p><p class="pal-h">Pânză pe șasiu <em>din Bacău</em></p><p class="pal-t">Cinci linii pe șase profile, <span style="color:#7A5134">440 de formate standard</span>.</p><div class="pal-row"><span class="pal-btn">Cere mostre</span><span class="pal-chip">50 × 70</span></div><div class="pal-card"><b>PROFESSIONAL</b>Bumbac pentru lucrări finite</div></div>
+      <div class="item-body"><p class="item-title"><span>P9 · deschisă</span></p><h3 class="t">Gesso și verdigris</h3>
+        <p class="f-body">Grundul alb și patina verde a cuprului. Un accent rece care face maroul să pară mai bogat.</p>
+        <ul class="sw"><li><i style="background:#F1EBDF"></i><b>Gesso</b><code>#F1EBDF · fundal</code></li><li><i style="background:#FAF6EE"></i><b>Hârtie</b><code>#FAF6EE · panouri</code></li><li><i style="background:#2C2019"></i><b>Cerneală de nuc</b><code>#2C2019 · text</code></li><li><i style="background:#6C5B4D"></i><b>Lut</b><code>#6C5B4D · secundar</code></li><li><i style="background:#2F6B5C"></i><b>Verdigris</b><code>#2F6B5C · accent</code></li><li><i style="background:#7A5134"></i><b>Nuc</b><code>#7A5134 · detalii</code></li></ul>
+        <p class="pal-cr"><strong>Contrast:</strong> text 13,3 · secundar 5,5 · accent 5,2 · buton 13,3 · nuc 5,8 : 1</p>
+        <ul class="chips"><li>cu accent rece</li></ul></div></article>
+
+    <article class="pal" style="--g:#E6D6BD;--s:#F1E6D3;--i:#35261B;--m:#5F4B3A;--a:#6E4E31;--b:#4B3526;--bi:#F1E6D3">
+      <div class="pal-ui" aria-hidden="true"><p class="pal-eb">Capitolul III · Pânza</p><p class="pal-h">Pânză pe șasiu <em>din Bacău</em></p><p class="pal-t">Cinci linii pe șase profile, 440 de formate standard.</p><div class="pal-row"><span class="pal-btn">Cere mostre</span><span class="pal-chip">50 × 70</span></div><div class="pal-card"><b>PROFESSIONAL</b>Bumbac pentru lucrări finite</div></div>
+      <div class="item-body"><p class="item-title"><span>P10 · deschisă</span></p><h3 class="t">Fotografie sepia</h3>
+        <p class="f-body">Totul în tonuri de maro, ca un print vechi. Bună pentru Despre noi și cronologie, prea monotonă pentru tot site-ul.</p>
+        <ul class="sw"><li><i style="background:#E6D6BD"></i><b>Print</b><code>#E6D6BD · fundal</code></li><li><i style="background:#F1E6D3"></i><b>Margine</b><code>#F1E6D3 · panouri</code></li><li><i style="background:#35261B"></i><b>Umbră</b><code>#35261B · text</code></li><li><i style="background:#5F4B3A"></i><b>Sepia</b><code>#5F4B3A · secundar</code></li><li><i style="background:#6E4E31"></i><b>Bronz</b><code>#6E4E31 · accent</code></li><li><i style="background:#4B3526"></i><b>Ciocolată</b><code>#4B3526 · buton</code></li></ul>
+        <p class="pal-cr"><strong>Contrast:</strong> text 10,2 · secundar 5,8 · accent 5,3 · buton 9,3 : 1</p>
+        <ul class="chips"><li>pentru cronologie</li></ul></div></article>
+
+  </div>
+</section>
+<style>
+  .pick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pick-card { border-radius: 22px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); }
+  .pick-card h3 { margin: 0 0 8px; font: 400 22px/1.2 var(--f-display); }
+  .pick-card p { margin: 0; color: var(--sub); }
+  .pick-card .codes { margin: 0 0 8px; font: 500 14px/1.4 var(--f-mono); color: var(--accent); }
+  .reply { margin-top: 20px; padding: 22px 26px; border-radius: 24px; background: var(--v-bg); color: var(--v-ink); }
+  .reply p { margin: 0 0 8px; }
+  .reply code { background: rgba(255, 240, 220, 0.1); color: var(--v-gold); }
+  .doc-foot { padding: 48px 0 80px; color: var(--sub); font-size: 13.5px; }
+  @media (max-width: 900px) { .pick-grid { grid-template-columns: 1fr; } }
+</style>
+
+<section class="chapter" id="surse" aria-labelledby="h-surse">
+  <div class="chapter-head">
+    <span class="numeral" aria-hidden="true">VII</span>
+    <p class="eyebrow">Capitolul VII · documentare</p>
+    <h2 id="h-surse">Suportul în browsere și reperele de heritage</h2>
+  </div>
+
+  <h3 style="font:400 24px/1.2 var(--f-display);margin:0 0 12px">Ce funcționează unde</h3>
+  <div class="table-wrap">
+    <table>
+      <caption class="eyebrow" style="text-align:left;padding:14px 16px 0">Versiunea minimă cu suport; surse: caniuse (aug. 2026), MDN browser-compat-data 8.1.1 (10.09.2026)</caption>
+      <thead><tr><th scope="col">Tehnică</th><th scope="col">Folosită la</th><th scope="col">Chrome</th><th scope="col">Safari</th><th scope="col">Firefox</th><th scope="col">Ce facem</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://caniuse.com/css-backdrop-filter">backdrop-filter</a></th><td>sticla, S1, H2</td><td class="num">76</td><td class="num">18 (-webkit- de la 9)</td><td class="num">103</td><td>folosim liber</td></tr>
+        <tr><th scope="row"><a href="https://caniuse.com/css-masks">mask-image</a></th><td>A5</td><td class="num">120</td><td class="num">15.4</td><td class="num">53</td><td>folosim liber</td></tr>
+        <tr><th scope="row"><a href="https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@property">@property</a></th><td>A5</td><td class="num">85</td><td class="num">16.4</td><td class="num">128</td><td>folosim liber</td></tr>
+        <tr><th scope="row"><a href="https://caniuse.com/css-text-wrap-balance">text-wrap: balance</a></th><td>titluri</td><td class="num">114</td><td class="num">17.5</td><td class="num">121</td><td>folosim liber</td></tr>
+        <tr><th scope="row"><a href="https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timeline">animation-timeline (scroll)</a></th><td>A7</td><td class="num">115</td><td class="num">26</td><td class="num">doar Nightly</td><td>rezervă JS în Firefox</td></tr>
+        <tr><th scope="row"><a href="https://caniuse.com/view-transitions">View Transitions, în pagină</a></th><td>filtre, schimbări de secțiune</td><td class="num">111</td><td class="num">18.0</td><td class="num">144</td><td>folosim liber</td></tr>
+        <tr><th scope="row"><a href="https://caniuse.com/cross-document-view-transitions">View Transitions, între pagini</a></th><td>„întoarcerea paginii”</td><td class="num">126</td><td class="num">18.2</td><td class="num">nu</td><td>în Firefox pagina se schimbă normal</td></tr>
+        <tr><th scope="row"><a href="https://caniuse.com/css-anchor-positioning">anchor positioning</a></th><td>H9 (tooltip)</td><td class="num">125</td><td class="num">26</td><td class="num">147</td><td>poziționare clasică până se stabilizează</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:400 24px/1.2 var(--f-display);margin:36px 0 12px">Cum își spun povestea brandurile vechi de materiale de artă</h3>
+  <div class="table-wrap">
+    <table>
+      <caption class="eyebrow" style="text-align:left;padding:14px 16px 0">Verificat pe site-urile brandurilor sau pe Wikipedia, 15.09.2026</caption>
+      <thead><tr><th scope="col">Brand</th><th scope="col">Din</th><th scope="col">Faptul de heritage</th><th scope="col">Povestea pe site</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://fabriano.com/en/history/">Fabriano</a></th><td class="num">1264</td><td>Filigranul, inventat în 1293</td><td>cronologie cu fotografii</td></tr>
+        <tr><th scope="row"><a href="https://arches-papers.com/who-is-arches/history-arches/">Arches</a></th><td class="num">1492</td><td>1807: 2 milioane de coli pentru „Description de l'Égypte”</td><td>cronologie interactivă</td></tr>
+        <tr><th scope="row"><a href="https://fr.canson.com/notre-histoire">Canson</a></th><td class="num">1557</td><td>Balonul de hârtie Montgolfier, 1782</td><td>13 repere cu imagini de arhivă</td></tr>
+        <tr><th scope="row"><a href="https://www.hahnemuehle.com/en/about-us/440-years-of-hahnemuehle.html">Hahnemühle</a></th><td class="num">1584</td><td>Moară fondată la Dassel</td><td>cronologie din poze și documente</td></tr>
+        <tr><th scope="row"><a href="https://www.oldholland.com/discover/history/">Old Holland</a></th><td class="num">1664</td><td>Breasla Sfântului Luca își face singură culorile</td><td>cronologie și muzeu</td></tr>
+        <tr><th scope="row"><a href="https://eu.lefrancbourgeois.com/pages/history">Lefranc Bourgeois</a></th><td class="num">1720</td><td>Culori pentru Chardin; furnizor la Versailles din 1753</td><td>capitole pe ani</td></tr>
+        <tr><th scope="row"><a href="https://www.faber-castell.com/corporate/history">Faber-Castell</a></th><td class="num">1761</td><td>Afacere de familie de opt generații</td><td>capitole de familie, reclame vechi</td></tr>
+        <tr><th scope="row"><a href="https://www.winsornewton.com/na/heritage/our-history/">Winsor &amp; Newton</a></th><td class="num">1832</td><td>Royal Warrant în 1841</td><td>repere, fondatori</td></tr>
+        <tr><th scope="row"><a href="https://fredrixartistcanvas.com/about-us">Fredrix</a></th><td class="num">1868</td><td>Primul producător american de pânză pentru artiști</td><td>cronologie 1868–2022</td></tr>
+        <tr><th scope="row"><a href="https://www.schmincke.de/en/company/about-schmincke">Schmincke</a></th><td class="num">1881</td><td>1892: acuarelele Horadam, patentate</td><td>portretele fondatorilor</td></tr>
+        <tr><th scope="row"><a href="https://www.sennelier.fr/Une-histoire_54.html">Sennelier</a></th><td class="num">1887</td><td>1949: primul pastel cu ulei profesional, pentru Picasso</td><td>doar text</td></tr>
+        <tr><th scope="row"><a href="https://www.royaltalens.com/pages/royal-talens">Royal Talens</a></th><td class="num">1899</td><td>Titlul „Royal” primit în 1949</td><td>povestea fondatorului</td></tr>
+        <tr><th scope="row"><a href="https://www.claessenscanvas.com/en/company/our-company">Claessens</a></th><td class="num">1906</td><td>Apa râului Leie, bună pentru topitul inului</td><td>muzeu virtual pe <a href="https://www.myclaessens.com/en/about-us">myclaessens.com</a></td></tr>
+        <tr><th scope="row"><a href="https://www.carandache.com/ch/fr/notre-histoire">Caran d'Ache</a></th><td class="num">1915</td><td>Numele vine din rusescul „karandaș” (creion)</td><td>text și o reclamă veche</td></tr>
+        <tr><th scope="row">Kremer Pigmente</th><td class="num">1977</td><td>A pornit de la cererea de a reface smaltul albastru (1970)</td><td>neverificat: site-ul a blocat accesul</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note-box"><strong>Ce n-am putut verifica:</strong> aspectul vizual al site-urilor din capitolul II (am citit textul paginilor, nu capturi), un site de brand în stil Art Deco (n-am găsit), paginile rotring.com, senteursdailleurs.com și kremer-pigmente.com (au blocat accesul) și exemple reale de „scrisoare a fondatorului” sau „semnătura meșterului”. <strong>Metoda:</strong> fonturile au fost testate pe fișierele descărcate din Google Fonts; contrastul a fost calculat cu formula WCAG, într-un script.</div>
+</section>
+
+<section class="chapter" id="propunere" aria-labelledby="h-propunere">
+  <div class="chapter-head">
+    <span class="numeral" aria-hidden="true">VIII</span>
+    <p class="eyebrow">Capitolul VIII · decizia</p>
+    <h2 id="h-propunere">Combinația pe care o recomand</h2>
+  </div>
+  <div class="pick-grid">
+    <div class="pick-card"><p class="codes">S1 + S5 · accente S4, S8, S10</p><h3>Stiluri</h3><p>Vitrina ca bază, prima pagină spusă în capitole, eticheta și sigiliul pentru Private label, planșa tehnică pentru profile și șasiuri, „peretele formatelor” pe pagina gamei.</p></div>
+    <div class="pick-card"><p class="codes">F1 + F6 · opțional F10</p><h3>Fonturi</h3><p>Libre Caslon Display pentru titluri, Figtree pentru text, Cinzel doar pe sigilii și etichete, IBM Plex Mono pentru specificații. Pinyon Script eventual pe semnătura de control.</p></div>
+    <div class="pick-card"><p class="codes">P1 + P4</p><h3>Palete</h3><p>Umbră arsă și foiță de aur pentru secțiunile-vitrină, in crud și stejar pentru paginile de citit. Capitolele alternează noapte și zi.</p></div>
+    <div class="pick-card"><p class="codes">A1 A2 A4 A6 A7 A8 · A3 la mulțumire</p><h3>Animații</h3><p>Întinderea pânzei la deschidere, colțurile aurite pe carduri, titlurile de tipar, lumina caldă, rigla capitolelor și contorul cu cifrele reale.</p></div>
+    <div class="pick-card"><p class="codes">H1 H3 H4 H5 H9 H10</p><h3>Hover-uri</h3><p>Luciul pe butonul de mostre, lupa pe țesătură, sublinierea aurită, colțurile ramei, formatul la scară și passe-partout-ul din galerie.</p></div>
+    <div class="pick-card"><p class="codes">fără S7, fără H6 pe informații esențiale</p><h3>Ce las deoparte</h3><p>Art Deco duce spre hotel de lux, nu spre fabrică. Eticheta care se întoarce ascunde specificațiile de Google și de cititoarele de ecran.</p></div>
+  </div>
+  <div class="reply">
+    <p><strong>Cum îmi răspunzi:</strong> scrie codurile, de exemplu <code>S1 S5 S4 · F1 F6 · P1 P4 · A1 A4 A8 · H3 H9</code>, sau doar „recomandarea”.</p>
+    <p style="margin:0">Înainte de lansare îmi trebuie de la tine: anul pe care îl trecem pe sigiliu, poze macro reale cu pânza (pentru H3) și, dacă există, poze vechi din fabrică (pentru S9, A10, H7).</p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap doc-foot">Biblioteca Vitrine Heritage · Rafaelo ARTIST · document de lucru, 15 septembrie 2026. Toate schițele sunt desene vectoriale, nu fotografii.</footer>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function rerun(el) {
+      if (!el || reduce.matches) return;
+      el.classList.remove("run");
+      void el.offsetWidth;
+      el.classList.add("run");
+    }
+    document.querySelectorAll("[data-replay]").forEach(function (b) {
+      b.addEventListener("click", function () { rerun(document.getElementById(b.getAttribute("data-replay"))); });
+    });
+    if ("IntersectionObserver" in window) {
+      var seen = new WeakSet();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting || seen.has(e.target)) return;
+          seen.add(e.target);
+          if (performance.now() > 1500) rerun(e.target);
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll(".demo.run").forEach(function (d) { io.observe(d); });
+    }
+
+    var sc = document.querySelector(".a7-scroll");
+    if (sc && !(window.CSS && CSS.supports("animation-timeline: scroll()"))) {
+      var bar = sc.querySelector(".a7-ruler i");
+      sc.addEventListener("scroll", function () {
+        var max = sc.scrollHeight - sc.clientHeight;
+        bar.style.setProperty("--p", max > 0 ? (sc.scrollTop / max).toFixed(3) : "0");
+      }, { passive: true });
+    }
+
+    function track(selector, onMove, onLeave) {
+      document.querySelectorAll(selector).forEach(function (el) {
+        el.addEventListener("pointermove", function (e) {
+          if (e.pointerType === "touch" || reduce.matches) return;
+          var r = el.getBoundingClientRect();
+          onMove(el, e.clientX - r.left, e.clientY - r.top, r);
+        });
+        if (onLeave) el.addEventListener("pointerleave", function () { onLeave(el); });
+      });
+    }
+    track("[data-tilt]", function (el, x, y, r) {
+      el.style.setProperty("--tx", ((x / r.width) * 2 - 1).toFixed(3));
+      el.style.setProperty("--ty", ((y / r.height) * 2 - 1).toFixed(3));
+    }, function (el) { el.style.removeProperty("--tx"); el.style.removeProperty("--ty"); });
+    track("[data-loupe]", function (el, x, y) { el.style.setProperty("--lx", x + "px"); el.style.setProperty("--ly", y + "px"); });
+    track("[data-ink]", function (el, x, y) { el.style.setProperty("--ix", x + "px"); el.style.setProperty("--iy", y + "px"); });
+  })();
+</script>

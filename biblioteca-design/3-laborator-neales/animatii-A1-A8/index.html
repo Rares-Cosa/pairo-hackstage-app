@@ -1,0 +1,258 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laborator de animații — Rafaelo Art</title>
+<!-- Laborator de mișcare pentru alegerea lui Rafael. NU e pe site. Fotografiile și textele sunt cele reale.
+     Totul e CSS + JavaScript simplu (fără biblioteci), pentru că așa poate intra într-o componentă de cod din Framer. -->
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+:root{--ink:#141414;--ink2:#4F4F4B;--bg:#fff;--bg2:#F3F3F1;--paper:#F4F0E8;--line:#E4E4E0;--acc:#EB6A1C;--acc-t:#B4470C;--d:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:var(--bg)}
+img{display:block;max-width:100%}
+header{padding:56px 40px 24px;max-width:1200px;margin:0 auto}
+header h1{font-family:var(--d);font-size:40px;font-weight:700;letter-spacing:-.025em;font-variation-settings:"wdth" 112}
+header p{color:var(--ink2);max-width:640px;margin-top:12px}
+.lab{max-width:1200px;margin:0 auto;padding:24px 40px 96px;display:grid;gap:28px}
+.dm{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.hd h2{font-family:var(--d);font-size:17px;font-weight:700;letter-spacing:0}
+.hd p{color:var(--ink2);font-size:17px;max-width:620px;margin-top:4px}
+.hd b{color:var(--ink);font-weight:600}
+button{font:inherit;font-weight:600;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+button:hover{background:var(--ink);color:#fff}
+.stage{padding:28px 24px 32px;background:var(--bg2)}
+.cap{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-top:12px}
+
+/* A1 mască pe fotografie */
+#a1 .ph{position:relative;overflow:hidden;aspect-ratio:16/7}
+#a1 img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 1.5s cubic-bezier(.16,.84,.26,1)}
+#a1 .ph::after{content:"";position:absolute;inset:0;background:var(--bg2);transform-origin:right;transition:transform 1.15s cubic-bezier(.76,0,.24,1)}
+#a1.go img{transform:none}
+#a1.go .ph::after{transform:scaleX(0)}
+
+/* A2 titlu pe rânduri, din mască */
+#a2 .t{font-family:var(--d);font-weight:500;font-variation-settings:"wdth" 104;font-size:clamp(28px,4.2vw,54px);line-height:1.16;letter-spacing:-.015em}
+#a2 .r{display:block;overflow:hidden}
+#a2 .r i{display:block;font-style:normal;transform:translateY(112%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+#a2.go .r i{transform:none}
+#a2 .r:nth-child(2) i{transition-delay:.1s}
+#a2 .r:nth-child(3) i{transition-delay:.2s}
+#a2 .mt{margin-top:18px;color:var(--ink2);opacity:0;transform:translateY(14px);transition:opacity .8s ease .45s,transform .8s ease .45s}
+#a2.go .mt{opacity:1;transform:none}
+
+/* A3 derulare cu inerție */
+#a3 .vp{height:360px;overflow:auto;background:var(--bg);border-radius:12px}
+#a3 .inner{will-change:transform}
+#a3 .row{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:20px 24px;border-bottom:1px solid var(--line);align-items:center}
+#a3 .row img{width:120px;height:80px;object-fit:cover}
+#a3 .row b{font-weight:600}
+#a3 .row span{color:var(--ink2)}
+
+/* A4 secțiune fixată, pași */
+#a4 .vp{height:420px;overflow:auto;background:var(--bg);border-radius:12px;position:relative}
+#a4 .pin{position:sticky;top:0;height:420px;display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:28px;align-items:center}
+#a4 .pin figure{position:relative;height:100%;overflow:hidden;border-radius:8px}
+#a4 .pin figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 1.2s cubic-bezier(.16,.84,.26,1)}
+#a4 .pin figure img.on{opacity:1;transform:none}
+#a4 .steps{display:grid;gap:18px;align-content:center}
+#a4 .st{opacity:.25;transition:opacity .5s ease}
+#a4 .st.on{opacity:1}
+#a4 .st h3{font-family:var(--d);font-size:28px;font-weight:600;letter-spacing:-.02em}
+#a4 .st p{color:var(--ink2)}
+#a4 .spacer{height:1300px}
+
+/* A5 micro-interacțiuni */
+#a5 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#a5 .c{background:var(--bg);border-radius:14px;overflow:hidden;cursor:pointer}
+#a5 .c figure{overflow:hidden;aspect-ratio:4/3}
+#a5 .c img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.16,.84,.26,1)}
+#a5 .c:hover img{transform:scale(1.07)}
+#a5 .c .m{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#a5 .c .nm{font-weight:600;position:relative}
+#a5 .c .nm::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#a5 .c:hover .nm::after{transform:scaleX(1)}
+#a5 .c .ar{color:var(--ink2);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#a5 .c:hover .ar{transform:translateX(6px)}
+#a5 .stage{position:relative}
+#a5 .dot{position:absolute;width:10px;height:10px;border-radius:999px;background:var(--acc);pointer-events:none;opacity:0;transition:opacity .3s ease,width .3s ease,height .3s ease;transform:translate(-50%,-50%);z-index:5}
+
+/* A6 galerie orizontală cu inerție */
+#a6 .vp{overflow:hidden;cursor:grab;border-radius:12px;background:var(--bg)}
+#a6 .vp.drag{cursor:grabbing}
+#a6 .track{display:flex;gap:16px;padding:16px;will-change:transform}
+#a6 .track figure{flex:0 0 300px}
+#a6 .track img{width:300px;height:210px;object-fit:cover;border-radius:8px;pointer-events:none}
+#a6 .track figcaption{margin-top:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+
+/* A7 blur-up + grain */
+#a7 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#a7 figure{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:10px;background:#D9D5CC}
+#a7 img{width:100%;height:100%;object-fit:cover;filter:blur(18px);transform:scale(1.06);opacity:0;transition:filter 1.1s ease,transform 1.3s cubic-bezier(.16,.84,.26,1),opacity .5s ease}
+#a7.go img{filter:none;transform:none;opacity:1}
+#a7 figure:nth-child(2) img{transition-delay:.12s}
+#a7 figure:nth-child(3) img{transition-delay:.24s}
+#a7 figure::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+
+/* A8 tipografie cinetică la derulare */
+#a8 .vp{height:320px;overflow:auto;background:var(--bg);border-radius:12px}
+#a8 .sticky{position:sticky;top:0;height:320px;display:grid;place-items:center;overflow:hidden}
+#a8 .w{font-family:var(--d);font-weight:900;font-size:17vw;line-height:.85;letter-spacing:-.045em;font-variation-settings:"wdth" 62;white-space:nowrap}
+#a8 .spacer{height:1200px}
+@media (max-width:860px){
+ #a5 .g,#a7 .g{grid-template-columns:1fr}
+ #a4 .pin{grid-template-columns:1fr}
+ .hd{flex-direction:column}
+}
+</style>
+
+<header>
+  <h1>Laborator de animații</h1>
+  <p>Opt mișcări folosite de site-urile premium, făcute pe fotografiile voastre. Apasă „Rulează” ca să le vezi din nou.
+     Totul e CSS + JavaScript simplu — fără biblioteci — ca să poată intra într-o componentă de cod din Framer.</p>
+</header>
+
+<div class="lab">
+
+<section class="dm" id="a1">
+  <div class="hd"><div><h2>A1 · Fotografia se descoperă</h2><p>O perdea alunecă la stânga, iar poza se așază din zoom. <b>Unde:</b> fiecare fotografie mare de pe site.</p></div><button data-go="a1">Rulează</button></div>
+  <div class="stage"><div class="ph"><img src="https://framerusercontent.com/images/cqP0z1HKgf7DAjMfhLYCThnnHBg.png?scale-down-to=2048" alt=""></div><p class="cap">Stretched canvas, stivuite în fabrică</p></div>
+</section>
+
+<section class="dm" id="a2">
+  <div class="hd"><div><h2>A2 · Titlul urcă din mască</h2><p>Fiecare rând iese de sub o linie invizibilă, unul după altul. <b>Unde:</b> toate titlurile mari. E mișcarea care se vede cel mai des pe site-urile premiate.</p></div><button data-go="a2">Rulează</button></div>
+  <div class="stage">
+    <p class="t"><span class="r"><i>We make the surface</i></span><span class="r"><i>the painting</i></span><span class="r"><i>lives on.</i></span></p>
+    <p class="mt">Stretched canvas, stretcher bars and canvas on rolls, made in Bacău since 2003.</p>
+  </div>
+</section>
+
+<section class="dm" id="a3">
+  <div class="hd"><div><h2>A3 · Derulare cu greutate</h2><p>Pagina urmează mouse-ul cu o fracțiune de întârziere, ca un obiect greu. <b>Unde:</b> tot site-ul. E diferența pe care o simți, dar nu o vezi.</p></div><button data-go="a3">Sus</button></div>
+  <div class="stage"><div class="vp"><div class="inner" id="a3i"></div></div><p class="cap">Derulează în casetă ↑</p></div>
+</section>
+
+<section class="dm" id="a4">
+  <div class="hd"><div><h2>A4 · Secțiune fixată, pași</h2><p>Fotografia stă pe loc, textul avansează pas cu pas. <b>Unde:</b> „From raw wood to a packed order” — cei 5 pași de producție.</p></div><button data-go="a4">Sus</button></div>
+  <div class="stage"><div class="vp">
+    <div class="pin">
+      <figure>
+        <img class="on" src="https://framerusercontent.com/images/lr1bmRgZxhsXIqkfBn9VzM9IYA.jpeg?scale-down-to=1024" alt="">
+        <img src="https://framerusercontent.com/images/mJ8MD9q1IY5jItwn2odTd3juj2Q.jpeg?scale-down-to=1024" alt="">
+        <img src="https://framerusercontent.com/images/cqP0z1HKgf7DAjMfhLYCThnnHBg.png?scale-down-to=1024" alt="">
+      </figure>
+      <div class="steps">
+        <div class="st on"><h3>01 — The bars</h3><p>We cut and join the stretcher bars in finger-jointed fir and pine.</p></div>
+        <div class="st"><h3>02 — The canvas</h3><p>Cotton, cotton-blend and linen canvas waits on rolls in our warehouse.</p></div>
+        <div class="st"><h3>03 — Stretching</h3><p>We stretch the canvas over the bars and fold the corners.</p></div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+  </div><p class="cap">Derulează în casetă ↑</p></div>
+</section>
+
+<section class="dm" id="a5">
+  <div class="hd"><div><h2>A5 · Micro-interacțiuni</h2><p>Poza se apropie, linia se trage sub nume, săgeata pleacă, cursorul devine un punct. <b>Unde:</b> cardurile de produs. <b>Treci cu mouse-ul peste carduri.</b></p></div><button data-go="a5">—</button></div>
+  <div class="stage">
+    <span class="dot"></span>
+    <div class="g">
+      <a class="c"><figure><img src="https://framerusercontent.com/images/ttWd2OO9KCQNuMgc4gFshgpspAY.jpg?scale-down-to=1024" alt=""></figure><div class="m"><span class="nm">Linen 380</span><span class="ar">→</span></div></a>
+      <a class="c"><figure><img src="https://framerusercontent.com/images/yYsImIT4zJ5YJhWEiLnkhydnWrM.jpg?scale-down-to=1024" alt=""></figure><div class="m"><span class="nm">Coarse weave</span><span class="ar">→</span></div></a>
+      <a class="c"><figure><img src="https://framerusercontent.com/images/dbpArNKKURErrsc9rhk3SV1ZK4.jpg?scale-down-to=1024" alt=""></figure><div class="m"><span class="nm">Raw linen</span><span class="ar">→</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="dm" id="a6">
+  <div class="hd"><div><h2>A6 · Galerie trasă cu mâna</h2><p>Banda se trage cu mouse-ul sau cu degetul și continuă din inerție. <b>Unde:</b> galeriile de produs și turul fabricii. <b>Trage de bandă.</b></p></div><button data-go="a6">Înapoi</button></div>
+  <div class="stage"><div class="vp" id="a6v"><div class="track" id="a6t"></div></div></div>
+</section>
+
+<section class="dm" id="a7">
+  <div class="hd"><div><h2>A7 · Pozele intră din ceață</h2><p>Fundalul are culoarea pozei, apoi imaginea se limpezește. Peste tot, un strat fin de grain. <b>Unde:</b> toate fotografiile; ascunde încărcarea și dă senzația de tipar.</p></div><button data-go="a7">Rulează</button></div>
+  <div class="stage"><div class="g">
+    <figure><img src="https://framerusercontent.com/images/zcf6tuHR3Wi3aaXjcJ2Sxcttguc.png?scale-down-to=1024" alt=""></figure>
+    <figure><img src="https://framerusercontent.com/images/uJ3sHsXpn4yXNsevkfsr94syGVo.png?scale-down-to=1024" alt=""></figure>
+    <figure><img src="https://framerusercontent.com/images/UHtBOzAR2qPIqttAMvykdpGqk0.jpg?scale-down-to=1024" alt=""></figure>
+  </div></div>
+</section>
+
+<section class="dm" id="a8">
+  <div class="hd"><div><h2>A8 · Litera se lățește la derulare</h2><p>Cuvântul-semnătură se întinde de la îngust la lat, pe măsură ce derulezi. Folosește axa de lățime a fontului pe care îl avem deja. <b>Unde:</b> acasă, o singură dată.</p></div><button data-go="a8">Sus</button></div>
+  <div class="stage"><div class="vp" id="a8v"><div class="sticky"><p class="w" id="a8w">CANVAS</p></div><div class="spacer"></div></div><p class="cap">Derulează în casetă ↑</p></div>
+</section>
+
+</div>
+
+<script>
+// pornire la intrarea în ecran + buton de reluare
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("go")), { threshold: .25 })
+document.querySelectorAll("#a1,#a2,#a7").forEach((s) => io.observe(s))
+document.querySelectorAll("button[data-go]").forEach((b) => b.addEventListener("click", () => {
+    const s = document.getElementById(b.dataset.go)
+    if (s.querySelector(".vp")) { s.querySelector(".vp").scrollTo({ top: 0, left: 0, behavior: "smooth" }); return }
+    s.classList.remove("go"); void s.offsetWidth; requestAnimationFrame(() => s.classList.add("go"))
+}))
+
+// A3 — derulare cu greutate: conținutul urmează poziția reală cu întârziere
+const POZE = [["cqP0z1HKgf7DAjMfhLYCThnnHBg.png", "Stretched canvas", "10 types · 200–430 gsm"],
+              ["lr1bmRgZxhsXIqkfBn9VzM9IYA.jpeg", "Stretcher bars", "6 profiles · up to 190 × 300 cm"],
+              ["mJ8MD9q1IY5jItwn2odTd3juj2Q.jpeg", "Canvas fabric", "150–210 cm · 10 m rolls"],
+              ["zcf6tuHR3Wi3aaXjcJ2Sxcttguc.png", "Round and oval", "Ø 20–125 cm"],
+              ["uJ3sHsXpn4yXNsevkfsr94syGVo.png", "Frames and easels", "3 frames · 5 easels"],
+              ["UHtBOzAR2qPIqttAMvykdpGqk0.jpg", "Wedges", "Included with every canvas"]]
+const U = "https://framerusercontent.com/images/"
+const a3i = document.getElementById("a3i")
+a3i.innerHTML = POZE.concat(POZE).map(([f, n, s]) => `<div class="row"><img src="${U}${f}?scale-down-to=512" alt=""><div><b>${n}</b><br><span>${s}</span></div></div>`).join("")
+const a3v = a3i.parentElement
+let tinta = 0, acum = 0
+a3v.addEventListener("scroll", () => { tinta = a3v.scrollTop })
+;(function buclaA3() {
+    acum += (tinta - acum) * 0.09
+    a3i.style.transform = `translateY(${(tinta - acum).toFixed(2)}px)`
+    requestAnimationFrame(buclaA3)
+})()
+
+// A4 — pașii se schimbă după cât s-a derulat
+const a4v = document.querySelector("#a4 .vp"), a4s = [...document.querySelectorAll("#a4 .st")], a4i = [...document.querySelectorAll("#a4 .pin img")]
+a4v.addEventListener("scroll", () => {
+    const p = a4v.scrollTop / Math.max(1, a4v.scrollHeight - a4v.clientHeight)
+    const k = Math.min(a4s.length - 1, Math.floor(p * a4s.length * 0.999))
+    a4s.forEach((s, i) => s.classList.toggle("on", i === k))
+    a4i.forEach((s, i) => s.classList.toggle("on", i === k))
+}, { passive: true })
+
+// A5 — punctul care urmează cursorul
+const a5 = document.querySelector("#a5 .stage"), dot = document.querySelector("#a5 .dot")
+a5.addEventListener("pointermove", (e) => { const r = a5.getBoundingClientRect(); dot.style.left = (e.clientX - r.left) + "px"; dot.style.top = (e.clientY - r.top) + "px"; dot.style.opacity = 1 })
+a5.addEventListener("pointerleave", () => { dot.style.opacity = 0 })
+document.querySelectorAll("#a5 .c").forEach((c) => {
+    c.addEventListener("pointerenter", () => { dot.style.width = "34px"; dot.style.height = "34px" })
+    c.addEventListener("pointerleave", () => { dot.style.width = "10px"; dot.style.height = "10px" })
+})
+
+// A6 — bandă trasă cu mâna, cu inerție
+const a6v = document.getElementById("a6v"), a6t = document.getElementById("a6t")
+a6t.innerHTML = POZE.concat(POZE).map(([f, n]) => `<figure><img src="${U}${f}?scale-down-to=512" alt=""><figcaption>${n}</figcaption></figure>`).join("")
+let x = 0, v = 0, tras = false, x0 = 0, ultim = 0
+const limita = () => Math.min(0, a6v.clientWidth - a6t.scrollWidth)
+a6v.addEventListener("pointerdown", (e) => { tras = true; a6v.classList.add("drag"); x0 = e.clientX - x; v = 0; a6v.setPointerCapture(e.pointerId) })
+a6v.addEventListener("pointermove", (e) => { if (!tras) return; const nou = e.clientX - x0; v = nou - x; x = nou })
+a6v.addEventListener("pointerup", () => { tras = false; a6v.classList.remove("drag") })
+document.querySelector('button[data-go="a6"]').addEventListener("click", () => { x = 0; v = 0 })
+;(function buclaA6() {
+    if (!tras) { x += v; v *= 0.93; if (Math.abs(v) < 0.05) v = 0 }
+    x = Math.max(limita(), Math.min(0, x))
+    a6t.style.transform = `translateX(${x.toFixed(2)}px)`
+    requestAnimationFrame(buclaA6)
+})()
+
+// A8 — axa de lățime a fontului, legată de derulare
+const a8v = document.getElementById("a8v"), a8w = document.getElementById("a8w")
+a8v.addEventListener("scroll", () => {
+    const p = a8v.scrollTop / Math.max(1, a8v.scrollHeight - a8v.clientHeight)
+    a8w.style.fontVariationSettings = `"wdth" ${(62 + p * 63).toFixed(1)}`
+}, { passive: true })
+</script>

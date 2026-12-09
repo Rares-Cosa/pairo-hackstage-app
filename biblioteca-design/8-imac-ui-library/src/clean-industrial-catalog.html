@@ -1,0 +1,1529 @@
+<title>Catalog Clean · Profesional · Industrial — 40 clase UI/UX</title>
+
+<style>
+/* ============ TOKENS — light complete on bare :root ============ */
+:root{
+  --paper:#EDEBE4;
+  --surface:#F7F6F1;
+  --surface-2:#E3E1D8;
+  --ink:#15171B;
+  --ink-2:#4B5058;
+  --ink-3:#7E838C;
+  --rule:#CBC8BD;
+  --rule-hard:#15171B;
+  --accent:#14507E;
+  --accent-ink:#FFFFFF;
+  --accent-soft:rgba(20,80,126,.10);
+  --signal:#B23A2B;
+  --warn:#9A6708;
+  --ok:#2E6B45;
+  --grid-line:rgba(21,23,27,.07);
+
+  --f-display:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,sans-serif;
+  --f-mono:ui-monospace,"SF Mono","JetBrains Mono","IBM Plex Mono",Menlo,Consolas,monospace;
+
+  --sp:8px;
+  --max:1240px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D0F12;
+    --surface:#14171B;
+    --surface-2:#1C2026;
+    --ink:#E7E5DE;
+    --ink-2:#A3A8B0;
+    --ink-3:#6E747D;
+    --rule:#2A2F36;
+    --rule-hard:#585F68;
+    --accent:#5CA6E8;
+    --accent-ink:#08121C;
+    --accent-soft:rgba(92,166,232,.14);
+    --signal:#E27A6A;
+    --warn:#D3A03A;
+    --ok:#5FB07E;
+    --grid-line:rgba(231,229,222,.06);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D0F12;
+  --surface:#14171B;
+  --surface-2:#1C2026;
+  --ink:#E7E5DE;
+  --ink-2:#A3A8B0;
+  --ink-3:#6E747D;
+  --rule:#2A2F36;
+  --rule-hard:#585F68;
+  --accent:#5CA6E8;
+  --accent-ink:#08121C;
+  --accent-soft:rgba(92,166,232,.14);
+  --signal:#E27A6A;
+  --warn:#D3A03A;
+  --ok:#5FB07E;
+  --grid-line:rgba(231,229,222,.06);
+}
+
+/* ============ BASE ============ */
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:15px;
+  line-height:1.55;
+}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;text-wrap:balance;font-weight:800;letter-spacing:-.02em;}
+p{margin:0;}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);}
+a:hover{border-bottom-color:currentColor;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+ul{margin:0;padding:0;list-style:none;}
+dl,dd,dt{margin:0;}
+
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums;}
+.num{font-variant-numeric:tabular-nums;}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px;}
+
+/* ============ TITLE BLOCK ============ */
+.sheet-head{
+  border-bottom:2px solid var(--rule-hard);
+  background:
+    repeating-linear-gradient(90deg,var(--grid-line) 0 1px,transparent 1px 56px);
+}
+.sheet-head .wrap{padding-top:34px;padding-bottom:0;}
+.eyebrow{
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+h1{
+  font-size:clamp(34px,6.4vw,74px);
+  line-height:.93;
+  letter-spacing:-.035em;
+  text-transform:uppercase;
+  margin:14px 0 0;
+  max-width:16ch;
+}
+h1 em{font-style:normal;color:var(--accent);}
+.lede{
+  max-width:62ch;color:var(--ink-2);margin:20px 0 26px;font-size:16px;
+}
+.lede strong{color:var(--ink);font-weight:600;}
+
+.titleblock{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:var(--rule);
+  border-top:1px solid var(--rule);
+  margin-bottom:-1px;
+}
+.tb-cell{background:var(--paper);padding:10px 12px 12px;}
+.tb-k{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:block;}
+.tb-v{font-family:var(--f-mono);font-size:13px;color:var(--ink);letter-spacing:.02em;margin-top:3px;display:block;font-variant-numeric:tabular-nums;}
+
+/* ============ INDEX NAV ============ */
+.indexbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+}
+.indexbar .wrap{display:flex;gap:0;overflow-x:auto;scrollbar-width:thin;}
+.ix{
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  padding:11px 16px 10px;color:var(--ink-2);white-space:nowrap;
+  border-bottom:2px solid transparent;border-right:1px solid var(--rule);
+}
+.ix:first-child{border-left:1px solid var(--rule);}
+.ix b{color:var(--ink);font-weight:700;}
+.ix:hover{background:var(--surface);color:var(--ink);}
+.ix.on{border-bottom-color:var(--accent);color:var(--ink);}
+.ix span{color:var(--ink-3);margin-left:5px;}
+
+/* ============ SECTIONS ============ */
+section{padding:52px 0 0;scroll-margin-top:52px;}
+.sec-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px;flex-wrap:wrap;
+}
+.sec-head h2{
+  font-size:clamp(21px,3.2vw,32px);text-transform:uppercase;letter-spacing:-.02em;line-height:1;
+}
+.sec-head h2 span{color:var(--accent);}
+.sec-note{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);letter-spacing:.06em;max-width:44ch;text-align:right;}
+
+/* ============ UNIT GRID — hairline compartments ============ */
+.grid{
+  display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule);
+  border:1px solid var(--rule);border-top:0;
+  margin:0 0 8px;
+}
+@media (min-width:760px){ .grid{grid-template-columns:1fr 1fr;} }
+
+.unit{background:var(--surface);padding:18px 18px 20px;display:flex;flex-direction:column;gap:13px;}
+.unit-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.code{
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;
+  background:var(--rule-hard);color:var(--paper);padding:3px 6px 2px;
+  white-space:nowrap;
+}
+.unit h3{font-size:17px;letter-spacing:-.015em;line-height:1.15;}
+.aka{font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em;}
+.def{color:var(--ink-2);font-size:14.5px;}
+.def code{background:var(--surface-2);padding:1px 4px;font-size:12px;letter-spacing:-.01em;}
+.def strong{color:var(--ink);font-weight:600;}
+.def em{font-style:italic;color:var(--ink);}
+
+.spec{display:grid;gap:5px;margin-top:auto;}
+.spec > div{display:flex;gap:8px;align-items:baseline;font-family:var(--f-mono);font-size:11px;letter-spacing:.02em;}
+.spec dt{color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;font-size:9.5px;padding-top:1px;display:flex;align-items:baseline;gap:8px;flex:1;min-width:0;}
+.spec dt:after{content:"";flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-3px);min-width:8px;}
+.spec dd{color:var(--ink);text-align:right;}
+
+/* demo shells */
+.demo{
+  background:var(--paper);border:1px solid var(--rule);
+  min-height:120px;position:relative;overflow:hidden;
+}
+.demo-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:5px 8px;border-bottom:1px solid var(--rule);background:var(--surface-2);
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+}
+.run{
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--rule-hard);padding:2px 8px 1px;color:var(--ink);
+}
+.run:hover{background:var(--rule-hard);color:var(--paper);}
+.demo-body{padding:14px;}
+.stage{display:flex;align-items:center;justify-content:center;min-height:96px;}
+
+/* ============ A · DESIGN SPECIMENS ============ */
+.spec-tile{height:132px;position:relative;overflow:hidden;}
+
+/* 01 swiss */
+.sp-swiss{background:#F2F1EC;color:#0B0B0B;padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-content:start;}
+.sp-swiss .blk{background:#0B0B0B;height:100%;grid-row:span 2;}
+.sp-swiss .t{grid-column:span 3;font-family:var(--f-display);font-weight:800;font-size:19px;line-height:.9;letter-spacing:-.04em;text-transform:uppercase;}
+.sp-swiss .r{grid-column:span 3;border-top:1px solid #0B0B0B;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.14em;padding-top:4px;color:#3A3A3A;}
+/* 02 brutalist */
+.sp-brut{background:#EFEFEA;padding:14px;display:flex;flex-direction:column;gap:9px;justify-content:center;}
+.sp-brut .b{background:#F5D000;border:2px solid #0B0B0B;box-shadow:5px 5px 0 #0B0B0B;color:#0B0B0B;font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.02em;padding:7px 10px;width:max-content;}
+.sp-brut .b2{background:#0B0B0B;color:#EFEFEA;box-shadow:5px 5px 0 #B23A2B;}
+/* 03 precision */
+.sp-prec{background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:7px;justify-content:center;}
+.sp-prec .row{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--rule);padding:6px 8px;}
+.sp-prec .dot{width:6px;height:6px;background:var(--accent);flex:none;}
+.sp-prec .ln{height:5px;background:var(--rule);flex:1;}
+.sp-prec .ln.s{flex:0 0 34px;background:var(--ink-3);opacity:.5;}
+/* 04 blueprint */
+.sp-blue{background:#0F3A5C;background-image:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 1px,transparent 1px 13px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,transparent 1px 13px);
+  position:relative;}
+.sp-blue .fig{position:absolute;inset:26px 34px;border:1.5px solid #DCEBF7;}
+.sp-blue .cr{position:absolute;width:13px;height:13px;left:14px;top:14px;}
+.sp-blue .cr:after,.sp-blue .cr:before{content:"";position:absolute;background:#DCEBF7;}
+.sp-blue .cr:before{left:6px;top:0;width:1px;height:13px;}
+.sp-blue .cr:after{top:6px;left:0;height:1px;width:13px;}
+.sp-blue .lbl{position:absolute;right:10px;bottom:8px;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.16em;color:#DCEBF7;}
+/* 05 terminal */
+.sp-term{background:#07090A;padding:12px;font-family:var(--f-mono);font-size:11px;color:#7BD88F;line-height:1.5;}
+.sp-term .dim{color:#3E5A46;}
+.sp-term .cur{display:inline-block;width:7px;height:12px;background:#7BD88F;vertical-align:-2px;}
+@media (prefers-reduced-motion:no-preference){.sp-term .cur{animation:blink 1.1s steps(1) infinite;}}
+@keyframes blink{50%{opacity:0;}}
+/* 06 datasheet */
+.sp-data{background:var(--paper);padding:12px;display:flex;flex-direction:column;gap:6px;justify-content:center;font-family:var(--f-mono);font-size:10px;}
+.sp-data .r{display:flex;gap:6px;align-items:baseline;}
+.sp-data .k{color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;font-size:8.5px;}
+.sp-data .l{flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-3px);}
+.sp-data .v{color:var(--ink);font-variant-numeric:tabular-nums;}
+/* 07 bento */
+.sp-bento{background:var(--surface-2);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:4px;padding:8px;}
+.sp-bento i{background:var(--paper);border:1px solid var(--rule);display:block;}
+.sp-bento i.h{grid-column:span 2;grid-row:span 2;background:var(--accent);border-color:var(--accent);}
+.sp-bento i.f{grid-column:span 2;}
+.sp-bento i.w{grid-column:span 2;}
+/* 08 bauhaus */
+.sp-bau{background:#EDE9E0;display:flex;align-items:center;justify-content:center;gap:0;}
+.sp-bau .c{width:52px;height:52px;border-radius:50%;background:#14507E;}
+.sp-bau .s{width:52px;height:52px;background:#D6A200;margin-left:-14px;}
+.sp-bau .t{width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:52px solid #B23A2B;margin-left:-14px;}
+/* 09 safety */
+.sp-safe{background:var(--paper);display:flex;flex-direction:column;}
+.sp-safe .stripe{height:20px;background:repeating-linear-gradient(45deg,#E8B10A 0 12px,#141414 12px 24px);}
+.sp-safe .row{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;}
+/* 10 mono+signal */
+.sp-sig{background:var(--paper);padding:14px;display:flex;align-items:flex-end;gap:6px;}
+.sp-sig i{flex:1;background:var(--rule);display:block;}
+.sp-sig i.a{background:var(--signal);}
+
+/* ============ B · ICON SPECIMENS ============ */
+.iconrow{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--ink);}
+.iconrow svg{display:block;}
+.icap{font-family:var(--f-mono);font-size:8.5px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;text-align:center;margin-top:5px;}
+.ipair{display:flex;flex-direction:column;align-items:center;}
+
+/* ============ C · ANIMATION DEMOS ============ */
+.sq{width:34px;height:34px;background:var(--accent);flex:none;}
+.track{position:relative;height:34px;background:var(--surface-2);border:1px solid var(--rule);}
+.trackwrap{display:flex;flex-direction:column;gap:9px;width:100%;}
+.tlabel{font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;margin-bottom:3px;}
+.puck{position:absolute;top:3px;left:3px;width:26px;height:26px;background:var(--ink);}
+.puck.acc{background:var(--accent);}
+.is-run .puck.e-out{animation:slide 900ms cubic-bezier(.16,1,.3,1) forwards;}
+.is-run .puck.e-lin{animation:slide 900ms linear forwards;}
+.is-run .puck.e-spring{animation:slide 900ms linear(0,.35 12%,.78 22%,1.06 32%,1.14 40%,1.03 52%,.98 62%,1.01 78%,1) forwards;}
+@keyframes slide{to{transform:translateX(var(--dist,180px));}}
+
+/* toggle */
+.tg{width:52px;height:28px;background:var(--rule);border:1px solid var(--rule-hard);position:relative;transition:background 140ms cubic-bezier(.16,1,.3,1);}
+.tg i{position:absolute;top:2px;left:2px;width:22px;height:22px;background:var(--surface);border:1px solid var(--rule-hard);transition:transform 140ms cubic-bezier(.16,1,.3,1);}
+.tg[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);}
+.tg[aria-pressed="true"] i{transform:translateX(24px);}
+.cbx{width:26px;height:26px;border:1.5px solid var(--rule-hard);display:grid;place-items:center;background:var(--surface);}
+.cbx svg{opacity:0;transform:scale(.6);transition:opacity 110ms linear,transform 160ms cubic-bezier(.34,1.56,.64,1);}
+.cbx[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.cbx[aria-pressed="true"] svg{opacity:1;transform:scale(1);}
+.press{border:1px solid var(--rule-hard);padding:6px 12px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;transition:transform 120ms cubic-bezier(.16,1,.3,1),background 120ms linear;}
+.press:active{transform:scale(.94);background:var(--accent-soft);}
+
+/* stagger */
+.bars{display:flex;align-items:flex-end;gap:7px;height:74px;width:100%;justify-content:center;}
+.bars i{width:20px;background:var(--accent);display:block;transform-origin:bottom;transform:scaleY(.06);opacity:.25;}
+.is-run .bars i{animation:rise 460ms cubic-bezier(.16,1,.3,1) forwards;}
+@keyframes rise{to{transform:scaleY(1);opacity:1;}}
+
+/* scroll-driven */
+.strip{overflow-x:auto;display:flex;gap:8px;padding:8px;scrollbar-width:thin;scroll-timeline-name:--strip;scroll-timeline-axis:inline;}
+.strip i{flex:none;width:74px;height:52px;background:var(--surface-2);border:1px solid var(--rule);display:grid;place-items:center;font-family:var(--f-mono);font-size:10px;color:var(--ink-3);}
+.sdwrap{timeline-scope:--strip;}
+.sbar{height:4px;background:var(--rule);position:relative;margin:0 8px 8px;}
+.sbar i{position:absolute;inset:0 auto 0 0;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0));display:block;}
+@supports (animation-timeline:scroll()){
+  .sbar i{animation:grow linear both;animation-timeline:--strip;}
+}
+@keyframes grow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+/* view transition */
+.vt{display:flex;flex-direction:column;gap:6px;width:100%;}
+.vt .card{border:1px solid var(--rule);background:var(--surface-2);padding:9px 10px;display:flex;justify-content:space-between;align-items:center;font-family:var(--f-mono);font-size:11px;}
+.vt .card b{font-weight:600;}
+.vt .detail{border:1px solid var(--accent);background:var(--accent-soft);padding:12px;}
+.vt .detail .big{font-family:var(--f-display);font-size:26px;font-weight:800;letter-spacing:-.03em;}
+::view-transition-old(vtcard),::view-transition-new(vtcard){animation-duration:320ms;}
+
+/* skeleton */
+.sk{display:flex;flex-direction:column;gap:8px;width:100%;}
+.sk .ln{height:12px;background:var(--surface-2);position:relative;overflow:hidden;}
+.sk .ln.w1{width:70%;}.sk .ln.w2{width:92%;}.sk .ln.w3{width:48%;}
+@media (prefers-reduced-motion:no-preference){
+  .sk .ln:after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+    background:linear-gradient(90deg,transparent,var(--accent-soft),transparent);
+    animation:shim 1.25s ease-in-out infinite;}
+}
+@keyframes shim{to{transform:translateX(100%);}}
+.sk.done .ln{background:none;height:auto;}
+.sk.done .ln:after{display:none;}
+.skreal{font-family:var(--f-mono);font-size:11.5px;color:var(--ink);}
+
+/* optimistic */
+.opt{display:flex;flex-direction:column;gap:9px;align-items:center;font-family:var(--f-mono);font-size:11px;}
+.pill{border:1px solid var(--rule-hard);padding:3px 9px 2px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;}
+.pill.p-ok{border-color:var(--ok);color:var(--ok);}
+.pill.p-w{border-color:var(--warn);color:var(--warn);}
+.pill.p-cr{border-color:var(--signal);color:var(--signal);}
+.pill.p-acc{border-color:var(--accent);color:var(--accent);}
+
+/* counter */
+.count{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,7vw,44px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;}
+.count small{font-size:15px;letter-spacing:0;color:var(--ink-3);font-weight:600;}
+
+/* success */
+.okring{width:56px;height:56px;border:1.5px solid var(--rule);display:grid;place-items:center;position:relative;color:var(--ok);}
+.okring svg path{stroke-dasharray:30;stroke-dashoffset:30;}
+.is-run .okring{border-color:var(--ok);}
+.is-run .okring svg path{animation:draw 340ms cubic-bezier(.16,1,.3,1) 60ms forwards;}
+.is-run .okring:after{content:"";position:absolute;inset:-1px;border:1px solid var(--ok);animation:ping 620ms cubic-bezier(.16,1,.3,1) forwards;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+@keyframes ping{from{transform:scale(1);opacity:.7;}to{transform:scale(1.5);opacity:0;}}
+
+/* ============ D · DYNAMIC ELEMENTS ============ */
+.cmdk{width:100%;border:1px solid var(--rule-hard);background:var(--surface);}
+.cmdk input{width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:8px 10px;font-family:var(--f-mono);font-size:12px;color:var(--ink);}
+.cmdk input::placeholder{color:var(--ink-3);}
+.cmdk ul{max-height:96px;overflow:auto;}
+.cmdk li{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;font-family:var(--f-mono);font-size:11px;border-bottom:1px solid var(--rule);}
+.cmdk li:last-child{border-bottom:0;}
+.cmdk li[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);}
+.cmdk li span{color:var(--ink-3);}
+.cmdk li[aria-selected="true"] span{color:var(--accent-ink);opacity:.75;}
+.cmdk .empty{padding:8px 10px;font-family:var(--f-mono);font-size:11px;color:var(--ink-3);}
+
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:34px;gap:5px;width:100%;}
+.bento i{border:1px solid var(--rule);background:var(--surface-2);font-family:var(--f-mono);font-size:9px;letter-spacing:.08em;color:var(--ink-3);display:grid;place-items:center;text-transform:uppercase;font-style:normal;}
+.bento i.hero{grid-column:span 2;grid-row:span 2;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.bento i.feat{grid-column:span 2;}
+
+.live{display:flex;flex-direction:column;gap:8px;width:100%;font-family:var(--f-mono);font-size:11.5px;}
+.live .r{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px dotted var(--rule);padding-bottom:5px;}
+.beat{width:8px;height:8px;background:var(--ok);flex:none;position:relative;}
+@media (prefers-reduced-motion:no-preference){
+  .beat:after{content:"";position:absolute;inset:0;background:var(--ok);animation:ping 1.8s ease-out infinite;}
+}
+.beat.w{background:var(--warn);}
+.beat.w:after{background:var(--warn);}
+
+.grid-tbl{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:11px;}
+.grid-tbl th{
+  text-align:left;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  border-bottom:1px solid var(--rule-hard);padding:4px 6px;cursor:pointer;white-space:nowrap;font-weight:500;
+}
+.grid-tbl th:hover{color:var(--ink);}
+.grid-tbl th[aria-sort]:after{content:" ↓";}
+.grid-tbl th[aria-sort="ascending"]:after{content:" ↑";}
+.grid-tbl td{padding:4px 6px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;}
+.grid-tbl td:last-child,.grid-tbl th:last-child{text-align:right;}
+.grid-tbl.dense td{padding:1px 6px;}
+
+.chips{display:flex;gap:5px;flex-wrap:wrap;}
+.chip{border:1px solid var(--rule-hard);padding:3px 9px 2px;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;transition:background 120ms linear;}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+
+.anchorwrap{position:relative;display:flex;justify-content:center;padding:26px 0 10px;}
+.tip{
+  position:absolute;bottom:calc(100% - 18px);left:50%;transform:translateX(-50%);
+  background:var(--rule-hard);color:var(--paper);font-family:var(--f-mono);font-size:10px;
+  padding:4px 8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 120ms linear,transform 160ms cubic-bezier(.16,1,.3,1);
+}
+.anchorwrap:hover .tip,.anchorwrap:focus-within .tip{opacity:1;transform:translateX(-50%) translateY(-3px);}
+
+.toasts{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:5px;align-items:flex-end;}
+.toast{
+  background:var(--rule-hard);color:var(--paper);font-family:var(--f-mono);font-size:10.5px;
+  padding:6px 10px;display:flex;gap:8px;align-items:center;border-left:3px solid var(--ok);
+  animation:toastin 260ms cubic-bezier(.16,1,.3,1);
+}
+@keyframes toastin{from{opacity:0;transform:translateY(8px);}}
+.toast.out{animation:toastout 200ms ease-in forwards;}
+@keyframes toastout{to{opacity:0;transform:translateX(10px);}}
+
+.insp{display:flex;width:100%;border:1px solid var(--rule);min-height:96px;overflow:hidden;}
+.insp .list{flex:1;min-width:0;}
+.insp .list button{display:block;width:100%;text-align:left;padding:6px 8px;font-family:var(--f-mono);font-size:11px;border-bottom:1px solid var(--rule);}
+.insp .list button[aria-current="true"]{background:var(--accent-soft);color:var(--accent);}
+.insp .panel{
+  flex:0 0 0;width:0;background:var(--surface-2);border-left:1px solid var(--rule);
+  transition:flex-basis 280ms cubic-bezier(.16,1,.3,1),width 280ms cubic-bezier(.16,1,.3,1);
+  overflow:hidden;font-family:var(--f-mono);font-size:10.5px;
+}
+.insp.open .panel{flex:0 0 118px;width:118px;padding:8px;}
+
+.prog{width:100%;display:flex;flex-direction:column;gap:7px;font-family:var(--f-mono);font-size:11px;}
+.prog .bar{height:10px;background:var(--surface-2);border:1px solid var(--rule);position:relative;}
+.prog .bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0;transition:width 420ms cubic-bezier(.16,1,.3,1);display:block;}
+.prog .ticks{display:flex;justify-content:space-between;color:var(--ink-3);font-size:9px;letter-spacing:.1em;}
+
+/* ============ FOOTER ============ */
+footer{margin-top:56px;border-top:2px solid var(--rule-hard);padding:26px 0 60px;}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:6px 26px;margin-top:14px;}
+.srcs li{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);border-bottom:1px dotted var(--rule);padding:5px 0;}
+.srcs a{border:0;}
+.foot-note{color:var(--ink-2);max-width:66ch;font-size:14px;margin-top:8px;}
+
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+}
+</style>
+
+<header class="sheet-head">
+  <div class="wrap">
+    <p class="eyebrow">Fișă de referință · Sistem vizual · Rev 1.0</p>
+    <h1>Clean · Profesional<br><em>Industrial</em></h1>
+    <p class="lede">
+      Patruzeci de clase de lucru pentru interfețe care trebuie să pară <strong>instrument, nu poster</strong>:
+      zece de design, zece de pictogramă, zece de animație, zece de element dinamic.
+      Fiecare unitate are definiție, specificație și un specimen viu — animațiile rulează aici, în pagină.
+      Registrul comun: grilă strictă, tipografie neo-grotescă, mono pentru date, un singur accent, zero decor gratuit.
+    </p>
+    <div class="titleblock">
+      <div class="tb-cell"><span class="tb-k">Unități</span><span class="tb-v">40 / 4 secțiuni</span></div>
+      <div class="tb-cell"><span class="tb-k">Registru</span><span class="tb-v">Clean-Pro-Industrial</span></div>
+      <div class="tb-cell"><span class="tb-k">Emis</span><span class="tb-v">2026-08-18</span></div>
+      <div class="tb-cell"><span class="tb-k">Specimene live</span><span class="tb-v">20 / 40</span></div>
+      <div class="tb-cell"><span class="tb-k">Surse citate</span><span class="tb-v">12</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="indexbar" aria-label="Index secțiuni">
+  <div class="wrap">
+    <a class="ix" href="#a"><b>A</b> · Design <span aria-hidden="true">10</span></a>
+    <a class="ix" href="#b"><b>B</b> · Pictograme <span aria-hidden="true">10</span></a>
+    <a class="ix" href="#c"><b>C</b> · Animații <span aria-hidden="true">10</span></a>
+    <a class="ix" href="#d"><b>D</b> · Elemente dinamice <span aria-hidden="true">10</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= A · DESIGN ================= -->
+<section id="a">
+  <div class="sec-head">
+    <h2><span>A</span> · Clase de design</h2>
+    <p class="sec-note">Limbaje vizuale complete. Se alege UNUL ca bază; restul intră doar ca accent local.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DSG-01</span><h3>Swiss International</h3><span class="aka">neo-grotesc / grilă modulară</span></div>
+      <p class="def">Grila e vizibilă și non-negociabilă. Tipografie neo-grotescă, aliniere la stânga, ierarhie prin corp și greutate — nu prin culoare. Baza istorică a tot ce numim azi „clean”.</p>
+      <div class="demo spec-tile sp-swiss">
+        <span class="blk"></span>
+        <span class="t">Ordine<br>înainte de<br>ornament</span>
+        <span class="r">GRID 12 · GUTTER 24 · BASELINE 8</span>
+      </div>
+      <dl class="spec">
+        <div><dt>Tipar</dt><dd>Helvetica / Inter · tracking −0.02em</dd></div>
+        <div><dt>Culoare</dt><dd>alb-negru + 1 accent</dd></div>
+        <div><dt>Riscul</dt><dd>rece, indistinct fără voce</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DSG-02</span><h3>Industrial Brutalism</h3><span class="aka">tactical telemetry</span></div>
+      <p class="def">Borduri solide, colț de 90°, majuscule masive lipite (line-height 0.85), mono pentru orice cifră. Fără gradient, fără umbră difuză, fără translucid. Interfața arată ca un panou de control, pentru că asta e.</p>
+      <div class="demo spec-tile sp-brut">
+        <span class="b">Emite AWB</span>
+        <span class="b b2">Anulează ///</span>
+      </div>
+      <dl class="spec">
+        <div><dt>Tipar</dt><dd>Archivo Black + JetBrains Mono</dd></div>
+        <div><dt>Radius</dt><dd>0px — obligatoriu</dd></div>
+        <div><dt>Riscul</dt><dd>obosește la 8h de folosire</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DSG-03</span><h3>Engineered Minimalism</h3><span class="aka">precision UI · școala Linear/Stripe</span></div>
+      <p class="def">Densitate de interacțiune, nu densitate vizuală: fiecare element răspunde la hover, focus și tastatură. Suprafețe neutre stratificate, hairline de 1px, spațiere măsurată, micro-detaliu precis.</p>
+      <div class="demo spec-tile sp-prec">
+        <span class="row"><i class="dot"></i><i class="ln s"></i><i class="ln"></i></span>
+        <span class="row"><i class="dot" style="background:var(--ink-3)"></i><i class="ln s"></i><i class="ln"></i></span>
+        <span class="row"><i class="dot" style="background:var(--ink-3)"></i><i class="ln s"></i><i class="ln"></i></span>
+      </div>
+      <dl class="spec">
+        <div><dt>Semnătura</dt><dd>1px rule + ⌘K + shortcut peste tot</dd></div>
+        <div><dt>Contrast</dt><dd>3 niveluri de suprafață, max</dd></div>
+        <div><dt>Riscul</dt><dd>a devenit default → indistinct</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DSG-04</span><h3>Blueprint / Desen tehnic</h3><span class="aka">drafting</span></div>
+      <p class="def">Fond saturat cu grilă de hârtie milimetrică, linii albe subțiri, cote și cruci de reper. Comunică „măsurat, verificabil”. Excelent pentru configuratoare, editoare de layout, planuri.</p>
+      <div class="demo spec-tile sp-blue">
+        <span class="cr"></span><span class="fig"></span><span class="lbl">SC 1:20 · REV C</span>
+      </div>
+      <dl class="spec">
+        <div><dt>Grilă</dt><dd>13px, linie 1px la 14% alb</dd></div>
+        <div><dt>Adnotare</dt><dd>cote, leader lines, ⊕</dd></div>
+        <div><dt>Riscul</dt><dd>ilizibil sub 12px pe fond de grilă</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DSG-05</span><h3>Terminal / Mono-first</h3><span class="aka">CLI aesthetic</span></div>
+      <p class="def">Un singur corp de literă monospațiat pentru tot. Aliniere pe coloană de caractere, cursor bloc, prompt. Semnalează unealtă pentru operator, nu produs pentru consumator.</p>
+      <div class="demo spec-tile sp-term">
+        <div><span class="dim">$</span> sync --orders</div>
+        <div><span class="dim">→</span> 128 ok · 2 retry</div>
+        <div><span class="dim">$</span> <span class="cur"></span></div>
+      </div>
+      <dl class="spec">
+        <div><dt>Corp</dt><dd>11–13px, line-height 1.5</dd></div>
+        <div><dt>Culoare</dt><dd>1 fosfor + 2 tonuri stinse</dd></div>
+        <div><dt>Riscul</dt><dd>exclude userii non-tehnici</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DSG-06</span><h3>Datasheet</h3><span class="aka">fișă tehnică / spec sheet</span></div>
+      <p class="def">Perechi cheie–valoare cu conducător punctat, bloc de titlu, revizie, unități explicite. Orice cifră are lângă ea unitatea și sursa. Formatul care face un tabel să pară document oficial.</p>
+      <div class="demo spec-tile sp-data">
+        <span class="r"><span class="k">Cost achiziție</span><span class="l"></span><span class="v">18,40 RON</span></span>
+        <span class="r"><span class="k">Marjă brută</span><span class="l"></span><span class="v">61,2 %</span></span>
+        <span class="r"><span class="k">Break-even ROAS</span><span class="l"></span><span class="v">2,51 ×</span></span>
+        <span class="r"><span class="k">Sursă</span><span class="l"></span><span class="v">catalog · rev 12</span></span>
+      </div>
+      <dl class="spec">
+        <div><dt>Cifre</dt><dd>tabular-nums, aliniat dreapta</dd></div>
+        <div><dt>Obligatoriu</dt><dd>unitate + moment + sursă</dd></div>
+        <div><dt>Riscul</dt><dd>ziduri de text fără ierarhie</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DSG-07</span><h3>Bento modular</h3><span class="aka">sistem de dale</span></div>
+      <p class="def">Conținutul se împarte în dreptunghiuri de mărimi diferite, fiecare cu un singur tip de informație. Câștigă la „privire de ansamblu” — bate lista-per-metrică la timp de scanare. Max două dale-erou per ecran.</p>
+      <div class="demo spec-tile sp-bento">
+        <i class="h"></i><i class="f"></i><i></i><i></i><i class="w"></i><i></i><i></i>
+      </div>
+      <dl class="spec">
+        <div><dt>Grilă</dt><dd>12 col · gap 16 · padding 24</dd></div>
+        <div><dt>Reflow</dt><dd>container queries, nu viewport</dd></div>
+        <div><dt>Riscul</dt><dd>colaj decorativ fără ierarhie</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DSG-08</span><h3>Bauhaus geometric</h3><span class="aka">constructivist</span></div>
+      <p class="def">Cerc, pătrat, triunghi în culori primare deschise, folosite ca sistem de semne — nu ca ilustrație. Aduce căldură și memorabilitate într-un registru altfel sever. Se dozează: maximum o suprafață per ecran.</p>
+      <div class="demo spec-tile sp-bau">
+        <span class="c"></span><span class="s"></span><span class="t"></span>
+      </div>
+      <dl class="spec">
+        <div><dt>Formă</dt><dd>3 primitive, zero ilustrație</dd></div>
+        <div><dt>Culoare</dt><dd>primare desaturate 10–15%</dd></div>
+        <div><dt>Riscul</dt><dd>alunecă spre „startup 2019”</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DSG-09</span><h3>Safety &amp; Signage</h3><span class="aka">ISO 7010 / DIN 4844</span></div>
+      <p class="def">Culoarea și forma codifică sensul înainte de text: triunghi galben = atenție, cerc albastru = obligatoriu, cerc roșu barat = interdicție, pătrat verde = stare sigură. Standard preluat direct din industrie.</p>
+      <div class="demo spec-tile sp-safe">
+        <span class="stripe"></span>
+        <span class="row">
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20.5H2Z" fill="#E8B10A" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="#141414" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.15" fill="#141414"/></svg>
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#14507E"/><path d="M7.5 12.4 10.6 15.5 16.5 9.2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7" fill="none" stroke="#B23A2B" stroke-width="2.6"/><path d="M6 18 18 6" stroke="#B23A2B" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </span>
+      </div>
+      <dl class="spec">
+        <div><dt>Regulă</dt><dd>forma poartă sensul, culoarea îl întărește</dd></div>
+        <div><dt>Contrast</dt><dd>≥ 4.5:1 · funcționează monocrom</dd></div>
+        <div><dt>Riscul</dt><dd>alarmism dacă totul e galben</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DSG-10</span><h3>Monocrom + Semnal</h3><span class="aka">60 / 30 / 10</span></div>
+      <p class="def">Toată interfața pe scară de gri; culoarea apare exclusiv pe acțiunea-cheie și pe stările semantice. Efect Von Restorff: ce e colorat e ce trebuie apăsat. Cea mai ieftină disciplină cu cel mai mare efect.</p>
+      <div class="demo spec-tile sp-sig">
+        <i style="height:34%"></i><i style="height:52%"></i><i style="height:44%"></i><i class="a" style="height:88%"></i><i style="height:40%"></i><i style="height:58%"></i><i style="height:30%"></i>
+      </div>
+      <dl class="spec">
+        <div><dt>Raport</dt><dd>60 neutru / 30 suprafață / 10 accent</dd></div>
+        <div><dt>Separat</dt><dd>semantic ≠ accent de brand</dd></div>
+        <div><dt>Riscul</dt><dd>accentul se diluează dacă e peste tot</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= B · PICTOGRAME ================= -->
+<section id="b">
+  <div class="sec-head">
+    <h2><span>B</span> · Clase de pictogramă</h2>
+    <p class="sec-note">Un produs folosește O clasă de bază + maximum una secundară pentru stări. Amestecul de familii e primul semn de sistem nedisciplinat.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">PIC-01</span><h3>Linie 24 / 1.5</h3><span class="aka">Lucide, Feather</span></div>
+      <p class="def">Grilă strictă 24px, contur 1.5px, capete rotunjite, geometrie redusă la esențial. Default-ul rezonabil pentru aplicații web dense — nu concurează cu textul.</p>
+      <div class="demo"><div class="demo-body stage iconrow">
+        <div class="ipair"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span class="icap">1.5px</span></div>
+        <div class="ipair"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span class="icap">24 grid</span></div>
+        <div class="ipair"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21"/></svg><span class="icap">optic</span></div>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Volum</dt><dd>~1.500 icoane</dd></div>
+        <div><dt>Lipsă</dt><dd>fără logo-uri de brand</dd></div>
+        <div><dt>Potrivire</dt><dd>DSG-03, DSG-01</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">PIC-02</span><h3>Linie 24 / 2</h3><span class="aka">Tabler, Remix</span></div>
+      <p class="def">Același grid, contur 2px. Câștigă vizibilitate în bare de unelte dese și pe ecrane luminoase de atelier/depozit; pierde finețe lângă text mic.</p>
+      <div class="demo"><div class="demo-body stage iconrow">
+        <div class="ipair"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span class="icap">2px</span></div>
+        <div class="ipair"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span class="icap">high-vis</span></div>
+        <div class="ipair"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21"/></svg><span class="icap">5.000+</span></div>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Volum</dt><dd>5.000–6.000 icoane</dd></div>
+        <div><dt>Prag</dt><dd>nu sub 20px afișat</dd></div>
+        <div><dt>Potrivire</dt><dd>DSG-02, DSG-09</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">PIC-03</span><h3>Multi-weight variabil</h3><span class="aka">Phosphor · 6 greutăți</span></div>
+      <p class="def">Aceeași icoană în thin → bold → fill. Greutatea devine token de stare: normal = regular, hover = bold, activ = fill. Un singur set acoperă toată ierarhia, fără amestec de familii.</p>
+      <div class="demo"><div class="demo-body stage iconrow" style="gap:12px">
+        <div class="ipair"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".75" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span class="icap">thin</span></div>
+        <div class="ipair"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span class="icap">light</span></div>
+        <div class="ipair"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span class="icap">bold</span></div>
+        <div class="ipair"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5Z" fill="currentColor"/><path d="M3 7.5 12 12l9-4.5M12 12v9" stroke="var(--paper)" stroke-width="1.4" fill="none"/></svg><span class="icap">fill</span></div>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Volum</dt><dd>~6.000+ / 6 variante</dd></div>
+        <div><dt>Mapare</dt><dd>greutate = stare, nu gust</dd></div>
+        <div><dt>Potrivire</dt><dd>orice sistem cu multe stări</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">PIC-04</span><h3>Solid / Plin</h3><span class="aka">glyph</span></div>
+      <p class="def">Siluetă plină, fără contur. Citibilă la 16px și mai jos, unde linia se închide în praf. Convenția clasică: contur = inactiv, plin = selectat.</p>
+      <div class="demo"><div class="demo-body stage iconrow">
+        <div class="ipair"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 2.5 21.5 7.75v8.5L12 21.5 2.5 16.25v-8.5Z" fill="currentColor"/></svg><span class="icap">selectat</span></div>
+        <div class="ipair"><svg width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M7.6 12.4 10.7 15.5 16.6 9.2" stroke="var(--paper)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="icap">16px ok</span></div>
+        <div class="ipair" style="opacity:.4"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.5 21.5 7.75v8.5L12 21.5 2.5 16.25v-8.5Z"/></svg><span class="icap">inactiv</span></div>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Prag</dt><dd>≤ 16px → plin obligatoriu</dd></div>
+        <div><dt>Pereche</dt><dd>același contur, aceeași siluetă</dd></div>
+        <div><dt>Riscul</dt><dd>pete grele într-o bară densă</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">PIC-05</span><h3>Duotone</h3><span class="aka">două tonuri / opacitate divizată</span></div>
+      <p class="def">Un plan de fundal la 20–30% opacitate sub conturul principal. Adaugă un nivel de citire fără să adauge culoare. Util pentru pictograme mari, în empty states și onboarding.</p>
+      <div class="demo"><div class="demo-body stage iconrow">
+        <div class="ipair"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2.5 21.5 7.75v8.5L12 21.5 2.5 16.25v-8.5Z" fill="currentColor" opacity=".22"/><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 7.5 12 12l9-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="icap">22% + 1.5px</span></div>
+        <div class="ipair"><svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor" opacity=".22"/><path d="M12 7v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.1" fill="currentColor"/></svg><span class="icap">empty state</span></div>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Opacitate</dt><dd>0.20 – 0.30, fix pe token</dd></div>
+        <div><dt>Scară</dt><dd>≥ 28px, altfel se face pastă</dd></div>
+        <div><dt>Riscul</dt><dd>dispare pe fond colorat</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">PIC-06</span><h3>ISOTYPE</h3><span class="aka">Neurath &amp; Arntz · pictogramă de date</span></div>
+      <p class="def">Cantitatea se arată prin repetarea unității, nu prin mărirea ei. Un simbol = o cantitate fixă. Rămâne cea mai onestă formă de infografic — imposibil de distorsionat prin scalare.</p>
+      <div class="demo"><div class="demo-body stage" style="flex-direction:column;gap:8px">
+        <div class="iconrow" style="gap:5px">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v13H4z" fill="currentColor"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v13H4z" fill="currentColor"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v13H4z" fill="currentColor"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v13H4z" fill="currentColor"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="opacity:.28"><path d="M4 6h16v13H4z" fill="currentColor"/></svg>
+        </div>
+        <p class="mono" style="font-size:10px;letter-spacing:.1em;color:var(--ink-3)">1 ▢ = 100 COLETE · 440 LIVRATE</p>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Regulă</dt><dd>repetă unitatea, nu o scala</dd></div>
+        <div><dt>Rest</dt><dd>fracțiune = unitate tăiată/stinsă</dd></div>
+        <div><dt>Potrivire</dt><dd>rapoarte, PDF, print</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">PIC-07</span><h3>Wayfinding AIGA / DOT</h3><span class="aka">siluetă de semnalizare</span></div>
+      <p class="def">Cele 50 de simboluri standardizate pentru aeroporturi și gări: siluetă plină, contrast maxim, zero detaliu interior, funcționează de la 30 de metri. Sursa de adevăr pentru orice icoană „de orientare”.</p>
+      <div class="demo"><div class="demo-body stage iconrow">
+        <div class="ipair"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.6" fill="currentColor"/><path d="M9 8.4h6l1.6 7h-2.1l-.4 6.4h-4.2L9.5 15.4H7.4Z" fill="currentColor"/></svg><span class="icap">persoană</span></div>
+        <div class="ipair"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15.4 21.6 9.2l-3.3 5.4-2.6.7-2.4-2.9-2.2.6 1.5 3.1-2.4.6Z" fill="currentColor"/><path d="M3 19h18" stroke="currentColor" stroke-width="1.6"/></svg><span class="icap">transport</span></div>
+        <div class="ipair"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3v18M13 12H4l4-4.5M4 12l4 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="icap">direcție</span></div>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Test</dt><dd>lizibil la 1/10 din mărime</dd></div>
+        <div><dt>Detaliu</dt><dd>zero linii interioare</dd></div>
+        <div><dt>Potrivire</dt><dd>chioșc, POS, ecran de depozit</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">PIC-08</span><h3>Hazard geometric</h3><span class="aka">ISO 7010 · forma poartă sensul</span></div>
+      <p class="def">Nu e stil, e protocol: triunghi = avertizare, cerc plin = obligație, cerc barat = interdicție, pătrat = informație/salvare. Se citește corect și de un daltonist, și în alb-negru.</p>
+      <div class="demo"><div class="demo-body stage iconrow">
+        <div class="ipair"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4 22 20.5H2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.05" fill="currentColor"/></svg><span class="icap">avertizare</span></div>
+        <div class="ipair"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.4v5.6M12 16.4h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="icap">obligatoriu</span></div>
+        <div class="ipair"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.6 12.4 10.7 15.5 16.6 9.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="icap">stare sigură</span></div>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Invariant</dt><dd>sensul rezistă fără culoare</dd></div>
+        <div><dt>Sistem</dt><dd>ISO 7010 / DIN 4844</dd></div>
+        <div><dt>Potrivire</dt><dd>alerte, praguri, erori critice</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">PIC-09</span><h3>Adnotare tehnică</h3><span class="aka">crosshair, cotă, reper</span></div>
+      <p class="def">Nu icoane de acțiune, ci marcaje: cruci de reper, linii de cotă cu săgeți, leader lines punctate, ⊕ și ®/™ folosite ca elemente structurale. Fac interfața să pară calibrată.</p>
+      <div class="demo"><div class="demo-body stage iconrow">
+        <div class="ipair"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="5"/></svg><span class="icap">reper ⊕</span></div>
+        <div class="ipair"><svg width="46" height="34" viewBox="0 0 34 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M4 6v12M30 6v12"/><path d="M4 12h26"/><path d="M7 9.6 4 12l3 2.4M27 9.6 30 12l-3 2.4"/><rect x="12" y="8.5" width="10" height="7" fill="var(--paper)" stroke="none"/></svg><span class="icap">cotă</span></div>
+        <div class="ipair"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.2"><path d="M4 20 12 8" stroke-dasharray="2 2"/><path d="M12 8h8"/><circle cx="4" cy="20" r="1.6" fill="currentColor" stroke="none"/></svg><span class="icap">leader</span></div>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Contur</dt><dd>1–1.2px, hairline</dd></div>
+        <div><dt>Rol</dt><dd>structural, nu interactiv</dd></div>
+        <div><dt>Riscul</dt><dd>userii le apasă crezând că-s butoane</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">PIC-10</span><h3>Bitmap / pixel-grid</h3><span class="aka">16px, fără antialias</span></div>
+      <p class="def">Desenat pe grilă de pixeli întregi, cu <code class="mono">shape-rendering:crispEdges</code>. Perechea firească a registrului terminal; are personalitate puternică și de aceea se folosește punctual.</p>
+      <div class="demo"><div class="demo-body stage iconrow">
+        <div class="ipair"><svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><path d="M2 4h12v2H2zM2 6h2v8H2zM12 6h2v8h-2zM4 12h8v2H4zM7 7h2v4H7z"/></svg><span class="icap">cutie</span></div>
+        <div class="ipair"><svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><path d="M2 8h2v2H2zM4 10h2v2H4zM6 12h2v-2H6zM8 10h2V8H8zM10 8h2V6h-2zM12 6h2V4h-2z"/></svg><span class="icap">check</span></div>
+        <div class="ipair"><svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><path d="M3 3h10v1H3zM3 4h1v8H3zM12 4h1v8h-1zM3 12h10v1H3zM6 6h4v1H6zM6 8h4v1H6z"/></svg><span class="icap">fișier</span></div>
+      </div></div>
+      <dl class="spec">
+        <div><dt>Grilă</dt><dd>16×16 sau 8×8, întregi</dd></div>
+        <div><dt>Scalare</dt><dd>doar multipli de 2×</dd></div>
+        <div><dt>Potrivire</dt><dd>DSG-05 · badge-uri de status</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= C · ANIMAȚII ================= -->
+<section id="c">
+  <div class="sec-head">
+    <h2><span>C</span> · Clase de animație</h2>
+    <p class="sec-note">Toate rulează aici. Apasă RULEAZĂ. Buget: 100–300ms pentru feedback, sub 400ms pentru tranziții — peste 500ms rupe fluxul.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="unit" data-demo="micro">
+      <div class="unit-head"><span class="code">ANM-01</span><h3>Micro-feedback</h3><span class="aka">100–160ms · stare</span></div>
+      <p class="def">Cel mai scurt strat: toggle, checkbox, apăsare. Confirmă că sistemul a înregistrat gestul, înainte ca rezultatul să existe. Fără el, userul apasă a doua oară.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Interactiv — apasă</span></div>
+        <div class="demo-body stage" style="gap:18px">
+          <button class="tg" aria-pressed="false" aria-label="Comută notificările"><i></i></button>
+          <button class="cbx" aria-pressed="false" aria-label="Bifează"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></button>
+          <button class="press">Apasă</button>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Durată</dt><dd>100ms micro · 160ms buton</dd></div>
+        <div><dt>Latență</dt><dd>hover &lt;100 · press &lt;150ms</dd></div>
+        <div><dt>Proprietăți</dt><dd>transform + opacity (GPU)</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-demo="ease">
+      <div class="unit-head"><span class="code">ANM-02</span><h3>Perechea de easing</h3><span class="aka">out la intrare, in la ieșire</span></div>
+      <p class="def">Intrările decelerează (ease-out), ieșirile accelerează (ease-in), mișcarea între două puncte face ambele. <strong>Linear niciodată</strong> pentru deplasare spațială — doar pentru rotații, progres, timere.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Comparație</span><button class="run" data-run>Rulează</button></div>
+        <div class="demo-body">
+          <div class="trackwrap">
+            <div><span class="tlabel">cubic-bezier(.16,1,.3,1) — corect</span><div class="track"><i class="puck acc e-out"></i></div></div>
+            <div><span class="tlabel">linear — robotic</span><div class="track"><i class="puck e-lin"></i></div></div>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Enter</dt><dd>cubic-bezier(.16,1,.3,1)</dd></div>
+        <div><dt>Exit</dt><dd>cubic-bezier(.7,0,.84,0)</dd></div>
+        <div><dt>Excepție</dt><dd>linear = doar progres/spinner</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-demo="spring">
+      <div class="unit-head"><span class="code">ANM-03</span><h3>Spring / fizic</h3><span class="aka">stiffness · damping</span></div>
+      <p class="def">Nu are durată, are masă. Depășește ținta și se așează. Se folosește unde gestul e „tactil” — drag, sheet, comutator mare. Overshoot maxim ~15%, altfel devine jucărie.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Spring vs ease-out</span><button class="run" data-run>Rulează</button></div>
+        <div class="demo-body">
+          <div class="trackwrap">
+            <div><span class="tlabel">spring · stiffness 300 / damping 25</span><div class="track"><i class="puck acc e-spring"></i></div></div>
+            <div><span class="tlabel">ease-out — pentru referință</span><div class="track"><i class="puck e-out"></i></div></div>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Parametri</dt><dd>stiffness 300 · damping 25</dd></div>
+        <div><dt>În CSS</dt><dd>funcția linear() cu puncte</dd></div>
+        <div><dt>Nu pentru</dt><dd>date, tabele, cifre</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-demo="stagger">
+      <div class="unit-head"><span class="code">ANM-04</span><h3>Stagger</h3><span class="aka">secvențiere · 40–80ms</span></div>
+      <p class="def">Elementele înrudite intră unul după altul, nu toate odată. Ochiul primește o ordine de citire gratuit. Peste ~8 elemente, decalajul se scurtează sau ultimul intră prea târziu.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Decalaj 60ms</span><button class="run" data-run>Rulează</button></div>
+        <div class="demo-body stage">
+          <div class="bars">
+            <i style="height:44%;animation-delay:0ms"></i><i style="height:66%;animation-delay:60ms"></i><i style="height:38%;animation-delay:120ms"></i><i style="height:88%;animation-delay:180ms"></i><i style="height:54%;animation-delay:240ms"></i><i style="height:72%;animation-delay:300ms"></i>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Decalaj</dt><dd>40–80ms · 60 e sigur</dd></div>
+        <div><dt>Plafon</dt><dd>total ≤ 600ms</dd></div>
+        <div><dt>Riscul</dt><dd>liste lungi → așteptare</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit sdwrap">
+      <div class="unit-head"><span class="code">ANM-05</span><h3>Scroll-driven</h3><span class="aka">animation-timeline: scroll()</span></div>
+      <p class="def">Animația e legată de poziția de scroll, nu de timp — fără listener JS, rulează pe compositor. Bară de progres la citire, header care se condensează, carduri care apar la intrarea în viewport.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Trage strip-ul lateral →</span></div>
+        <div class="sbar" style="margin-top:8px"><i></i></div>
+        <div class="strip" id="sdstrip">
+          <i>01</i><i>02</i><i>03</i><i>04</i><i>05</i><i>06</i><i>07</i><i>08</i>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>API</dt><dd>scroll() · view()</dd></div>
+        <div><dt>Cost</dt><dd>0 JS · fir de compositor</dd></div>
+        <div><dt>Fallback</dt><dd>@supports + listener</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-demo="vt">
+      <div class="unit-head"><span class="code">ANM-06</span><h3>View Transitions</h3><span class="aka">element partajat · listă → detaliu</span></div>
+      <p class="def">Browserul fotografiază starea veche, aplică starea nouă și animează între ele. Elementul cu același <code class="mono">view-transition-name</code> se transformă continuu — userul nu pierde contextul.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Listă ↔ detaliu</span><button class="run" data-vt>Deschide</button></div>
+        <div class="demo-body">
+          <div class="vt" id="vtdemo"></div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Durată</dt><dd>280–340ms</dd></div>
+        <div><dt>Cheie</dt><dd>view-transition-name unic</dd></div>
+        <div><dt>Fallback</dt><dd>crossfade, fără morph</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-demo="skel">
+      <div class="unit-head"><span class="code">ANM-07</span><h3>Skeleton + shimmer</h3><span class="aka">performanță percepută</span></div>
+      <p class="def">Forme-fantomă cu dimensiunile finale și o trecere de lumină. Aceeași durată reală pare mai scurtă, iar layout-ul nu sare (CLS 0). Skeleton bate spinner-ul, mereu.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Încărcare simulată 1.2s</span><button class="run" data-run>Rulează</button></div>
+        <div class="demo-body">
+          <div class="sk" id="skdemo">
+            <span class="ln w2"></span><span class="ln w1"></span><span class="ln w3"></span>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Regulă</dt><dd>min-height egal cu finalul</dd></div>
+        <div><dt>Shimmer</dt><dd>1.2–1.5s, ease-in-out</dd></div>
+        <div><dt>Prag</dt><dd>&lt;300ms → nu arăta nimic</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-demo="opt">
+      <div class="unit-head"><span class="code">ANM-08</span><h3>Optimistic + reconciliere</h3><span class="aka">patch instant, apoi adevăr</span></div>
+      <p class="def">UI-ul se schimbă imediat, cererea pleacă în fundal, iar la răspuns starea se confirmă sau se retrage cu un motiv clar. Sub pragul Doherty de 400ms, orice acțiune trebuie să dea deja un semn.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Marchează încasat (COD)</span></div>
+        <div class="demo-body stage">
+          <div class="opt" id="optdemo">
+            <span class="pill p-w" data-state>În așteptare</span>
+            <button class="press" data-opt>Marchează plătit</button>
+            <span class="mono" style="font-size:9.5px;letter-spacing:.1em;color:var(--ink-3)" data-hint>Patch local instant · confirmare la 900ms</span>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Prag</dt><dd>feedback &lt; 400ms (Doherty)</dd></div>
+        <div><dt>Rollback</dt><dd>revenire + cauză, nu doar eroare</dd></div>
+        <div><dt>Sursa</dt><dd>reconciliere pe onSettled</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-demo="count">
+      <div class="unit-head"><span class="code">ANM-09</span><h3>Rulaj de cifră</h3><span class="aka">count-up · tabular-nums</span></div>
+      <p class="def">Cifra urcă spre valoarea reală în ~700ms, cu ease-out, pe lățime fixă de caracter. Semnalează „datele tocmai s-au actualizat” fără notificare. Monoton crescător — niciodată nu sare peste țintă.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Venit azi</span><button class="run" data-run>Rulează</button></div>
+        <div class="demo-body stage">
+          <span class="count" id="cnt" data-to="4820">0 <small>RON</small></span>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Durată</dt><dd>600–800ms, ease-out</dd></div>
+        <div><dt>Obligatoriu</dt><dd>font-variant-numeric: tabular-nums</dd></div>
+        <div><dt>Riscul</dt><dd>pe update-uri dese → zgomot</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-demo="ok">
+      <div class="unit-head"><span class="code">ANM-10</span><h3>Confirmare de succes</h3><span class="aka">peak-end · „juice” reținut</span></div>
+      <p class="def">Finalul unei acțiuni e ce se ține minte. Feedbackul legat de <em>reușită</em> crește competența percepută — dar supra-amplificarea o scade, pentru că ascunde legătura cauză→efect. Deci: scurt, clar, o singură dată.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Factură emisă</span><button class="run" data-run>Rulează</button></div>
+        <div class="demo-body stage">
+          <span class="okring"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Durată</dt><dd>≤ 600ms, o singură dată</dd></div>
+        <div><dt>Interzis</dt><dd>confetti la fiecare salvare</dd></div>
+        <div><dt>Obligatoriu</dt><dd>prefers-reduced-motion</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= D · ELEMENTE DINAMICE ================= -->
+<section id="d">
+  <div class="sec-head">
+    <h2><span>D</span> · Elemente dinamice</h2>
+    <p class="sec-note">Componente care își schimbă starea în timp real. Toate demonstrațiile sunt funcționale — scrie, sortează, filtrează.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DYN-01</span><h3>Paletă de comenzi</h3><span class="aka">⌘K · fuzzy search</span></div>
+      <p class="def">Un singur câmp care ajunge oriunde: navigare, acțiuni, căutare de entități. Reduce meniul la o convenție învățată o dată. Semnătura interfețelor de operator.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Scrie: fact, retur, awb…</span></div>
+        <div class="demo-body">
+          <div class="cmdk">
+            <input id="ck" type="text" placeholder="⌘K  caută sau execută…" aria-label="Paletă de comenzi" autocomplete="off">
+            <ul id="cklist" role="listbox" aria-label="Rezultate"></ul>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Deschidere</dt><dd>⌘K / Ctrl+K global</dd></div>
+        <div><dt>Ordonare</dt><dd>recent + frecvent, nu alfabetic</dd></div>
+        <div><dt>Obligatoriu</dt><dd>stare goală cu sugestii</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DYN-02</span><h3>Grilă bento</h3><span class="aka">erou / suport / metrică / accent</span></div>
+      <p class="def">Patru tipuri de dală cu span fix: erou 4–6×2, suport 3–4, metrică 2–3, accent 1–2 cu o singură informație. Reflow prin container queries, ca dala să reacționeze la propria lățime, nu la viewport.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Span-uri tipizate</span></div>
+        <div class="demo-body">
+          <div class="bento">
+            <i class="hero">Erou</i><i class="feat">Suport</i><i>KPI</i><i>KPI</i><i class="feat">Suport</i><i>·</i><i>·</i><i>·</i><i>·</i>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Bază</dt><dd>12 col · gap 16 · pad 24</dd></div>
+        <div><dt>Colaps</dt><dd>768px erou full · 375px stivă</dd></div>
+        <div><dt>Limită</dt><dd>max 2 dale-erou / secțiune</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DYN-03</span><h3>Puls de stare live</h3><span class="aka">telemetrie · aria-live</span></div>
+      <p class="def">Valori care se actualizează singure, cu un indicator de „viu” și marcaj de prospețime. Regula: se anunță politicos la cititorul de ecran și nu se re-animă la fiecare tick, doar la schimbare reală.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Actualizare la 3s</span></div>
+        <div class="demo-body">
+          <div class="live" aria-live="polite">
+            <span class="r"><span><i class="beat"></i> Sincronizare comenzi</span><b id="lv1">acum 2s</b></span>
+            <span class="r"><span><i class="beat"></i> Coadă printare</span><b id="lv2">0</b></span>
+            <span class="r"><span><i class="beat w"></i> Reconciliere AWB</span><b id="lv3">3 în așteptare</b></span>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Anunț</dt><dd>aria-live="polite"</dd></div>
+        <div><dt>Prospețime</dt><dd>„acum Xs”, nu doar valoarea</dd></div>
+        <div><dt>Riscul</dt><dd>pâlpâire → ignorare</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DYN-04</span><h3>Sparkline</h3><span class="aka">micro-grafic în linie de text</span></div>
+      <p class="def">Trendul lângă cifră, în același rând. Fără axe, fără legendă — doar formă, umplere discretă și capătul evidențiat, pentru că ultima valoare e cea care contează.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Treci cu mouse-ul peste</span><span id="spval" class="mono">14 zile</span></div>
+        <div class="demo-body stage" style="flex-direction:column;gap:6px">
+          <svg id="spark" width="100%" height="62" viewBox="0 0 220 62" preserveAspectRatio="none" role="img" aria-label="Trend vânzări 14 zile"></svg>
+          <span class="mono" style="font-size:9.5px;letter-spacing:.1em;color:var(--ink-3)">CAPĂT EVIDENȚIAT · FĂRĂ AXE</span>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Înălțime</dt><dd>20–60px, aspect liber</dd></div>
+        <div><dt>Emfază</dt><dd>punct pe ultima valoare</dd></div>
+        <div><dt>Obligatoriu</dt><dd>aria-label cu perioada</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DYN-05</span><h3>Data grid</h3><span class="aka">sortare · densitate · antet lipit</span></div>
+      <p class="def">Tabelul ca instrument: antet lipit, sortare pe coloană, comutator de densitate, cifre tabulare aliniate la dreapta. La peste ~200 de rânduri, virtualizare — altfel scroll-ul se îneacă.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Click pe antet</span><button class="run" id="dens">Densitate</button></div>
+        <div class="demo-body" style="overflow-x:auto">
+          <table class="grid-tbl" id="tbl">
+            <thead><tr>
+              <th data-k="sku" scope="col">SKU</th>
+              <th data-k="qty" scope="col">Buc</th>
+              <th data-k="val" scope="col">Valoare</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Densitate</dt><dd>compact 24px / confort 34px</dd></div>
+        <div><dt>Prag</dt><dd>&gt;200 rânduri → virtualizare</dd></div>
+        <div><dt>Obligatoriu</dt><dd>aria-sort pe coloana activă</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DYN-06</span><h3>Chips de filtrare</h3><span class="aka">fațete · stare în URL</span></div>
+      <p class="def">Filtrele active sunt vizibile, nu ascunse într-un dropdown, și fiecare se poate scoate individual. Starea trăiește în URL, ca link-ul să reproducă exact ce vede omul.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Comută fațetele</span><span class="mono" id="fcount">42 rezultate</span></div>
+        <div class="demo-body" style="display:flex;flex-direction:column;gap:10px">
+          <div class="chips" id="chips">
+            <button class="chip" aria-pressed="false" data-n="12">Nelivrate</button>
+            <button class="chip" aria-pressed="false" data-n="18">Ramburs</button>
+            <button class="chip" aria-pressed="false" data-n="7">Retur</button>
+            <button class="chip" aria-pressed="false" data-n="5">Neplătite</button>
+          </div>
+          <code class="mono" id="furl" style="font-size:10px;color:var(--ink-3);word-break:break-all">/comenzi</code>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Stare</dt><dd>URL = sursa de adevăr</dd></div>
+        <div><dt>Feedback</dt><dd>numărul se schimbă imediat</dd></div>
+        <div><dt>Obligatoriu</dt><dd>„șterge toate” când &gt;2 active</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DYN-07</span><h3>Popover ancorat</h3><span class="aka">CSS anchor · top layer</span></div>
+      <p class="def">Tooltip și meniu poziționate față de declanșator, cu întoarcere automată când ar ieși din ecran. Ce cerea Popper.js sau Floating UI se face acum nativ, în top layer, cu focus tratat de browser.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Hover sau Tab pe buton</span></div>
+        <div class="demo-body stage">
+          <span class="anchorwrap">
+            <span class="tip" role="tooltip">Cost mediu / comandă · ultimele 7 zile</span>
+            <button class="press">CPA 38,20 RON</button>
+          </span>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>API</dt><dd>anchor-name + position-area</dd></div>
+        <div><dt>Flip</dt><dd>position-try-fallbacks</dd></div>
+        <div><dt>Obligatoriu</dt><dd>apare și la focus, nu doar hover</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DYN-08</span><h3>Stivă de notificări</h3><span class="aka">toast · efemer</span></div>
+      <p class="def">Confirmări scurte în același colț, stivuite, cu anulare acolo unde acțiunea e reversibilă. Nu se folosesc pentru erori care cer decizie — alea rămân pe ecran, lângă cauză.</p>
+      <div class="demo" style="min-height:150px">
+        <div class="demo-bar"><span>Max 3 vizibile</span><button class="run" id="pushtoast">Emite</button></div>
+        <div class="demo-body stage"><span class="mono" style="font-size:10px;color:var(--ink-3);letter-spacing:.1em">COLȚ DREAPTA-JOS · 4s</span></div>
+        <div class="toasts" id="toasts" aria-live="polite"></div>
+      </div>
+      <dl class="spec">
+        <div><dt>Durată</dt><dd>4s · 8s dacă are „anulează”</dd></div>
+        <div><dt>Limită</dt><dd>3 simultan, restul în coadă</dd></div>
+        <div><dt>Nu pentru</dt><dd>erori care cer o decizie</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DYN-09</span><h3>Panou de inspecție</h3><span class="aka">dezvăluire progresivă</span></div>
+      <p class="def">Lista rămâne pe ecran, detaliul se deschide lateral. Userul păstrează contextul și poate sări rând cu rând fără să se întoarcă. Alternativa corectă la modalul care acoperă tot.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Selectează un rând</span></div>
+        <div class="demo-body">
+          <div class="insp" id="insp">
+            <div class="list">
+              <button data-i="0">#1042 · Cluj</button>
+              <button data-i="1">#1043 · Iași</button>
+              <button data-i="2">#1044 · Brașov</button>
+            </div>
+            <div class="panel" id="insppanel"></div>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Lățime</dt><dd>320–420px desktop</dd></div>
+        <div><dt>Sub 900px</dt><dd>devine sheet full-screen</dd></div>
+        <div><dt>Obligatoriu</dt><dd>Esc închide · focus revine</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit">
+      <div class="unit-head"><span class="code">DYN-10</span><h3>Progres &amp; goal-gradient</h3><span class="aka">Zeigarnik · închide bucla</span></div>
+      <p class="def">„X din Y procesate” pe operațiuni lungi și pe obiectivul zilei. Efectul goal-gradient: efortul crește pe măsură ce ținta se apropie — de aceea se arată <em>cât a mai rămas</em>, nu doar cât s-a făcut.</p>
+      <div class="demo">
+        <div class="demo-bar"><span>Import comenzi</span><button class="run" id="runprog">Pornește</button></div>
+        <div class="demo-body">
+          <div class="prog">
+            <div class="bar"><i id="pbar"></i></div>
+            <div class="ticks"><span id="pnow">0 / 40 PROCESATE</span><span id="pleft">40 RĂMASE</span></div>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Prag</dt><dd>&gt;2s → bară determinată</dd></div>
+        <div><dt>Formulare</dt><dd>arată restul, nu doar procentul</dd></div>
+        <div><dt>Obligatoriu</dt><dd>anulare pe operațiuni lungi</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<footer>
+  <div class="sec-head" style="border-bottom-width:1px">
+    <h2 style="font-size:19px">Note &amp; surse</h2>
+    <p class="sec-note">Cercetare web · august 2026</p>
+  </div>
+  <p class="foot-note">
+    Registrul „clean-profesional-industrial” nu e un stil unic, ci intersecția a trei tradiții:
+    grila elvețiană (ordine), desenul tehnic (verificabilitate) și semnalizarea industrială (sensul înainte de text).
+    Ce le unește operațional: zero radius sau radius constant, un singur accent, mono pentru orice cifră,
+    și mișcare care <em>explică</em> o schimbare de stare — nu care decorează.
+  </p>
+  <ul class="srcs">
+    <li><a href="https://www.getclaudeskills.com/skills/industrial-brutalist-ui-nexu-io">Industrial Brutalist UI — specificație</a></li>
+    <li><a href="https://www.setproduct.com/blog/retro-brutalist-ui-design-2026">Setproduct · Retro &amp; brutalist UI 2026</a></li>
+    <li><a href="https://www.orbix.studio/blogs/bento-grid-dashboard-design-aesthetics">Orbix · Bento grid dashboard</a></li>
+    <li><a href="https://www.studiored.com/blog/design/industrial-design-trends/">StudioRed · Industrial design trends 2026</a></li>
+    <li><a href="https://hugeicons.com/blog/development/best-open-source-icon-libraries">Hugeicons · Open-source icon libraries</a></li>
+    <li><a href="https://lineicons.com/blog/best-open-source-icon-libraries">Lineicons · 25+ icon libraries</a></li>
+    <li><a href="https://allsvgicons.com/compare/">All SVG Icons · comparație biblioteci</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/DOT_pictograms">DOT / AIGA pictograms</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Pictogram">ISOTYPE &amp; pictograma ca sistem</a></li>
+    <li><a href="https://motion.dev/examples">Motion · exemple de animație</a></li>
+    <li><a href="https://www.frontendhorizon.com/blog/view-transitions-api-and-css-scroll-driven-animations-the-browser-wins-of-2026">View Transitions &amp; scroll-driven CSS</a></li>
+    <li><a href="https://locallylost.com/guides/css-innovations-2026-features-that-replace-javascript/">CSS 2026 · anchor positioning, popover, calc-size</a></li>
+  </ul>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- replay buttons ---- */
+  document.querySelectorAll("[data-run]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var unit = btn.closest(".unit");
+      var kind = unit.getAttribute("data-demo");
+      unit.classList.remove("is-run");
+      void unit.offsetWidth;
+      unit.classList.add("is-run");
+      if (kind === "skel") runSkeleton();
+      if (kind === "count") runCount();
+    });
+  });
+
+  /* set travel distance for easing demos */
+  function sizeTracks(){
+    document.querySelectorAll(".track").forEach(function(t){
+      t.style.setProperty("--dist", (t.clientWidth - 32) + "px");
+    });
+  }
+  sizeTracks();
+  addEventListener("resize", sizeTracks);
+
+  /* ---- ANM-05 scroll-driven fallback ---- */
+  var strip = document.getElementById("sdstrip");
+  var supportsSDA = CSS.supports("animation-timeline", "scroll()");
+  if (strip && !supportsSDA){
+    var bar = strip.parentElement.querySelector(".sbar i");
+    var upd = function(){
+      var max = strip.scrollWidth - strip.clientWidth;
+      bar.style.setProperty("--p", max > 0 ? (strip.scrollLeft / max) : 0);
+    };
+    strip.addEventListener("scroll", upd, {passive:true});
+    upd();
+  }
+
+  /* ---- ANM-06 view transitions ---- */
+  var vt = document.getElementById("vtdemo");
+  var vtOpen = false;
+  function renderVT(){
+    if (!vtOpen){
+      vt.innerHTML =
+        '<span class="card" style="view-transition-name:vtcard"><b>#1044 · Brașov</b><span>284,00 RON</span></span>' +
+        '<span class="card"><b>#1045 · Sibiu</b><span>119,50 RON</span></span>' +
+        '<span class="card"><b>#1046 · Arad</b><span>412,00 RON</span></span>';
+    } else {
+      vt.innerHTML =
+        '<span class="card detail" style="view-transition-name:vtcard;display:block">' +
+        '<span class="mono" style="font-size:9.5px;letter-spacing:.14em;color:var(--accent)">COMANDA #1044</span>' +
+        '<span class="big" style="display:block">284,00 RON</span>' +
+        '<span class="mono" style="font-size:10.5px;color:var(--ink-2)">Ramburs · Cargus · 3 articole</span></span>';
+    }
+    var b = document.querySelector("[data-vt]");
+    b.textContent = vtOpen ? "Închide" : "Deschide";
+  }
+  function toggleVT(){
+    vtOpen = !vtOpen;
+    if (document.startViewTransition && !reduce) document.startViewTransition(renderVT);
+    else renderVT();
+  }
+  if (vt){ renderVT(); document.querySelector("[data-vt]").addEventListener("click", toggleVT); }
+
+  /* ---- ANM-07 skeleton ---- */
+  var sk = document.getElementById("skdemo");
+  var skTimer;
+  function runSkeleton(){
+    clearTimeout(skTimer);
+    sk.classList.remove("done");
+    sk.innerHTML = '<span class="ln w2"></span><span class="ln w1"></span><span class="ln w3"></span>';
+    skTimer = setTimeout(function(){
+      sk.classList.add("done");
+      sk.innerHTML =
+        '<span class="ln skreal">Cargus · AWB 3041882291 emis</span>' +
+        '<span class="ln skreal">4 articole · 284,00 RON ramburs</span>' +
+        '<span class="ln skreal" style="color:var(--ok)">Predat curierului</span>';
+    }, 1200);
+  }
+
+  /* ---- ANM-08 optimistic ---- */
+  var optBtn = document.querySelector("[data-opt]");
+  if (optBtn){
+    var pill = document.querySelector("[data-state]");
+    var hint = document.querySelector("[data-hint]");
+    var attempt = 0;
+    optBtn.addEventListener("click", function(){
+      attempt++;
+      pill.className = "pill p-acc"; pill.textContent = "Plătit ·";
+      hint.textContent = "Trimis. Aștept confirmarea serverului…";
+      setTimeout(function(){
+        if (attempt % 3 === 0){
+          pill.className = "pill p-cr"; pill.textContent = "Revenit";
+          hint.textContent = "Eșuat: SmartBill a refuzat storno. Starea a revenit.";
+        } else {
+          pill.className = "pill p-ok"; pill.textContent = "Plătit ✓";
+          hint.textContent = "Confirmat de server · reconciliat";
+        }
+      }, 900);
+    });
+  }
+
+  /* ---- ANM-09 count ---- */
+  var cnt = document.getElementById("cnt");
+  function runCount(){
+    var to = +cnt.dataset.to, t0 = performance.now(), dur = 720;
+    if (reduce){ cnt.innerHTML = to.toLocaleString("ro-RO") + ' <small>RON</small>'; return; }
+    (function tick(now){
+      var p = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      cnt.innerHTML = Math.round(to * e).toLocaleString("ro-RO") + ' <small>RON</small>';
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  /* ---- DYN-01 command palette ---- */
+  var CMDS = [
+    ["Emite factură", "acțiune"],
+    ["Comenzi nelivrate", "vedere"],
+    ["Generează AWB Cargus", "acțiune"],
+    ["Retur / storno", "flux"],
+    ["Raport P&L lunar", "raport"],
+    ["Furnizori · borderou", "vedere"],
+    ["Inventar · scanare", "flux"],
+    ["Facturi vânzări", "vedere"]
+  ];
+  var ck = document.getElementById("ck"), cklist = document.getElementById("cklist");
+  function fuzzy(q, s){
+    q = q.toLowerCase(); s = s.toLowerCase();
+    var i = 0;
+    for (var c = 0; c < s.length && i < q.length; c++) if (s[c] === q[i]) i++;
+    return i === q.length;
+  }
+  function renderCK(){
+    var q = ck.value.trim();
+    var hits = q ? CMDS.filter(function(c){ return fuzzy(q, c[0]); }) : CMDS;
+    if (!hits.length){ cklist.innerHTML = '<li class="empty">Nimic pentru „' + q.replace(/[<>&]/g,"") + '” — încearcă un cuvânt mai scurt.</li>'; return; }
+    cklist.innerHTML = hits.map(function(c, i){
+      return '<li role="option" aria-selected="' + (i===0) + '">' + c[0] + '<span>' + c[1] + '</span></li>';
+    }).join("");
+  }
+  if (ck){ renderCK(); ck.addEventListener("input", renderCK); }
+
+  /* ---- DYN-03 live ---- */
+  var lv1 = document.getElementById("lv1"), lv2 = document.getElementById("lv2"), lv3 = document.getElementById("lv3");
+  if (lv1){
+    var secs = 2, q = 0, pend = 3, seq = 0;
+    setInterval(function(){
+      seq++;
+      secs = (secs + 3) % 12;
+      lv1.textContent = "acum " + secs + "s";
+      q = (seq % 4 === 0) ? (q + 1) % 3 : q;
+      lv2.textContent = q === 0 ? "0" : q + " în coadă";
+      if (seq % 5 === 0){ pend = pend > 0 ? pend - 1 : 3; }
+      lv3.textContent = pend === 0 ? "sincronizat" : pend + " în așteptare";
+    }, 3000);
+  }
+
+  /* ---- DYN-04 sparkline ---- */
+  var spark = document.getElementById("spark");
+  if (spark){
+    var data = [12,19,15,22,18,27,24,31,26,35,30,44,39,52];
+    var W = 220, H = 62, pad = 6;
+    var mx = Math.max.apply(null, data), mn = Math.min.apply(null, data);
+    var pts = data.map(function(v, i){
+      return [pad + i * (W - pad*2) / (data.length - 1), H - pad - (v - mn) / (mx - mn) * (H - pad*2)];
+    });
+    var d = pts.map(function(p, i){ return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    var area = d + " L" + (W-pad) + " " + (H-pad) + " L" + pad + " " + (H-pad) + " Z";
+    spark.innerHTML =
+      '<path d="' + area + '" fill="var(--accent-soft)"/>' +
+      '<path d="' + d + '" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>' +
+      '<circle cx="' + pts[pts.length-1][0].toFixed(1) + '" cy="' + pts[pts.length-1][1].toFixed(1) + '" r="2.6" fill="var(--accent)"/>';
+    var spval = document.getElementById("spval");
+    spark.addEventListener("mousemove", function(e){
+      var r = spark.getBoundingClientRect();
+      var i = Math.round((e.clientX - r.left) / r.width * (data.length - 1));
+      i = Math.max(0, Math.min(data.length - 1, i));
+      spval.textContent = "Z-" + (data.length - 1 - i) + " · " + data[i] + " com.";
+    });
+    spark.addEventListener("mouseleave", function(){ spval.textContent = "14 zile"; });
+  }
+
+  /* ---- DYN-05 data grid ---- */
+  var ROWS = [
+    {sku:"PNZ-CNV-40x50", qty:38, val:2660},
+    {sku:"PNZ-ACR-75ML", qty:112, val:1904},
+    {sku:"PNZ-PNS-SET12", qty:24, val:1176},
+    {sku:"PNZ-CNV-30x40", qty:57, val:2109},
+    {sku:"PNZ-SEV-3B", qty:9, val:1215}
+  ];
+  var tbl = document.getElementById("tbl");
+  if (tbl){
+    var sortK = "val", asc = false;
+    function draw(){
+      var rows = ROWS.slice().sort(function(a,b){
+        var x = a[sortK], y = b[sortK];
+        var c = (typeof x === "string") ? x.localeCompare(y) : x - y;
+        return asc ? c : -c;
+      });
+      tbl.tBodies[0].innerHTML = rows.map(function(r){
+        return "<tr><td>" + r.sku + "</td><td>" + r.qty + "</td><td>" + r.val.toLocaleString("ro-RO") + "</td></tr>";
+      }).join("");
+      tbl.querySelectorAll("th").forEach(function(th){
+        if (th.dataset.k === sortK) th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+    }
+    tbl.querySelectorAll("th").forEach(function(th){
+      th.addEventListener("click", function(){
+        if (sortK === th.dataset.k) asc = !asc; else { sortK = th.dataset.k; asc = false; }
+        draw();
+      });
+    });
+    draw();
+    document.getElementById("dens").addEventListener("click", function(){ tbl.classList.toggle("dense"); });
+  }
+
+  /* ---- DYN-06 chips ---- */
+  var chips = document.getElementById("chips");
+  if (chips){
+    var fcount = document.getElementById("fcount"), furl = document.getElementById("furl");
+    chips.addEventListener("click", function(e){
+      var b = e.target.closest(".chip"); if (!b) return;
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      var on = [].slice.call(chips.querySelectorAll('[aria-pressed="true"]'));
+      var n = on.length ? on.reduce(function(s, x){ return s + +x.dataset.n; }, 0) : 42;
+      fcount.textContent = n + " rezultate";
+      furl.textContent = on.length
+        ? "/comenzi?f=" + on.map(function(x){ return x.textContent.toLowerCase(); }).join(",")
+        : "/comenzi";
+    });
+  }
+
+  /* ---- DYN-08 toasts ---- */
+  var TMSG = ["Factură PINO0141 emisă", "AWB 3041882291 generat", "Stoc actualizat · 12 SKU", "Comandă #1046 marcată plătită"];
+  var ti = 0, tbox = document.getElementById("toasts");
+  var pt = document.getElementById("pushtoast");
+  if (pt){
+    pt.addEventListener("click", function(){
+      if (tbox.children.length >= 3) tbox.firstElementChild.remove();
+      var el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = TMSG[ti++ % TMSG.length];
+      tbox.appendChild(el);
+      setTimeout(function(){
+        el.classList.add("out");
+        setTimeout(function(){ el.remove(); }, 220);
+      }, 4000);
+    });
+  }
+
+  /* ---- DYN-09 inspector ---- */
+  var insp = document.getElementById("insp");
+  if (insp){
+    var DET = [
+      ["#1042 · Cluj", "184,00 RON", "Ramburs", "Livrat 16.08"],
+      ["#1043 · Iași", "329,50 RON", "Card", "În tranzit"],
+      ["#1044 · Brașov", "284,00 RON", "Ramburs", "Predat curier"]
+    ];
+    var panel = document.getElementById("insppanel");
+    insp.querySelectorAll(".list button").forEach(function(b){
+      b.addEventListener("click", function(){
+        insp.querySelectorAll(".list button").forEach(function(x){ x.removeAttribute("aria-current"); });
+        b.setAttribute("aria-current", "true");
+        var d = DET[+b.dataset.i];
+        panel.innerHTML =
+          '<div style="letter-spacing:.12em;font-size:8.5px;color:var(--ink-3)">DETALIU</div>' +
+          '<div style="margin-top:6px;font-weight:600">' + d[0] + '</div>' +
+          '<div style="margin-top:4px">' + d[1] + '</div>' +
+          '<div style="color:var(--ink-3)">' + d[2] + '</div>' +
+          '<div style="margin-top:6px;color:var(--accent)">' + d[3] + '</div>';
+        insp.classList.add("open");
+      });
+    });
+    addEventListener("keydown", function(e){ if (e.key === "Escape") insp.classList.remove("open"); });
+  }
+
+  /* ---- DYN-10 progress ---- */
+  var rp = document.getElementById("runprog");
+  if (rp){
+    var pbar = document.getElementById("pbar"), pnow = document.getElementById("pnow"), pleft = document.getElementById("pleft");
+    var timer;
+    rp.addEventListener("click", function(){
+      clearInterval(timer);
+      var n = 0, total = 40;
+      timer = setInterval(function(){
+        n += 2 + Math.floor(n / 12);
+        if (n >= total){ n = total; clearInterval(timer); }
+        pbar.style.width = (n / total * 100) + "%";
+        pnow.textContent = n + " / " + total + " PROCESATE";
+        pleft.textContent = (total - n) + " RĂMASE";
+      }, 220);
+    });
+  }
+
+  /* ---- index nav active state ---- */
+  var links = [].slice.call(document.querySelectorAll(".ix"));
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      links.forEach(function(l){ l.classList.toggle("on", l.getAttribute("href") === "#" + en.target.id); });
+    });
+  }, {rootMargin: "-20% 0px -70% 0px"});
+  document.querySelectorAll("section[id]").forEach(function(s){ obs.observe(s); });
+})();
+</script>

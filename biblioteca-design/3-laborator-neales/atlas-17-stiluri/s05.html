@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S05 · Lux discret — Rafaelo Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,200..500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* S05 · LUX DISCRET — fotografia face totul; interfața e mică, în majuscule spațiate; Archivo lat și subțire (același font ca acum),
+   alb + negru + gri piatră. Fără bej, fără bleumarin/auriu. Mișcare lentă, de 1,4 s. */
+:root{--bg:#FFFFFF;--ink:#111111;--mute:#67645F;--hair:#EAE8E4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.x{font-family:Archivo,sans-serif;font-variation-settings:"wdth" 125;font-weight:300;text-transform:uppercase;letter-spacing:.06em}
+.t{font-family:Archivo,sans-serif;font-variation-settings:"wdth" 125;font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+header{position:fixed;inset:0 0 auto;z-index:9;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;padding:0 40px;background:rgba(255,255,255,.92)}
+header nav{display:flex;gap:30px}header nav.r{justify-content:flex-end}
+header img{height:40px;width:auto}
+.hero{display:grid;grid-template-columns:5fr 7fr;min-height:100vh;padding-top:76px}
+.hero .txt{display:flex;flex-direction:column;justify-content:flex-end;padding:0 40px 64px}
+.hero h1{font-size:clamp(30px,2.9vw,46px);line-height:1.22;margin:18px 0 26px}
+.hero .lk{border-bottom:1px solid var(--ink);padding-bottom:4px;align-self:flex-start}
+.hero figure{overflow:hidden}.hero figure img{width:100%;height:100%;object-fit:cover}
+.mo .hero figure img{transform:scale(1.08);transition:transform 2.6s cubic-bezier(.16,.84,.26,1)}.mo .hero figure.in img{transform:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:160px 40px 120px;align-items:end}
+.pair figure:first-child{padding-right:12%}.pair figure:last-child{padding-left:12%}
+.pair img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pair figcaption{margin-top:14px;color:var(--mute)}
+.say{text-align:center;max-width:620px;margin:0 auto;padding:40px 40px 160px}
+.say p{font-size:21px;color:var(--mute);margin-top:22px}
+.list{padding:0 40px 160px}
+.list a{position:relative;display:grid;grid-template-columns:80px 1fr auto;align-items:baseline;gap:20px;padding:26px 0;border-top:1px solid var(--hair)}
+.list a:last-child{border-bottom:1px solid var(--hair)}
+.list b{font-size:clamp(26px,3vw,44px);line-height:1}
+.list span.t{color:var(--mute)}
+.list .peek{position:fixed;width:280px;aspect-ratio:3/4;object-fit:cover;pointer-events:none;opacity:0;z-index:5;transition:opacity .4s ease;transform:translate(-50%,-50%)}
+.band{position:relative;height:84vh;overflow:hidden}.band img{width:100%;height:100%;object-fit:cover}
+.band p{position:absolute;left:40px;bottom:32px;color:#fff}
+.samp{text-align:center;padding:160px 40px}
+.samp h2{font-size:clamp(28px,2.6vw,40px);line-height:1.3;margin:20px 0 36px}
+.samp a{display:inline-block;border:1px solid var(--ink);padding:18px 36px}
+.samp a:hover{background:var(--ink);color:#fff}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 40px 48px;border-top:1px solid var(--hair);color:var(--mute)}
+.mo .rv{opacity:0;transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.16,.84,.26,1);transform:translateY(14px)}.mo .rv.in{opacity:1;transform:none}
+.mob{display:none}
+@media (max-width:860px){
+ header{padding:0 18px;grid-template-columns:auto 1fr;height:64px}header nav{display:none}.mob{display:block;justify-self:end}
+ .hero{grid-template-columns:1fr;padding-top:64px}.hero figure{order:-1;height:62vh}.hero .txt{padding:36px 20px 56px}
+ .pair{grid-template-columns:1fr;padding:96px 20px 80px;gap:56px}.pair figure:first-child,.pair figure:last-child{padding:0}
+ .list{padding:0 20px 96px}.list a{grid-template-columns:44px 1fr}.list a>.t:last-child{grid-column:2}
+ .band{height:60vh}.samp{padding:110px 20px}
+}
+</style>
+<body><div id="app"></div>
+<script src="date.js"></script>
+<script>
+const R = RA, I = IMG
+app.innerHTML = `
+<header><nav class="t"><a>Canvas</a><a>Bars</a><a>Rolls</a></nav><img src="${I("logo")}" alt="Rafaelo Artist"><nav class="r t"><a>Atelier</a><a>Contact</a></nav><span class="mob t">Menu</span></header>
+<section class="hero">
+ <div class="txt rv"><span class="t" style="color:var(--mute)">Rafaelo Artist — Bacău</span><h1 class="x">The quiet part<br>of every painting</h1><a class="lk t">Discover the canvas</a></div>
+ <figure class="rv"><img src="${I("rolls")}" alt="Rolls of canvas, end-on"></figure>
+</section>
+<section class="pair">
+ <figure class="rv"><img src="${I("stack")}" alt="Stretched canvas, folded corners"><figcaption class="t">Stretched canvas · Ten types</figcaption></figure>
+ <figure class="rv"><img src="${I("m-rawlinen")}" alt="Raw linen beside its primed side"><figcaption class="t">Linen 380 · 100% linen</figcaption></figure>
+</section>
+<section class="say rv"><span class="t" style="color:var(--mute)">Atelier</span><h2 class="x" style="font-size:clamp(24px,2.2vw,32px);margin-top:16px">Since ${R.since}</h2>
+ <p>Cotton and linen, stretched over our own fir and pine, folded at every corner by hand. About thirty people, one factory, in Bacău.</p></section>
+<section class="list">${R.lines.map((l, i) => `<a data-img="${I(l.img)}"><span class="t" style="color:var(--mute)">0${i + 1}</span><b class="x">${l.n}</b><span class="t">${l.s}</span></a>`).join("")}<img class="peek" src="${I("stack")}" alt=""></section>
+<section class="band rv"><img src="${I("back")}" alt="The back of a stretched canvas"><p class="t">The back · Stapled, wedged, checked twice</p></section>
+<section class="samp rv"><span class="t" style="color:var(--mute)">Samples</span><h2 class="x">Judge the canvas<br>in your own hands</h2><a class="t">${R.cta}</a></section>
+<footer class="t"><span>${R.legal}</span><span>${R.city}</span></footer>`
+// la trecerea peste un nume, fotografia liniei urmează cursorul (doar pe desktop, doar cu mișcare)
+const peek = document.querySelector(".peek")
+if (matchMedia("(hover:hover)").matches) document.querySelectorAll(".list a").forEach((a) => {
+  a.addEventListener("pointerenter", () => { peek.src = a.dataset.img; peek.style.opacity = 1 })
+  a.addEventListener("pointerleave", () => { peek.style.opacity = 0 })
+  a.addEventListener("pointermove", (e) => { peek.style.left = e.clientX + 120 + "px"; peek.style.top = e.clientY + "px" })
+})
+</script>
+<script src="motion.js"></script>

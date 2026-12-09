@@ -1,0 +1,739 @@
+@font-face{font-family:"Geist";src:url(/static/vendor/fonts/Geist-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Geist";src:url(/static/vendor/fonts/Geist-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Geist";src:url(/static/vendor/fonts/Geist-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Geist";src:url(/static/vendor/fonts/Geist-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(/static/vendor/fonts/GeistMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(/static/vendor/fonts/GeistMono-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(/static/vendor/fonts/GeistMono-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  body { @apply bg-zinc-950 text-zinc-100 font-sans antialiased; font-feature-settings: "ss01","cv11"; }
+  ::selection { @apply bg-brand-500/30; }
+  a { @apply transition-colors; }
+  table { @apply w-full border-collapse text-sm; }
+}
+
+@layer components {
+  /* fundal: grilă fină + lumină portocalie sus */
+  .fundal { background-image:
+      radial-gradient(900px 420px at 70% -120px, rgba(249,115,22,.13), transparent 70%),
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: auto, 44px 44px, 44px 44px; }
+  .card { @apply relative rounded-2xl border border-white/[0.07] bg-zinc-900/60 p-5 shadow-card backdrop-blur-sm transition duration-300; }
+  .card-hover { @apply hover:border-white/[0.14] hover:bg-zinc-900/80 hover:-translate-y-0.5; }
+  .eticheta { @apply text-[11px] font-medium uppercase tracking-[0.12em] text-zinc-500; }
+  .titlu-card { @apply mb-4 flex items-center gap-2 text-sm font-medium text-zinc-300; }
+  .kpi-val { @apply mt-2 text-3xl font-semibold tracking-tight tabular-nums text-white; }
+  .kpi-sub { @apply mt-1 text-xs text-zinc-500; }
+  .chip-ic { @apply grid h-9 w-9 place-items-center rounded-xl ring-1 ring-inset; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 disabled:opacity-50; }
+  .btn-prim { @apply btn bg-gradient-to-b from-brand-400 to-brand-600 text-zinc-950 shadow-[0_8px_24px_-10px_rgba(249,115,22,.8)] hover:brightness-110; }
+  .btn-sec { @apply btn border border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.08] hover:border-white/20; }
+  .btn-pericol { @apply btn bg-rose-500/90 text-white hover:bg-rose-500; }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset; }
+  .b-ok { @apply badge bg-emerald-500/10 text-emerald-300 ring-emerald-500/25; }
+  .b-warn { @apply badge bg-amber-500/10 text-amber-300 ring-amber-500/25; }
+  .b-bad { @apply badge bg-rose-500/10 text-rose-300 ring-rose-500/25; }
+  .b-info { @apply badge bg-sky-500/10 text-sky-300 ring-sky-500/25; }
+  .b-gri { @apply badge bg-white/[0.04] text-zinc-400 ring-white/10; }
+  .punct { @apply relative inline-flex h-2 w-2 rounded-full; }
+  .camp { @apply w-full rounded-lg border border-white/10 bg-zinc-950/70 px-3 py-2 text-sm text-zinc-100 placeholder-zinc-600 transition focus:border-brand-500/60 focus:outline-none focus:ring-2 focus:ring-brand-500/25; }
+  .tbl th { @apply whitespace-nowrap sticky top-0 z-10 border-b border-white/[0.07] bg-zinc-900/95 px-3 py-2.5 text-left text-[11px] font-medium uppercase tracking-wider text-zinc-500 backdrop-blur; }
+  .tbl td { @apply border-b border-white/[0.04] px-3 py-2.5 text-zinc-300; }
+  .tbl tbody tr { @apply transition-colors hover:bg-white/[0.03]; }
+  .tbl tr.clic { @apply cursor-pointer; }
+  .num { @apply whitespace-nowrap text-right tabular-nums; }
+  .nav-link { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-zinc-400 transition hover:bg-white/[0.04] hover:text-zinc-100; }
+  .nav-link.activ { @apply bg-white/[0.06] text-white shadow-card; }
+  .nav-link.activ svg { @apply text-brand-400; }
+  .bara-p { @apply h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]; }
+  .bara-p > i { @apply block h-full rounded-full bg-gradient-to-r from-brand-500 to-amber-300; }
+}
+
+/* =====================================================================================================
+   DESIGN „STICLĂ” (16.11.2026, Rafael: „vreau grafica exact cum mi-ai făcut în artifact”)
+   Hala reală a Salvadorului încețoșată în spate; sticlă clară deasupra; meniu cu pastilă care alunecă.
+   Doar adminul (admin_doc + login). Ecranul operatorului (IE pe Win7) NU folosește app.css.
+   ===================================================================================================== */
+:root{
+  --st-fond:#1a130e;
+  --st-sticla:rgba(255,248,240,.085);
+  --st-sticla-2:rgba(255,248,240,.13);
+  --st-muchie:rgba(255,255,255,.14);
+  --st-muchie-sus:rgba(255,255,255,.30);
+  --st-text:#fbf7f2;
+  --st-text-2:rgba(251,247,242,.72);
+  --st-text-3:rgba(251,247,242,.50);
+  --st-arc:cubic-bezier(.32,1.42,.58,1);
+  --st-lin:cubic-bezier(.22,.8,.24,1);
+}
+@layer base {
+  body.sticla-ui{ background:var(--st-fond); color:var(--st-text); }
+}
+/* hala */
+.hala{position:fixed;inset:0;z-index:0;pointer-events:none;background:#1a130e url(/static/hala.jpg) center 40%/cover no-repeat}
+.hala::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(24,16,10,.66) 0%,rgba(24,16,10,.46) 35%,rgba(20,13,8,.64) 70%,rgba(14,9,6,.88) 100%),
+  radial-gradient(120% 80% at 50% 40%,transparent 40%,rgba(10,7,5,.55) 100%)}
+.cadru{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:18px 32px 56px;display:flex;flex-direction:column;gap:18px}
+@media (max-width:760px){.cadru{padding:14px 16px 40px}}
+
+/* sticla — se aplică peste .card din toate paginile */
+.sticla-ui .card,.sticla-ui .sticla{position:relative;border-radius:24px;border:1px solid var(--st-muchie);border-top-color:var(--st-muchie-sus);
+  background:linear-gradient(180deg,rgba(255,248,240,.10),rgba(255,248,240,.05)),rgba(30,21,15,.30);
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 60px -30px rgba(0,0,0,.7),0 2px 6px -2px rgba(0,0,0,.35)}
+.sticla-ui .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,236,214,.09),transparent 60%)}
+.sticla-ui .card:hover::after{opacity:1}
+.sticla-ui .card-hover:hover{transform:translateY(-3px);background:linear-gradient(180deg,rgba(255,248,240,.14),rgba(255,248,240,.07)),rgba(30,21,15,.30)}
+.sticla-ui .card-hover{transition:transform .45s var(--st-arc),background .3s}
+html.usor .sticla-ui .card,html.usor .sticla-ui .sticla{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(48,36,27,.92)}
+.sticla-ui .eticheta{letter-spacing:.04em;text-transform:none;font-size:12.5px;color:var(--st-text-3)}
+.sticla-ui .titlu-card{color:var(--st-text);font-size:15px;font-weight:600}
+.sticla-ui .kpi-val{font-size:36px;letter-spacing:-.035em}
+.sticla-ui .kpi-sub,.sticla-ui .text-zinc-500{color:var(--st-text-3)}
+.sticla-ui .text-zinc-400{color:var(--st-text-2)}
+.sticla-ui .tbl th{background:rgba(24,17,12,.82);color:var(--st-text-3);border-bottom-color:rgba(255,255,255,.08);-webkit-backdrop-filter:none;backdrop-filter:none}
+.sticla-ui .tbl td{border-bottom-color:rgba(255,255,255,.06);color:var(--st-text-2)}
+.sticla-ui .tbl tbody tr:hover{background:rgba(255,255,255,.05)}
+.sticla-ui .camp{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.14);border-radius:12px}
+.sticla-ui .btn{border-radius:999px}
+.sticla-ui .btn-sec{background:rgba(255,248,240,.08);border-color:rgba(255,255,255,.16)}
+.sticla-ui .btn-prim{background:linear-gradient(180deg,#ffb066,#ff7a1a);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 24px -10px rgba(255,122,26,.95)}
+.sticla-ui .bara-p{background:rgba(0,0,0,.28)}
+
+/* antet */
+.antet-ui{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sigla-ui{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#2a1505;
+  background:linear-gradient(155deg,#ffb066 0%,#ff7a1a 55%,#e85d04 100%);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 10px 24px -8px rgba(255,122,26,.75)}
+.pill-ui{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--st-text-2);
+  border:1px solid var(--st-muchie);border-top-color:var(--st-muchie-sus);background:var(--st-sticla);
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
+.pill-ui b{color:var(--st-text);font-weight:600}
+.pill-ui .marca{font-weight:700;letter-spacing:.16em;color:var(--st-text);font-size:12.5px}
+.punct-ui{position:relative;width:8px;height:8px;border-radius:50%;background:#5ee08f}
+.punct-ui::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #5ee08f;opacity:0;animation:val-ui 2.4s var(--st-lin) infinite}
+.pill-ui.oprit{color:#fecaca}.pill-ui.oprit .punct-ui{background:#f87171}.pill-ui.oprit .punct-ui::after{border-color:#f87171}
+.pill-ui.pauza .punct-ui{background:#a1a1aa}.pill-ui.pauza .punct-ui::after{display:none}
+@keyframes val-ui{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.antet-ui .dreapta{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ora-ui{flex-direction:column;justify-content:center;gap:0;line-height:1.1}
+.ora-ui b{font-variant-numeric:tabular-nums}
+.ora-ui small{font-size:10.5px;color:var(--st-text-3)}
+.rotund-ui{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--st-text);cursor:pointer;
+  border:1px solid var(--st-muchie);border-top-color:var(--st-muchie-sus);background:var(--st-sticla);transition:transform .25s var(--st-arc),background .2s}
+.rotund-ui:hover{background:var(--st-sticla-2)}
+.rotund-ui:active{transform:scale(.92)}
+.rotund-ui[aria-pressed="true"]{background:rgba(255,122,26,.22);border-color:rgba(255,160,90,.55)}
+
+/* tab-uri cu pastila care alunecă (meniul, filele grupului, perioadele) */
+.tab-uri-ui{position:relative;display:inline-flex;align-items:center;gap:0;padding:5px;max-width:100%;overflow-x:auto;scrollbar-width:none;border-radius:999px;
+  border:1px solid var(--st-muchie);border-top-color:var(--st-muchie-sus);background:var(--st-sticla);
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
+.tab-uri-ui::-webkit-scrollbar{display:none}
+.tab-ui{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;white-space:nowrap;
+  font-size:14px;font-weight:500;color:var(--st-text-2);transition:color .35s var(--st-lin)}
+.tab-ui:hover{color:var(--st-text)}
+.tab-ui[aria-current="page"]{color:#24160c}
+.tab-uri-ui.misca .tab-ui[aria-current="page"]{color:var(--st-text-2)}
+.tab-uri-ui.mic .tab-ui{height:34px;padding:0 14px;font-size:13px}
+.pastila-ui{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background-color:rgba(251,246,240,1);
+  box-shadow:0 1px 0 #fff inset,0 -6px 10px -6px rgba(120,80,40,.18) inset,0 10px 22px -10px rgba(255,122,26,.9),0 2px 6px rgba(0,0,0,.25);
+  transition:left .62s var(--st-arc),width .62s var(--st-arc),background-color .3s,transform .5s var(--st-arc)}
+.tab-uri-ui.portocaliu .pastila-ui{background-color:#ff8a2e;background-image:linear-gradient(180deg,rgba(255,200,140,.55),rgba(255,122,26,0))}
+.tab-uri-ui.portocaliu .tab-ui[aria-current="page"]{color:#2a1505}
+.pastila-ui.curge,.pastila-ui.strange{background-color:rgba(255,255,255,.3);background-image:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 1px rgba(255,255,255,.35) inset,0 8px 20px -10px rgba(0,0,0,.5);transform:scaleY(.86);
+  -webkit-backdrop-filter:blur(3px) saturate(180%);backdrop-filter:blur(3px) saturate(180%)}
+.pastila-ui.curge{transition:left .2s cubic-bezier(.3,0,.2,1),width .2s cubic-bezier(.3,0,.2,1),background-color .05s,box-shadow .05s,transform .2s}
+.pastila-ui.strange{transition:left .5s var(--st-arc),width .5s var(--st-arc),background-color .05s,box-shadow .05s,transform .5s var(--st-arc)}
+.tab-uri-ui.fix .pastila-ui{transition:none!important}
+.rand-tab-ui{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* titlul paginii */
+.cap-ui{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:4px 4px 0}
+.cap-ui h1{margin:0;font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.cap-ui p{margin:0;color:var(--st-text-3);font-size:13px}
+.ies-ui{font-size:12.5px;color:var(--st-text-3)}
+.ies-ui:hover{color:var(--st-text)}
+
+/* mișcare: intrarea conținutului, tranziția între pagini */
+.continut-ui>*{animation:urca-ui .5s var(--st-lin) both}
+.continut-ui>*:nth-child(2){animation-delay:.05s}.continut-ui>*:nth-child(3){animation-delay:.1s}.continut-ui>*:nth-child(4){animation-delay:.15s}
+.continut-ui>*:nth-child(5){animation-delay:.2s}.continut-ui>*:nth-child(n+6){animation-delay:.24s}
+.cap-ui h1{animation:clar-ui .8s var(--st-lin) both}
+@keyframes urca-ui{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes clar-ui{from{opacity:0;filter:blur(12px);letter-spacing:.02em}to{opacity:1;filter:none;letter-spacing:-.02em}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:iese-ui .22s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:none}
+@keyframes iese-ui{to{opacity:0;filter:blur(10px);transform:scale(.985)}}
+@media (prefers-reduced-motion:reduce){.sticla-ui *,.sticla-ui *::before,.sticla-ui *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+/* panoul viu: barele de sticlă cresc, inelul se umple */
+.bara-ritm{transform-box:fill-box;transform-origin:50% 100%;animation:creste-ui .9s var(--st-lin) both}
+@keyframes creste-ui{from{transform:scaleY(0);opacity:.3}}
+.inel-arc{animation:inel-ui 1.6s var(--st-lin) both}
+@keyframes inel-ui{from{stroke-dashoffset:515.2}}
+/* telefon / tabletă: grilele fixe ale paginilor se strâng (adminul era făcut doar pentru ecran mare) */
+@media (max-width:900px){
+  .sticla-ui .grid-cols-4,.sticla-ui .grid-cols-5,.sticla-ui .grid-cols-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sticla-ui .grid-cols-3,.sticla-ui .grid-cols-2{grid-template-columns:minmax(0,1fr)}
+  .sticla-ui .col-span-2,.sticla-ui .col-span-3{grid-column:auto}
+  .cap-ui h1{font-size:24px}
+  .antet-ui .pill-ui:not(.ora-ui){height:36px;font-size:12px}
+}
+@media (max-width:520px){
+  .sticla-ui .grid-cols-4,.sticla-ui .grid-cols-5,.sticla-ui .grid-cols-6{grid-template-columns:minmax(0,1fr)}
+  .antet-ui>.pill-ui:nth-of-type(2){display:none}
+}
+
+/* 17.11 — rândurile desfășurătorului: pe telefon denumire | metri | %, sursa sub rând; de la 768 px cele 4 coloane (4/2/2/4).
+   Clasă proprie, ca regulile generale „sub 900 px o coloană” să nu le strângă. */
+.rand-desf{display:grid;grid-template-columns:minmax(0,1fr) 5.75rem 4.5rem;column-gap:.75rem;row-gap:.125rem;align-items:baseline}
+.rand-desf>.d-sursa{grid-column:1/-1;padding-left:1rem}
+.rand-desf>.d-cap{display:none}
+.rand-desf[data-rand]>span:nth-child(2),.rand-desf[data-rand]>span:nth-child(3){white-space:nowrap}
+.rand-desf:not([data-rand])>span{overflow-wrap:anywhere}
+@media (min-width:768px){
+  .rand-desf{grid-template-columns:minmax(0,4fr) minmax(0,2fr) minmax(0,2fr) minmax(0,4fr)}
+  .rand-desf>.d-sursa{grid-column:auto;padding-left:0}
+  .rand-desf>.d-cap{display:block}
+}
+
+/* cele cinci procente: 2 pe rând pe telefon, 5 de la 768 px (regula generală le-ar pune câte unul pe rând) */
+.procente-desf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+@media (min-width:768px){.procente-desf{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* 17.11 — REZUMATUL ZILEI (primul bloc pe Panou și pe Bilanț zilnic): dale mari, 2 pe rând pe telefon, 4 de la 900 px; deșeul pe două
+   coloane, ca rândul al doilea să fie plin. Clasă proprie, ca regulile generale „sub 900 px” să nu le strângă. */
+.rezumat-dale{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:900px){.rezumat-dale{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.dala{position:relative;min-width:0;display:flex;flex-direction:column;gap:6px;padding:12px 12px 11px;border-radius:16px;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.15)}
+.dala.lata{grid-column:span 2}
+@media (min-width:900px){.dala{padding:15px 16px 13px}}
+.dala-titlu{display:flex;align-items:center;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--st-text-2)}
+.dala-cifra{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;font-weight:600;line-height:1.02;letter-spacing:-.035em;
+  font-variant-numeric:tabular-nums;font-size:clamp(25px,6.9vw,44px)}
+@media (min-width:900px){.dala-cifra{font-size:clamp(28px,3vw,46px)}}
+.dala-u{font-size:15px;font-weight:500;letter-spacing:0;color:var(--st-text-3)}
+.dala-sub{font-size:12.5px;line-height:1.35;color:var(--st-text-2)}
+.dala-sursa{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:11px;line-height:1.35;color:var(--st-text-3)}
+/* pastila ferestrei: se rupe pe rânduri în loc să iasă din dală (pe 390 px „ziua, cât au prins contoarele” depășea cu 19 px) */
+.dala-fer{display:inline-flex;align-items:center;max-width:100%;min-height:18px;height:auto;padding:1px 7px;border-radius:999px;white-space:normal;
+  line-height:1.3;font-weight:500;color:var(--st-text-2);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.dala-nota{font-size:11.5px;line-height:1.35;color:var(--st-text-3)}
+.t-scurt{display:none}
+html.usor .sticla-ui .dala{background:rgba(30,22,16,.9)}
+/* 17.11 (runda 2) — rezumatul pe BENZI: o bandă = o singură fereastră, cu titlul ei; cifrele se compară doar în interiorul benzii.
+   Banda contoarelor e simplă; banda totalurilor mașinii are un ton cald ușor diferit (rază 20 = între card 24 și dală 16). */
+.rezumat-corp{display:flex;flex-direction:column}
+.rezumat-banda{margin-top:16px}
+.rezumat-banda.fereastra{padding:12px;border-radius:20px;background:rgba(255,154,74,.05);box-shadow:inset 0 0 0 1px rgba(255,176,102,.18)}
+@media (min-width:900px){.rezumat-banda.fereastra{padding:14px}}
+.rezumat-banda.fereastra.gol{padding:9px 14px;border-radius:14px;background:rgba(0,0,0,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.banda-gol-text{font-size:12.5px;color:var(--st-text-3)}
+.banda-cap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 2px 10px;font-size:12.5px;line-height:1.35;color:var(--st-text-3)}
+.banda-nume{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--st-text)}
+.banda-acop{font-size:15px;font-weight:600;letter-spacing:-.01em;color:#fdba74}
+.rezumat-dale.mici{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rezumat-banda.fereastra .rezumat-dale.mici{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dala.mica{gap:2px;padding:9px 11px}
+.dala.mica .dala-cifra{font-size:22px}
+.rezumat-gol{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:12px 14px;border-radius:16px;font-size:14px;color:var(--st-text-2);
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08)}
+/* telefonul: BUN și DEȘEU în primul ecran (fiecare cu fereastra lui), explicația sub dale, sursa dalelor ascunsă (o spune capul benzii) */
+.rezumat-scurt{display:grid;gap:6px;margin-top:12px}
+.rs-rand{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:8px 12px;border-radius:16px;font-size:14px;line-height:1.35;color:var(--st-text-2);
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08)}
+.rs-et{width:100%;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--st-text-3)}
+@media (min-width:900px){.rezumat-scurt{display:none}}
+/* sub 900 px, rândul „DEȘEU — · după Esci” din rezumatul scurt spune deja ce lipsește: linia goală a totalurilor nu se repetă */
+@media (max-width:899px){.rezumat-banda.fereastra.gol{display:none}}
+@media (max-width:899px){.rezumat-explic{order:20;margin-top:14px}}
+@media (max-width:599px){
+  .dala-sursa{display:none}
+  .t-lung{display:none}.t-scurt{display:inline}
+  .rezumat-dale.mici{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rezumat-banda.fereastra .rezumat-dale.mici{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dala.mica .dala-titlu{font-size:10.5px;letter-spacing:.04em}
+}
+/* Azi / Ieri lângă titlul rezumatului: static (fragmentul se reîmprospătează cu htmx, pastila mobilă nu s-ar reașeza) */
+.zi-alege{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--st-muchie);border-top-color:var(--st-muchie-sus);background:var(--st-sticla)}
+.zi-alege a{display:inline-flex;align-items:center;height:28px;padding:0 13px;border-radius:999px;font-size:13px;color:var(--st-text-2);transition:color .2s}
+.zi-alege a:hover{color:var(--st-text)}
+.zi-alege a[aria-current="page"]{color:#2a1505;font-weight:600;background:linear-gradient(180deg,#ffb066,#ff7a1a);box-shadow:0 1px 0 rgba(255,255,255,.45) inset}
+/* 18.11 — Panou: desfășurătorul strâns sub „Detalii pe rânduri” */
+.detalii-panou>summary{list-style:none}
+.detalii-panou>summary::-webkit-details-marker{display:none}
+.sageata-det{transition:transform .2s}
+.detalii-panou[open] .sageata-det{transform:rotate(90deg)}
+/* 18.11 — ZILE: un rând pe zi lucrată (ecran mare), un card pe zi sub 768 px; sub cifră, procentul și baza lui, mic */
+.z-tabel-cadru{overflow-x:auto;border-radius:24px 24px 0 0}
+.tbl-zile th{vertical-align:bottom;padding-top:14px}
+.tbl-zile th.num{text-align:right}
+.tbl-zile th small{display:block;margin-top:2px;font-size:10.5px;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--st-text-3)}
+.tbl-zile td{vertical-align:top;padding-top:12px;padding-bottom:12px}
+.tbl-zile td.z-zi{white-space:nowrap}
+.tbl-zile .z-m{display:block;font-size:15px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--st-text)}
+.tbl-zile .z-l2{display:block;margin-top:2px;font-size:12.5px;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl-zile .z-pct{font-weight:500;color:var(--st-text-2)}
+.tbl-zile .z-nota{font-size:11px;color:var(--st-text-3)}
+.tbl-zile .z-pct+.z-nota{margin-left:6px}
+.tbl-zile .z-fer{display:block;margin-top:4px;font-size:11px;color:var(--st-text-3);white-space:nowrap}
+.tbl-zile .z-l3{display:block;margin-top:2px;font-size:11px;line-height:1.3;color:var(--st-text-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl-zile td[data-col=laturi] .z-m{color:#6ee7b7}
+.tbl-zile td[data-col=fj] .z-m{color:#fcd34d}
+.tbl-zile td[data-col=deseu] .z-m{color:#fda4af}
+.tbl-zile td[data-col=bun] .z-m{font-size:16px}
+.tbl-zile td[data-zmm=""] .z-m{font-weight:400;color:var(--st-text-3)}
+.tbl-zile tfoot td{border-top:1px solid rgba(255,255,255,.16);border-bottom:0;background:rgba(255,154,74,.06)}
+@media (max-width:767px){
+  .z-tabel-cadru{overflow:visible;padding:12px 12px 0;border-radius:0}
+  .tbl-zile thead{display:none}
+  .tbl-zile,.tbl-zile tbody,.tbl-zile tfoot{display:block}
+  .tbl-zile tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;margin:0 0 10px;padding:10px 14px 12px;border-radius:16px;
+    background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08)}
+  .sticla-ui .tbl-zile tbody tr:hover{background:rgba(0,0,0,.22)}
+  .tbl-zile tfoot tr{background:rgba(255,154,74,.07);border-color:rgba(255,176,102,.25)}
+  .tbl-zile td,.tbl-zile tfoot td{display:block;min-width:0;padding:5px 0;border:0;background:none;text-align:left}
+  .tbl-zile td::before{content:attr(data-et);display:block;margin-bottom:1px;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--st-text-3)}
+  .tbl-zile td.z-zi::before,.tbl-zile td.z-prog::before{display:none}
+  .tbl-zile td.z-zi{font-size:15px}
+  .tbl-zile td.z-prog{text-align:right;align-self:center}
+  .tbl-zile td.z-stare{align-self:end}
+  .tbl-zile .z-l2,.tbl-zile .z-l3{white-space:normal}
+}
+/* graficul materialului bun pe zi: bare din SVG-uri mici, cifrele ca text (lizibile și pe telefon) */
+.z-grafic{display:flex;align-items:stretch;gap:10px;height:230px;overflow-x:auto;padding-top:6px}
+.z-bara{flex:1 1 0;min-width:46px;max-width:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;color:inherit}
+.z-bara-v{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--st-text);white-space:nowrap}
+.z-bara-st{display:block;width:min(46px,72%);min-height:3px;border-radius:10px 10px 4px 4px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.z-bara-st svg{display:block;width:100%;height:100%}
+.z-bara-z{font-size:11.5px;color:var(--st-text-3);white-space:nowrap}
+.z-bara:hover .z-bara-z{color:var(--st-text)}
+/* 19.11: pe telefon până la 7 zile încap fără derulare; o perioadă mai lungă se derulează, cu ziua cea nouă la vedere (admin.js) */
+@media (max-width:599px){.z-grafic{gap:4px}.z-bara-v{font-size:10.5px}.z-bara{min-width:40px}}
+.z-bara:first-child{margin-left:auto}.z-bara:last-child{margin-right:auto}
+/* 18.11 — meniul are patru intrări: pe telefon încap toate pe un rând */
+@media (max-width:520px){.rand-tab-ui>.tab-uri-ui:not(.mic) .tab-ui{gap:6px;padding:0 11px;font-size:14px}}
+/* capul tabelului Zile și etichetele cardurilor de pe telefon: fără majuscule rărite */
+.sticla-ui .tbl-zile th{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:500;color:var(--st-text-2)}
+@media (max-width:767px){.tbl-zile td::before{text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:500}}
+/* lățimi strânse (1280): capul se rupe pe rânduri, nota (până la HH:MM / din produs) sub procent, pastila și programul pe un rând */
+.tbl-zile th{white-space:normal}
+.tbl-zile th,.tbl-zile td{padding-left:10px;padding-right:10px}
+.tbl-zile td.z-prog,.tbl-zile td.z-stare{white-space:nowrap}
+.tbl-zile .z-nota{display:block;margin-top:1px}
+.tbl-zile .z-pct+.z-nota{margin-left:0}
+
+/* =====================================================================================================
+   18.11 (seara) — PANOU CURAT + ZILE (Rafael: „vreau să fie super clean”): o zi aleasă, patru cifre mari, bara de flux,
+   desfășurătorul exact, dimensiunile, pe ore. Etichete scrise normal (fără majuscule rărite), cifre tabulare, un singur accent
+   (portocaliu = ziua aleasă); verde / galben / roz / roșu doar culorile categoriilor (laturi / FJ / sub 16 / deșeu).
+   ===================================================================================================== */
+.punct-cat{display:inline-block;flex-shrink:0;width:8px;height:8px;margin-right:8px;border-radius:3px;vertical-align:1px}
+.titlu-nota{margin-left:auto;font-size:12.5px;font-weight:400;color:var(--st-text-3);font-variant-numeric:tabular-nums}
+.sticla-ui .titlu-card{flex-wrap:wrap}
+.panou-zi{display:flex;flex-direction:column;gap:18px}
+
+/* A. bara de zile: capsulă de sticlă, ca meniul; șirul se derulează în interiorul ei */
+.zile-bara{display:inline-flex;align-items:center;gap:2px;align-self:flex-start;max-width:100%;padding:5px;border-radius:999px;
+  border:1px solid var(--st-muchie);border-top-color:var(--st-muchie-sus);background:var(--st-sticla);
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
+html.usor .zile-bara{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(48,36,27,.92)}
+.zile-sir{position:relative;display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.zile-sir::-webkit-scrollbar{display:none}
+/* 19.11: pe telefon butoanele tăiate la marginile șirului se sting, nu par text rupt */
+/* (spațiul de la capete = lățimea stingerii: la capătul șirului, ziua de la margine — ex. azi, aleasă — rămâne întreagă) */
+@media (max-width:599px){.zile-sir{padding:0 20px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent);
+  mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent);scroll-padding:0 20px}}
+.zi-btn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:76px;height:48px;padding:0 12px;
+  border-radius:999px;transition:background .2s}
+.zi-btn:hover{background:rgba(255,255,255,.07)}
+.zi-btn-z{font-size:12px;line-height:1.15;color:var(--st-text-3);white-space:nowrap}
+.zi-btn-m{font-size:13.5px;line-height:1.15;font-weight:600;color:var(--st-text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.zi-btn[aria-current="page"]{background:linear-gradient(180deg,#ffb066,#ff7a1a);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 8px 20px -10px rgba(255,122,26,.9)}
+.zi-btn[aria-current="page"] .zi-btn-z{color:rgba(42,21,5,.7)}
+.zi-btn[aria-current="page"] .zi-btn-m{color:#2a1505}
+.zile-sag{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--st-text);transition:background .2s}
+a.zile-sag:hover{background:rgba(255,255,255,.09)}
+.zile-sag[aria-disabled="true"]{color:var(--st-text-3);opacity:.4}
+
+/* B. capul zilei */
+.zi-cap{position:relative;z-index:5;padding:4px 4px 0}
+.zi-titlu{margin:0;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.025em;color:var(--st-text)}
+.zi-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin-top:9px;font-size:13.5px;line-height:1.3;color:var(--st-text-2);font-variant-numeric:tabular-nums}
+.zi-meta-sep{color:var(--st-text-3)}
+.taie-acum{display:inline-flex;align-items:center;gap:8px;color:#86efac}
+.taie-acum i{position:relative;width:8px;height:8px;border-radius:50%;background:#5ee08f}
+.taie-acum i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #5ee08f;opacity:0;animation:val-ui 2.4s var(--st-lin) infinite}
+html.usor .taie-acum i::after{animation:none}
+.zi-alerte{position:relative;margin-left:4px}
+.zi-alerte>summary{list-style:none;cursor:pointer;user-select:none}
+.zi-alerte>summary::-webkit-details-marker{display:none}
+.zi-alerte ul{position:absolute;top:calc(100% + 8px);left:0;z-index:40;width:min(460px,calc(100vw - 48px));margin:0;padding:6px;list-style:none;
+  border-radius:18px;background:rgba(38,27,20,.97);border:1px solid var(--st-muchie);border-top-color:var(--st-muchie-sus);box-shadow:0 24px 48px -16px rgba(0,0,0,.75)}
+.zi-alerte li{display:flex;align-items:baseline;padding:9px 10px;font-size:13.5px;color:var(--st-text)}
+.zi-alerte li+li{border-top:1px solid rgba(255,255,255,.07)}
+.zi-alerte li b{display:block;font-weight:500}
+.zi-alerte li small{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:var(--st-text-3)}
+@media (max-width:600px){.zi-alerte{position:static}.zi-alerte ul{left:0;right:0;width:auto}.zi-titlu{font-size:26px}}
+/* 19.11: „Ieri” / „Ultima zi lucrată” deasupra datei (discret) și, pe Panoul implicit, „Azi: încă nicio citire” */
+.zi-pref{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin:0 0 6px;font-size:13px;font-weight:500;line-height:1.3;color:var(--st-text-2)}
+.zi-pref>span+span::before{content:"·";margin:0 8px;color:var(--st-text-3)}
+.zi-pref .zi-azi{font-weight:400;color:var(--st-text-3)}
+/* 19.11: o singură linie mică, doar când contoarele nu prind toată ziua; textul întreg în title */
+.zi-incomplet{display:flex;align-items:center;gap:8px;margin:7px 0 0;font-size:12.5px;line-height:1.35;color:var(--st-text-3);font-variant-numeric:tabular-nums}
+.zi-incomplet i,.z-inc{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(251,191,36,.75)}
+
+/* C. cinci cifre mari (23.11: + bucăți fără finger joint) (despărțite de linii fine, nu cutii) + D. bara de flux */
+.zi-cifre{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.cifra{min-width:0;padding:2px 22px 4px;border-left:1px solid rgba(255,255,255,.09)}
+.cifra:first-child{padding-left:2px;border-left:0}
+.cifra-et{display:flex;align-items:center;font-size:13.5px;font-weight:500;color:var(--st-text-2)}
+.cifra-v{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;margin-top:10px;font-size:clamp(30px,3.2vw,46px);font-weight:600;line-height:1;
+  letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--st-text)}
+.cifra-n.gol{font-weight:500;color:var(--st-text-3)}
+.cifra-u{font-size:15px;font-weight:500;letter-spacing:0;color:var(--st-text-3)}
+.cifra-st{position:relative;top:-.15em;margin-left:2px;font-size:.5em;font-weight:500;line-height:0;vertical-align:super;color:var(--st-text-2)}
+.cifra-sub{margin-top:11px;font-size:13px;line-height:1.4;color:var(--st-text-2);font-variant-numeric:tabular-nums}
+.cifra-sub b{font-weight:600;color:var(--st-text)}
+.cifra-nota{margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--st-text-3);font-variant-numeric:tabular-nums}
+@media (max-width:899px){
+  .zi-cifre{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+  .cifra{padding:0 0 0 16px}
+  .cifra:nth-child(odd){padding-left:0;border-left:0}
+  .cifra-v{font-size:clamp(26px,7.4vw,40px)}
+}
+.flux{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 16px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.09)}
+.flux-baza{font-size:13px;color:var(--st-text-2);white-space:nowrap}
+.flux-baza b{font-weight:600;color:var(--st-text);font-variant-numeric:tabular-nums}
+.flux-bara{display:flex;height:12px;overflow:hidden;border-radius:999px;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.flux-bara>span{display:block;height:100%}
+.flux-leg{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--st-text-2)}
+.flux-leg>span{white-space:nowrap}
+.flux-leg b{font-weight:600;color:var(--st-text);font-variant-numeric:tabular-nums}
+.flux-leg .flux-bz{font-size:12px;color:var(--st-text-3)}
+@media (max-width:599px){.flux{grid-template-columns:minmax(0,1fr)}.flux-leg{grid-column:1}}
+
+/* E. desfășurătorul exact */
+.tbl-desf{width:100%;border-collapse:collapse;font-size:14px}
+.tbl-desf th{padding:0 10px 9px;font-size:12.5px;font-weight:500;text-align:left;color:var(--st-text-3);border-bottom:1px solid rgba(255,255,255,.09)}
+.tbl-desf th.num{text-align:right}
+.tbl-desf td{padding:8px 10px;color:var(--st-text-2);border-bottom:1px solid rgba(255,255,255,.05)}
+.tbl-desf td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl-desf .desf-n{white-space:nowrap}
+.tbl-desf tr.desf-parte .desf-n{padding-left:28px}
+.tbl-desf tr.desf-total td,.tbl-desf tr.desf-sub td{font-weight:600;color:var(--st-text)}
+.tbl-desf tr.desf-aparte td{font-size:13px;color:var(--st-text-3)}
+.tbl-desf tr:last-child td{border-bottom:0}
+.tbl-desf .desf-b{width:36%;padding-left:18px}
+.desf-bara{display:block;height:6px;overflow:hidden;border-radius:999px;background:rgba(0,0,0,.25)}
+.desf-bara.gol{background:none}
+.desf-bara>i{display:block;height:100%;border-radius:999px}
+.desf-rest{margin:12px 2px 0;font-size:13px;color:var(--st-text-3);font-variant-numeric:tabular-nums}
+@media (max-width:599px){
+  .tbl-desf .desf-b{display:none}
+  .tbl-desf td,.tbl-desf th{padding-left:4px;padding-right:4px}
+  .tbl-desf tr.desf-parte .desf-n{padding-left:16px}
+  .tbl-desf .desf-n{white-space:normal}
+}
+
+/* F / N. dimensiunile: pe ecran mare tabel; sub 700 px fiecare rând = o grilă pe două rânduri */
+.dim-cadru{margin:0 -6px}
+.tbl-dim{width:100%;font-size:14px}
+.sticla-ui .tbl-dim th{position:static;padding:0 10px 9px;vertical-align:bottom;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:500;
+  color:var(--st-text-3);background:none;border-bottom:1px solid rgba(255,255,255,.09)}
+.tbl-dim th small{font-size:11px;font-weight:400;color:var(--st-text-3)}
+.tbl-dim th.d-lung{width:10%}.tbl-dim th.d-tip{width:15%}.tbl-dim th.d-buc{width:10%}.tbl-dim th.d-m{width:11%}.tbl-dim th.d-lada{width:9%}.tbl-dim th.d-prog{width:12%}
+.tbl-dim th.num{text-align:right}
+.sticla-ui .tbl-dim td{padding:9px 10px;color:var(--st-text-2);font-variant-numeric:tabular-nums;border-bottom-color:rgba(255,255,255,.05)}
+.sticla-ui .tbl-dim tbody tr:hover{background:rgba(255,255,255,.04)}
+.tbl-dim .d-lung{font-weight:600;color:var(--st-text);white-space:nowrap}
+.tbl-dim .d-tip,.tbl-dim .d-prog{white-space:nowrap}
+/* 19.11: Program se desparte de Lada (aliniată la dreapta), ca „2 · 4” și „2x3 · cazi” să nu se citească împreună; pe telefon: grila de mai jos */
+.tbl-dim th.d-prog,.tbl-dim td.d-prog{padding-left:32px}
+.tbl-dim .d-buc{color:var(--st-text)}
+.tbl-dim td.d-pct{min-width:170px;white-space:nowrap}
+.tbl-dim th.d-pct{padding-left:12px}
+.tbl-dim td.d-pct{padding-left:12px}
+.d-pct-v{display:inline-block;width:52px;margin-right:12px;text-align:left}
+.d-pct-v.gol{color:var(--st-text-3)}
+.d-pct-bara{display:inline-block;width:calc(100% - 68px);height:6px;overflow:hidden;vertical-align:middle;border-radius:999px;background:rgba(0,0,0,.25)}
+.d-pct-bara>i{display:block;height:100%;border-radius:999px}
+.sticla-ui .tbl-dim tfoot td{font-weight:600;color:var(--st-text);border-top:1px solid rgba(255,255,255,.14);border-bottom:0}
+.sticla-ui .tbl-dim tfoot tr+tr td{border-top:0;font-weight:500;color:var(--st-text-2)}
+.u-mob{display:none}
+@media (max-width:699px){
+  .dim-cadru{margin:0}
+  .tbl-dim thead{display:none}
+  .tbl-dim,.tbl-dim tbody,.tbl-dim tfoot{display:block}
+  .tbl-dim tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"lung tip lada" "buc m pct";gap:3px 10px;padding:10px 2px;
+    border-bottom:1px solid rgba(255,255,255,.06)}
+  .tbl-dim.cu-prog tr{grid-template-areas:"lung tip lada" "buc m pct" "prog prog prog"}
+  .sticla-ui .tbl-dim td{display:block;min-width:0;padding:0;border:0;text-align:left}
+  .sticla-ui .tbl-dim tfoot td{border:0}
+  .tbl-dim tfoot tr{border-top:1px solid rgba(255,255,255,.14);border-bottom:0}
+  .tbl-dim tfoot tr+tr{border-top:0}
+  .tbl-dim .d-lung{grid-area:lung;font-size:16px}
+  .tbl-dim tfoot .d-lung{grid-column:1/3;font-size:14px}
+  .tbl-dim .d-tip{grid-area:tip;align-self:center;font-size:13px}
+  .tbl-dim .d-lada{grid-area:lada;align-self:center;text-align:right;font-size:13px;color:var(--st-text-3)}
+  .tbl-dim .d-buc{grid-area:buc}
+  .tbl-dim .d-m{grid-area:m}
+  .tbl-dim .d-pct,.tbl-dim td.d-pct{grid-area:pct;width:auto;min-width:0;padding-left:0;text-align:right}
+  .tbl-dim .d-prog{grid-area:prog;font-size:12px;color:var(--st-text-3);white-space:normal}
+  .sticla-ui .tbl-dim td.d-lada{text-align:right}
+  .sticla-ui .tbl-dim td.d-pct{display:flex;flex-direction:row-reverse;align-items:center;gap:8px}
+  .d-pct-v{flex:none;width:auto;min-width:44px;margin-right:0;text-align:right}
+  .d-pct-bara{flex:1 1 auto;width:auto;min-width:0}
+  .u-mob{display:inline;font-weight:400;color:var(--st-text-3)}
+}
+
+/* G. pe ore: bare HTML (starea finală e cea din CSS; creșterea doar ca animație, fără JS) */
+.ore{display:flex;align-items:stretch;gap:8px;height:210px;overflow-x:auto;scrollbar-width:none;padding-top:4px}
+.ore::-webkit-scrollbar{display:none}
+.ora{position:relative;flex:1 1 0;min-width:44px;max-width:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}
+.ora:first-child{margin-left:auto}.ora:last-child{margin-right:auto}   /* 19.11: o zi scurtă (2 ore) stă strânsă la mijloc, ca graficul din Zile */
+.ora>*{position:relative;z-index:1}
+.ora.nedesp::before,.ora.fara-date::before{content:"";position:absolute;z-index:0;left:2px;right:2px;top:2px;bottom:22px;border-radius:10px}
+.ora.nedesp::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 4px,transparent 4px 9px)}
+/* bara de pe o oră hașurată (parte despărțită + un interval lung): opacă, ca hașura să nu treacă prin ea */
+.ora.nedesp .ora-b:not(.gol){background:linear-gradient(180deg,rgba(167,243,208,.95),rgba(52,211,153,.6) 55%,rgba(16,185,129,.35)),#2b2a24}
+/* 19.11: ora fără date = un contur neutru cât o bară (galbenul rămâne al finger joint-ului), cu „—” la mijloc */
+.ora.fara-date::before{left:50%;right:auto;width:min(46px,72%);transform:translateX(-50%);border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.02)}
+.ora.fara-date .ora-v{position:absolute;left:0;right:0;top:2px;bottom:22px;display:flex;align-items:center;justify-content:center}
+.ora.nedesp .ora-b.gol,.ora.fara-date .ora-b.gol{visibility:hidden}
+.ora-v{font-size:12.5px;font-weight:600;color:var(--st-text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ora[data-ora-gol] .ora-v{font-weight:400;color:var(--st-text-3)}
+.ora-b{display:block;width:min(46px,72%);min-height:3px;border-radius:10px 10px 4px 4px;transform-origin:50% 100%;
+  background:linear-gradient(180deg,rgba(167,243,208,.95),rgba(52,211,153,.6) 55%,rgba(16,185,129,.35));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.16)}
+.ora-b.gol{height:10px;background:none;border:1px dashed rgba(255,255,255,.35);box-shadow:none}
+.ora-e{font-size:11.5px;color:var(--st-text-3);white-space:nowrap}
+.ora-s{display:none}
+@media (prefers-reduced-motion:no-preference){.ora-b{animation:creste-ora .6s var(--st-lin) backwards}}
+html.usor .ora-b{animation:none}
+@keyframes creste-ora{from{transform:scaleY(0)}}
+@media (max-width:599px){.ore{gap:4px;height:180px}.ora{min-width:0}.ora-l{display:none}.ora-s{display:inline}.ora-v{font-size:10.5px;letter-spacing:-.02em}
+  .ora.nedesp::before{left:0;right:0}}   /* 19.11: până la 12 ore încap pe 390 px, fără derulare */
+.opriri{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.09);font-size:13px}
+.opriri-n{margin-right:4px;font-weight:500;color:var(--st-text)}
+.oprire{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12.5px;font-variant-numeric:tabular-nums;
+  color:var(--st-text-2);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.oprire.o-fd{color:var(--st-text-2);background:rgba(255,255,255,.02);box-shadow:none;border:1px dashed rgba(255,255,255,.24)}
+.oprire.o-rr::before{content:"";flex:none;width:7px;height:7px;margin-right:7px;border-radius:50%;border:1.5px solid rgba(251,191,36,.75)}
+.oprire.o-nd{color:var(--st-text-2);background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 4px,rgba(255,255,255,.02) 4px 9px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.ore-nedesp{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:12.5px;line-height:1.35;color:var(--st-text-2);font-variant-numeric:tabular-nums}
+.ore-nedesp b{font-weight:600;color:var(--st-text)}
+.ore-nedesp i{flex:none;width:14px;height:10px;border-radius:3px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.3) 0 2px,transparent 2px 5px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+
+/* J. ziua fără producție */
+.zi-goala{display:flex;flex-direction:column;gap:6px;padding-top:28px;padding-bottom:28px;text-align:center}
+.zi-goala b{font-size:16px;font-weight:500;color:var(--st-text)}
+.zi-goala span{font-size:13px;color:var(--st-text-3)}
+
+/* ZILE: tabel curat, baza procentelor o singură dată în capul coloanei; rândul întreg duce la zi */
+.sticla-ui .z-card{padding:4px 0 0;overflow:hidden}
+.tbl-zile2{width:100%;font-size:14px}
+.sticla-ui .tbl-zile2 th{position:static;padding:14px 16px 10px;vertical-align:bottom;white-space:nowrap;text-transform:none;letter-spacing:0;
+  font-size:13px;font-weight:500;color:var(--st-text-2);background:none;border-bottom:1px solid rgba(255,255,255,.09)}
+.tbl-zile2 th small{display:block;margin-top:2px;font-size:11.5px;font-weight:400;color:var(--st-text-3)}
+.tbl-zile2 th.num{text-align:right}
+.sticla-ui .tbl-zile2 td{padding:12px 16px;vertical-align:top;color:var(--st-text-2);border-bottom-color:rgba(255,255,255,.06)}
+.tbl-zile2 tbody tr{cursor:pointer}
+.sticla-ui .tbl-zile2 tbody tr:hover,.tbl-zile2 tbody tr:focus-within{background:rgba(255,255,255,.06)}
+.tbl-zile2 .z-link{color:var(--st-text);white-space:nowrap}
+.tbl-zile2 .z-link b{font-weight:600}
+.tbl-zile2 .z-link:focus-visible{outline:2px solid rgba(255,160,90,.7);outline-offset:3px;border-radius:6px}
+.tbl-zile2 .z-prog{white-space:nowrap}
+.tbl-zile2 .z-m{display:block;font-size:15px;font-weight:600;color:var(--st-text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl-zile2 .z-p{display:block;margin-top:2px;font-size:12.5px;color:var(--st-text-3);font-variant-numeric:tabular-nums}
+.tbl-zile2 td[data-col=bun] .z-m{font-size:16px}
+.tbl-zile2 td[data-col=laturi] .z-m{color:#6ee7b7}
+.tbl-zile2 td[data-col=fj] .z-m{color:#fcd34d}
+.tbl-zile2 td[data-col=deseu] .z-m{color:#fda4af}
+.tbl-zile2 td[data-zmm=""] .z-m{font-weight:400;color:var(--st-text-3)}
+.z-st{margin-left:1px;font-size:.72em;font-weight:500;color:var(--st-text-2)}
+.tbl-zile2 .z-inc{margin-left:7px;vertical-align:1px}
+.z-note .z-inc{margin-right:7px;vertical-align:0}
+.z-pb{display:none}
+.zile-cap-c{white-space:nowrap}
+.sticla-ui .tbl-zile2 tfoot td{border-top:1px solid rgba(255,255,255,.16);border-bottom:0;background:rgba(255,154,74,.06)}
+.tbl-zile2 tfoot .z-zi b{font-weight:600;color:var(--st-text)}
+.z-note{display:grid;gap:3px;padding:12px 16px 14px;font-size:12.5px;line-height:1.4;color:var(--st-text-3);border-top:1px solid rgba(255,255,255,.06)}
+.z-note p{margin:0}
+@media (max-width:767px){
+  .sticla-ui .z-card{padding:0}
+  .z-tabel-cadru{overflow:visible;padding:12px 12px 2px;border-radius:0}
+  .tbl-zile2 thead{display:none}
+  .tbl-zile2,.tbl-zile2 tbody,.tbl-zile2 tfoot{display:block}
+  .tbl-zile2 tr{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"zi zi bun bun" "prog prog bun bun" "lat fj des int";
+    column-gap:10px;margin:0 0 10px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08)}
+  .sticla-ui .tbl-zile2 tbody tr:hover{background:rgba(0,0,0,.3)}
+  .tbl-zile2 tfoot tr{background:rgba(255,154,74,.08);border-color:rgba(255,176,102,.25)}
+  .sticla-ui .tbl-zile2 td,.sticla-ui .tbl-zile2 tfoot td{display:block;min-width:0;padding:0;border:0;background:none;text-align:left}
+  .tbl-zile2 .z-zi{grid-area:zi;font-size:15px}
+  .tbl-zile2 .z-prog{grid-area:prog;margin-top:2px;font-size:12.5px;color:var(--st-text-3)}
+  .tbl-zile2 td[data-col=bun]{grid-area:bun;align-self:center;text-align:right}
+  .tbl-zile2 td[data-col=bun] .z-m{font-size:22px;letter-spacing:-.02em}
+  .tbl-zile2 td[data-col=laturi]{grid-area:lat}
+  .tbl-zile2 td[data-col=fj]{grid-area:fj}
+  .tbl-zile2 td[data-col=deseu]{grid-area:des}
+  .tbl-zile2 td[data-col=intrat]{grid-area:int}
+  .tbl-zile2 td[data-col]:not([data-col=bun]){margin-top:10px}
+  .tbl-zile2 td[data-col]:not([data-col=bun])::before{content:attr(data-et);display:block;margin-bottom:1px;font-size:11px;color:var(--st-text-3);white-space:nowrap}
+  .tbl-zile2 td[data-col]:not([data-col=bun]) .z-m{font-size:13.5px}
+  .tbl-zile2 .z-p{font-size:11.5px}
+  .tbl-zile2 .z-pb{display:inline;font-size:10.5px;color:var(--st-text-3)}
+  .tbl-zile2 .z-link::after{content:"";position:absolute;inset:0;border-radius:16px}
+  .z-note{padding:4px 16px 14px;border-top:0}
+}
+@media (max-width:767px){.tbl-zile2 td[data-col=bun] .z-m::after{content:" m";font-size:13px;font-weight:500;letter-spacing:0;color:var(--st-text-3)}}
+
+/* ---------------- AZI (24.11.2026): bucăți, deșeu real, ce s-a întâmplat, comanda — ca rapoartele din chat */
+.azi-bara{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.azi-alege{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;
+  color:var(--st-text-2);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.azi-alege.activ{color:var(--st-text);background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.18)}
+.azi-ora{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 6px 0 14px;border-radius:999px;font-size:13.5px;color:var(--st-text-2);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.azi-ora input{height:30px;border-radius:999px;border:0;background:rgba(0,0,0,.25);color:var(--st-text);padding:0 10px;font-size:14px;color-scheme:dark}
+.azi-cap{font-size:15px;color:var(--st-text-2);margin:4px 2px -4px}
+.azi-cap b{color:var(--st-text);font-weight:600}
+.tbl-deseu{width:100%}
+.tbl-deseu td{font-variant-numeric:tabular-nums}
+.tbl-deseu tr.dr-tare td{color:var(--st-text);font-weight:600}
+.tbl-deseu tr.dr-sub td.dr-et{padding-left:28px}
+.tbl-deseu tr.dr-verde td{color:#86efac}
+.tbl-deseu tr.dr-rosu td{color:#fda4af}
+.tbl-deseu td.dr-et small{margin-left:6px;font-weight:400;color:var(--st-text-3)}
+.azi-ev-uri{display:flex;flex-direction:column;gap:2px}
+.azi-ev{display:grid;grid-template-columns:52px 12px 1fr;align-items:start;gap:10px;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.05);font-size:14px;color:var(--st-text-2)}
+.azi-ev:last-child{border-bottom:0}
+.azi-ev-ora{font-variant-numeric:tabular-nums;color:var(--st-text);font-weight:600}
+.azi-ev-p{display:block;width:10px;height:10px;padding:0;margin-top:6px;border-radius:50%;font-size:0}
+.azi-ev-t b{color:var(--st-text);font-weight:600}
+.azi-ev-t summary{cursor:pointer}
+.azi-ev-lista{margin:6px 0 0 18px;list-style:disc;font-size:13px;color:var(--st-text-3)}
+@media (max-width:640px){.azi-ev{grid-template-columns:44px 10px 1fr;font-size:13.5px}.azi-ora{flex:1 1 100%}}
+.azi-ev-p.ok{background:#34d399}.azi-ev-p.galben{background:#fbbf24}.azi-ev-p.rosu{background:#fb7185}
+.azi-rez .azi-cap{margin:0 0 14px}
+.tbl-deseu td.dr-et{width:52%}
+.tbl-deseu td.num{white-space:nowrap}
+.tbl-deseu td.dr-et small{white-space:nowrap}
+@media (max-width:640px){
+  .tbl-deseu{font-size:14px;table-layout:fixed;width:100%}
+  .tbl-deseu th,.tbl-deseu td{padding-left:8px;padding-right:8px}
+  .tbl-deseu th:first-child{width:46%}
+  .tbl-deseu tr.dr-sub td.dr-et{padding-left:16px}
+  .tbl-deseu td.dr-et small{display:block;margin:2px 0 0}
+  .tbl-deseu th{font-size:10.5px;letter-spacing:.02em;white-space:normal}
+}
+.nw{white-space:nowrap}
+
+/* =====================================================================================================
+   SĂNĂTATEA LANȚULUI (25.11.2026). Culoarea apare doar la abatere (ISA-101): verde discret pentru „în regulă”,
+   galben pentru atenționare, roșu pentru alarmă, gri pentru „nu se poate verifica de aici”. Mereu cu text alături. */
+.san-verde{--san:#5ee08f}.san-galben{--san:#fbbf24}.san-rosu{--san:#f87171}.san-gri{--san:rgba(251,247,242,.45)}
+.san-banner svg{color:var(--san)}
+.sticla-ui .card.san-banner.san-rosu{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.5)}
+.sticla-ui .card.san-banner.san-galben{background:rgba(251,191,36,.10);border-color:rgba(251,191,36,.42)}
+.san-rand{border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px}
+.san-rand:last-child{border-bottom:0}
+.san-rand:not(details),.san-det>summary{display:grid;grid-template-columns:24px minmax(0,1.15fr) minmax(0,1.35fr) 118px;align-items:center;gap:10px;padding:10px 4px}
+.san-det>summary{cursor:pointer;list-style:none;border-radius:12px;transition:background .2s}
+.san-det>summary::-webkit-details-marker{display:none}
+.san-det>summary:hover{background:rgba(255,255,255,.04)}
+.san-stare{display:grid;place-items:center;color:var(--san)}
+.san-nume{color:var(--st-text)}
+.san-val{color:var(--st-text-2);font-variant-numeric:tabular-nums}
+.san-cand{text-align:right;color:var(--st-text-3);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.san-corp{display:grid;gap:4px;padding:4px 4px 12px 38px;font-size:12.5px;line-height:1.55;color:var(--st-text-2)}
+.san-eticheta{font-size:12px;font-weight:500;color:var(--san)}
+.san-lant{display:flex;align-items:center;flex-wrap:wrap;row-gap:10px}
+.san-verig{flex:1 1 110px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:18px;text-align:center;
+  font-size:13px;line-height:1.25;color:var(--st-text);border:1px solid var(--st-muchie);background:var(--st-sticla);transition:transform .25s var(--st-arc)}
+.san-verig:hover{transform:translateY(-2px)}
+.san-verig svg{color:var(--san)}
+.san-verig small{font-size:11.5px;color:var(--st-text-3)}
+.san-verig.san-rosu{border-color:rgba(248,113,113,.6);background:rgba(248,113,113,.13)}
+.san-verig.san-rosu small{color:#fecaca}
+.san-verig.san-galben{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.09)}
+.san-verig.san-galben small{color:#fde68a}
+.san-sag{flex:0 0 16px;height:2px;margin:0 3px;background:var(--st-muchie)}
+.san-pastila{text-decoration:none}
+.san-pastila svg{color:#5ee08f}
+.pill-ui.atentie{color:#fde68a}.san-pastila.atentie svg{color:#fbbf24}.san-pastila.oprit svg{color:#f87171}
+@media (max-width:640px){
+  .san-rand:not(details),.san-det>summary{grid-template-columns:24px minmax(0,1fr);row-gap:2px}
+  .san-val,.san-cand{grid-column:2}
+  .san-corp{padding-left:34px}
+  .san-sag{display:none}
+  .san-verig{flex:1 1 40%}
+  .san-pastila{font-size:0;gap:0;padding:0 12px}
+  .san-pastila svg{width:17px;height:17px}
+}
+
+/* CUM A MERS MAȘINA (25.11.2026): patru cifre (timp de lucru, ritm, calitate, eficiență totală) + timpul pierdut pe opriri, de la cea mai lungă */
+.timp-cifre{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pierd-cap{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);font-size:13.5px;color:var(--st-text-2)}
+.pierd-cap b{color:var(--st-text);font-weight:600}
+.pierd-lista{display:grid;gap:2px;margin-top:10px;list-style:none;padding:0}
+.pierd{display:grid;grid-template-columns:96px minmax(80px,1fr) 64px 92px 96px;align-items:center;column-gap:12px;row-gap:2px;padding:7px 0;
+  border-bottom:1px solid rgba(255,255,255,.05);font-size:13px;font-variant-numeric:tabular-nums}
+.pierd:last-child{border-bottom:0}
+.pierd-ora{color:var(--st-text)}
+.pierd-bara{height:8px;border-radius:999px;background:rgba(0,0,0,.28);overflow:hidden}
+.pierd-bara i{display:block;height:100%;border-radius:999px;background:rgba(248,113,113,.55)}
+.pierd-min{text-align:right;color:var(--st-text);font-weight:600}
+.pierd-cum{text-align:right;color:var(--st-text-3);font-size:12px}
+.pierd-tag{font-size:12px;color:var(--st-text-3)}
+.pierd-motiv{grid-column:1 / -1;font-size:12px;line-height:1.45;color:var(--st-text-3);padding-left:108px}
+@media (max-width:899px){
+  .timp-cifre{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pierd{grid-template-columns:86px minmax(40px,1fr) 56px}
+  .pierd-cum,.pierd-tag{display:none}
+  .pierd-motiv{padding-left:0}
+}
+
+/* TENDINȚE CU LIMITE (25.11.2026): grafice mici SVG; culoare doar pentru zilele din afara limitelor */
+.tend-grila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.tend{margin:0;min-width:0}
+.tend-cap{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--st-text-2)}
+.tend-cap b{color:var(--st-text);font-weight:600}
+.tend-cap span{font-variant-numeric:tabular-nums;color:var(--st-text-2)}
+.tend-svg{display:block;width:100%;height:auto;margin-top:6px}
+.tend-banda{fill:rgba(251,247,242,.06)}
+.tend-medie{stroke:rgba(251,247,242,.35);stroke-width:1;stroke-dasharray:4 4}
+.tend-linie{fill:none;stroke:rgba(251,247,242,.78);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tend-punct{fill:#fbf7f2;stroke:rgba(26,19,14,.9);stroke-width:2}
+.tend-afara{fill:#f87171;stroke:rgba(26,19,14,.9);stroke-width:2}
+.tend-et{fill:rgba(251,247,242,.5);font-size:11px;font-variant-numeric:tabular-nums}
+.tend-et-afara{fill:#fecaca;font-size:11px;font-weight:600}
+@media (max-width:899px){.tend-grila{grid-template-columns:minmax(0,1fr)}}
+.san-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.san-kpi>div{display:flex;flex-direction:column;gap:2px;padding:10px 0}
+.san-kpi b{font-size:26px;font-weight:600;letter-spacing:-.02em;color:var(--st-text);font-variant-numeric:tabular-nums}
+.san-kpi span{font-size:12.5px;color:var(--st-text-3)}
+@media (max-width:640px){.san-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ZILE · VERSIUNEA FINALĂ (30.11.2026): bucăți, timp, programe, verificare; lemn intrat și deșeu din totalurile mașinii */
+.zm-n{font-size:15px;font-weight:600;color:var(--st-text);font-variant-numeric:tabular-nums}
+.zm-s{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--st-text-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.zm-prog{font-size:13px;line-height:1.7;color:var(--st-text-2)}
+.zm-prog b{color:var(--st-text);font-weight:600;font-variant-numeric:tabular-nums}
+.zm-prog small{color:var(--st-text-3);font-size:12px}
+.nw{white-space:nowrap}
+.zv{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.zv-ok{color:#6ee7b7}.zv-rau{color:#fda4af}.zv-gri{color:var(--st-text-3)}
