@@ -1,19 +1,13 @@
 /**
- * TODO(contract): shapes for M7 / M8 / M9 / M12 on mocks. `main` moves them into contract/ once an api route needs
- * them or the engine types land. Names and values copied from engine/src/engine/math.ts (2a), so the move is a rename.
+ * Shapes for M7 / M8 / M9 / M12 screens. The math types come from the engine (src/engine, chat 2a);
+ * the screen-only ones stay here until an api route needs them (then `main` moves them into contract/).
  */
 import type { PLAN_IDS } from "@contract/domain";
 
-export type Confidence = "high" | "medium" | "low";
-export type DataSource = "measured" | "declared" | "estimated";
-export type Interval = { low: number; mid: number; high: number };
-
-/** M9: the chosen parties, what the business pays (prices + commissions) and the objective. */
-export type CampaignPick = { ids: string[]; costLei: number; value: number; rawValue: number; overlapPenalty: number };
-export type SensitivityStep = { deltaLei: number; extraParties: number; extraValue: number; pick: CampaignPick | null };
-
-/** M8: one check before a human approves money. The validator has the veto. */
-export type AgentVote = { validator: "value" | "risk" | "budget"; ok: boolean; reason: string };
+export type { AgentVote } from "@/engine/checks";
+export type { CampaignPick, Confidence, DataSource, Interval, SensitivityStep } from "@/engine/math";
+import type { AgentVote } from "@/engine/checks";
+import type { Confidence, DataSource } from "@/engine/math";
 
 /** M12: one entry of the FEATURES registry ("i" buttons, "Ce face Collably"). */
 export type Feature = {
