@@ -17,10 +17,10 @@ export const OFFER_STATUSES = [
   "accepted", // creator accepted
   "declined", // creator declined (final)
   "withdrawn", // business withdrew before paying (final)
-  "paid_held", // business paid (simulated); money held by Collably
+  "paid_held", // business paid (simulated); money held by Pairo
   "delivered", // creator delivered; auto-release clock starts
   "revision_requested", // business asked for the included revision
-  "disputed", // business disputed; resolved by the Collably team, outside the demo (final in the app)
+  "disputed", // business disputed; resolved by the Pairo team, outside the demo (final in the app)
   "released", // money released to the creator (final)
 ] as const;
 

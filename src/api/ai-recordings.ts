@@ -6,7 +6,7 @@ import path from "node:path";
  * Plan B (round 17): saved answers, keyed by prompt id + sha256 of the exact prompt, served only for the identical input.
  * kind "api": a real Claude API output saved by running the demo with a key and `AI_RECORD=1` (overwrites the rest).
  * kind "claude-prepared": written beforehand by Claude (Claude Code) for the demo scenario, following the same prompt,
- * until the key arrives (Rafael, 12.12). Fictional data only; no keys are ever stored here.
+ * until the key arrives (the team, 12.12). Fictional data only; no keys are ever stored here.
  */
 const FILE = path.join(/* turbopackIgnore: true */ process.cwd(), "src", "api", "ai-recordings.json");
 

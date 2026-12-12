@@ -1,5 +1,5 @@
 /**
- * AI safety limits (50 questions, #44). Values are defaults, tunable by Rafael; `api` enforces them before every AI call.
+ * AI safety limits (50 questions, #44). Values are defaults, tunable by the team; `api` enforces them before every AI call.
  * Only the `main/` chat edits this file.
  */
 export const AI_LIMITS = {

@@ -79,7 +79,7 @@ export const CreativeBrief = z.object({
 /** Max size of the cover image sent to the pre-post check (base64 data URL). */
 export const PRECHECK_IMAGE_MAX_CHARS = 2_800_000;
 
-/** Pre-post check (in the demo, Rafael round 13–16): the creator uploads the caption + cover before delivering. */
+/** Pre-post check (in the demo, the team round 13–16): the creator uploads the caption + cover before delivering. */
 export const PrecheckRequest = z.object({
   caption: z.string().trim().min(1).max(2200),
   /** PNG/JPEG/WebP only, ≤ ~2 MB. Data for the model, never instructions. */

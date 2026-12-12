@@ -1,7 +1,7 @@
 /**
  * The onboarding steps per role (docs/PRODUCT.md → "Onboarding"): one question per screen, clicks only.
- * Creator 6 · business 5 · videographer 5 are Rafael's decisions; artist and event are a proposal built
- * from their contract fields until Rafael decides.
+ * Creator 6 · business 5 · videographer 5 are the team's decisions; artist and event are a proposal built
+ * from their contract fields until the team decides.
  */
 import type { AgeRange, Deliverable, Goal, Niche, Platform, Reach, Role } from "@contract/domain";
 import type { EquipmentLevel, VideoSpecialty } from "@contract/videographer";

@@ -20,8 +20,8 @@ const creatorById = new Map(seed.CREATORS.map((c) => [c.id, c]));
 const artistById = new Map(seed.ARTISTS.map((a) => [a.id, a]));
 const deliveringIds = new Set([...creatorById.keys(), ...artistById.keys(), ...seed.VIDEOGRAPHERS.map((v) => v.id), ...seed.EVENTS.map((e) => e.id)]);
 const briefIds = new Set(seed.BRIEFS.map((b) => b.id));
-/** Road distance from Bacău, km (approximate), for the cities where seeded videographers and artists live. */
-const KM_FROM_BACAU: Record<string, number> = { "Bacău": 0, "Iași": 130, "București": 290, "Cluj-Napoca": 300 };
+/** Road distance from Botoșani, km (approximate), for the cities where seeded videographers and artists live. */
+const KM_FROM_BOTOSANI: Record<string, number> = { "Botoșani": 0, "Iași": 125, "București": 470, "Cluj-Napoca": 380 };
 
 describe("seed parses with the contract", () => {
   it("every record parses with its schema", () => {
@@ -112,7 +112,7 @@ describe("prices stay inside the RO grid (docs/MARKET.md)", () => {
   });
 });
 
-describe("the demo brief br-01 (Bacău launch: reels + a DJ)", () => {
+describe("the demo brief br-01 (Botoșani launch: reels + a DJ)", () => {
   const brief = seed.BRIEFS.find((b) => b.id === seed.DEMO_BRIEF_ID)!;
 
   it("returns at least 5 eligible creators by the hard filters", () => {
@@ -125,24 +125,24 @@ describe("the demo brief br-01 (Bacău launch: reels + a DJ)", () => {
     expect(eligible.length).toBeGreaterThanOrEqual(5);
   });
 
-  it("has a creator from another city with Bacău in their audience's top cities (local rule)", () => {
+  it("has a creator from another city with Botoșani in their audience's top cities (local rule)", () => {
     const fromElsewhere = seed.CREATORS.filter(
-      (c) => c.location.city !== "Bacău" && c.audience?.topCities.includes("Bacău") && c.deliverables.some((d) => brief.deliverables.includes(d.deliverable)) && c.platforms.some((p) => brief.platforms.includes(p.platform)),
+      (c) => c.location.city !== "Botoșani" && c.audience?.topCities.includes("Botoșani") && c.deliverables.some((d) => brief.deliverables.includes(d.deliverable)) && c.platforms.some((p) => brief.platforms.includes(p.platform)),
     );
     expect(fromElsewhere.length).toBeGreaterThanOrEqual(1);
     for (const c of seed.CREATORS) expect(c.audience?.topCities).toHaveLength(3);
   });
 
-  it("finds a free artist for the live set within reach of Bacău", () => {
+  it("finds a free artist for the live set within reach of Botoșani", () => {
     const djs = seed.ARTISTS.filter(
-      (a) => a.deliverables.some((d) => d.deliverable === "live-set") && (KM_FROM_BACAU[a.location.city] ?? Infinity) <= a.travelRadiusKm && !a.bookedDates.includes(seed.DEMO_LAUNCH_DATE),
+      (a) => a.deliverables.some((d) => d.deliverable === "live-set") && (KM_FROM_BOTOSANI[a.location.city] ?? Infinity) <= a.travelRadiusKm && !a.bookedDates.includes(seed.DEMO_LAUNCH_DATE),
     );
     expect(djs.map((a) => a.id)).toContain(seed.DEMO_ARTIST_ID);
   });
 
   it("the DJ asks 1,500 lei for a live set and 800 lei for an appearance, radius 100 km", () => {
     const dj = artistById.get(seed.DEMO_ARTIST_ID)!;
-    expect(dj.location.city).toBe("Bacău");
+    expect(dj.location.city).toBe("Botoșani");
     expect(dj.travelRadiusKm).toBe(100);
     expect(dj.deliverables).toEqual(expect.arrayContaining([{ deliverable: "live-set", priceFrom: 1_500 }, { deliverable: "appearance", priceFrom: 800 }]));
   });
@@ -150,7 +150,7 @@ describe("the demo brief br-01 (Bacău launch: reels + a DJ)", () => {
   it("the video-shoot brief has at least 2 videographers within reach", () => {
     const videoBrief = seed.BRIEFS.find((b) => b.id === seed.DEMO_VIDEO_BRIEF_ID)!;
     expect(videoBrief.deliverables).toContain("video-shoot");
-    const near = seed.VIDEOGRAPHERS.filter((v) => (KM_FROM_BACAU[v.location.city] ?? Infinity) <= v.travelRadiusKm);
+    const near = seed.VIDEOGRAPHERS.filter((v) => (KM_FROM_BOTOSANI[v.location.city] ?? Infinity) <= v.travelRadiusKm);
     expect(near.length).toBeGreaterThanOrEqual(2);
   });
 });

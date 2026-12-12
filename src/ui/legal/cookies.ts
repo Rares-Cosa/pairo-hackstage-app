@@ -4,7 +4,7 @@ import type { LegalDoc } from "./types";
 export const COOKIES: LegalDoc = {
   title: "Politica de cookie-uri",
   intro:
-    "Collably folosește doar ce este strict necesar ca aplicația să funcționeze. Nu folosim cookie-uri de analiză, de publicitate sau ale altor companii. De aceea nu vă cerem acordul printr-un banner, conform art. 4 alin. (5) din Legea nr. 506/2004.",
+    "Pairo folosește doar ce este strict necesar ca aplicația să funcționeze. Nu folosim cookie-uri de analiză, de publicitate sau ale altor companii. De aceea nu vă cerem acordul printr-un banner, conform art. 4 alin. (5) din Legea nr. 506/2004.",
   sections: [
     {
       id: "ce-sunt",
@@ -17,11 +17,11 @@ export const COOKIES: LegalDoc = {
       id: "lista",
       heading: "2. Ce folosim",
       items: [
-        "scoupl_session (cookie, strict necesar): vă păstrează autentificat. Expiră după 7 zile sau la deconectare. Nu poate fi citit de scripturi și se trimite doar către Collably.",
-        "collably-onboarding (sessionStorage): păstrează răspunsurile din chestionar dacă reîncărcați pagina. Se șterge la finalul chestionarului sau când închideți fila.",
-        "collably-agent-rules (sessionStorage): păstrează regulile alese în centrul de comandă până închideți fila.",
-        "collably-mock-v4 (sessionStorage, doar în modul demo): păstrează datele fictive ale demo-ului dacă reîncărcați pagina.",
-        "collably-swipe-v2 (sessionStorage, doar în modul demo): păstrează cererile de colaborare și alegerile „Interesat / Nu” din demo până închideți fila.",
+        "scoupl_session (cookie, strict necesar): vă păstrează autentificat. Expiră după 7 zile sau la deconectare. Nu poate fi citit de scripturi și se trimite doar către Pairo.",
+        "pairo-onboarding (sessionStorage): păstrează răspunsurile din chestionar dacă reîncărcați pagina. Se șterge la finalul chestionarului sau când închideți fila.",
+        "pairo-agent-rules (sessionStorage): păstrează regulile alese în centrul de comandă până închideți fila.",
+        "pairo-mock-v4 (sessionStorage, doar în modul demo): păstrează datele fictive ale demo-ului dacă reîncărcați pagina.",
+        "pairo-swipe-v2 (sessionStorage, doar în modul demo): păstrează cererile de colaborare și alegerile „Interesat / Nu” din demo până închideți fila.",
       ],
     },
     {

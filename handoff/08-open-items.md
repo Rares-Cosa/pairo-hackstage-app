@@ -1,11 +1,11 @@
 # 08 — Open items and next steps (12.12.2026, evening)
 
-## Waiting for Rafael
+## Waiting for the team
 - **Hosting** for the demo (for now: local on the laptop).
 - **DJ price** in the seed: 900 or 1,500 lei.
 - **Anthropic API key** — until then AI answers are rule-based or `claude-prepared` recordings; with the key, the recorder overwrites them with real outputs.
 - Stack unification with Rareș's skeleton and which pieces to port (file 07).
-- Disk space on his laptop (the reason the workers paused).
+- Disk space on the laptop (the reason the workers paused).
 
 ## Next merges into `main`
 1. `api` → matching, offers, reviews, tracking, notifications, style fit, Plan B kinds, migration 0007.

@@ -1,4 +1,4 @@
-/** The Collably wordmark: two overlapping circles (violet + coral highlight), as in the approved Collably design. */
+/** The Pairo wordmark: two overlapping circles (violet + coral highlight), as in the approved Pairo design. */
 export function BrandMark() {
   return (
     <span className="inline-flex items-center gap-2 text-lg font-semibold">
@@ -6,7 +6,7 @@ export function BrandMark() {
         <span className="absolute left-0 size-5 rounded-full bg-primary" />
         <span className="absolute left-3 size-5 rounded-full bg-highlight opacity-90" />
       </span>
-      Collably
+      Pairo
     </span>
   );
 }

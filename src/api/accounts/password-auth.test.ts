@@ -52,7 +52,7 @@ describe("accounts with a password", () => {
   });
 
   it("keeps demo emails for the demo buttons", () => {
-    expect(() => register(seededDb(), { ...NEW, email: "nou@demo.collably.test" })).toThrow("demo");
+    expect(() => register(seededDb(), { ...NEW, email: "nou@demo.pairo.test" })).toThrow("demo");
   });
 
   it("offers only influencer and business at sign-up, with a password of at least 8 characters", () => {

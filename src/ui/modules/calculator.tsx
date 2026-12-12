@@ -59,7 +59,7 @@ export function Calculator() {
       </div>
       <Panel className="flex flex-col gap-2">
         <SectionTitle>Spus cinstit</SectionTitle>
-        <p className="text-base">La preț pe 1.000 de afișări, un creator costă mai mult decât o reclamă. De aceea Collably arată, pentru fiecare colaborare, întâi costul pe vânzare.</p>
+        <p className="text-base">La preț pe 1.000 de afișări, un creator costă mai mult decât o reclamă. De aceea Pairo arată, pentru fiecare colaborare, întâi costul pe vânzare.</p>
         {demo && (
           <p className="text-base text-muted-foreground">
             În colaborarea demo: {formatLeiPrecise(demo.costPerSale ?? 0)} pe vânzare, {formatLeiPrecise(demo.cpm ?? 0)} pe 1.000 de vizualizări.

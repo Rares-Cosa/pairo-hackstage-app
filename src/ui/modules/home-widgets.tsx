@@ -8,12 +8,14 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Me } from "@contract/api";
 import { Button } from "../components/button";
-import { Avatar, Panel, StateBadge } from "../components/states";
+import { Panel, StateBadge } from "../components/states";
 import { formatLei, formatLeiPrecise, formatNumber } from "../format";
 import { DELIVERABLE_LABEL, NICHE_LABEL } from "../labels";
 import { businessById, creatorName, opportunitiesFor, recommendedCreators, sellerFor, type SellerRole } from "../swipe/logic";
 import { RoasBadge } from "../swipe/parts";
-import { requestsForBusiness, requestsForSeller, swipe, useSwipe, type SwipeRequest } from "../swipe/store";
+import { Portrait } from "../swipe/portrait";
+import { openChat } from "../swipe/chat";
+import { chatKey, requestsForBusiness, requestsForSeller, swipe, useSwipe, type SwipeRequest } from "../swipe/store";
 import { SectionTitle } from "./parts";
 
 const STATUS: Record<SwipeRequest["status"], { tone: "info" | "success" | "neutral"; label: string }> = {
@@ -21,6 +23,11 @@ const STATUS: Record<SwipeRequest["status"], { tone: "info" | "success" | "neutr
   accepted: { tone: "success", label: "Acceptată" },
   declined: { tone: "neutral", label: "Refuzată" },
 };
+
+/** The person's portrait when there is one (a9's demo photos), initials otherwise. */
+export function Face({ id, name }: { id: string; name: string }) {
+  return <Portrait id={id} name={name} className="size-12 shrink-0 rounded-full" textClass="text-base" />;
+}
 
 function MoreLink({ href, children }: { href: string; children: string }) {
   return <Link href={href} className="self-start text-base font-medium text-primary underline-offset-4 hover:underline">{children}</Link>;
@@ -48,19 +55,21 @@ export function BusinessRequests({ businessId }: { businessId: string }) {
       ) : (
         <ul className="flex flex-col divide-y divide-border">
           {shown.map((r) => (
-            <li key={r.id} className="flex flex-wrap items-center gap-4 py-3">
-              <Avatar name={creatorName(r.creatorId)} />
-              <div className="flex min-w-0 flex-1 flex-col">
-                <span className="font-semibold">{creatorName(r.creatorId)}</span>
-                <span className="text-sm text-muted-foreground">{DELIVERABLE_LABEL[r.deliverable]} · <span className="font-mono tabular-nums">{formatLei(r.priceLei)}</span></span>
-              </div>
-              {r.status === "pending" ? (
-                <div className="flex gap-2">
-                  <Button variant="secondary" onClick={() => swipe.decide(r.id, businessId, "declined")}>Refuzați</Button>
-                  <Button onClick={() => swipe.decide(r.id, businessId, "accepted")}>Acceptați</Button>
+            <li key={r.id} className="flex flex-col gap-3 py-3">
+              <div className="flex items-center gap-4">
+                <Face id={r.creatorId} name={creatorName(r.creatorId)} />
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <span className="font-semibold">{creatorName(r.creatorId)}</span>
+                  <span className="text-sm text-muted-foreground">{DELIVERABLE_LABEL[r.deliverable]} · <span className="font-mono tabular-nums">{formatLei(r.priceLei)}</span></span>
                 </div>
-              ) : (
-                <StateBadge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</StateBadge>
+                {r.status !== "pending" && <StateBadge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</StateBadge>}
+              </div>
+              {r.status === "pending" && (
+                <div className="flex flex-wrap gap-2">
+                  <Button onClick={() => swipe.decide(r.id, businessId, "accepted")}>Acceptați</Button>
+                  <Button variant="secondary" onClick={() => swipe.decide(r.id, businessId, "declined")}>Refuzați</Button>
+                  <Button variant="ghost" onClick={() => openChat(chatKey(businessId, r.creatorId))}>Mesaj</Button>
+                </div>
               )}
             </li>
           ))}
@@ -87,7 +96,7 @@ export function BusinessRecommended({ businessId }: { businessId: string }) {
           return (
             <li key={id} className="flex flex-col gap-3 py-4">
               <div className="flex flex-wrap items-start gap-4">
-                <Avatar name={row.name} />
+                <Face id={row.id} name={row.name} />
                 <div className="flex min-w-0 flex-1 flex-col">
                   <span className="font-semibold">{row.name}</span>
                   <span className="text-sm text-muted-foreground">{row.city} · {row.niches.map((n) => NICHE_LABEL[n]).join(", ")} · {formatNumber(row.followers)} urmăritori</span>
@@ -121,12 +130,13 @@ export function CreatorRequests({ me }: { me: Me }) {
         <ul className="flex flex-col divide-y divide-border">
           {all.slice(0, 3).map((r) => (
             <li key={r.id} className="flex flex-wrap items-center gap-4 py-3">
-              <Avatar name={businessById(r.businessId)?.name ?? "Firmă"} />
+              <Face id={r.businessId} name={businessById(r.businessId)?.name ?? "Firmă"} />
               <div className="flex min-w-0 flex-1 flex-col">
                 <span className="font-semibold">{businessById(r.businessId)?.name ?? "Firmă"}</span>
                 <span className="text-sm text-muted-foreground">{DELIVERABLE_LABEL[r.deliverable]} · <span className="font-mono tabular-nums">{formatLei(r.priceLei)}</span></span>
               </div>
               <StateBadge tone={STATUS[r.status].tone}>{r.status === "pending" ? "Trimisă" : STATUS[r.status].label}</StateBadge>
+              <Button variant="ghost" onClick={() => openChat(chatKey(r.businessId, seller.id))}>Mesaj</Button>
             </li>
           ))}
         </ul>
@@ -158,7 +168,7 @@ export function CreatorRecommended({ me }: { me: Me }) {
           return (
             <li key={briefId} className="flex flex-col gap-3 py-4">
               <div className="flex flex-wrap items-start gap-4">
-                <Avatar name={o.business.name} />
+                <Face id={o.business.id} name={o.business.name} />
                 <div className="flex min-w-0 flex-1 flex-col">
                   <span className="font-semibold">{o.business.name}</span>
                   <span className="text-sm text-muted-foreground">{o.business.location.city} · {NICHE_LABEL[o.business.industry]}</span>

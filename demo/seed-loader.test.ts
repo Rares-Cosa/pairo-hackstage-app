@@ -31,14 +31,14 @@ describe("demo/seed.ts loads through the api seed loader", () => {
     const db = openDb(":memory:");
     resetDemo(db, DEMO_SEED);
     expect(getBusiness(db, "bz-01")?.name).toBe("Pasul Sneakers");
-    expect(getCreator(db, "cr-22")?.audience?.topCities).toContain("Bacău");
+    expect(getCreator(db, "cr-22")?.audience?.topCities).toContain("Botoșani");
     expect(getArtist(db, "ar-01")?.deliverables.find((d) => d.deliverable === "live-set")?.priceFrom).toBe(1500);
     expect(getBrief(db, "br-01")?.deliverables).toEqual(["reel-short-video", "live-set"]);
     const offer = getOffer(db, "of-01");
     expect(offer?.discountCode).toBe("PASUL-VLAD10");
     expect(offer?.history.map((h) => h.status)).toEqual(["sent", "accepted", "paid_held", "delivered", "released"]);
     expect(listMetrics(db, "of-01").map((m) => m.at)).toEqual(["24h", "7d", "30d"]);
-    const login = db.prepare("SELECT role FROM users WHERE email = ?").get("pasul@demo.collably.test");
+    const login = db.prepare("SELECT role FROM users WHERE email = ?").get("pasul@demo.pairo.test");
     expect(login?.role).toBe("business");
   });
 });

@@ -42,6 +42,6 @@ export function distanceKm(a: string, b: string): number | null {
   return Math.round(2 * 6371 * Math.asin(Math.sqrt(h)));
 }
 
-/** "Bacău" from "bacău" (for showing a city found in free text). */
+/** "Iași" from "iași" (for showing a city found in free text). */
 export const cityLabel = (key: string) =>
   key.replace(/(^|[\s-])(\p{L})/gu, (_m, sep: string, ch: string) => sep + ch.toUpperCase());

@@ -10,7 +10,7 @@ const BODY = {
   name: "Cafeneaua din Colț",
   industry: "food-drinks",
   reach: "local",
-  location: { city: "Bacău", country: "RO" },
+  location: { city: "Botoșani", country: "RO" },
   goals: ["sales"],
   budget: { min: 300, max: 750 },
   offerings: ["physical-store"],

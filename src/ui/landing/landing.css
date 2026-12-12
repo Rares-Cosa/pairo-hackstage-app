@@ -1,4 +1,4 @@
-/* Landing only (Tudor's Collably design, docs/PRODUCT.md → "Design"). Colours come from the theme tokens;
+/* Landing only (Tudor's Pairo design, docs/PRODUCT.md → "Design"). Colours come from the theme tokens;
    this file adds what the app screens do not need: the display size, grain, hero light, press spring, reveal. */
 
 .landing {

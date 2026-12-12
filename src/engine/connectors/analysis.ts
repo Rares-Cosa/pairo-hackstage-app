@@ -111,7 +111,7 @@ export function activeAds(res: AdLibraryResponse, today: string): ActiveAd[] {
 // ── Zone potential: where the audience is vs creators available there ───────────
 export type ZonePotential = { city: string; followerShare: number; creators: number; signal: "covered" | "opportunity" | "no-creators" };
 
-/** "Bacău, Bacău County" → "Bacău". */
+/** "Botoșani, Botoșani County" → "Botoșani". */
 export const cityName = (dimension: string) => dimension.split(",")[0]?.trim() ?? dimension;
 
 /**

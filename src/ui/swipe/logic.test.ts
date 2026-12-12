@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collabResult, creatorRows, fit, opportunitiesFor, recommendedCreators, sellerFor, trackRecord, briefById } from "./logic";
+import { collabResult, creatorRows, fit, resultFocus, opportunitiesFor, recommendedCreators, sellerFor, trackRecord, briefById } from "./logic";
 import { applyTo, decide, freshSwipe, pass, requestsForBusiness, requestsForSeller, setInterest, SwipeError, unpassAll } from "./store";
 
 const bianca = sellerFor("creator", "cr-02");
@@ -83,5 +83,13 @@ describe("requests", () => {
     expect(s.passed["cr-02"]).toEqual(["br-01"]);
     expect(unpassAll(s, "cr-02").passed["cr-02"]).toEqual([]);
     expect(setInterest(s, "bz-01", "cr-08", "yes").interest).toEqual({ "bz-01": { "cr-08": "yes" } });
+  });
+
+  it("every creator shows a demo handle, biggest platform first; the card result follows the business's metric", () => {
+    const rows = creatorRows("roas", undefined, true);
+    expect(rows.every((r) => r.handles.length > 0 && r.handles.every((h) => h.handle.endsWith("_demo")))).toBe(true);
+    expect(resultFocus("bz-01")).toBe("roas");
+    expect(resultFocus("bz-06")).toBe("views");
+    expect(resultFocus("nobody")).toBe("roas");
   });
 });

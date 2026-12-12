@@ -1,0 +1,173 @@
+/* Pairo loader. Tokens only (src/ui/styles/theme.css); motion: opacity only, 250 ms in; quote at 0.9 s in welcome mode.
+   Glass and mark are siblings at body level (see loading-screen.tsx), z-index 50/51 = the overlay layer. */
+.glass {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent); /* clear glass: lit top edge */
+  animation: fade-in 250ms var(--ease-out) both;
+}
+
+.mark {
+  position: fixed;
+  z-index: 51;
+  left: 50%;
+  top: 50%;
+  width: min(64vmin, 440px);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen; /* the render's black background disappears, in every browser */
+  animation: fade-in 250ms var(--ease-out) both;
+}
+
+.video,
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.still {
+  display: none;
+}
+
+/* The word above the mark: crisp letter edges (clipped text + a thin light stroke); inside, the brand colours blurred
+   into each other (the overlap's pink in the middle), a light from above, fading towards the bottom.
+   Gradient text is an approved exception (the team, 12.12.2026). */
+.word {
+  position: fixed;
+  z-index: 51;
+  left: 0;
+  right: 0;
+  bottom: calc(50% + min(12.5vmin, 86px) + 32px);
+  text-align: center;
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+  animation: fade-in 400ms var(--ease-out) both;
+}
+
+.word span {
+  display: inline-block;
+  background:
+    radial-gradient(70% 55% at 50% 0%, color-mix(in oklab, var(--foreground) 45%, transparent), transparent 75%),
+    linear-gradient(90deg, var(--primary-text) 0%, var(--primary-text) 22%, color-mix(in oklab, var(--primary-text) 50%, var(--highlight)) 50%, var(--highlight) 78%, var(--highlight) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.5px color-mix(in oklab, var(--foreground) 35%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, rgb(0 0 0 / 0.6));
+  mask-image: linear-gradient(to bottom, #000 45%, rgb(0 0 0 / 0.6));
+}
+
+@media (min-width: 768px) {
+  .word {
+    font-size: 2.75rem;
+    line-height: 3.25rem;
+  }
+}
+
+/* Welcome quote (after login): lands just before the discs "click". */
+.quote {
+  position: fixed;
+  z-index: 51;
+  left: 50%;
+  top: calc(50% + min(12.5vmin, 86px) + 32px);
+  width: min(90vw, 30ch);
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  text-align: center;
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
+  color: color-mix(in oklab, var(--foreground) 88%, transparent);
+  text-wrap: balance;
+  transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
+}
+
+.quoteOn {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.business {
+  color: var(--primary-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.creator {
+  color: var(--highlight);
+  font-weight: var(--font-weight-medium);
+}
+
+.client {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (min-width: 768px) {
+  .quote {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+  }
+}
+
+/* Leaves by itself: 250 ms fade (LoadingGate unmounts after it). */
+.leaving .glass,
+.leaving .mark,
+.leaving .word,
+.leaving .quote {
+  opacity: 0;
+  transition: opacity 250ms var(--ease-exit);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--background);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--background);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass,
+  .mark,
+  .word {
+    animation-duration: 150ms;
+    animation-delay: 0s;
+  }
+  .quote {
+    transition-duration: 150ms;
+  }
+  .video {
+    display: none;
+  }
+  .still {
+    display: block;
+  }
+}

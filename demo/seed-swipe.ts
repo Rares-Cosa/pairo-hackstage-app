@@ -7,26 +7,26 @@
 import { z } from "zod";
 import { Brief, type Deliverable, type Platform } from "../contract/domain";
 
-const bacau = { city: "Bacău", country: "RO" };
+const botosani = { city: "Botoșani", country: "RO" };
 
 /** Open briefs besides demo/seed.ts → BRIEFS, so a creator sees a real list. */
 export const EXTRA_BRIEFS = z.array(Brief).parse([
-  { id: "bx-01", businessId: "bz-02", createdAt: "2026-12-11T08:00:00Z", idea: "Clipuri UGC cu băuturile de iarnă, filmate dimineața în cafenea, pentru reclame pe Instagram.", niche: "food-drinks", deliverables: ["ugc", "story"], seeking: ["creator"], platforms: ["instagram"], budget: { min: 400, max: 900 }, reach: "local", location: bacau, isPublic: true },
-  { id: "bx-02", businessId: "bz-09", createdAt: "2026-12-11T10:30:00Z", idea: "Turneu de fotbal pe consolă vineri seara: un reel cu atmosfera și premiile, ca să vină lume din oraș.", niche: "gaming", deliverables: ["reel-short-video"], seeking: ["creator"], platforms: ["tiktok", "instagram"], budget: { min: 300, max: 800 }, reach: "local", location: bacau, isPublic: true },
+  { id: "bx-01", businessId: "bz-02", createdAt: "2026-12-11T08:00:00Z", idea: "Clipuri UGC cu băuturile de iarnă, filmate dimineața în cafenea, pentru reclame pe Instagram.", niche: "food-drinks", deliverables: ["ugc", "story"], seeking: ["creator"], platforms: ["instagram"], budget: { min: 400, max: 900 }, reach: "local", location: botosani, isPublic: true },
+  { id: "bx-02", businessId: "bz-09", createdAt: "2026-12-11T10:30:00Z", idea: "Turneu de fotbal pe consolă vineri seara: un reel cu atmosfera și premiile, ca să vină lume din oraș.", niche: "gaming", deliverables: ["reel-short-video"], seeking: ["creator"], platforms: ["tiktok", "instagram"], budget: { min: 300, max: 800 }, reach: "local", location: botosani, isPublic: true },
   { id: "bx-03", businessId: "bz-05", createdAt: "2026-12-09T09:15:00Z", idea: "Clipuri UGC cu păturile și pernele noi în casa ta, lumină naturală, fără regie.", niche: "home-living", deliverables: ["ugc"], seeking: ["creator"], platforms: ["instagram"], budget: { min: 500, max: 1_200 }, reach: "national", isPublic: true },
   { id: "bx-04", businessId: "bz-03", createdAt: "2026-12-10T14:00:00Z", idea: "Rutina de seară cu serul nou: un reel sincer, fără promisiuni medicale.", niche: "beauty", deliverables: ["reel-short-video"], seeking: ["creator"], platforms: ["tiktok", "instagram"], budget: { min: 800, max: 2_000 }, reach: "national", isPublic: true },
   { id: "bx-05", businessId: "bz-08", createdAt: "2026-12-07T11:00:00Z", idea: "City break de 3 zile în Brașov: reel cu traseul și cazarea, cu linkul de rezervare.", niche: "travel", deliverables: ["reel-short-video", "post"], seeking: ["creator"], platforms: ["instagram", "tiktok"], budget: { min: 1_000, max: 2_500 }, reach: "national", isPublic: true },
   { id: "bx-06", businessId: "bz-06", createdAt: "2026-12-06T16:00:00Z", idea: "Recenzie lungă a căștilor noi după două săptămâni de folosit, plus un clip scurt.", niche: "tech", deliverables: ["long-video", "reel-short-video"], seeking: ["creator"], platforms: ["youtube", "tiktok"], budget: { min: 1_500, max: 4_000 }, reach: "national", isPublic: true },
   { id: "bx-07", businessId: "bz-07", createdAt: "2026-12-08T18:00:00Z", idea: "Seară de house în club, sâmbătă: căutăm un DJ pentru 3 ore și un clip cu atmosfera.", niche: "music", deliverables: ["live-set"], seeking: ["artist"], platforms: ["instagram"], budget: { min: 1_000, max: 2_500 }, reach: "local", location: { city: "Timișoara", country: "RO" }, isPublic: true },
   { id: "bx-08", businessId: "bz-10", createdAt: "2026-12-05T09:00:00Z", idea: "Jucării din lemn în joaca de zi cu zi: postări și UGC cu copiii, natural.", niche: "parenting", deliverables: ["post", "ugc"], seeking: ["creator"], platforms: ["instagram"], budget: { min: 600, max: 1_800 }, reach: "international", isPublic: true },
-  { id: "bx-09", businessId: "bz-01", createdAt: "2026-12-11T15:00:00Z", idea: "UGC cu perechile de alergare, purtate în oraș, pentru reclamele din ianuarie.", niche: "sneakers-streetwear", deliverables: ["ugc"], seeking: ["creator"], platforms: ["instagram", "tiktok"], budget: { min: 400, max: 1_000 }, reach: "local", location: bacau, isPublic: true },
-  { id: "bx-10", businessId: "bz-02", createdAt: "2026-12-11T12:00:00Z", idea: "O zi de filmare pentru meniul de iarnă: 5 clipuri scurte pentru reclame.", niche: "food-drinks", deliverables: ["video-shoot"], seeking: ["videographer"], platforms: ["instagram", "facebook"], budget: { min: 700, max: 1_500 }, reach: "local", location: bacau, isPublic: true },
+  { id: "bx-09", businessId: "bz-01", createdAt: "2026-12-11T15:00:00Z", idea: "UGC cu perechile de alergare, purtate în oraș, pentru reclamele din ianuarie.", niche: "sneakers-streetwear", deliverables: ["ugc"], seeking: ["creator"], platforms: ["instagram", "tiktok"], budget: { min: 400, max: 1_000 }, reach: "local", location: botosani, isPublic: true },
+  { id: "bx-10", businessId: "bz-02", createdAt: "2026-12-11T12:00:00Z", idea: "O zi de filmare pentru meniul de iarnă: 5 clipuri scurte pentru reclame.", niche: "food-drinks", deliverables: ["video-shoot"], seeking: ["videographer"], platforms: ["instagram", "facebook"], budget: { min: 700, max: 1_500 }, reach: "local", location: botosani, isPublic: true },
 ]);
 
 /** Average order value per business, in lei, as the business declares it. Turns code sales into revenue. */
 export const AVERAGE_BASKET: Record<string, number> = {
   "Pasul Sneakers": 420,
-  "Cafeneaua de pe Bistrița": 28,
+  "Cafeneaua din Centrul Vechi": 28,
   "Lumina Skin": 140,
   "Atlas Fit Studio": 180,
   "Cuib Living": 260,
@@ -64,7 +64,7 @@ type Row = [string, string, Deliverable, Platform, string, number, number, numbe
 const ROWS: Row[] = [
   ["cr-01", "Pasul Sneakers", "reel-short-video", "instagram", "2026-11-08", 950, 2_980, 14],
   ["cr-01", "Talpa Albă Iași", "post", "instagram", "2026-09-20", 850, 2_100, 6],
-  ["cr-01", "Cafeneaua de pe Bistrița", "reel-short-video", "tiktok", "2026-10-12", 900, 6_400, 41],
+  ["cr-01", "Cafeneaua din Centrul Vechi", "reel-short-video", "tiktok", "2026-10-12", 900, 6_400, 41],
   ["cr-02", "Atelier Stradal", "reel-short-video", "tiktok", "2026-10-03", 700, 5_200, 11],
   ["cr-02", "Talpa Albă Iași", "ugc", "instagram", "2026-11-21", 620, 1_800, 5],
   ["cr-03", "Arena Joc", "reel-short-video", "tiktok", "2026-10-25", 1_250, 14_800, 38],
@@ -78,7 +78,7 @@ const ROWS: Row[] = [
   ["cr-08", "Pasul Sneakers", "reel-short-video", "tiktok", "2026-11-28", 650, 4_100, 8],
   ["cr-22", "Talpa Albă Iași", "reel-short-video", "instagram", "2026-10-22", 1_100, 3_600, 7],
   ["cr-22", "Pasul Sneakers", "post", "instagram", "2026-08-19", 900, 2_400, 3],
-  ["cr-04", "Cafeneaua de pe Bistrița", "post", "instagram", "2026-11-15", 350, 1_700, 34],
+  ["cr-04", "Cafeneaua din Centrul Vechi", "post", "instagram", "2026-11-15", 350, 1_700, 34],
   ["cr-04", "Bistroul Verde", "reel-short-video", "instagram", "2026-10-09", 420, 2_300, 19],
   ["cr-10", "Lumina Skin", "post", "instagram", "2026-11-18", 1_800, 7_900, 21],
   ["cr-10", "Salonul Mărgăritar", "reel-short-video", "instagram", "2026-09-27", 2_200, 11_800, 18],

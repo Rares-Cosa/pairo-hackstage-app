@@ -20,13 +20,13 @@ const BUSINESS_NAV = [
   { href: "/creatori", label: "Creatori" },
   { href: "/brief", label: "Brief nou" },
   { href: "/oferte", label: "Oferte" },
-  { href: "/ce-face", label: "Ce face Collably" },
+  { href: "/ce-face", label: "Ce face Pairo" },
 ];
 const PARTY_NAV = [
   { href: "/centru", label: "Centru" },
   { href: "/afaceri", label: "Afaceri" },
   { href: "/oferte", label: "Oferte" },
-  { href: "/ce-face", label: "Ce face Collably" },
+  { href: "/ce-face", label: "Ce face Pairo" },
 ];
 
 /** Header + session for every signed-in screen. Children get the logged-in user. */
@@ -59,7 +59,7 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
     <>
       <header className="sticky top-0 z-20 border-b border-border bg-background">
         <div className="mx-auto flex min-h-16 w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 md:flex-nowrap md:px-8">
-          <Link href={nav[0]?.href ?? "/"} aria-label="Collably, acasă">
+          <Link href={nav[0]?.href ?? "/"} aria-label="Pairo, acasă">
             <BrandMark />
           </Link>
           {/* Phone: the menu drops to its own full-width row and wraps, so no link is cut off. */}
