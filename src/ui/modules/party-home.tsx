@@ -93,7 +93,7 @@ export function PartyHome({ role, me }: { role: PartyRoleHome; me: Me }) {
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <StateBadge tone="info" icon="users">{ROLE_BADGE[role]}</StateBadge>
+          <span className="self-start"><StateBadge tone="info" icon="users">{ROLE_BADGE[role]}</StateBadge></span>
           <h1 className="text-2xl font-semibold">{home.title}</h1>
           <span className="text-base text-muted-foreground">{home.subtitle}</span>
         </div>
@@ -118,7 +118,7 @@ export function PartyHome({ role, me }: { role: PartyRoleHome; me: Me }) {
           </Panel>
           {home.extra}
         </div>
-        <VoiceCard />
+        <div className="self-start"><VoiceCard /></div>
       </div>
       <DemoNote />
     </div>
