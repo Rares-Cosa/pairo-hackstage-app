@@ -3,6 +3,7 @@
  * only the text shown on screen lives here. One voice in the app: "tu".
  */
 import type { AgeRange, Deliverable, Goal, Niche, Platform, Reach, Role } from "@contract/domain";
+import type { BusinessOffering, CollabTerm, SuccessMetric } from "@contract/profile";
 import type { EquipmentLevel, VideoSpecialty } from "@contract/videographer";
 import type { ARTIST_KINDS, MUSIC_GENRES } from "@contract/artist";
 import type { EVENT_KINDS } from "@contract/event";
@@ -146,6 +147,35 @@ export const SEEKING_LABELS: Record<"creator" | "artist" | "videographer", strin
   creator: "Creatori",
   artist: "Artiști",
   videographer: "Videografi",
+};
+
+/** "Cum vindeți?" (contract/profile.ts → BUSINESS_OFFERINGS), wording from main (12.12). */
+export const OFFERING_LABELS: Record<BusinessOffering, string> = {
+  "physical-store": "Magazin fizic",
+  "online-shop": "Magazin online",
+  services: "Servicii",
+  venue: "Local (cafenea, club, sală)",
+  events: "Evenimente",
+  app: "Aplicație",
+};
+
+/** "Cum măsurați rezultatul?" (SUCCESS_METRICS). */
+export const METRIC_LABELS: Record<SuccessMetric, string> = {
+  "code-sales": "Vânzări cu cod de reducere",
+  "link-clicks": "Clicuri pe link",
+  views: "Vizualizări",
+  "new-followers": "Urmăritori noi",
+  "content-for-ads": "Clipuri pentru reclame",
+  visits: "Vizite în locație",
+};
+
+/** "Cum lucrezi?" (COLLAB_TERMS). */
+export const TERM_LABELS: Record<CollabTerm, string> = {
+  "usage-rights-ads": "Clipul poate fi folosit în reclame",
+  "product-instead-of-fee": "Accept produse în loc de bani",
+  "long-term": "Colaborări pe termen lung",
+  "on-site-filming": "Filmez la voi în locație",
+  "delivery-72h": "Livrez în 72 de ore",
 };
 
 const LEI = new Intl.NumberFormat("ro-RO", { maximumFractionDigits: 0 });

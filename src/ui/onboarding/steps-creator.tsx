@@ -1,11 +1,12 @@
 "use client";
-/** Creator screens (Rafael, 12.12): city · platforms · interactions · niches · audience (optional) · deliverables. */
+/** Creator screens (Rafael, 12.12): city · platforms (+ handle) · interactions · niches · audience (optional) · deliverables · how you work (optional). */
 import { useEffect, useRef, useState } from "react";
-import { AGE_RANGES, NICHES, PLATFORMS, type Deliverable } from "@contract/domain";
+import { AGE_RANGES, NICHES, PLATFORMS, type Deliverable, type Platform } from "@contract/domain";
+import { COLLAB_TERMS, parseHandle } from "@contract/profile";
 import { FOLLOWER_BANDS, engagementBand } from "@contract/onboarding";
 import { QUICK_CITIES } from "./cities";
 import { CREATOR_DELIVERABLES, mainFollowers, type PlatformAnswer } from "./flow";
-import { AGE_LABELS, DELIVERABLE_LABELS, FOLLOWER_LABELS, GENDER_CHOICES, NICHE_LABELS, PLATFORM_LABELS, lei } from "./labels";
+import { AGE_LABELS, DELIVERABLE_LABELS, FOLLOWER_LABELS, GENDER_CHOICES, NICHE_LABELS, PLATFORM_LABELS, TERM_LABELS, lei } from "./labels";
 import { Badge, Chip, CityPicker, Group, Row, Stepper } from "./parts";
 import { suggestPrice } from "./price";
 import { engagementRate } from "./profile";
@@ -19,11 +20,12 @@ function bandStart(id: string): number {
   return Math.round((band.min + band.max) / 2 / 1_000) * 1_000 || 2_000;
 }
 
-export function PlatformsBody({ a, set, tone }: StepProps) {
+export function PlatformsBody({ a, set, tone, role }: StepProps) {
   const find = (p: string) => a.platforms.find((x) => x.platform === p);
   const choose = (platform: PlatformAnswer["platform"], band: string | null) => {
     const rest = a.platforms.filter((p) => p.platform !== platform);
-    set({ platforms: band ? [...rest, { platform, band, followers: bandStart(band) }] : rest });
+    const handle = find(platform)?.handle ?? "";
+    set({ platforms: band ? [...rest, { platform, band, followers: bandStart(band), handle }] : rest });
   };
   return (
     <div>
@@ -49,12 +51,41 @@ export function PlatformsBody({ a, set, tone }: StepProps) {
                     onChange={(v) => set({ platforms: a.platforms.map((x) => (x.platform === p ? { ...x, followers: v ?? 0 } : x)) })}
                   />
                 </Row>
+                <HandleRow platform={p} value={current.handle} optional={role === "artist"} onChange={(handle) => set({ platforms: a.platforms.map((x) => (x.platform === p ? { ...x, handle } : x)) })} />
               </div>
             )}
           </div>
         );
       })}
     </div>
+  );
+}
+
+/** "@ana.pop" or a pasted profile link; shows the cleaned handle or why it is not one. Never opened or fetched. */
+export function HandleRow({ platform, value, onChange, optional = false }: { platform: Platform; value: string; onChange: (v: string) => void; optional?: boolean }) {
+  const id = `h-${platform}`;
+  const handle = value.trim() ? parseHandle(platform, value) : null;
+  const bad = value.trim() !== "" && handle === null;
+  return (
+    <Row label={`Numele pe ${PLATFORM_LABELS[platform]}${optional ? " (opțional)" : ""}`} htmlFor={id}>
+      <span className="flex flex-col items-end gap-1">
+        <input
+          id={id}
+          type="text"
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="@nume sau link"
+          aria-invalid={bad}
+          aria-describedby={bad ? `${id}-err` : undefined}
+          className="h-11 w-56 rounded-full border border-input bg-card px-4 text-base"
+        />
+        {bad && <span id={`${id}-err`} className="text-sm text-destructive-text">Doar numele, fără spații, sau linkul de pe {PLATFORM_LABELS[platform]}.</span>}
+        {handle && handle !== value.trim() && <span className="text-sm text-muted-foreground">Salvăm: @{handle}</span>}
+      </span>
+    </Row>
   );
 }
 
@@ -235,7 +266,7 @@ export const CREATOR_SCREENS: StepScreens = {
   platforms: {
     title: ({ role }) => (role === "artist" ? "Ai și o comunitate online?" : "Unde ai cea mai mare comunitate?"),
     line: ({ role }) =>
-      role === "artist" ? "Opțional. Brandurile văd cât de cunoscut ești." : "Alege câți urmăritori ai pe fiecare platformă pe care o folosești.",
+      role === "artist" ? "Opțional. Brandurile văd cât de cunoscut ești." : "Alege câți urmăritori ai și scrie numele contului. Nu deschidem linkul.",
     Body: PlatformsBody,
   },
   interactions: {
@@ -257,5 +288,18 @@ export const CREATOR_SCREENS: StepScreens = {
     title: () => "Ce poți livra și de la cât?",
     line: () => "Prețul vine precompletat din grila pieței. Îl poți ajusta.",
     Body: (p) => <PriceList {...p} list={CREATOR_DELIVERABLES} suggest={(d) => suggestPrice(mainFollowers(p.a), engagementRate(p.a), d)} />,
+  },
+  terms: {
+    title: () => "Cum lucrezi?",
+    line: () => "Opțional. Bifează ce accepți; agentul tău negociază după asta.",
+    Body: ({ a, set, tone }) => (
+      <div className="mt-6 flex flex-wrap gap-2">
+        {COLLAB_TERMS.map((t) => (
+          <Chip key={t} tone={tone} selected={a.collabTerms.includes(t)} onClick={() => set({ collabTerms: toggle(a.collabTerms, t).next })}>
+            {TERM_LABELS[t]}
+          </Chip>
+        ))}
+      </div>
+    ),
   },
 };
