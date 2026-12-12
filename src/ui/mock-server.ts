@@ -3,6 +3,7 @@
  * parses every one with the contract schema, so a fixture that drifts from contract/ fails loudly.
  * Campaign routes: src/ui/mock-campaign.ts. State: src/ui/mock-store.ts.
  */
+import type { SignupRole } from "@contract/api";
 import type { BriefInput, Role } from "@contract/domain";
 import { canTransition, offerActor, type OfferStatus } from "@contract/offers";
 import { mergeAiSuggestion, StyleProfile, type PrecheckRequest } from "@contract/style";
@@ -23,6 +24,43 @@ export function login(email: string, role: Role) {
   load().me = me;
   save();
   return me;
+}
+
+/** Mock only: salted SHA-256, so sessionStorage never holds the password itself. Needs localhost or https. */
+async function digest(password: string, salt: string): Promise<string> {
+  if (!globalThis.crypto?.subtle) {
+    throw new ApiClientError("insecure_origin", "În modul demo, conturile noi merg doar pe http://localhost:3000.");
+  }
+  const buffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${password}`));
+  return Array.from(new Uint8Array(buffer), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export async function register(email: string, password: string, role: SignupRole) {
+  const key = email.trim().toLowerCase();
+  if (key.endsWith("@demo.collably.test")) {
+    throw new ApiClientError("demo_email", "Adresele demo nu pot primi cont nou. Folosiți emailul dumneavoastră.");
+  }
+  const state = load();
+  const accounts = (state.accounts ??= {});
+  if (accounts[key]) throw new ApiClientError("email_taken", "Există deja un cont cu acest email. Intrați în cont.");
+  const salt = newId("s");
+  const account = { userId: newId("u"), role, salt, hash: await digest(password, salt) };
+  accounts[key] = account;
+  state.me = { userId: account.userId, email: key, role, profileId: null };
+  save();
+  return state.me;
+}
+
+export async function signIn(email: string, password: string) {
+  const key = email.trim().toLowerCase();
+  const state = load();
+  const account = state.accounts?.[key];
+  if (!account || account.hash !== (await digest(password, account.salt))) {
+    throw new ApiClientError("invalid_credentials", "Email sau parolă greșită.");
+  }
+  state.me = { userId: account.userId, email: key, role: account.role, profileId: null };
+  save();
+  return state.me;
 }
 
 export const me = () => requireMe();

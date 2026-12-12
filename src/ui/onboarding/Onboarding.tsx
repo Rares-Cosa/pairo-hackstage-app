@@ -5,8 +5,8 @@
  */
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { SIGNUP_ROLES } from "@contract/api";
 import type { Role } from "@contract/domain";
-import { ROLES } from "@contract/domain";
 import { currentUser } from "./api";
 import { EndScreen } from "./EndScreen";
 import { EMPTY_ANSWERS, STEPS, missing, type Answers } from "./flow";
@@ -20,10 +20,13 @@ import type { StepProps, StepScreen, StepScreens } from "./steps-shared";
 const SCREENS: StepScreens = { ...CREATOR_SCREENS, ...BUSINESS_SCREENS, ...OTHER_SCREENS };
 const STORE = "collably-onboarding";
 
-/** The landing's role links say "brand"; the contract says "business". */
+/**
+ * The landing's role links say "brand"; the contract says "business". Only the sign-up roles (influencer,
+ * business) are taken from the link; any other role comes from the logged-in account.
+ */
 export function roleFrom(param: string | undefined): Role | null {
   if (param === "brand") return "business";
-  return (ROLES as readonly string[]).includes(param ?? "") ? (param as Role) : null;
+  return (SIGNUP_ROLES as readonly string[]).includes(param ?? "") ? (param as Role) : null;
 }
 
 export const toneFor = (role: Role): Tone => (role === "creator" || role === "event" ? "coral" : "violet");
