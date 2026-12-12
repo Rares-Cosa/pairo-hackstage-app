@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { errorMessage } from "./api-error";
 
 export type AsyncState<T> =
@@ -33,6 +33,7 @@ export function useAsync<T>(key: string, load: () => Promise<T>) {
     };
   }, [token]);
 
+  const reload = useCallback(() => setNonce((n) => n + 1), []);
   const current = result?.token === token ? result : null;
   const state: AsyncState<T> = !current
     ? { status: "loading" }
@@ -42,7 +43,7 @@ export function useAsync<T>(key: string, load: () => Promise<T>) {
 
   return {
     state,
-    reload: () => setNonce((n) => n + 1),
+    reload,
     replace: (data: T) => setResult({ token, data }),
   };
 }
