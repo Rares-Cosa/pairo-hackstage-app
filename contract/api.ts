@@ -19,7 +19,9 @@ import {
   Role,
   Suggestion,
 } from "./domain";
-import { CAMPAIGN_CREATORS, Campaign, Offer, OfferInput, OfferStatus, Review, ReviewInput } from "./offers";
+import { Allocation, CAMPAIGN_CREATORS, Campaign, Offer, OfferInput, OfferStatus, Review, ReviewInput } from "./offers";
+import { ArtistProfile } from "./artist";
+import { EventProfile } from "./event";
 import { VideographerProfile } from "./videographer";
 import { CampaignIdea } from "./campaigns";
 import { BusinessInsight } from "./insight";
@@ -56,6 +58,8 @@ export const CreateProfileRequest = z.discriminatedUnion("role", [
   CreatorProfile.omit({ id: true }),
   BusinessProfile.omit({ id: true }),
   VideographerProfile.omit({ id: true }),
+  ArtistProfile.omit({ id: true }),
+  EventProfile.omit({ id: true }),
 ]);
 export const CreateProfileResponse = z.object({ id: z.string() });
 /** GET /api/creators/[id] → CreatorPublic (profile + rating). GET /api/videographers/[id] → VideographerProfile. */
@@ -70,7 +74,7 @@ export const ParseBriefRequest = z.object({ text: z.string().trim().min(10).max(
 export const ParseBriefResponse = z.object({
   draft: BriefDraft,
   /** Fields AI could not find; the UI asks for them before saving. */
-  missing: z.array(z.enum(["niche", "deliverable", "platforms", "budget", "reach", "location"])),
+  missing: z.array(z.enum(["niche", "deliverables", "platforms", "budget", "reach", "location"])),
 });
 
 /** POST /api/briefs → Brief (a free plan allows 3 per month). GET /api/briefs?scope=mine|open → BriefList. */
@@ -127,15 +131,28 @@ export const OfferList = z.object({ offers: z.array(Offer) });
 export const OfferStatusRequest = z.object({ to: OfferStatus });
 
 /**
- * POST /api/campaigns — one brief, 2–5 creators: creates one offer per creator (each with its own code, link and payment)
- * → CampaignResponse. GET /api/campaigns/[id] → CampaignResponse.
+ * POST /api/campaigns — the business ticks 2–5 parties; `api` proposes the budget split (source "ai"), the business may
+ * move it ("manual"); refused if `campaignCost` > budget → CampaignResponse. GET /api/campaigns/[id] → CampaignResponse.
  */
 export const CreateCampaignRequest = z.object({
   briefId: z.string(),
   name: z.string().trim().min(1).max(80),
-  offers: z.array(OfferInput.omit({ briefId: true })).min(CAMPAIGN_CREATORS.min).max(CAMPAIGN_CREATORS.max),
+  budgetLei: z.number().int().positive(),
+  creatorIds: z.array(z.string()).min(CAMPAIGN_CREATORS.min).max(CAMPAIGN_CREATORS.max),
+  /** Omit to get the AI split; send to keep the business's own amounts. */
+  allocations: z.array(Allocation).min(CAMPAIGN_CREATORS.min).max(CAMPAIGN_CREATORS.max).optional(),
 });
-export const CampaignResponse = z.object({ campaign: Campaign, offers: z.array(Offer), total: z.number().int() });
+export const CampaignResponse = z.object({
+  campaign: Campaign,
+  /** One per party once negotiation started (M4), run in parallel. */
+  threads: z.array(Thread),
+  offers: z.array(Offer),
+  cost: z.number().int(),
+  /** Set when the split exceeds the budget: the suggested fix, e.g. "480 lei pentru al treilea creator". */
+  overBudgetHint: z.string().nullable(),
+});
+/** POST /api/campaigns/[id]/negotiate — one AI ↔ AI thread per allocation, in parallel → CampaignResponse. */
+/** POST /api/campaigns/[id]/approve — the business approves all agreed prices at once → one Offer per party → CampaignResponse. */
 
 /** GET /api/track/[slug] — counts a click on the collaboration's unique link, then redirects (302). */
 

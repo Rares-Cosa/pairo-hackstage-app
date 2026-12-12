@@ -31,7 +31,7 @@ export const CreatorAgentRules = z.object({
   available: z.boolean().default(true),
 });
 
-/** A business's limit for its agent: never propose above this. */
+/** The paying side's limit for its agent (in a campaign: the allocation). Never propose above this. */
 export const BusinessAgentRules = z.object({ maxPrice: Lei });
 
 export const NegotiationMessage = z.object({
@@ -54,6 +54,8 @@ export const Thread = z.object({
   briefId: z.string(),
   businessId: z.string(),
   creatorId: z.string(),
+  /** Set when the thread is one of a campaign's parallel negotiations. */
+  campaignId: z.string().nullable().default(null),
   messages: z.array(NegotiationMessage).max(NEGOTIATION_MAX_ROUNDS),
   status: z.enum(THREAD_STATUSES),
   /** Set when the business approves: the offer created from the agreed price (status "sent"; the creator still accepts it). */

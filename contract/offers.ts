@@ -4,7 +4,7 @@
  * Only the `main/` chat edits this file. Rules: docs/PRODUCT.md → "Product decisions".
  */
 import { z } from "zod";
-import { Deliverable, Lei, PLANS, type Plan, type Role } from "./domain";
+import { Deliverable, Lei, PLANS, type Plan } from "./domain";
 
 /** Money held after delivery is released automatically after this many days unless the business objects. */
 export const AUTO_RELEASE_DAYS = 7;
@@ -29,12 +29,17 @@ export type OfferStatus = z.infer<typeof OfferStatus>;
 
 /**
  * Who moves an offer: one of the two sides, or the system (auto-release).
- * "creator" is the delivering side: a videographer acts as "creator" here (`offerActor`).
+ * "business" = the paying side (`businessId`: a business or an event); "creator" = the delivering side (`creatorId`:
+ * a creator, artist, videographer, or an event selling sponsorship). Decided by the profile's place in THIS offer,
+ * not by its role — so creator ↔ creator and business → event sponsorship work too (`offerActor`).
  */
 export type Actor = "creator" | "business" | "system";
 
-export function offerActor(role: Role): Actor {
-  return role === "business" ? "business" : "creator";
+/** The logged-in profile's side in this offer, or null if it is not part of it. */
+export function offerActor(offer: { businessId: string; creatorId: string }, profileId: string): Actor | null {
+  if (profileId === offer.businessId) return "business";
+  if (profileId === offer.creatorId) return "creator";
+  return null;
 }
 
 /** Who may move an offer from one status to the next. Anything not listed is rejected. */
@@ -86,7 +91,7 @@ export function commissionFor(amount: number, plan: Plan): number {
 }
 
 export const OfferInput = z.object({
-  /** The delivering side: a creator or a videographer profile id. */
+  /** The delivering side's profile id (see `Actor`). */
   creatorId: z.string(),
   /** The brief this offer is for; shown attached to the offer. */
   briefId: z.string(),
@@ -122,25 +127,37 @@ export const Offer = OfferInput.extend({
   trackingSlug: z.string().regex(/^[a-z0-9-]{4,40}$/).nullable().default(null),
 });
 
-/** Bounds of a multi-creator campaign: one brief, several creators. */
+/** Bounds of a campaign: one brief, several parties (creators + e.g. a DJ). */
 export const CAMPAIGN_CREATORS = { min: 2, max: 5 } as const;
 
+/** One party's share of the campaign budget. `ai` = proposed by the split, `manual` = moved by the business. */
+export const Allocation = z.object({
+  creatorId: z.string(),
+  deliverable: Deliverable,
+  amountLei: Lei.min(1),
+  source: z.enum(["ai", "manual"]),
+});
+
 /**
- * A campaign: one brief sent to several creators at once. Each creator gets its OWN offer, held payment,
- * delivery and release (the same state machine) — never one payment that hides per-creator amounts.
+ * A campaign: one brief, 2–5 parties. Flow: allocations → one AI negotiation per party, in parallel (M4) →
+ * the business approves all at once → one OFFER per party, each with its own held payment, delivery and release
+ * (the same state machine) — never one payment that hides per-party amounts.
  */
 export const Campaign = z.object({
   id: z.string(),
   briefId: z.string(),
   businessId: z.string(),
   name: z.string().trim().min(1).max(80),
-  offerIds: z.array(z.string()).min(CAMPAIGN_CREATORS.min).max(CAMPAIGN_CREATORS.max),
+  budgetLei: Lei,
+  allocations: z.array(Allocation).min(CAMPAIGN_CREATORS.min).max(CAMPAIGN_CREATORS.max),
+  /** Filled when the business approves; empty before. */
+  offerIds: z.array(z.string()).max(CAMPAIGN_CREATORS.max),
   createdAt: z.iso.datetime(),
 });
 
-/** Sum of what the business pays for a campaign (each offer's amount + commission). */
-export function campaignTotal(offers: { businessTotal: number }[]): number {
-  return offers.reduce((total, offer) => total + offer.businessTotal, 0);
+/** What the business pays for these allocations: each amount + its commission. Must be ≤ the budget to send. */
+export function campaignCost(allocations: { amountLei: number }[], plan: Plan): number {
+  return allocations.reduce((total, a) => total + a.amountLei + commissionFor(a.amountLei, plan), 0);
 }
 
 /** A 1–5 star review, left by either side after the offer is released. The average feeds the match score. */
@@ -162,3 +179,4 @@ export type Offer = z.infer<typeof Offer>;
 export type ReviewInput = z.input<typeof ReviewInput>;
 export type Review = z.infer<typeof Review>;
 export type Campaign = z.infer<typeof Campaign>;
+export type Allocation = z.infer<typeof Allocation>;

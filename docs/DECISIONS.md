@@ -11,6 +11,12 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — Five separate roles, multi-deliverable briefs, parallel campaign negotiations (round 12)
+Rafael (round 12, via the research chat): **5 roles** — creator · artist · videographer · business · event — each with its own profile, questionnaire and score. A brief can ask for several deliverables ("3 reels + a DJ at the launch"). A campaign with 3–5 parties (creators + a DJ) runs **one AI negotiation per party, in parallel**; the business approves all at once. M3 prepared in the seed; persona is in the score. Pro commission 7% confirmed. Demo presented by two people.
+Contract: `ROLES` ×5 + `PARTY_ROLES`; `artist.ts`, `event.ts`; deliverables `live-set`, `product-placement`, `jingle-license`, `appearance`; `Brief.deliverables[]` + `seeking`; `Match.deliverable`, `partyRole` covers artist/event; `Campaign.budgetLei + allocations (ai|manual)` + `campaignCost`; `Thread.campaignId`; `offerActor(offer, profileId)` (side in THIS offer, so creator ↔ creator and business → event sponsorship work); `ARTIST_WEIGHTS`, `EVENT_WEIGHTS` (proposed, tunable).
+**Vote:** Architect ✅ side decided per offer, not per role — one state machine for every pair · Tester ❌ → ✅ breaking change to `Brief.deliverable` while workers just started; accepted because it is cheaper now than after, workers told to merge main immediately; tests updated · Security ✅ new roles add no new input risk; `seeking` excludes events looking for events · Business ✅ campaign cost counts each commission; over budget is refused with a hint (round 3 example 3,025 > 3,000 tested) · User ✅ results grouped by role ("Pentru eveniment") · Pitch ✅ the launch with DJ + creators is the demo story → **6/6 after the fix**
+**Scope warning:** the base app is still being built; artist and event profiles go in the seed first, their own dashboards are cut first if time runs out.
+
 ## 2026-12-12 — Multi-creator campaign + discount code and unique link per collaboration; all modules live
 Rafael (round 3b): in the demo **everything runs for real** — M1, M4, M5, M6 + the core + campaign ideas on the card, discount code + unique link, a campaign with 3–5 creators. M3 stays static in the seed (unless Rafael says otherwise); videographer in results with a label; agents negotiate alone (max 3), the human approves.
 Contract: `Campaign` (2–5 offers, one per creator), `campaignTotal`, `Offer.campaignId / discountCode / trackingSlug` (nullable, so existing data parses), `POST /api/campaigns`, `GET /api/track/[slug]`.
