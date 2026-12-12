@@ -44,6 +44,11 @@ Vote 6/6:
 
 ---
 
+## 2026-12-12 — Tudor joins: three people, four branches (branch `rares`, waiting for Rafa's and Tudor's OK)
+**Why:** Tudor works on the app again (PR #8: landing, legal pages) from his own `tudor` branch. The rules named only Rafa and Rareș and three branches.
+`CLAUDE.md`, `AGENTS.md` §2 and `docs/WORKFLOW.md`: branches `main`, `rafa`, `rares`, `tudor`; shared files and repo access need all three; a PR is merged by a human after one more teammate has looked.
+**Vote:** decided by the team (Rareș proposes; Rafa and Tudor confirm in the PR).
+
 ## 2026-12-12 — Businesses can type their industry (branch `rares`, waiting for Rafa's OK)
 **Why:** Rareș: at "Ce vinde firma ta?" a business must be able to write its own industry, not only pick from the list. The last chip is "Altceva": it opens a text field and the business can go on without a listed industry.
 Contract: `BusinessProfile.industryText` (trimmed, max 80, default ""). Migration `0009_business_industry_text.sql` (`businesses.industry_text`, default ''). `industry` stays a listed niche in the contract and the DB (NOT NULL; changing that needs a `businesses` rebuild): with "Altceva" the onboarding stores the closest niche guessed from the typed words (`src/ui/onboarding/niche-guess.ts`, fallback "Viața din oraș"). Server matching does not read `industry` today; the typed text is what the end screen shows.
