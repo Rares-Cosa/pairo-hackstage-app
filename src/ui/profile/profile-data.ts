@@ -1,0 +1,142 @@
+/**
+ * The public profile of a creator or a business, as one view-model built ONLY from what already exists:
+ * results and "best value" from src/ui/swipe/logic.ts, past collaborations + their reviews from demo/ (FICTIONAL),
+ * the profile fields from the contract. Nothing here is invented: trust is a rule over these facts, shown on the page.
+ */
+import type { Audience, BudgetRange, Deliverable, Goal, Niche, Platform, Reach } from "@contract/domain";
+import type { BusinessOffering, CollabTerm, SuccessMetric } from "@contract/profile";
+import { BUSINESSES, CREATORS } from "../../../demo/seed";
+import { COLLAB_REVIEWS } from "../../../demo/seed-reviews";
+import { AVERAGE_BASKET, PAST_COLLABS } from "../../../demo/seed-swipe";
+import { collabResult, creatorName, creatorRows, totals, type CollabResult, type Results } from "../swipe/logic";
+
+export type Stars = 1 | 2 | 3 | 4 | 5;
+export type ProfileReview = { stars: Stars; text: string; author: string };
+export type ProfileCollab = CollabResult & { partnerName: string; partnerHref: string | null; review: ProfileReview | null };
+export type ReviewSummary = { average: number | null; count: number; byStars: Record<Stars, number> };
+
+export type TrustLevel = "proven" | "growing" | "new";
+/** `collably` = Collably saw it happen; `declared` = typed in by the profile owner, not checked. */
+export type TrustFact = { text: string; source: "collably" | "declared" };
+export type Trust = { level: TrustLevel; facts: TrustFact[] };
+
+type Common = { id: string; name: string; city: string; results: Results; collabs: ProfileCollab[]; reviews: ReviewSummary; trust: Trust };
+
+export type CreatorProfileView = Common & {
+  kind: "creator";
+  niches: Niche[];
+  bio: string;
+  accounts: { platform: Platform; handle: string | null; followers: number; engagementRate: number }[];
+  website: string | null;
+  audience: Audience | null;
+  prices: { deliverable: Deliverable; priceFrom: number }[];
+  terms: CollabTerm[];
+  /** On the Pareto frontier of return per leu against price; rank by return per leu among creators with results. */
+  bestValue: { onFrontier: boolean; rank: number | null; of: number };
+};
+
+export type BusinessProfileView = Common & {
+  kind: "business";
+  industry: Niche;
+  industryText: string;
+  bio: string;
+  offerings: BusinessOffering[];
+  reach: Reach;
+  goals: Goal[];
+  successMetric: SuccessMetric | null;
+  budget: BudgetRange;
+  website: string | null;
+  socials: { platform: Platform; handle: string }[];
+  customer: { ageRange: Audience["ageRange"]; womenShare: number } | null;
+  basketLei: number | null;
+  creatorsWorkedWith: number;
+  bestCollab: ProfileCollab | null;
+};
+
+/** The rule shown under the badge. Followers never count: they are declared. */
+export const TRUST_RULE = "Calculat din colaborările încheiate prin Collably și din notele primite după ele, nu din urmăritori.";
+export const PROVEN_MIN_COLLABS = 3;
+export const PROVEN_MIN_AVERAGE = 4.5;
+
+export function trustLevel(collabs: number, average: number | null): TrustLevel {
+  if (collabs >= PROVEN_MIN_COLLABS && average !== null && average >= PROVEN_MIN_AVERAGE) return "proven";
+  return collabs > 0 ? "growing" : "new";
+}
+
+export function summarize(stars: Stars[]): ReviewSummary {
+  const byStars: Record<Stars, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  for (const s of stars) byStars[s] += 1;
+  const average = stars.length ? Math.round((stars.reduce((t, s) => t + s, 0) / stars.length) * 10) / 10 : null;
+  return { average, count: stars.length, byStars };
+}
+
+const businessIdByName = new Map(BUSINESSES.map((b) => [b.name, b.id]));
+const newestFirst = (a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date);
+const word = (n: number, one: string, many: string) => (n === 1 ? `o ${one}` : `${n} ${many}`);
+const ratingText = (r: ReviewSummary, from: string) =>
+  r.average === null ? null : `Nota ${r.average.toFixed(1).replace(".", ",")} din ${word(r.count, "recenzie", "recenzii")} lăsate de ${from} după colaborare`;
+
+export function creatorProfileView(id: string): CreatorProfileView | null {
+  const c = CREATORS.find((x) => x.id === id);
+  if (!c) return null;
+  const collabs: ProfileCollab[] = PAST_COLLABS.filter((p) => p.creatorId === id).sort(newestFirst).map((p) => {
+    const review = COLLAB_REVIEWS[p.id]?.aboutCreator;
+    const businessId = businessIdByName.get(p.businessName);
+    return {
+      ...collabResult(p),
+      partnerName: p.businessName,
+      partnerHref: businessId ? `/afaceri/${businessId}` : null,
+      review: review ? { stars: review[0], text: review[1], author: p.businessName } : null,
+    };
+  });
+  const results = totals(collabs);
+  const reviews = summarize(collabs.flatMap((x) => (x.review ? [x.review.stars] : [])));
+  const proven = creatorRows("roas");
+  const rankIndex = proven.findIndex((r) => r.id === id);
+  const repeat = new Set(collabs.map((x) => x.partnerName).filter((n, i, all) => all.indexOf(n) !== i)).size;
+  const facts: TrustFact[] = [
+    ...(collabs.length ? [{ text: `${word(collabs.length, "colaborare încheiată", "colaborări încheiate")} prin Collably`, source: "collably" as const }] : []),
+    ...(ratingText(reviews, "firme") ? [{ text: ratingText(reviews, "firme")!, source: "collably" as const }] : []),
+    ...(repeat ? [{ text: `${word(repeat, "firmă a revenit", "firme au revenit")} pentru încă o colaborare`, source: "collably" as const }] : []),
+    ...(collabs.length ? [{ text: "Vânzările sunt numărate cu codul de reducere al fiecărei colaborări", source: "collably" as const }] : []),
+    { text: "Plata stă la Collably până la livrare și se eliberează după verificare", source: "collably" },
+    { text: "Urmăritorii și engagementul sunt declarate de creator", source: "declared" },
+  ];
+  return {
+    kind: "creator", id, name: c.displayName, city: c.location.city, niches: c.niches, bio: c.bio,
+    accounts: [...c.platforms].sort((a, b) => b.followers - a.followers).map((p) => ({ platform: p.platform, handle: p.handle ?? null, followers: p.followers, engagementRate: p.engagementRate })),
+    website: c.website ?? null, audience: c.audience ?? null,
+    prices: [...c.deliverables].sort((a, b) => a.priceFrom - b.priceFrom), terms: c.collabTerms,
+    results, collabs, reviews,
+    trust: { level: trustLevel(collabs.length, reviews.average), facts },
+    bestValue: { onFrontier: proven[rankIndex]?.bestValue ?? false, rank: rankIndex >= 0 ? rankIndex + 1 : null, of: proven.length },
+  };
+}
+
+export function businessProfileView(id: string): BusinessProfileView | null {
+  const b = BUSINESSES.find((x) => x.id === id);
+  if (!b) return null;
+  const collabs: ProfileCollab[] = PAST_COLLABS.filter((p) => p.businessName === b.name).sort(newestFirst).map((p) => {
+    const review = COLLAB_REVIEWS[p.id]?.aboutBusiness;
+    const author = creatorName(p.creatorId);
+    return { ...collabResult(p), partnerName: author, partnerHref: `/creatori/${p.creatorId}`, review: review ? { stars: review[0], text: review[1], author } : null };
+  });
+  const results = totals(collabs);
+  const reviews = summarize(collabs.flatMap((x) => (x.review ? [x.review.stars] : [])));
+  const creators = new Set(collabs.map((x) => x.creatorId));
+  const basketLei = AVERAGE_BASKET[b.name] ?? null;
+  const bestCollab = collabs.reduce<ProfileCollab | null>((best, x) => ((x.roas ?? 0) > (best?.roas ?? 0) ? x : best), null);
+  const facts: TrustFact[] = [
+    ...(collabs.length ? [{ text: `${word(collabs.length, "colaborare plătită", "colaborări plătite")} prin Collably, cu ${word(creators.size, "creator", "creatori")}`, source: "collably" as const }] : []),
+    ...(ratingText(reviews, "creatori") ? [{ text: ratingText(reviews, "creatori")!, source: "collably" as const }] : []),
+    { text: "Banii pentru fiecare colaborare stau la Collably până la livrare: creatorul e plătit sigur", source: "collably" },
+    ...(basketLei ? [{ text: `Coșul mediu (${basketLei.toLocaleString("ro-RO")} lei), din care calculăm banii aduși, e declarat de firmă`, source: "declared" as const }] : []),
+  ];
+  return {
+    kind: "business", id, name: b.name, city: b.location.city, industry: b.industry, industryText: b.industryText, bio: b.bio,
+    offerings: b.offerings, reach: b.reach, goals: b.goals, successMetric: b.successMetric ?? null, budget: b.budget,
+    website: b.website ?? null, socials: b.socials.map((s) => ({ platform: s.platform, handle: s.handle })), customer: b.customer ?? null,
+    basketLei, results, collabs, reviews, creatorsWorkedWith: creators.size, bestCollab,
+    trust: { level: trustLevel(collabs.length, reviews.average), facts },
+  };
+}
