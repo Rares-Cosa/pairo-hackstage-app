@@ -6,7 +6,7 @@ import { BriefInput, Match } from "./domain";
 const localSneakerBrief = {
   idea: "Reel filmat în magazin pentru lansarea noilor adidași.",
   niche: "sneakers-streetwear",
-  deliverable: "reel-short-video",
+  deliverables: ["reel-short-video"],
   platforms: ["instagram"],
   budget: { min: 700, max: 1800 },
   reach: "local",
@@ -65,7 +65,7 @@ describe("matching and auth", () => {
   });
 
   it("keeps over-budget creators with their price", () => {
-    const match = Match.parse({ creatorId: "c3", score: 79, reasons: ["60k pe Instagram"], price: 2200, overBudget: true });
+    const match = Match.parse({ creatorId: "c3", deliverable: "post", score: 79, reasons: ["60k pe Instagram"], price: 2200, overBudget: true });
     expect(match.overBudget).toBe(true);
   });
 

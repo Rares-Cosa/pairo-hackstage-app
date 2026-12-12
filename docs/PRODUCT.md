@@ -56,6 +56,13 @@ Small businesses can't find creators who fit them, and small creators can't find
 
 **Rafael's role (with Claude):** backend, AI, pitch, features, modules, logic, use cases.
 
+## Round 12 (Rafael, 12.12.2026 — binding)
+- **5 separate roles:** creator · artist (DJ, band, musician) · videographer · business · event (club, festival, launch). One role per account, each with its own questionnaire and score.
+- A brief can ask for several deliverables ("3 reels + a DJ at the launch"); results are grouped by role.
+- Campaign with 3–5 parties: one AI negotiation per party in parallel, the business approves all at once; one offer and one held payment each.
+- Discount code + unique link per collaboration. Pro commission **7%** (confirmed).
+- The demo is presented by two people (one talks, one clicks): problem 30 s → live demo 2 min → money → market.
+
 ## New modules (Rafael, 12.12.2026)
 M1 campaign ideas · M2 videographer · M3 business insight · M4 AI ↔ AI negotiation · M5 collaboration KPI · M6 style match.
 Design, demo build order and cut order: [MODULES.md](MODULES.md). The core flow below comes first.
@@ -92,5 +99,4 @@ Figures with sources, pitch lines and the price grid for the seed data: [MARKET.
 
 ## Still open
 - Accent colour (chosen on the first real screen).
-- The Pro plan's lower commission (7% is a placeholder in `contract/domain.ts` → `PLANS`).
 - Market figures for the pitch (real RO/EU sources, being collected).

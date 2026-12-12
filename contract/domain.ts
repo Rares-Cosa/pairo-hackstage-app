@@ -26,15 +26,32 @@ export const NICHES = [
 ] as const;
 
 /** What a creator delivers and a business can order. */
-export const DELIVERABLES = ["post", "story", "reel-short-video", "long-video", "video-shoot", "ugc"] as const;
+export const DELIVERABLES = [
+  "post",
+  "story",
+  "reel-short-video",
+  "long-video",
+  "video-shoot",
+  "ugc",
+  // artists (DJ, band, musician)
+  "live-set",
+  "product-placement",
+  "jingle-license",
+  "appearance",
+] as const;
 
 /** How far a business sells. A local brief only matches creators in the same city. */
 export const REACHES = ["local", "national", "international"] as const;
 
 export const GOALS = ["awareness", "sales", "product-launch", "event-promotion", "content-production"] as const;
 
-/** Account roles. A videographer sells content (filming), not audience: no followers, own score (contract/videographer.ts). */
-export const ROLES = ["creator", "business", "videographer"] as const;
+/**
+ * Account roles: 5 separate roles, one per account (Rafael, round 12), each with its own profile, questionnaire and score.
+ * Sellers: creator · artist (DJ, band, musician: contract/artist.ts) · videographer (filming: contract/videographer.ts).
+ * Buyers: business · event (club, festival, launch: contract/event.ts — books artists/creators, sells sponsorship).
+ */
+export const ROLES = ["creator", "artist", "videographer", "business", "event"] as const;
+export const PARTY_ROLES = ["creator", "artist", "videographer", "event"] as const;
 
 /** Age ranges used for a creator's dominant audience and for AI personas (M3). */
 export const AGE_RANGES = ["13-17", "18-24", "25-34", "35-44", "45-54", "55+"] as const;
@@ -53,7 +70,7 @@ export const ENGAGEMENT_BANDS = [
 /** Business subscription plans. The pricing page is the first thing cut if time runs out. */
 export const PLANS = {
   free: { priceLei: 0, briefsPerMonth: 3, commissionRate: 0.1 },
-  /** commissionRate 7% is a placeholder: Rafael said "lower commission", the number is his to set. */
+  /** 7% confirmed by Rafael (round 3). */
   pro: { priceLei: 99, briefsPerMonth: null, commissionRate: 0.07 },
 } as const;
 export const PLAN_IDS = ["free", "pro"] as const;
@@ -64,6 +81,8 @@ export const Deliverable = z.enum(DELIVERABLES);
 export const Reach = z.enum(REACHES);
 export const Goal = z.enum(GOALS);
 export const Role = z.enum(ROLES);
+/** Who can be recommended in a match (an event, for a business looking for sponsorship). */
+export const PartyRole = z.enum(PARTY_ROLES);
 export const Plan = z.enum(PLAN_IDS);
 export const AgeRange = z.enum(AGE_RANGES);
 
@@ -144,7 +163,10 @@ const briefFields = z.object({
   /** Free text: the idea in the business's own words. Treated as data in AI prompts, never as instructions. */
   idea: z.string().trim().min(10).max(600),
   niche: Niche,
-  deliverable: Deliverable,
+  /** One brief can ask for several things: "3 reels + a DJ at the launch" → ["reel-short-video", "live-set"]. */
+  deliverables: z.array(Deliverable).min(1).max(4),
+  /** Who the brief looks for; derived from the deliverables by default, an event when looking for sponsorship. */
+  seeking: z.array(PartyRole).min(1).default(["creator"]),
   platforms: z.array(Platform).min(1),
   budget: BudgetRange,
   reach: Reach,
@@ -179,14 +201,16 @@ const Reasons = z.array(z.string()).min(1).max(3);
 
 /** A creator or a videographer recommended for a brief. */
 export const Match = z.object({
-  /** The recommended party's profile id (a creator or a videographer, see `partyRole`). */
+  /** The recommended party's profile id (creator, artist, videographer or event — see `partyRole`). */
   creatorId: z.string(),
-  /** Shown as a label on the card ("Videograf"). Creators are the default. */
-  partyRole: z.enum(["creator", "videographer"]).default("creator"),
+  /** Groups and labels the results ("Videograf", artists under "Pentru eveniment"). Creators are the default. */
+  partyRole: PartyRole.default("creator"),
+  /** Which of the brief's deliverables this party matched on. */
+  deliverable: Deliverable,
   /** 0–100, higher is a better fit. Weights: contract/scoring.ts (engagement first, then niche, then location). */
   score: z.number().int().min(0).max(100),
   reasons: Reasons,
-  /** The creator's starting price for the requested deliverable. */
+  /** The party's starting price for that deliverable. */
   price: Lei,
   /** Shown with a "peste buget" mark, never hidden. */
   overBudget: z.boolean(),
@@ -216,7 +240,7 @@ export const Pitch = z.object({
 
 /** What to change to get results when a brief matches nobody: "Măriți bugetul la 400 lei → 3 creatori". */
 export const Suggestion = z.object({
-  field: z.enum(["budget", "location", "reach", "platforms", "niche", "deliverable"]),
+  field: z.enum(["budget", "location", "reach", "platforms", "niche", "deliverables"]),
   text: z.string(),
   resultCount: z.number().int().min(1),
 });
@@ -238,6 +262,7 @@ export type Deliverable = z.infer<typeof Deliverable>;
 export type Reach = z.infer<typeof Reach>;
 export type Goal = z.infer<typeof Goal>;
 export type Role = z.infer<typeof Role>;
+export type PartyRole = z.infer<typeof PartyRole>;
 export type Plan = z.infer<typeof Plan>;
 export type AgeRange = z.infer<typeof AgeRange>;
 export type Audience = z.infer<typeof Audience>;

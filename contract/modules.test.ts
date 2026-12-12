@@ -6,7 +6,7 @@ import { mergeAiSuggestion, StyleProfile } from "./style";
 import { CampaignIdea } from "./campaigns";
 import { VideographerProfile } from "./videographer";
 import { CreateProfileRequest } from "./api";
-import { offerActor, canTransition, campaignTotal, Offer } from "./offers";
+import { offerActor, canTransition, campaignCost, Offer } from "./offers";
 import { CreateCampaignRequest } from "./api";
 import { Match } from "./domain";
 
@@ -108,28 +108,43 @@ describe("M1 and M2 shapes", () => {
     const v = { role: "videographer", displayName: "Studio Test", location: { city: "Bacău", country: "ro" }, travelRadiusKm: 50, specialties: ["product"], equipment: "camera", prices: { perClip: 400, halfDay: 900, fullDay: 1600 }, deliveryDays: 5 };
     expect(CreateProfileRequest.safeParse(v).success).toBe(true);
     expect(VideographerProfile.omit({ id: true }).parse(v).portfolio).toEqual([]);
-    expect(offerActor("videographer")).toBe("creator");
-    expect(canTransition({ status: "sent", history: [] } as never, "accepted", offerActor("videographer"))).toBe(true);
+    const offer = { businessId: "bz-01", creatorId: "vg-01" };
+    expect(offerActor(offer, "vg-01")).toBe("creator");
+    expect(offerActor(offer, "bz-01")).toBe("business");
+    expect(offerActor(offer, "cr-09")).toBeNull();
+    expect(canTransition({ status: "sent", history: [] } as never, "accepted", "creator")).toBe(true);
   });
   it("matches default to creators", () => {
-    expect(Match.parse({ creatorId: "c", score: 80, reasons: ["x"], price: 500, overBudget: false }).partyRole).toBe("creator");
+    expect(Match.parse({ creatorId: "c", deliverable: "post", score: 80, reasons: ["x"], price: 500, overBudget: false }).partyRole).toBe("creator");
   });
 });
 
 describe("multi-creator campaign + tracking", () => {
   const offer = { creatorId: "c", deliverable: "reel-short-video", amount: 600, deadline: "2026-12-20", usageRights: false };
-  it("needs 2–5 creators", () => {
-    expect(CreateCampaignRequest.safeParse({ briefId: "b", name: "Drop iarnă", offers: [offer] }).success).toBe(false);
-    expect(CreateCampaignRequest.safeParse({ briefId: "b", name: "Drop iarnă", offers: [offer, offer, offer] }).success).toBe(true);
-    expect(CreateCampaignRequest.safeParse({ briefId: "b", name: "x", offers: Array(6).fill(offer) }).success).toBe(false);
+  const req = { briefId: "b", name: "Lansare iarnă", budgetLei: 3000 };
+  it("needs 2–5 parties", () => {
+    expect(CreateCampaignRequest.safeParse({ ...req, creatorIds: ["a"] }).success).toBe(false);
+    expect(CreateCampaignRequest.safeParse({ ...req, creatorIds: ["a", "b", "c", "dj"] }).success).toBe(true);
+    expect(CreateCampaignRequest.safeParse({ ...req, creatorIds: ["a", "b", "c", "d", "e", "f"] }).success).toBe(false);
   });
-  it("sums each offer's business total", () => {
-    expect(campaignTotal([{ businessTotal: 660 }, { businessTotal: 550 }])).toBe(1210);
+  it("counts each commission in the campaign cost (round 3 example: 2,750 lei + 10% = 3,025 > 3,000)", () => {
+    const allocations = [700, 650, 500, 900].map((amountLei) => ({ amountLei }));
+    expect(campaignCost(allocations, "free")).toBe(3025);
   });
   it("old offers without code or link still parse; bad codes are refused", () => {
     const base = { ...offer, briefId: "b", id: "o", businessId: "bz", commission: 60, businessTotal: 660, status: "sent", history: [{ status: "sent", at: "2026-12-12T10:00:00Z", by: "business" }] };
     expect(Offer.parse(base).discountCode).toBeNull();
     expect(Offer.safeParse({ ...base, discountCode: "BACAU-ANA10", trackingSlug: "ana-x7k2" }).success).toBe(true);
     expect(Offer.safeParse({ ...base, discountCode: "cod mic" }).success).toBe(false);
+  });
+});
+
+describe("round 12: five roles, multi-deliverable briefs", () => {
+  it("an artist and an event sign up through the profile route", () => {
+    const dj = { role: "artist", displayName: "DJ Test", kind: "dj", genres: ["house"], location: { city: "Bacău", country: "RO" }, travelRadiusKm: 100, deliverables: [{ deliverable: "live-set", priceFrom: 1500 }, { deliverable: "appearance", priceFrom: 800 }] };
+    const ev = { role: "event", name: "Lansare test", kind: "launch", date: "2026-12-20", location: { city: "Bacău", country: "RO" }, expectedAudience: 150, niches: ["sneakers-streetwear"], seeking: ["artist", "creator"] };
+    expect(CreateProfileRequest.safeParse(dj).success).toBe(true);
+    expect(CreateProfileRequest.safeParse(ev).success).toBe(true);
+    expect(CreateProfileRequest.safeParse({ ...ev, seeking: ["event"] }).success).toBe(false);
   });
 });
