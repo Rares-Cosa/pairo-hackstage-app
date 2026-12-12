@@ -15,3 +15,10 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
 export function demoAccountFor(profileId: string): DemoAccount | undefined {
   return DEMO_ACCOUNTS.find((account) => account.profileId === profileId);
 }
+
+/** Same rule as the api (src/api/accounts/auth.ts → isDemoEmail): these addresses log in without a password. */
+export const DEMO_EMAIL_DOMAIN = "@demo.collably.test";
+export const isDemoEmail = (email: string) => email.trim().toLowerCase().endsWith(DEMO_EMAIL_DOMAIN);
+
+/** The role a demo address logs in with: the seeded account's, or creator for a new demo address. */
+export const demoRoleFor = (email: string): Role => DEMO_ACCOUNTS.find((a) => a.email === email.trim().toLowerCase())?.role ?? "creator";
