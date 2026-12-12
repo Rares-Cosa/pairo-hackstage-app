@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CreateProfileRequest, LoginRequest, MatchRequest } from "./api";
+import { CreateProfileRequest, LoginRequest, MatchRequest, ParseBriefResponse } from "./api";
 import { BriefInput, Match } from "./domain";
 
 // Fictional example (hackathon rule: no real people or companies).
@@ -34,12 +34,12 @@ describe("brief", () => {
 });
 
 describe("profiles", () => {
-  it("accepts a small creator with an estimated engagement", () => {
+  it("accepts a small creator with a declared engagement", () => {
     const result = CreateProfileRequest.safeParse({
       role: "creator",
       displayName: "Creator Fictiv",
       location: { city: "Bacău", country: "RO" },
-      platforms: [{ platform: "instagram", followers: 15000, engagementRate: 0.02, engagementEstimated: true }],
+      platforms: [{ platform: "instagram", followers: 15000, engagementRate: 0.045 }],
       niches: ["sneakers-streetwear", "local-life"],
       deliverables: [{ deliverable: "reel-short-video", priceFrom: 600 }],
     });
@@ -67,6 +67,27 @@ describe("matching and auth", () => {
   it("keeps over-budget creators with their price", () => {
     const match = Match.parse({ creatorId: "c3", score: 79, reasons: ["60k pe Instagram"], price: 2200, overBudget: true });
     expect(match.overBudget).toBe(true);
+  });
+
+  it("puts a business on the free plan by default", () => {
+    const result = CreateProfileRequest.parse({
+      role: "business",
+      name: "Magazin Fictiv",
+      industry: "sneakers-streetwear",
+      reach: "local",
+      location: { city: "Bacău", country: "RO" },
+      goals: ["product-launch"],
+      budget: { min: 700, max: 1800 },
+    });
+    expect(result.role === "business" && result.plan).toBe("free");
+  });
+
+  it("accepts a brief draft with missing fields", () => {
+    const result = ParseBriefResponse.safeParse({
+      draft: { idea: "Vrem un reel în magazin pentru lansare.", niche: "sneakers-streetwear" },
+      missing: ["budget", "platforms"],
+    });
+    expect(result.success).toBe(true);
   });
 
   it("logs in with email and role only", () => {

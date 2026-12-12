@@ -11,6 +11,23 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — Contract v3: Rafael's round 2 (offer terms, revision/dispute, auto-release, reviews, plans, free-text brief)
+- `engagementRate` required (no "unknown" band).
+- `BriefDraft` + `POST /api/briefs/parse`: free text → AI extracts fields, `missing` lists what to ask.
+- `MatchResponse.closest` + `suggestions` for zero results.
+- Offer: `deadline`, `usageRights`, `briefId` required; statuses add `revision_requested` and `disputed`; one included revision; system auto-release after 7 days; commission paid by the business on top (`businessTotal`), rate from the plan.
+- `Review` (1–5, both sides, after release) + `RatingSummary` / `CreatorPublic`; plans `free | pro` on the business (`PLANS`, `POST /api/me/plan`).
+**Vote:**
+- Architect ✅ the state machine stays the single rule set; the revision limit and auto-release are pure functions next to it.
+- Tester ✅ 26 tests: revision once then dispute, only the system auto-releases, 7-day boundary, plan-based commission.
+- Security ✅ the free-text brief is data in the extraction prompt, never instructions; the extracted draft is re-validated by `BriefInput` before saving; no card data anywhere.
+- Business ✅ commission on top keeps the creator's price whole (easier to sell to small creators); Free → Pro gives a visible upgrade path.
+- User ✅ a business types one sentence instead of filling a form; zero results never ends in an empty screen.
+- Pitch ✅ all four differentiators are now visible in the demo flow.
+→ **6/6**
+**Supersedes:** the 149 lei subscription and "commission deducted from the creator" in contract v2 (my recommendation, replaced by Rafael's explicit answers).
+**Placeholder:** Pro commission 7%.
+
 ## 2026-12-12 — Product decisions from Rafael's questionnaire (binding)
 Full list in `docs/PRODUCT.md` → "Product decisions". Summary:
 - UI in Romanian, Romanian market, prices in lei (RON). Clean, Apple-like style.
@@ -59,7 +76,7 @@ Creator and business profiles, the **brief** (idea + niche + deliverable + platf
 
 ## 2026-12-12 — Matching: instant score first, AI for reasons and pitch
 **Why:** "instant" means the ranked list must not wait for the model. A deterministic score ranks in milliseconds and is testable; Claude then writes the reasons for the top matches, the pitch and the price advice. If the AI fails, the rule-based reasons stay.
-Weights (from the approved skeleton): **engagement 45 · niche 30 · location 15 · platform 10**. Budget is not scored: over-budget creators are shown and marked. Hard filters: offers the deliverable, shares a platform, same city for local briefs.
+Weights: **engagement 40 · niche 25 · location 15 · rating 10 · platform 10** (rating added in round 2; a creator with no reviews gets the neutral middle). Budget is not scored: over-budget creators are shown and marked. Hard filters: offers the deliverable, shares a platform, same city for local briefs.
 **Vote:** approved with the skeleton; the `api` chat may tune the weights, keeping the order.
 
 ## 2026-12-12 — Stack: Next.js + TypeScript + SQLite (`node:sqlite`) + Claude API

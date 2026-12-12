@@ -7,16 +7,19 @@ import { z } from "zod";
 import {
   Application,
   Brief,
+  BriefDraft,
   BriefInput,
   BusinessProfile,
   CreatorProfile,
+  Plan,
   Match,
   Opportunity,
   Pitch,
   PriceAdvice,
   Role,
+  Suggestion,
 } from "./domain";
-import { Offer, OfferInput, OfferStatus } from "./offers";
+import { Offer, OfferInput, OfferStatus, Review, ReviewInput } from "./offers";
 
 /** GET /api/health */
 export type HealthResponse = { ok: true; migrations: number };
@@ -37,6 +40,9 @@ export const Me = z.object({
 });
 // POST /api/auth/logout → 204
 
+/** POST /api/me/plan — switch the business plan (simulated, no payment). Cut first if time runs out. */
+export const ChangePlanRequest = z.object({ plan: Plan });
+
 // ── Profiles ──────────────────────────────────────────────────────────────────
 
 /** POST /api/profiles — save the questionnaire answers for the logged-in user. */
@@ -45,11 +51,22 @@ export const CreateProfileRequest = z.discriminatedUnion("role", [
   BusinessProfile.omit({ id: true }),
 ]);
 export const CreateProfileResponse = z.object({ id: z.string() });
-/** GET /api/creators/[id] → CreatorProfile */
+/** GET /api/creators/[id] → CreatorPublic (profile + rating) */
 
 // ── Briefs and applications ───────────────────────────────────────────────────
 
-/** POST /api/briefs → Brief. GET /api/briefs?scope=mine|open → BriefList. */
+/**
+ * POST /api/briefs/parse — the business writes free text, AI extracts the fields (2–3 s, UI shows "citesc brief-ul…").
+ * The free text is data in the prompt, never instructions.
+ */
+export const ParseBriefRequest = z.object({ text: z.string().trim().min(10).max(600) });
+export const ParseBriefResponse = z.object({
+  draft: BriefDraft,
+  /** Fields AI could not find; the UI asks for them before saving. */
+  missing: z.array(z.enum(["niche", "deliverable", "platforms", "budget", "reach", "location"])),
+});
+
+/** POST /api/briefs → Brief (a free plan allows 3 per month). GET /api/briefs?scope=mine|open → BriefList. */
 export const CreateBriefRequest = BriefInput;
 export const BriefListQuery = z.object({ scope: z.enum(["mine", "open"]).default("mine") });
 export const BriefList = z.object({ briefs: z.array(Brief) });
@@ -63,7 +80,12 @@ export const ApplicationList = z.object({ applications: z.array(Application) });
 
 /** POST /api/matches — instant ranked creators for a saved brief. No AI: must answer in milliseconds. */
 export const MatchRequest = z.object({ briefId: z.string(), limit: z.number().int().min(1).max(20).default(5) });
-export const MatchResponse = z.object({ matches: z.array(Match) });
+export const MatchResponse = z.object({
+  matches: z.array(Match),
+  /** Filled only when `matches` is empty: the nearest creators and what to change in the brief. */
+  closest: z.array(Match),
+  suggestions: z.array(Suggestion),
+});
 
 /** POST /api/matches/explain — AI "why it fits" for the top matches; falls back to the rule-based reasons. */
 export const ExplainRequest = z.object({ briefId: z.string(), creatorIds: z.array(z.string()).min(1).max(5) });
@@ -76,11 +98,11 @@ export const OpportunityResponse = z.object({ opportunities: z.array(Opportunity
 
 // ── AI ────────────────────────────────────────────────────────────────────────
 
-/** POST /api/pitch — draft a pitch for one creator and brief (cached per pair). */
+/** POST /api/pitch — draft a polite pitch ("dumneavoastră", business email tone) for one creator and brief (cached per pair). */
 export const PitchRequest = z.object({ briefId: z.string(), creatorId: z.string() });
 export const PitchResponse = z.object({ pitch: Pitch });
 
-/** POST /api/price-advice — what the logged-in creator should charge for a deliverable. */
+/** POST /api/price-advice — formula range (followers × engagement × deliverable) + AI explanation, for the logged-in creator. */
 export const PriceAdviceRequest = z.object({ deliverable: PriceAdvice.shape.deliverable });
 export const PriceAdviceResponse = z.object({ advice: PriceAdvice });
 
@@ -93,9 +115,16 @@ export const OfferList = z.object({ offers: z.array(Offer) });
 /** POST /api/offers/[id]/status — move to the next status; rejected unless `canTransition` allows it → Offer. */
 export const OfferStatusRequest = z.object({ to: OfferStatus });
 
+/** POST /api/offers/[id]/review — either side, once, after the offer is released → Review. */
+export const CreateReviewRequest = ReviewInput;
+export const ReviewList = z.object({ reviews: z.array(Review) });
+
 export type ApiError = z.infer<typeof ApiError>;
 export type LoginRequest = z.infer<typeof LoginRequest>;
 export type Me = z.infer<typeof Me>;
+export type ChangePlanRequest = z.infer<typeof ChangePlanRequest>;
+export type ParseBriefRequest = z.infer<typeof ParseBriefRequest>;
+export type ParseBriefResponse = z.infer<typeof ParseBriefResponse>;
 export type CreateProfileRequest = z.input<typeof CreateProfileRequest>;
 export type CreateProfileResponse = z.infer<typeof CreateProfileResponse>;
 export type CreateBriefRequest = z.input<typeof CreateBriefRequest>;
@@ -115,3 +144,5 @@ export type PriceAdviceResponse = z.infer<typeof PriceAdviceResponse>;
 export type CreateOfferRequest = z.input<typeof CreateOfferRequest>;
 export type OfferList = z.infer<typeof OfferList>;
 export type OfferStatusRequest = z.infer<typeof OfferStatusRequest>;
+export type CreateReviewRequest = z.input<typeof CreateReviewRequest>;
+export type ReviewList = z.infer<typeof ReviewList>;

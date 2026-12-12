@@ -44,6 +44,16 @@ Small businesses can't find creators who fit them, and small creators can't find
 - Payment steps: **paid → money held → delivered → released**, with **Scoupl's commission visible** on the offer.
 - Business model: **commission per collaboration + subscription for businesses**.
 
+**Round 2 (Rafael, 12.12.2026 — binding, overrides round 1 where they differ)**
+- *Differentiation (for the "idea" score):* small and local creators · brief → instant result · AI explains why · money held = trust. Demo scenario: a local sneaker shop in Bacău (fictional). Competitors are never mentioned.
+- *Money (for the "business" score):* commission **10%, paid by the business on top of the price** (the creator receives their full price). Plans: **Free** (3 briefs/month) and **Pro 99 lei/month** (unlimited briefs + lower commission). The pricing page is in the app and is **the first thing cut** if time runs out.
+- *Offer:* price + deliverable + **delivery deadline** + **the brief attached** + **usage rights** (may the business reuse the content in ads). Money is **released automatically 7 days after delivery** unless the business objects. **One revision included, then a dispute.**
+- *Reviews:* both sides, **1–5 stars**; the average feeds the match score.
+- *AI:* the pitch is **polite, formal "dumneavoastră"**, business-email tone. Price advice = **formula** (followers × engagement × deliverable → range in lei) **+ AI explanation**. The brief is **free text → AI extracts the fields** (niche, deliverable, budget, city, platforms); 2–3 s with a "citesc brief-ul…" animation is fine, then matches in < 1 s.
+- *Zero results:* show **the closest creators + what to change** ("Măriți bugetul la 400 lei → 3 creatori").
+- *Engagement is required* at sign-up.
+- *Demo on a laptop + projector:* **desktop first**.
+
 **Rafael's role (with Claude):** backend, AI, pitch, features, modules, logic, use cases.
 
 ## The flow
@@ -69,9 +79,11 @@ The full screen map, API, data and demo script: the skeleton page (link in `docs
 - Push small, working changes often. Don't break `main`.
 
 ## Decided with the skeleton
-- Commission **10%** per collaboration; business subscription **149 lei/month**.
 - The live demo logs in directly as the demo business.
 - Briefs are public by default.
+- (Commission and plans: see round 2 above — Free + Pro 99 lei, 10% paid by the business on top.)
 
 ## Still open
 - Accent colour (chosen on the first real screen).
+- The Pro plan's lower commission (7% is a placeholder in `contract/domain.ts` → `PLANS`).
+- Market figures for the pitch (real RO/EU sources, being collected).
