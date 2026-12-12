@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import type { Me } from "@contract/api";
 import { api, USE_MOCK } from "../api-client";
 import { Icon } from "../icons";
+import { swipe } from "../swipe/store";
 import { useAsync } from "../use-async";
 import { Bell } from "./bell";
 import { BrandMark } from "./brand-mark";
@@ -14,12 +15,15 @@ import { Loading } from "./states";
 const BUSINESS_NAV = [
   { href: "/centru", label: "Centru" },
   { href: "/afacere", label: "Acasă" },
+  { href: "/cereri", label: "Cereri" },
+  { href: "/creatori", label: "Creatori" },
   { href: "/brief", label: "Brief nou" },
   { href: "/oferte", label: "Oferte" },
   { href: "/ce-face", label: "Ce face Collably" },
 ];
 const PARTY_NAV = [
   { href: "/centru", label: "Centru" },
+  { href: "/afaceri", label: "Afaceri" },
   { href: "/oferte", label: "Oferte" },
   { href: "/ce-face", label: "Ce face Collably" },
 ];
@@ -44,7 +48,7 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
   }
 
   const me = state.data;
-  const nav = me.role === "business" ? BUSINESS_NAV : PARTY_NAV;
+  const nav = me.role === "business" ? BUSINESS_NAV : PARTY_NAV.filter((item) => me.role !== "event" || item.href !== "/afaceri");
   const logout = async () => {
     await api.logout();
     router.push("/intra");
@@ -85,7 +89,7 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
       {USE_MOCK && (
         <footer className="mx-auto w-full max-w-6xl px-4 pb-8 text-sm text-muted-foreground md:px-8">
           Date fictive (mod demo).{" "}
-          <button type="button" className="underline" onClick={() => void api.resetDemo().then(() => router.push("/centru"))}>
+          <button type="button" className="underline" onClick={() => void api.resetDemo().then(() => { swipe.reset(); router.push("/centru"); })}>
             Reîncepeți demo-ul
           </button>
         </footer>
