@@ -6,6 +6,8 @@ import { EventProfile } from "@contract/event";
 import { VideographerProfile } from "@contract/videographer";
 import { Offer, ReviewInput } from "@contract/offers";
 import { CollabMetrics } from "@contract/collabs";
+import { StyleProfile } from "@contract/style";
+import { BusinessInsight } from "@contract/insight";
 import { transaction } from "./db";
 import { nowIso } from "./ids";
 import { insertProfile, profileOwner, type NewProfile } from "./profiles";
@@ -13,6 +15,8 @@ import { insertBrief } from "./briefs/repo";
 import { insertOffer } from "./offers/repo";
 import { insertReview } from "./offers/reviews";
 import { saveMetrics } from "./collabs/metrics";
+import { saveStyle } from "./style/repo";
+import { saveStoredInsight } from "./insight/repo";
 
 const email = { email: z.email().optional() };
 
@@ -31,6 +35,10 @@ export const SeedData = z.object({
   /** A review on a released offer, by the paying ("business") or the delivering ("creator") side. */
   reviews: z.array(ReviewInput.extend({ offerId: z.string(), from: z.enum(["business", "creator"]) })).default([]),
   metrics: z.array(CollabMetrics.extend({ offerId: z.string() })).default([]),
+  /** M6 style profiles (business and parties). */
+  styles: z.array(StyleProfile).default([]),
+  /** M3 reports generated beforehand (static in the demo). */
+  insights: z.array(BusinessInsight).default([]),
 });
 export type SeedData = z.input<typeof SeedData>;
 
@@ -66,6 +74,8 @@ export function loadSeed(db: DatabaseSync, input: SeedData): void {
     for (const offer of data.offers) insertOffer(db, offer);
     insertSeedReviews(db, data);
     for (const { offerId, ...metrics } of data.metrics) saveMetrics(db, offerId, metrics);
+    for (const style of data.styles) saveStyle(db, style);
+    for (const insight of data.insights) saveStoredInsight(db, insight);
   });
 }
 

@@ -43,13 +43,14 @@ describe("generateStructured (Plan B)", () => {
   it("on timeout serves the recording for this exact input", async () => {
     vi.useFakeTimers();
     const db = openDb(":memory:");
-    vi.spyOn(recordings, "findRecording").mockReturnValue('{"word":"înregistrat"}');
+    vi.spyOn(recordings, "findRecording").mockReturnValue({ kind: "claude-prepared", output: '{"word":"înregistrat"}' });
     setModelCallForTests(() => new Promise(() => undefined));
     const pending = generateStructured(db, job);
     await vi.advanceTimersByTimeAsync(AI_TIMEOUT_MS + 1);
     const r = await pending;
     expect(r.value.word).toBe("înregistrat");
     expect(sourceOf(db, r.aiRunId)).toBe("recorded");
+    expect(db.prepare("SELECT recording_kind FROM ai_runs WHERE id = ?").get(r.aiRunId)?.recording_kind).toBe("claude-prepared");
   });
 
   it("invalid model output falls back", async () => {
