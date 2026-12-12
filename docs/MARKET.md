@@ -18,20 +18,20 @@ Do not use: any "Europe only" figure (no reliable one exists), any "% of small b
 | Advertising in RO: €818 m, online +19% ✓ | 2025 | BRAT |
 
 ## CPM and reach (for M1 estimates and M5) — research 12.12.2026, BNR rate 1 USD = 4.94 lei
-Reported by the research chat; source named, **link still to be added** — treat as ~ until the URL is in this table.
+Seen in the source by the research chat (✓); BNR 11.12.2026: 1 USD = 4.9396 lei.
 
 | Per 1,000 impressions / views | Value | Source |
 |---|---|---|
-| Meta / Facebook ads, Romania | **~27 lei** ($5.38) | Lebesgue 2026 |
-| Meta ads, Romania (range) | 20–30 lei | DAFE Digital 2026 |
-| TikTok ads, Romania | 2.5–7.4 lei (weak source) | DAFE |
-| YouTube ads | ~17 lei (CPV 0.13 lei) | Mega Digital, 2024 data |
-| Google Display | ~12.5 lei (likely US) | Pixis |
-| **Creator, Instagram Reels** | **74–222 lei** (US/UK) | Modash |
-| Creator, TikTok | 35–123 lei (US/UK) | Modash |
+| Meta / Facebook ads, Romania | **~27 lei** ($5.38) ✓ | Lebesgue 2026 — https://lebesgue.io/facebook-ads/facebook-cpm-by-country |
+| Meta ads, Romania (range) | 20–30 lei ✓ | DAFE Digital 2026 — https://dafe.ro/en/resources/state-of-online-advertising-in-romania |
+| TikTok ads, Romania | 2.5–7.4 lei (weak source) | DAFE (same link) |
+| YouTube ads | ~17 lei (CPV 0.13 lei) ✓ | Mega Digital, 2024 data — https://megadigital.ai/en/blog/youtube-ad-benchmarks/ |
+| Google Display | ~12.5 lei (likely US) ✓ | Pixis — https://pixis.ai/blog/2025-google-advertising-benchmarks-for-every-industry/ |
+| **Creator, Instagram Reels** | **74–222 lei** (US/UK) ✓ | Modash — https://www.modash.io/blog/influencer-marketing-cpm |
+| Creator, TikTok | 35–123 lei (US/UK) ✓ | Modash (same link) |
 
-Reach rate per post (Socialinsider, 72.5 m posts): 1–5k followers **6.65%** · 10–50k **5.50%** · 50–100k **4.50%**; by format Reels 4.1%, carousel 4.5%. Average views of a Reel at 10–50k followers: **~2,460**.
-Paintings / decor reference: Meta "art & collectibles" CPA **~172 lei** (global); Google "furniture & decor" CPM 78.8 lei, CPC 4.8 lei (Pixis, likely US).
+Reach rate per post (Socialinsider, 72.5 m posts ✓ — https://www.socialinsider.io/blog/social-media-reach/ , https://www.socialinsider.io/blog/instagram-hashtag-study/): 1–5k followers **6.65%** · 10–50k **5.50%** · 50–100k **4.50%**; by format Reels 4.1%, carousel 4.5%. Average views of a Reel at 10–50k followers: **~2,460**.
+Paintings / decor reference: Meta "art & collectibles" CPA **~172 lei** (global ✓ — https://influee.co/ro/blog/facebook-ads-benchmarks); Google "furniture & decor" CPM 78.8 lei, CPC 4.8 lei (Pixis, likely US).
 
 **What it means (binding for M5 and the pitch):** at raw CPM a creator costs **3–8× more** than an ad. Never say "cheaper views".
 The collaboration card leads with **cost per sale** (discount code) → **cost per interaction** → **engagement (~3× brands)** → CPM last.

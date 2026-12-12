@@ -23,6 +23,11 @@ Free brief ──► extraction ──► [Matching] ◄── creators + [M2 vi
                simulated payment ─► delivery ─► [M5 KPI] ──► review + future score
 ```
 
+## Also in the demo (Rafael, round 3b)
+- **Discount code + unique link per collaboration** (`Offer.discountCode`, `trackingSlug`): the business sees the sales and clicks each creator brought (simulated numbers in the demo). Feeds M5 cost per sale.
+- **Campaign with 3–5 creators** (`Campaign`): one brief, one offer and one held payment per creator.
+- **Everything runs for real** in the demo (no static screens for style, email AI or KPI); only M3 stays generated once in the seed.
+
 ## Build order for the demo (the honest scope)
 
 0 of the base modules are built yet. **The core path comes first**: seed → brief → instant matches → offer → simulated payment.

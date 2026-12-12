@@ -6,7 +6,8 @@ import { mergeAiSuggestion, StyleProfile } from "./style";
 import { CampaignIdea } from "./campaigns";
 import { VideographerProfile } from "./videographer";
 import { CreateProfileRequest } from "./api";
-import { offerActor, canTransition } from "./offers";
+import { offerActor, canTransition, campaignTotal, Offer } from "./offers";
+import { CreateCampaignRequest } from "./api";
 import { Match } from "./domain";
 
 const sum = (w: Record<string, number>) => Object.values(w).reduce((a, b) => a + b, 0);
@@ -112,5 +113,23 @@ describe("M1 and M2 shapes", () => {
   });
   it("matches default to creators", () => {
     expect(Match.parse({ creatorId: "c", score: 80, reasons: ["x"], price: 500, overBudget: false }).partyRole).toBe("creator");
+  });
+});
+
+describe("multi-creator campaign + tracking", () => {
+  const offer = { creatorId: "c", deliverable: "reel-short-video", amount: 600, deadline: "2026-12-20", usageRights: false };
+  it("needs 2–5 creators", () => {
+    expect(CreateCampaignRequest.safeParse({ briefId: "b", name: "Drop iarnă", offers: [offer] }).success).toBe(false);
+    expect(CreateCampaignRequest.safeParse({ briefId: "b", name: "Drop iarnă", offers: [offer, offer, offer] }).success).toBe(true);
+    expect(CreateCampaignRequest.safeParse({ briefId: "b", name: "x", offers: Array(6).fill(offer) }).success).toBe(false);
+  });
+  it("sums each offer's business total", () => {
+    expect(campaignTotal([{ businessTotal: 660 }, { businessTotal: 550 }])).toBe(1210);
+  });
+  it("old offers without code or link still parse; bad codes are refused", () => {
+    const base = { ...offer, briefId: "b", id: "o", businessId: "bz", commission: 60, businessTotal: 660, status: "sent", history: [{ status: "sent", at: "2026-12-12T10:00:00Z", by: "business" }] };
+    expect(Offer.parse(base).discountCode).toBeNull();
+    expect(Offer.safeParse({ ...base, discountCode: "BACAU-ANA10", trackingSlug: "ana-x7k2" }).success).toBe(true);
+    expect(Offer.safeParse({ ...base, discountCode: "cod mic" }).success).toBe(false);
   });
 });

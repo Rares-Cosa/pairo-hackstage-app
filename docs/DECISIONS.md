@@ -11,6 +11,11 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — Multi-creator campaign + discount code and unique link per collaboration; all modules live
+Rafael (round 3b): in the demo **everything runs for real** — M1, M4, M5, M6 + the core + campaign ideas on the card, discount code + unique link, a campaign with 3–5 creators. M3 stays static in the seed (unless Rafael says otherwise); videographer in results with a label; agents negotiate alone (max 3), the human approves.
+Contract: `Campaign` (2–5 offers, one per creator), `campaignTotal`, `Offer.campaignId / discountCode / trackingSlug` (nullable, so existing data parses), `POST /api/campaigns`, `GET /api/track/[slug]`.
+**Vote:** Architect ✅ a campaign is only a group of normal offers, same state machine · Tester ✅ bounds and old-data parsing tested · Security ✅ codes and slugs are pattern-checked; the redirect goes only to the business's own saved site, never to a URL from the query · Business ✅ each creator has its own held payment and commission, nothing hidden in a lump sum · User ✅ "codul și linkul dvs." is how a local shop sees results · Pitch ✅ direct proof of sales for a local business → **6/6**
+
 ## 2026-12-12 — Build order for the demo confirmed
 Core path first (seed → login → brief → instant matches → offer → simulated payment), then on prepared data: **M1 → M4 → M5 → M6 → M3 static → M2 seed + label**. Every AI route has a rule-based fallback so the demo runs without network or key.
 **Vote:** decided by Rafael (after the module vote below).

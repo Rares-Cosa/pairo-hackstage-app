@@ -111,7 +111,37 @@ export const Offer = OfferInput.extend({
   history: z
     .array(z.object({ status: OfferStatus, at: z.iso.datetime(), by: z.enum(["creator", "business", "system"]) }))
     .min(1),
+  /** Set when the offer is part of a multi-creator campaign. */
+  campaignId: z.string().nullable().default(null),
+  /**
+   * Unique per collaboration, made by `api` when the offer is created: the creator shares the code and the link,
+   * the business sees the sales (code) and clicks (link) they bring. Demo: simulated numbers.
+   */
+  discountCode: z.string().regex(/^[A-Z0-9-]{4,20}$/).nullable().default(null),
+  /** The unique link is `/api/track/<trackingSlug>`: counts a click, then redirects to the business's site. */
+  trackingSlug: z.string().regex(/^[a-z0-9-]{4,40}$/).nullable().default(null),
 });
+
+/** Bounds of a multi-creator campaign: one brief, several creators. */
+export const CAMPAIGN_CREATORS = { min: 2, max: 5 } as const;
+
+/**
+ * A campaign: one brief sent to several creators at once. Each creator gets its OWN offer, held payment,
+ * delivery and release (the same state machine) — never one payment that hides per-creator amounts.
+ */
+export const Campaign = z.object({
+  id: z.string(),
+  briefId: z.string(),
+  businessId: z.string(),
+  name: z.string().trim().min(1).max(80),
+  offerIds: z.array(z.string()).min(CAMPAIGN_CREATORS.min).max(CAMPAIGN_CREATORS.max),
+  createdAt: z.iso.datetime(),
+});
+
+/** Sum of what the business pays for a campaign (each offer's amount + commission). */
+export function campaignTotal(offers: { businessTotal: number }[]): number {
+  return offers.reduce((total, offer) => total + offer.businessTotal, 0);
+}
 
 /** A 1–5 star review, left by either side after the offer is released. The average feeds the match score. */
 export const ReviewInput = z.object({
@@ -131,3 +161,4 @@ export type OfferInput = z.input<typeof OfferInput>;
 export type Offer = z.infer<typeof Offer>;
 export type ReviewInput = z.input<typeof ReviewInput>;
 export type Review = z.infer<typeof Review>;
+export type Campaign = z.infer<typeof Campaign>;

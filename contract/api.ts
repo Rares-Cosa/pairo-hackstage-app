@@ -19,7 +19,7 @@ import {
   Role,
   Suggestion,
 } from "./domain";
-import { Offer, OfferInput, OfferStatus, Review, ReviewInput } from "./offers";
+import { CAMPAIGN_CREATORS, Campaign, Offer, OfferInput, OfferStatus, Review, ReviewInput } from "./offers";
 import { VideographerProfile } from "./videographer";
 import { CampaignIdea } from "./campaigns";
 import { BusinessInsight } from "./insight";
@@ -126,6 +126,19 @@ export const OfferList = z.object({ offers: z.array(Offer) });
 /** POST /api/offers/[id]/status — move to the next status; rejected unless `canTransition` allows it → Offer. */
 export const OfferStatusRequest = z.object({ to: OfferStatus });
 
+/**
+ * POST /api/campaigns — one brief, 2–5 creators: creates one offer per creator (each with its own code, link and payment)
+ * → CampaignResponse. GET /api/campaigns/[id] → CampaignResponse.
+ */
+export const CreateCampaignRequest = z.object({
+  briefId: z.string(),
+  name: z.string().trim().min(1).max(80),
+  offers: z.array(OfferInput.omit({ briefId: true })).min(CAMPAIGN_CREATORS.min).max(CAMPAIGN_CREATORS.max),
+});
+export const CampaignResponse = z.object({ campaign: Campaign, offers: z.array(Offer), total: z.number().int() });
+
+/** GET /api/track/[slug] — counts a click on the collaboration's unique link, then redirects (302). */
+
 /** POST /api/offers/[id]/review — either side, once, after the offer is released → Review. */
 export const CreateReviewRequest = ReviewInput;
 export const ReviewList = z.object({ reviews: z.array(Review) });
@@ -215,3 +228,5 @@ export type CpmCalculatorResponse = z.infer<typeof CpmCalculatorResponse>;
 export type UpdateStyleRequest = z.input<typeof UpdateStyleRequest>;
 export type StyleFitResponse = z.infer<typeof StyleFitResponse>;
 export type CreativeBriefResponse = z.infer<typeof CreativeBriefResponse>;
+export type CreateCampaignRequest = z.input<typeof CreateCampaignRequest>;
+export type CampaignResponse = z.infer<typeof CampaignResponse>;
