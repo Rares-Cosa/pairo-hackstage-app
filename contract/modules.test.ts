@@ -183,3 +183,11 @@ describe("rounds 13–16 + onboarding", () => {
     expect(Notification.safeParse({ ...n, link: "https://evil.example" }).success).toBe(false);
   });
 });
+
+describe("business typical customer", () => {
+  it("keeps the optional typical customer from onboarding", () => {
+    const b = { role: "business", name: "Pasul Sneakers", industry: "sneakers-streetwear", reach: "local", location: { city: "Bacău", country: "RO" }, goals: ["sales"], budget: { min: 750, max: 2250 } };
+    expect(CreateProfileRequest.parse({ ...b, customer: { ageRange: "18-24", womenShare: 0.5 } })).toMatchObject({ customer: { ageRange: "18-24" } });
+    expect(CreateProfileRequest.safeParse(b).success).toBe(true);
+  });
+});
