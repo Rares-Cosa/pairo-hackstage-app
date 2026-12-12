@@ -4,10 +4,11 @@
  * Only the `main/` chat edits this file. Product rules behind it: docs/PRODUCT.md → "Product decisions".
  */
 import { z } from "zod";
+import { BusinessOffering, CollabTerm, Handle, Platform, PLATFORMS, SocialHandle, SuccessMetric, WebsiteUrl } from "./profile";
+
+export { PLATFORMS, Platform };
 
 // ── Fixed choices (the click-based questionnaire uses exactly these) ──────────
-
-export const PLATFORMS = ["instagram", "tiktok", "youtube", "facebook"] as const;
 
 export const NICHES = [
   "fashion",
@@ -64,7 +65,6 @@ export const PLANS = {
 } as const;
 export const PLAN_IDS = ["free", "pro"] as const;
 
-export const Platform = z.enum(PLATFORMS);
 export const Niche = z.enum(NICHES);
 export const Deliverable = z.enum(DELIVERABLES);
 export const Reach = z.enum(REACHES);
@@ -94,6 +94,8 @@ export const BudgetRange = z
 
 export const PlatformPresence = z.object({
   platform: Platform,
+  /** Without "@". Required for new profiles (`profileInputIssues`); old rows may lack it. Shown, never fetched. */
+  handle: Handle.optional(),
   /** Declared by the creator, not verified (demo). */
   followers: z.number().int().nonnegative(),
   /** (likes + comments) / followers, 0–1 (`engagementRateFrom`). Required: the strongest matching signal. */
@@ -127,19 +129,32 @@ export const CreatorProfile = z.object({
   bio: z.string().trim().max(280).default(""),
   /** Optional: without it the audience ↔ persona criterion is left out of the score (contract/scoring.ts). */
   audience: Audience.optional(),
+  /** Portfolio or link page (optional). */
+  website: WebsiteUrl.optional(),
+  /** "Cum lucrați?" ticks (contract/profile.ts). */
+  collabTerms: z.array(CollabTerm).max(5).default([]),
 });
 
 export const BusinessProfile = z.object({
   id: z.string(),
   role: z.literal("business"),
   name: z.string().trim().min(1).max(80),
+  /** "Ce faceți, într-o frază" — one sentence, no long description. */
+  bio: z.string().trim().max(120).default(""),
   industry: Niche,
   /** The industry in the business's own words, when no listed niche fits exactly. Shown only; `industry` drives matching. */
   industryText: z.string().trim().max(80).default(""),
+  /** "Cum vindeți?" ticks; required for new profiles. */
+  offerings: z.array(BusinessOffering).max(3).default([]),
+  /** Online shop or company page; the only target of /api/track redirects. At least one link is required (`profileInputIssues`). */
+  website: WebsiteUrl.optional(),
+  socials: z.array(SocialHandle).max(4).default([]),
   reach: Reach,
   location: Location,
   /** At most 2 (onboarding decision, 12.12). */
   goals: z.array(Goal).min(1).max(2),
+  /** "Cum măsurați rezultatul?"; required for new profiles. Orders the KPIs (M5) and sets the M9 objective. */
+  successMetric: SuccessMetric.optional(),
   /** "Cine e clientul tău tipic?" (optional onboarding screen). Feeds the M3 persona and the audience criterion. */
   customer: Audience.omit({ topCities: true }).optional(),
   budget: BudgetRange,
@@ -278,7 +293,6 @@ export const PriceAdvice = z.object({
   explanation: z.string(),
 });
 
-export type Platform = z.infer<typeof Platform>;
 export type Niche = z.infer<typeof Niche>;
 export type Deliverable = z.infer<typeof Deliverable>;
 export type Reach = z.infer<typeof Reach>;

@@ -1,0 +1,132 @@
+"use client";
+/** /creatori — every creator as a photo card: three numbers, Refuz (gone) or Interesat (then a message). Details on tap. */
+import { useState } from "react";
+import type { Me } from "@contract/api";
+import { Button } from "../components/button";
+import { Icon } from "../icons";
+import { formatPercent } from "../format";
+import { NICHE_LABELS } from "../onboarding/labels";
+import { openChat } from "./chat";
+import { businessById, creatorRows, type CreatorRow, type CreatorSort } from "./logic";
+import { CollabHistory, collabWord, FOOTNOTE, ResultsGrid, Tabs } from "./parts";
+import { Portrait } from "./portrait";
+import { chatKey, swipe, useSwipe } from "./store";
+import styles from "./influencers.module.css";
+
+const DEMO_BUSINESS = "bz-01";
+const SORTS: { id: CreatorSort; label: string }[] = [
+  { id: "roas", label: "Rezultate" },
+  { id: "revenue", label: "Bani aduși" },
+  { id: "followers", label: "Urmăritori" },
+];
+
+const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(".", ",").replace(",0", "")}k` : String(n));
+const perLeu = (r: CreatorRow) => (r.results.roas === null ? "–" : r.results.roas.toFixed(1).replace(".", ","));
+
+function Number3({ label, value }: { label: string; value: string }) {
+  return (
+    <span className="flex flex-col">
+      <span className="font-mono text-lg font-semibold tabular-nums">{value}</span>
+      <span className="text-xs text-muted-foreground">{label}</span>
+    </span>
+  );
+}
+
+function Actions({ row, businessId, interested, onRefuse }: { row: CreatorRow; businessId: string; interested: boolean; onRefuse: () => void }) {
+  if (interested) {
+    return (
+      <Button onClick={() => openChat(chatKey(businessId, row.id))} className="w-full">
+        <Icon name="send" /> Mesaj
+      </Button>
+    );
+  }
+  return (
+    <div className="flex gap-2">
+      <button type="button" onClick={onRefuse} aria-label={`Refuz ${row.name}`} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground">
+        <Icon name="x" size={20} />
+      </button>
+      <Button onClick={() => swipe.interest(businessId, row.id, "yes")} className="flex-1">Interesat</Button>
+    </div>
+  );
+}
+
+function Card({ row, businessId, interested, onOpen }: { row: CreatorRow; businessId: string; interested: boolean; onOpen: () => void }) {
+  const [leaving, setLeaving] = useState(false);
+  const refuse = () => {
+    setLeaving(true);
+    window.setTimeout(() => swipe.interest(businessId, row.id, "no"), 250);
+  };
+  return (
+    <article className={`${styles.card} ${leaving ? styles.leaving : ""} flex flex-col overflow-hidden rounded-lg border border-border bg-card`}>
+      <button type="button" onClick={onOpen} aria-label={`Detalii ${row.name}`} className="block">
+        <Portrait id={row.id} name={row.name} className={styles.photo} textClass="text-2xl" />
+      </button>
+      <div className="flex flex-col gap-4 p-4">
+        <button type="button" onClick={onOpen} className="flex flex-col text-left">
+          <span className="flex items-center gap-2">
+            <span className="text-lg font-semibold">{row.name}</span>
+            {row.bestValue && <span className="rounded-full bg-primary/15 px-2 text-xs font-medium text-primary-text">Top raport</span>}
+          </span>
+          <span className="text-sm text-muted-foreground">{row.city} · {NICHE_LABELS[row.niches[0]!]}</span>
+        </button>
+        <div className="grid grid-cols-3 gap-2">
+          <Number3 label="urmăritori" value={compact(row.followers)} />
+          <Number3 label="engagement" value={formatPercent(row.engagementRate)} />
+          <Number3 label="lei la 1 leu" value={perLeu(row)} />
+        </div>
+        <Actions row={row} businessId={businessId} interested={interested} onRefuse={refuse} />
+      </div>
+    </article>
+  );
+}
+
+function Sheet({ row, businessId, interested, onClose }: { row: CreatorRow; businessId: string; interested: boolean; onClose: () => void }) {
+  return (
+    <>
+      <div className={styles.scrim} onClick={onClose} aria-hidden="true" />
+      <section role="dialog" aria-label={row.name} className={styles.sheet}>
+        <div className="flex flex-col gap-6 p-6">
+          <div className="flex items-center gap-4">
+            <Portrait id={row.id} name={row.name} className="size-16 rounded-full" textClass="text-lg" />
+            <div className="flex flex-1 flex-col">
+              <h2 className="text-xl font-semibold">{row.name}</h2>
+              <span className="text-sm text-muted-foreground">{row.city} · {row.niches.map((n) => NICHE_LABELS[n]).join(", ")}</span>
+            </div>
+            <button type="button" onClick={onClose} aria-label="Închideți" className="inline-flex size-11 items-center justify-center rounded-full hover:bg-muted">
+              <Icon name="x" size={20} />
+            </button>
+          </div>
+          <ResultsGrid results={row.results} />
+          {row.results.collabs > 0 && <p className="text-sm text-muted-foreground">{collabWord(row.results.collabs)} · profit adus {row.results.profitLei.toLocaleString("ro-RO")} lei</p>}
+          <CollabHistory collabs={row.collabs} />
+          <Actions row={row} businessId={businessId} interested={interested} onRefuse={() => { swipe.interest(businessId, row.id, "no"); onClose(); }} />
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function InfluencersScreen({ me }: { me: Me }) {
+  const businessId = me.profileId && businessById(me.profileId) ? me.profileId : DEMO_BUSINESS;
+  const state = useSwipe();
+  const [sort, setSort] = useState<CreatorSort>("roas");
+  const [openId, setOpenId] = useState<string | null>(null);
+  const interest = state.interest[businessId] ?? {};
+  const rows = creatorRows(sort, undefined, true).filter((r) => interest[r.id] !== "no");
+  const refused = Object.values(interest).filter((v) => v === "no").length;
+  const open = rows.find((r) => r.id === openId);
+  return (
+    <div className="flex flex-col gap-8 pb-24">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="text-2xl font-semibold">Influenceri <span className="font-mono text-muted-foreground tabular-nums">{rows.length}</span></h1>
+        <Tabs tabs={SORTS} value={sort} onChange={setSort} />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {rows.map((row) => <Card key={row.id} row={row} businessId={businessId} interested={interest[row.id] === "yes"} onOpen={() => setOpenId(row.id)} />)}
+      </div>
+      {refused > 0 && <p className="text-sm text-muted-foreground">Ați refuzat {refused}. Reîncepeți demo-ul ca să-i vedeți din nou.</p>}
+      <p className="text-sm text-muted-foreground">{FOOTNOTE}</p>
+      {open && <Sheet row={open} businessId={businessId} interested={interest[open.id] === "yes"} onClose={() => setOpenId(null)} />}
+    </div>
+  );
+}

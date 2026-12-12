@@ -5,7 +5,8 @@
 import { CreateProfileRequest } from "@contract/api";
 import type { Role } from "@contract/domain";
 import { BUDGET_BANDS, creatorTier, engagementBand, engagementRateFrom } from "@contract/onboarding";
-import { ARTIST_DELIVERABLES, CREATOR_DELIVERABLES, mainFollowers, type Answers } from "./flow";
+import { parseHandle } from "@contract/profile";
+import { ARTIST_DELIVERABLES, CREATOR_DELIVERABLES, cleanSocials, cleanWebsite, mainFollowers, type Answers } from "./flow";
 import { BUDGET_LABELS, GENDER_CHOICES, NICHE_LABELS, REACH_LABELS, TIER_LABELS } from "./labels";
 import { guessNiche } from "./niche-guess";
 
@@ -42,11 +43,12 @@ function bodyFor(role: Role, a: Answers): unknown {
         role,
         displayName,
         location: RO(a.city),
-        platforms: a.platforms.map((p) => ({ platform: p.platform, followers: p.followers, engagementRate: rate })),
+        platforms: a.platforms.map((p) => ({ platform: p.platform, handle: parseHandle(p.platform, p.handle) ?? undefined, followers: p.followers, engagementRate: rate })),
         niches: a.niches,
         bio: a.bio,
         deliverables: pricesOf(a, CREATOR_DELIVERABLES),
         audience: audienceOf(a),
+        collabTerms: a.collabTerms,
       };
     }
     case "business": {
@@ -54,8 +56,14 @@ function bodyFor(role: Role, a: Answers): unknown {
       return {
         role,
         name: a.companyName.trim(),
+        bio: a.bio.trim(),
         industry: a.industryOther ? guessNiche(a.industryText) : a.industry,
         industryText: a.industryOther ? a.industryText : "",
+        offerings: a.offerings,
+        website: cleanWebsite(a.website) || undefined,
+        socials: cleanSocials(a),
+        successMetric: a.successMetric ?? undefined,
+        customer: a.ageRange && a.gender ? { ageRange: a.ageRange, womenShare: GENDER_CHOICES.find((g) => g.id === a.gender)?.share ?? 0.5 } : undefined,
         reach: a.reach,
         location: RO(a.city),
         goals: a.goals,
@@ -82,7 +90,7 @@ function bodyFor(role: Role, a: Answers): unknown {
         location: RO(a.city),
         travelRadiusKm: a.travelRadiusKm,
         deliverables: pricesOf(a, ARTIST_DELIVERABLES),
-        platforms: a.platforms.map((p) => ({ platform: p.platform, followers: p.followers })),
+        platforms: a.platforms.map((p) => ({ platform: p.platform, handle: parseHandle(p.platform, p.handle) ?? undefined, followers: p.followers })),
       };
     case "event":
       return {
@@ -103,7 +111,9 @@ export function buildProfile(role: Role, a: Answers) {
   const parsed = CreateProfileRequest.safeParse(bodyFor(role, a));
   if (parsed.success) return { ok: true as const, body: parsed.data };
   const issue = parsed.error.issues[0];
-  return { ok: false as const, error: `Lipsește un răspuns (${issue?.path.join(".") ?? "profil"}).` };
+  // profileInputIssues messages are already Romanian sentences; schema messages get the field path.
+  const custom = issue?.code === "custom" ? issue.message : null;
+  return { ok: false as const, error: custom ?? `Lipsește un răspuns (${issue?.path.join(".") ?? "profil"}).` };
 }
 
 export type Category = { title: string; facts: string[] };
