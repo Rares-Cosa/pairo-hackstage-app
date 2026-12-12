@@ -1,0 +1,45 @@
+import type { DatabaseSync } from "node:sqlite";
+import { BusinessProfile } from "@contract/domain";
+import { nowIso } from "../ids";
+
+type Row = Record<string, unknown>;
+
+/** Saves a business profile and its goals. `website` is the only target of tracking-link redirects. */
+export function insertBusiness(db: DatabaseSync, userId: string, profile: BusinessProfile, website?: string): void {
+  const now = nowIso();
+  db.prepare(
+    `INSERT INTO businesses (id, user_id, name, industry, reach, city, country, budget_min, budget_max, plan, website,
+       created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).run(
+    profile.id, userId, profile.name, profile.industry, profile.reach, profile.location.city,
+    profile.location.country, profile.budget.min, profile.budget.max, profile.plan, website ?? null, now, now,
+  );
+  const goal = db.prepare("INSERT INTO business_goals (business_id, goal) VALUES (?, ?)");
+  for (const g of profile.goals) goal.run(profile.id, g);
+}
+
+export function getBusiness(db: DatabaseSync, id: string): BusinessProfile | undefined {
+  const row = db.prepare("SELECT * FROM businesses WHERE id = ?").get(id) as Row | undefined;
+  if (!row) return undefined;
+  const goals = db.prepare("SELECT goal FROM business_goals WHERE business_id = ? ORDER BY goal").all(id);
+  return BusinessProfile.parse({
+    id: row.id,
+    role: "business",
+    name: row.name,
+    industry: row.industry,
+    reach: row.reach,
+    location: { city: row.city, country: row.country },
+    goals: goals.map((g) => g.goal),
+    budget: { min: row.budget_min, max: row.budget_max },
+    plan: row.plan,
+  });
+}
+
+export function businessWebsite(db: DatabaseSync, id: string): string | null {
+  const row = db.prepare("SELECT website FROM businesses WHERE id = ?").get(id);
+  return row?.website ? String(row.website) : null;
+}
+
+export function setBusinessPlan(db: DatabaseSync, id: string, plan: BusinessProfile["plan"]): void {
+  db.prepare("UPDATE businesses SET plan = ?, updated_at = ? WHERE id = ?").run(plan, nowIso(), id);
+}
