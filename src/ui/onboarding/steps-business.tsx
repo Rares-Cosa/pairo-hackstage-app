@@ -19,16 +19,16 @@ const SOCIAL_PLATFORMS: Platform[] = ["instagram", "tiktok", "facebook"];
 export const BUSINESS_SCREENS: StepScreens = {
   company: {
     title: () => "Ce vinde firma ta?",
-    line: () => "Numele, domeniul și cum vindeți. Fără descrieri lungi.",
+    line: () => "Numele, domeniul și cum vinzi. Fără descrieri lungi.",
     Body: ({ a, set, tone, hint }) => (
       <div>
         <Field id="company" label="Numele firmei">
           <TextInput id="company" value={a.companyName} onChange={(companyName) => set({ companyName })} placeholder="ex. Sneakers Corner" autoComplete="organization" />
         </Field>
-        <Field id="bio" label="Ce faceți, într-o frază (opțional)">
+        <Field id="bio" label="Ce faci, într-o frază (opțional)">
           <TextInput id="bio" value={a.bio} onChange={(bio) => set({ bio: bio.slice(0, 120) })} placeholder="ex. Sneakers și streetwear în centrul Bacăului" />
         </Field>
-        <Group label="Cum vindeți? (până la 3)">
+        <Group label="Cum vinzi? (până la 3)">
           {BUSINESS_OFFERINGS.map((o) => (
             <Chip
               key={o}
@@ -55,7 +55,7 @@ export const BUSINESS_SCREENS: StepScreens = {
     ),
   },
   links: {
-    title: () => "Unde vă găsesc clienții?",
+    title: () => "Unde te găsesc clienții?",
     line: () => "Site-ul sau cel puțin un profil. Creatorii îl pun în clip; noi nu deschidem linkul.",
     Body: ({ a, set }) => (
       <div>
@@ -115,7 +115,7 @@ export const BUSINESS_SCREENS: StepScreens = {
     ),
   },
   metric: {
-    title: () => "Cum măsurați rezultatul?",
+    title: () => "Cum măsori rezultatul?",
     line: () => "Una singură. Rezultatele și campania optimă se ordonează după ea.",
     Body: ({ a, set, tone }) => (
       <div className="mt-6 flex flex-wrap gap-2">
