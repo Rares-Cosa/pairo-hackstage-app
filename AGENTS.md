@@ -22,6 +22,7 @@ Every change must serve the flow in `docs/PRODUCT.md`. If it doesn't, don't buil
   | `api`  | `src/api/`, `src/app/api/`, `db/migrations/` |
   | `demo` | `demo/` |
   | `onboarding` | `src/app/onboarding/**`, `src/ui/onboarding/**` (the `ui` branch does not write there) |
+  | `engine` | `src/engine/` — pure TypeScript library (M8 orchestrator core, M9 math, M10 fixtures, M12 texts); no routes, no UI, no new dependencies |
 
   Anyone may add a line to `docs/AI-TOOLS.md`. Read anything, write only in your zone. Need a change elsewhere (a type in `contract/`, a new dependency)? Ask the owner.
 - **Only `main` merges.** Get merged work into your branch with `git merge main`.
@@ -89,6 +90,7 @@ src/
     api/<route>/       ← route handlers, thin: validate → call src/api → return (owner: api)
   ui/                  ← components + styles/tokens (owner: ui)
   api/                 ← server logic: db.ts, ai.ts, domain code (owner: api)
+  engine/              ← pure library: orchestrator core, maths, connector fixtures (owner: engine)
 db/migrations/         ← NNNN_name.sql, applied in order on startup (owner: api)
 demo/                  ← demo script, seed data marked as demo (owner: demo)
 docs/                  ← PRODUCT.md, MODULES.md (M1–M6), DECISIONS.md, MARKET.md (sourced figures), AI-TOOLS.md (disclosure list)

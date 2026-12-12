@@ -13,6 +13,7 @@ Proiectul are 4 foldere, fiecare cu branch-ul lui (git worktree):
 | `api/`   | api    | API + date    | `src/api/`, `src/app/api/`, `db/migrations/` | 3001 |
 | `demo/`  | demo   | demo + pitch  | `demo/`                    | 3002 |
 | `onboarding/` | onboarding | onboarding (chat e5) | `src/app/onboarding/**`, `src/ui/onboarding/**` | 3003 |
+| `engine/` | engine | motor M8/M9 (chat 2a) | `src/engine/` (bibliotecă pură, fără rute/UI) | — |
 
 Pornire în worktree: `npm install`, apoi `npx next dev -p <portul tău>`. O dependență nouă se cere chatului `main/`. Oricine adaugă un rând în `docs/AI-TOOLS.md` (unealta AI sau biblioteca pe care o folosește).
 
