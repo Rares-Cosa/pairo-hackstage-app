@@ -30,9 +30,15 @@ describe("briefs", () => {
 
   it("Free plan stops at 3 briefs per month", () => {
     const db = seededDb();
-    for (let i = 0; i < 2; i += 1) createBrief(db, "bz-01", input);
-    expect(() => createBrief(db, "bz-01", input)).toThrow("Planul Free");
+    for (let i = 0; i < 2; i += 1) createBrief(db, "bz-01", { ...input, idea: `${input.idea} Varianta ${i}.` });
+    expect(() => createBrief(db, "bz-01", { ...input, idea: `${input.idea} A treia.` })).toThrow("Planul Free");
     expect(listBriefs(db, "mine", "bz-01").length).toBe(3); // the seed brief counts this month
     expect(listBriefs(db, "open", null).length).toBe(3);
+  });
+
+  it("a double click does not save the same brief twice", () => {
+    const db = seededDb();
+    createBrief(db, "bz-01", input);
+    expect(() => createBrief(db, "bz-01", input)).toThrow("același text");
   });
 });

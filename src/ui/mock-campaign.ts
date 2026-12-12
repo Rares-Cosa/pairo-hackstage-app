@@ -10,7 +10,7 @@ import * as fx from "./mock";
 import { negotiationMessages, plain } from "./mock-ai";
 import { load, nameOf, newId, notFound, notify, plan, requireMe, save, type CampaignState } from "./mock-store";
 
-const LAUNCH_DATE = "2026-12-20";
+const LAUNCH_DATE = fx.DEMO_LAUNCH_DATE;
 const DECLINES = new Set(["cr-03"]);
 
 function askOf(id: string) {
@@ -33,11 +33,24 @@ function splitBudget(budget: number, creatorIds: string[]): z.input<typeof Alloc
   }));
 }
 
+/** The seed's AI split for the demo set (cr-02, cr-08, cr-09, ar-01): 3.025 lei on a 3.000 lei budget, on purpose. */
+function demoSplit(creatorIds: string[]): z.input<typeof Allocation>[] | null {
+  const demo = fx.DEMO_CAMPAIGN.allocations;
+  const same = demo.length === creatorIds.length && demo.every((a) => creatorIds.includes(a.creatorId));
+  return same ? demo.map((a) => ({ ...a })) : null;
+}
+
+/** Over budget: the highest amount (in tens) for the smallest allocation that brings the cost within budget. */
 function hint(budget: number, allocations: { creatorId: string; amountLei: number }[]): string | null {
-  const over = campaignCost(allocations, plan()) - budget;
-  if (over <= 0) return null;
-  const top = [...allocations].sort((a, b) => b.amountLei - a.amountLei)[0];
-  return top ? `Scădeți ${over} lei de la ${nameOf(top.creatorId)} sau măriți bugetul la ${budget + over} lei.` : null;
+  if (campaignCost(allocations, plan()) <= budget) return null;
+  const smallest = [...allocations].sort((a, b) => a.amountLei - b.amountLei)[0];
+  if (!smallest) return null;
+  for (let amount = Math.floor(smallest.amountLei / 10) * 10; amount >= 10; amount -= 10) {
+    const fixed = allocations.map((a) => (a === smallest ? { ...a, amountLei: amount } : a));
+    const cost = campaignCost(fixed, plan());
+    if (cost <= budget) return `${amount} lei pentru ${nameOf(smallest.creatorId)} → ${cost} lei în total, în buget.`;
+  }
+  return null;
 }
 
 function find(id: string): CampaignState {
@@ -51,7 +64,7 @@ export const campaign = (id: string) => find(id);
 export function createCampaign(req: CreateCampaignRequest): CampaignState {
   const me = requireMe();
   if (!load().briefs.some((b) => b.id === req.briefId)) throw notFound("brief-ul");
-  const allocations = req.allocations ?? splitBudget(req.budgetLei, req.creatorIds);
+  const allocations = req.allocations ?? demoSplit(req.creatorIds) ?? splitBudget(req.budgetLei, req.creatorIds);
   const state: CampaignState = {
     campaign: {
       id: newId("cp"), briefId: req.briefId, businessId: me.profileId ?? fx.BUSINESS.id, name: req.name,
@@ -71,13 +84,13 @@ function threadFor(state: CampaignState, allocation: z.input<typeof Allocation>)
   const { campaign: c } = state;
   const { messages } = negotiationMessages({
     businessName: fx.BUSINESS.name, partyName: nameOf(allocation.creatorId), deliverable: allocation.deliverable,
-    askingPrice: askOf(allocation.creatorId).price, maxPrice: allocation.amountLei, deadline: "20.12.2026", now: new Date(),
+    askingPrice: askOf(allocation.creatorId).price, maxPrice: allocation.amountLei, deadline: "19.12.2026", now: new Date(),
   });
   const declines = DECLINES.has(allocation.creatorId);
   const reply = messages[1];
   const thread = messages.slice(0, declines ? 2 : 3);
   if (declines && reply) {
-    thread[1] = { ...reply, intent: "decline", proposalLei: undefined, body: "Bună ziua,\n\nVă mulțumesc pentru propunere. Din păcate, pe 20 decembrie sunt deja ocupat, așa că nu pot accepta de data aceasta.\n\nVă doresc o lansare reușită!" };
+    thread[1] = { ...reply, intent: "decline", proposalLei: undefined, body: "Bună ziua,\n\nVă mulțumesc pentru propunere. Din păcate, pe 19 decembrie sunt deja ocupat, așa că nu pot accepta de data aceasta.\n\nVă doresc o lansare reușită!" };
   }
   return {
     id: newId("th"), briefId: c.briefId, businessId: c.businessId, creatorId: allocation.creatorId, messages: thread,
@@ -128,7 +141,7 @@ function askAllocation(creatorId: string): z.input<typeof Allocation> {
 function codeFor(creatorId: string): { discountCode: string; trackingSlug: string } {
   const first = plain(nameOf(creatorId)).split(/\s+/).find((word) => word !== "dj") ?? "creator";
   const word = first.replace(/[^a-z0-9]/g, "").slice(0, 10) || "creator";
-  return { discountCode: `SIRET-${word.toUpperCase()}10`, trackingSlug: `${word}-${creatorId}` };
+  return { discountCode: `PASUL-${word.toUpperCase()}10`, trackingSlug: `${word}-${creatorId}` };
 }
 
 export function approveCampaign(id: string): CampaignState {

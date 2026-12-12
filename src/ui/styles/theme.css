@@ -1,86 +1,37 @@
-/* Generat de design-app/scripts/paleta.py — nu edita de mână; regenerează din accent.
-   Accent: #0A64FF · neutru: rece · format: hex · nivel de contrast: normal · croma stărilor: max
-   Perechile X / X-foreground trec WCAG 2.2 AA (verificat cu contrast.py la generare).
-   --<stare>-text = textul colorat pe fundal; --<stare>-soft = fundalul insignei/alertei. */
+/* Collably design (Rafael, 12.12.2026, docs/PRODUCT.md → "Design"): dark ink theme, violet accent, cream text.
+   States come from design-app/scripts/paleta.py --accent "#7C5CFF" (dark block); neutrals are the approved Collably values.
+   --primary is #7C5CFF darkened to #7253F5 so white button text passes WCAG AA (4,92:1; #7C5CFF gives 4,34:1).
+   --highlight (coral) is the second accent: decoration and highlights only, never a state. */
 
 :root {
-  color-scheme: light;
-  --background: #F7FAFE;
-  --foreground: #262729;
-  --card: #FFFFFF;
-  --card-foreground: #262729;
-  --popover: #FFFFFF;
-  --popover-foreground: #262729;
-  --primary: #0A64FF;
-  --secondary: #EFEFF0;
-  --secondary-foreground: #262729;
-  --muted: #EFEFF0;
-  --muted-foreground: #686B70;
-  --accent: #E9E9EB;
-  --accent-foreground: #262729;
-  --border: #D4D6D8;
-  --input: #8D9195;
-  --ring: #4F8DFF;
-  --sidebar: #F5F6F6;
-  --sidebar-foreground: #262729;
-  --sidebar-primary: #0A64FF;
-  --sidebar-accent: #E9E9EB;
-  --sidebar-accent-foreground: #262729;
-  --sidebar-border: #D4D6D8;
-  --sidebar-ring: #4F8DFF;
-  --primary-foreground: #FFFFFF;
-  --primary-text: #1E63E2;
-  --sidebar-primary-foreground: #FFFFFF;
-  --destructive: #D32E33;
-  --destructive-foreground: #FFFFFF;
-  --destructive-text: #C03B3A;
-  --destructive-soft: #FFEBE9;
-  --success: #008137;
-  --success-foreground: #FFFFFF;
-  --success-text: #1D7B3D;
-  --success-soft: #E7F2E8;
-  --warning: #FFB90E;
-  --warning-foreground: #0E0C0A;
-  --warning-text: #926100;
-  --warning-soft: #F7EEE1;
-  --info: #0073BE;
-  --info-foreground: #FFFFFF;
-  --info-text: #0E70AE;
-  --info-soft: #E6F1FB;
-  --chart-1: #0A64FF;
-  --chart-2: #9E8D00;
-  --chart-3: #D66A8C;
-  --chart-4: #009CA6;
-  --chart-5: #AD76CF;
-}
-.dark {
   color-scheme: dark;
-  --background: #0C1015;
-  --foreground: #E0E2E5;
-  --card: #161617;
-  --card-foreground: #E0E2E5;
-  --popover: #161617;
-  --popover-foreground: #E0E2E5;
-  --primary: #0A64FF;
-  --secondary: #1C1D1D;
-  --secondary-foreground: #E0E2E5;
-  --muted: #1C1D1D;
-  --muted-foreground: #969A9F;
-  --accent: #212223;
-  --accent-foreground: #E0E2E5;
-  --border: #313334;
-  --input: #5D6165;
-  --ring: #1F5AC8;
-  --sidebar: #161617;
-  --sidebar-foreground: #E0E2E5;
-  --sidebar-primary: #0A64FF;
-  --sidebar-accent: #212223;
-  --sidebar-accent-foreground: #E0E2E5;
-  --sidebar-border: #313334;
-  --sidebar-ring: #1F5AC8;
+  --background: #07060B;
+  --foreground: #F4F1EA;
+  --card: #0E0D14;
+  --card-foreground: #F4F1EA;
+  --popover: #0E0D14;
+  --popover-foreground: #F4F1EA;
+  --primary: #7253F5;
   --primary-foreground: #FFFFFF;
-  --primary-text: #5B99FF;
+  --primary-text: #A99BFF;
+  --highlight: #FF6B4A;
+  --secondary: #16141E;
+  --secondary-foreground: #F4F1EA;
+  --muted: #16141E;
+  --muted-foreground: #9A96A6;
+  --accent: #16141E;
+  --accent-foreground: #F4F1EA;
+  --border: #1E1C26;
+  --input: #6E6A7C;
+  --ring: #A99BFF;
+  --sidebar: #0E0D14;
+  --sidebar-foreground: #F4F1EA;
+  --sidebar-primary: #7253F5;
   --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #16141E;
+  --sidebar-accent-foreground: #F4F1EA;
+  --sidebar-border: #1E1C26;
+  --sidebar-ring: #A99BFF;
   --destructive: #EA4747;
   --destructive-foreground: #0E0C0A;
   --destructive-text: #F86F68;
@@ -97,9 +48,9 @@
   --info-foreground: #0E0C0A;
   --info-text: #4CA0E2;
   --info-soft: #161E25;
-  --chart-1: #0A64FF;
-  --chart-2: #726300;
-  --chart-3: #A63F63;
-  --chart-4: #006E76;
-  --chart-5: #824CA2;
+  --chart-1: #7C5CFF;
+  --chart-2: #FF6B4A;
+  --chart-3: #3FB8AF;
+  --chart-4: #C9A7FF;
+  --chart-5: #E8D9A8;
 }

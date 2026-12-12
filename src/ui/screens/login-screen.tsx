@@ -8,6 +8,7 @@ import { DEMO_ACCOUNTS, type DemoAccount } from "../demo-accounts";
 import { Icon } from "../icons";
 import { Button } from "../components/button";
 import { ErrorState } from "../components/states";
+import { BrandMark } from "../components/brand-mark";
 
 const ROLE_LABEL: Record<Role, string> = {
   business: "Firmă",
@@ -52,7 +53,7 @@ export function LoginScreen() {
   return (
     <main className="mx-auto grid min-h-dvh w-full max-w-6xl items-center gap-12 px-4 py-12 md:grid-cols-2 md:px-8">
       <section className="flex flex-col gap-4">
-        <p className="text-lg font-semibold text-primary-text">Scoupl</p>
+        <BrandMark />
         <h1 className="text-2xl font-semibold text-balance">Creatorii potriviți pentru afacerea dumneavoastră, în câteva secunde.</h1>
         <p className="text-lg text-muted-foreground">
           Scrieți ce vă trebuie. Scoupl găsește creatorii, artiștii și videografii potriviți, explică de ce și negociază oferta pentru dumneavoastră.

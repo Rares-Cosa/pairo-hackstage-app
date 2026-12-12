@@ -19,7 +19,7 @@ type State = {
   notifications: z.input<typeof Notification>[];
 };
 
-const KEY = "scoupl-mock-v3";
+const KEY = "scoupl-mock-v4";
 let memory: State | null = null;
 
 function fresh(me: State["me"]): State {
@@ -32,7 +32,7 @@ function fresh(me: State["me"]): State {
     read: false,
     createdAt: "2026-11-14T17:30:00Z",
   };
-  return { me, briefs: [], offers: [fx.FINISHED_OFFER], campaigns: [], notifications: [notification] };
+  return { me, briefs: [...fx.SEED_BRIEFS], offers: [fx.FINISHED_OFFER], campaigns: [], notifications: [notification] };
 }
 
 export function load(): State {

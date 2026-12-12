@@ -7,6 +7,7 @@ import { api, USE_MOCK } from "../api-client";
 import { Icon } from "../icons";
 import { useAsync } from "../use-async";
 import { Bell } from "./bell";
+import { BrandMark } from "./brand-mark";
 import { ButtonLink } from "./button";
 import { Loading } from "./states";
 
@@ -45,10 +46,10 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
 
   return (
     <>
-      <header className="sticky top-0 z-20 border-b border-border bg-card">
+      <header className="sticky top-0 z-20 border-b border-border bg-background">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 md:px-8">
-          <Link href={nav[0]?.href ?? "/"} className="text-lg font-semibold">
-            Scoupl
+          <Link href={nav[0]?.href ?? "/"} aria-label="Scoupl, acasă">
+            <BrandMark />
           </Link>
           <nav aria-label="Meniu" className="flex flex-1 items-center gap-1 overflow-x-auto">
             {nav.map((item) => {

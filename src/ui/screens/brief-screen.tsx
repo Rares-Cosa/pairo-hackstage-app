@@ -10,9 +10,9 @@ import { Button } from "../components/button";
 import { ErrorState, Panel } from "../components/states";
 import { BriefFields, missingFields } from "./brief-fields";
 
-/** FICTIONAL example brief for the live demo (one click fills it). */
+/** FICTIONAL example brief for the live demo (one click fills it): the seed's br-01 text. */
 const EXAMPLE =
-  "Lansăm colecția de iarnă de sneakers în magazinul din Bacău pe 20 decembrie. Vrem 3 reels pe Instagram și TikTok cu creatori din oraș și un DJ la lansare. Buget 4.000 lei.";
+  "Lansăm colecția de iarnă în magazin, sâmbătă, 19 decembrie. Vrem 3 reeluri cu creatori din Bacău, cu cod de reducere, și un DJ house pentru seara de lansare. Buget total: 3.000 lei.";
 
 export function BriefScreen() {
   return <AppShell>{() => <BriefFlow />}</AppShell>;
@@ -80,7 +80,7 @@ function BriefFlow() {
           onChange={(event) => setText(event.target.value)}
           rows={4}
           maxLength={600}
-          placeholder="De exemplu: lansăm o colecție nouă, vrem 3 clipuri pe Instagram și un DJ la eveniment, buget 4.000 lei."
+          placeholder="De exemplu: lansăm o colecție nouă, vrem 3 clipuri pe Instagram și un DJ la eveniment, buget 3.000 lei."
           className="rounded-md border border-input bg-card p-4 text-lg"
         />
         <div className="flex flex-wrap items-center gap-4">

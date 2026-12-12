@@ -11,7 +11,7 @@ import { ApiClientError } from "./api-error";
 import { DEMO_ACCOUNTS } from "./demo-accounts";
 import { OFFER_STATUS_LABEL } from "./labels";
 import * as fx from "./mock";
-import { creatorIdeas, precheck as runPrecheck, videographerIdeas } from "./mock-ai";
+import { creatorIdeas, parseBriefText, precheck as runPrecheck, videographerIdeas } from "./mock-ai";
 import { load, nameOf, newId, notFound, notify, requireMe, save } from "./mock-store";
 
 export { party, reset } from "./mock-store";
@@ -69,6 +69,13 @@ export function createBrief(input: BriefInput) {
 }
 
 export const briefs = () => ({ briefs: load().briefs });
+
+/** The brief extraction, with the business's own industry when the text names no niche. */
+export function parseBrief(text: string) {
+  const result = parseBriefText(text);
+  if (result.draft.niche) return result;
+  return { draft: { ...result.draft, niche: fx.BUSINESS.industry }, missing: result.missing.filter((m) => m !== "niche") };
+}
 
 export function matches(briefId: string) {
   const brief = load().briefs.find((item) => item.id === briefId);
@@ -134,7 +141,9 @@ export function precheck(offerId: string, request: PrecheckRequest) {
 export function collab(offerId: string) {
   if (offerId !== fx.FINISHED_OFFER.id) throw new ApiClientError("not_found", "Încă nu sunt cifre pentru această colaborare.");
   const latest = CollabMetrics.parse(fx.FINISHED_METRICS.at(-1));
-  return { metrics: fx.FINISHED_METRICS, kpi: computeKpi(fx.FINISHED_OFFER.amount, latest), benchmarks: fx.BENCHMARKS, dailyViews: fx.FINISHED_DAILY_VIEWS };
+  const creator = fx.CREATORS.find((c) => c.id === fx.FINISHED_OFFER.creatorId);
+  const followers = creator?.platforms.find((p) => p.platform === "instagram")?.followers ?? 0;
+  return { metrics: fx.FINISHED_METRICS, kpi: computeKpi(fx.FINISHED_OFFER.amount, latest, followers), benchmarks: fx.BENCHMARKS, dailyViews: fx.FINISHED_DAILY_VIEWS };
 }
 
 export function notifications() {

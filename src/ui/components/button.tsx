@@ -5,7 +5,7 @@ import { Icon } from "../icons";
 type Variant = "primary" | "secondary" | "ghost";
 
 const BASE =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-md px-6 text-base font-medium whitespace-nowrap transition-transform duration-150 ease-out active:scale-98 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-base font-medium whitespace-nowrap transition-transform duration-150 ease-out active:scale-98 disabled:cursor-not-allowed disabled:opacity-60";
 const VARIANT: Record<Variant, string> = {
   primary: "bg-primary text-primary-foreground hover:opacity-90",
   secondary: "border border-border bg-card text-foreground hover:bg-muted",
