@@ -77,9 +77,11 @@ export function Onboarding({ roleParam }: { roleParam?: string }) {
   const steps = role ? STEPS[role] : [];
   const step = steps[index];
 
+  // A new screen starts calm: the shake is only the answer to a "Continuă" with something missing on this screen.
   const go = (to: number, dir: "fwd" | "back") => {
     setMotion(dir);
     setHintText("");
+    setShake(0);
     if (to >= steps.length) setPhase("final");
     else if (to >= 0) setIndex(to);
   };
@@ -96,6 +98,7 @@ export function Onboarding({ roleParam }: { roleParam?: string }) {
   const back = useCallback(() => {
     if (phase === "final") {
       setMotion("back");
+      setShake(0);
       setPhase("questions");
     } else if (index > 0) go(index - 1, "back");
     else window.history.back();
