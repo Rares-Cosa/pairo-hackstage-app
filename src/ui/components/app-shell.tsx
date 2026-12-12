@@ -31,7 +31,7 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
         <div className="flex flex-col items-start gap-4 py-16">
           <h1 className="text-xl font-semibold">Intrați în cont</h1>
           <p className="text-base text-muted-foreground">{state.error}</p>
-          <ButtonLink href="/">Mergeți la autentificare</ButtonLink>
+          <ButtonLink href="/intra">Mergeți la autentificare</ButtonLink>
         </div>
       </Page>
     );
@@ -41,7 +41,7 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
   const nav = me.role === "business" ? BUSINESS_NAV : PARTY_NAV;
   const logout = async () => {
     await api.logout();
-    router.push("/");
+    router.push("/intra");
   };
 
   return (
