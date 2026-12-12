@@ -19,7 +19,7 @@ const SOCIAL_PLATFORMS: Platform[] = ["instagram", "tiktok", "facebook"];
 export const BUSINESS_SCREENS: StepScreens = {
   company: {
     title: () => "Ce vinde firma ta?",
-    line: () => "Numele, domeniul și cum vinzi. Fără descrieri lungi.",
+    line: () => "Numele, domeniul și cum vinzi. Dacă domeniul nu e exact în listă, îl scrii tu.",
     Body: ({ a, set, tone, hint }) => (
       <div>
         <Field id="company" label="Numele firmei">
@@ -51,6 +51,9 @@ export const BUSINESS_SCREENS: StepScreens = {
             </Chip>
           ))}
         </Group>
+        <Field id="industry-text" label="Nu e exact în listă? Scrie domeniul tău">
+          <TextInput id="industry-text" value={a.industryText} onChange={(industryText) => set({ industryText })} placeholder="ex. Cafenea de specialitate" maxLength={80} />
+        </Field>
       </div>
     ),
   },

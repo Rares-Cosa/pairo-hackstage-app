@@ -1,118 +1,175 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
-import type { Role } from "@contract/domain";
+import { useState, type FormEvent, type ReactNode } from "react";
+import { PASSWORD_MIN, SIGNUP_ROLES, type Me, type SignupRole } from "@contract/api";
 import { api } from "../api-client";
-import { errorMessage } from "../api-error";
-import { DEMO_ACCOUNTS, type DemoAccount } from "../demo-accounts";
+import { ApiClientError, errorMessage } from "../api-error";
 import { Icon } from "../icons";
 import { Button } from "../components/button";
 import { ErrorState } from "../components/states";
 import { BrandMark } from "../components/brand-mark";
 import { RolePicker } from "../onboarding/role-picker";
 
+type Mode = "signin" | "signup";
+type FieldErrors = { email?: string; password?: string };
+
 /** Every role lands on the command centre (M7); it renders the right home per role. */
 const HOME = "/centru";
 
-export function LoginScreen({ initialRole }: { initialRole?: Role } = {}) {
+/** `/intra`: sign in with email + password, or create an account (influencer or business) → the questionnaire. */
+export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) {
   const router = useRouter();
+  const [mode, setMode] = useState<Mode>(initialRole ? "signup" : "signin");
+  const [role, setRole] = useState<SignupRole>(initialRole ?? "creator");
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState<Role>(initialRole ?? "business");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [emailError, setEmailError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
-  const enter = async (loginEmail: string, loginRole: Role, key: string) => {
+  const enter = async (key: string, attempt: () => Promise<Me>) => {
     setBusy(key);
     setError(null);
     try {
-      const me = await api.login(loginEmail, loginRole);
-      router.push(me.profileId ? HOME : `/onboarding?rol=${loginRole}`);
+      const me = await attempt();
+      router.push(me.profileId ? HOME : `/onboarding?rol=${me.role}`);
     } catch (failure) {
+      // An email that already has an account: switch to sign-in and keep what was typed.
+      if (failure instanceof ApiClientError && failure.code === "email_taken") setMode("signin");
       setError(errorMessage(failure));
       setBusy(null);
     }
   };
 
+  const switchMode = (next: Mode) => {
+    setMode(next);
+    setError(null);
+    setFieldErrors({});
+  };
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
-      setEmailError("Introduceți o adresă de email, de exemplu nume@firma.ro.");
-      return;
-    }
-    setEmailError(null);
-    void enter(email.trim(), role, "form");
+    const address = email.trim();
+    const problems: FieldErrors = {
+      email: /^\S+@\S+\.\S+$/.test(address) ? undefined : "Introduceți o adresă de email, de exemplu nume@firma.ro.",
+      password: passwordProblem(mode, password),
+    };
+    setFieldErrors(problems);
+    if (problems.email || problems.password) return;
+    void enter("form", () => (mode === "signup" ? api.register(address, password, role) : api.signIn(address, password)));
   };
 
   return (
     <main className="mx-auto grid min-h-dvh w-full max-w-6xl items-center gap-12 px-4 py-12 md:grid-cols-2 md:px-8">
       <section className="flex flex-col gap-4">
         <BrandMark />
-        <h1 className="text-2xl font-semibold text-balance">Creatorii potriviți pentru afacerea dumneavoastră, în câteva secunde.</h1>
+        <h1 className="text-2xl font-semibold text-balance">Influencerii potriviți pentru afacerea dumneavoastră, în câteva secunde.</h1>
         <p className="text-lg text-muted-foreground">
-          Scrieți ce vă trebuie. Collably găsește creatorii, artiștii și videografii potriviți, explică de ce și negociază oferta pentru dumneavoastră.
+          Scrieți ce vă trebuie. Collably găsește influencerii potriviți, explică de ce și negociază oferta pentru dumneavoastră.
         </p>
       </section>
 
       <section className="flex flex-col gap-6 rounded-lg border border-border bg-card p-6">
-        <div className="flex flex-col gap-2">
-          <h2 className="text-xl font-semibold">Conturi demo</h2>
-          <p className="text-base text-muted-foreground">Un clic și sunteți în aplicație, cu date fictive.</p>
-        </div>
-        <ul className="flex flex-col gap-2">
-          {DEMO_ACCOUNTS.map((account) => (
-            <li key={account.email}>
-              <DemoButton account={account} busy={busy === account.email} disabled={busy !== null} onClick={() => void enter(account.email, account.role, account.email)} />
-            </li>
+        <div role="tablist" aria-label="Alegeți" className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
+          {(["signin", "signup"] as const).map((item) => (
+            <button
+              key={item}
+              type="button"
+              role="tab"
+              aria-selected={mode === item}
+              onClick={() => switchMode(item)}
+              className={`h-11 rounded-full text-base font-medium ${mode === item ? "bg-card text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              {item === "signin" ? "Intră în cont" : "Cont nou"}
+            </button>
           ))}
-        </ul>
+        </div>
 
-        <form noValidate onSubmit={submit} className="flex flex-col gap-4 border-t border-border pt-6">
-          <h2 className="text-lg font-semibold">Sau intrați cu emailul, fără parolă</h2>
-          <label className="flex flex-col gap-2">
-            <span className="text-sm font-medium">Email</span>
+        <form noValidate onSubmit={submit} className="flex flex-col gap-4">
+          {mode === "signup" && (
+            <fieldset className="flex flex-col gap-2">
+              <legend className="pb-2 text-sm font-medium">Sunteți</legend>
+              <RolePicker roles={SIGNUP_ROLES} value={role} onChange={setRole} label="Sunteți" />
+            </fieldset>
+          )}
+
+          <Field id="email" label="Email" error={fieldErrors.email}>
             <input
+              id="email"
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              aria-invalid={emailError !== null}
-              aria-describedby={emailError ? "email-error" : undefined}
+              aria-invalid={fieldErrors.email !== undefined}
+              aria-describedby={fieldErrors.email ? "email-error" : undefined}
               className="h-11 rounded-md border border-input bg-card px-4 text-base"
               placeholder="nume@firma.ro"
             />
-            {emailError && (
-              <span id="email-error" className="flex items-center gap-1 text-sm text-destructive-text">
-                <Icon name="circle-alert" /> {emailError}
-              </span>
-            )}
-          </label>
-          <fieldset className="flex flex-col gap-2">
-            <legend className="pb-2 text-sm font-medium">Sunteți</legend>
-            <RolePicker value={role} onChange={setRole} label="Sunteți" />
-          </fieldset>
-          <Button type="submit" busy={busy === "form"} busyLabel="Se intră…">
-            Intrați în cont
+          </Field>
+
+          <Field id="password" label="Parolă" error={fieldErrors.password} hint={mode === "signup" ? `Cel puțin ${PASSWORD_MIN} caractere.` : undefined}>
+            <div className="relative">
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                aria-invalid={fieldErrors.password !== undefined}
+                aria-describedby={fieldErrors.password ? "password-error" : mode === "signup" ? "password-hint" : undefined}
+                className="h-11 w-full rounded-md border border-input bg-card pr-24 pl-4 text-base"
+              />
+              <button
+                type="button"
+                aria-pressed={showPassword}
+                onClick={() => setShowPassword((shown) => !shown)}
+                className="absolute top-0 right-0 h-11 px-4 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+              >
+                {showPassword ? "Ascunde" : "Arată"}
+              </button>
+            </div>
+          </Field>
+
+          <Button type="submit" busy={busy === "form"} busyLabel={mode === "signup" ? "Se creează contul…" : "Se intră…"}>
+            {mode === "signup" ? "Creați contul" : "Intrați în cont"}
           </Button>
+          {mode === "signup" && (
+            <p className="text-sm text-muted-foreground">
+              Urmează câteva întrebări despre {role === "creator" ? "conținutul și audiența dumneavoastră" : "firma dumneavoastră"}, din clicuri, sub un minut.
+            </p>
+          )}
         </form>
         {error && <ErrorState message={error} />}
+
       </section>
     </main>
   );
 }
 
-function DemoButton({ account, busy, disabled, onClick }: { account: DemoAccount; busy: boolean; disabled: boolean; onClick: () => void }) {
+function passwordProblem(mode: Mode, password: string): string | undefined {
+  if (mode === "signin") return password ? undefined : "Introduceți parola.";
+  return password.length >= PASSWORD_MIN ? undefined : `Parola trebuie să aibă cel puțin ${PASSWORD_MIN} caractere.`;
+}
+
+function Field({ id, label, error, hint, children }: { id: string; label: string; error?: string; hint?: string; children: ReactNode }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="flex w-full items-center gap-4 rounded-md border border-border p-4 text-left transition-transform duration-150 hover:bg-muted active:scale-98 disabled:opacity-60"
-    >
-      <span className="flex flex-1 flex-col">
-        <span className="text-base font-semibold">{account.label}</span>
-        <span className="text-sm text-muted-foreground">{account.detail}</span>
-      </span>
-      <Icon name={busy ? "loader" : "arrow-right"} size={20} className={busy ? "animate-spin" : ""} />
-    </button>
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="text-sm font-medium">
+        {label}
+      </label>
+      {children}
+      {error ? (
+        <span id={`${id}-error`} className="flex items-center gap-1 text-sm text-destructive-text">
+          <Icon name="circle-alert" /> {error}
+        </span>
+      ) : (
+        hint && (
+          <span id={`${id}-hint`} className="text-sm text-muted-foreground">
+            {hint}
+          </span>
+        )
+      )}
+    </div>
   );
 }

@@ -3,6 +3,21 @@
 Newest on top. One entry per decision. Format:
 
 ```
+## 2026-12-12 — Password login (Rareș's branch) + brute-force limit
+
+Rafael (questionnaire with 2a): password-only login, no demo buttons; 2 roles at sign-up. Passwords: scrypt with a per-password salt, timing-safe check, never logged or returned. Demo accounts (@demo.collably.test) open without a password; an account that has a password never opens without it.
+
+Added before merge (Security condition): a limit of 5 login tries per address + account and 30 per address in 15 minutes, plus 10 sign-ups per address per hour → 429 with a Romanian message; a successful login clears the account window. In memory (one process in the demo).
+Noted, accepted for the demo: /register answers 409 for an existing email (it reveals that the account exists).
+
+Vote 6/6:
+- Architect: yes. One small module, used by both routes.
+- Tester: yes. 4 tests.
+- Security: yes, now. Without the limit it was a veto.
+- Business: yes.
+- User: yes. A clear message with the minutes left.
+- Pitch: yes.
+
 ## 2026-12-12 — Profile links and tick answers (contract/profile.ts)
 
 Rafael: businesses add their online shop or page and their Instagram / TikTok / Facebook; creators add theirs. Both answer in ticks, short: what they do, who the audience is, what result they want / how they work. No long descriptions.
@@ -29,7 +44,16 @@ Vote 6/6:
 
 ---
 
-## 2026-12-12 — M7–M12: command centre, orchestrator, maths, connectors (designed), voice (locked), features registry
+## 2026-12-12 — Businesses can type their industry (branch `rares`, waiting for Rafa's OK)
+**Why:** Rareș: at "Ce vinde firma ta?" a business must be able to write its own industry, not only pick from the list. The typed text is display only; the listed `industry` stays required because matching uses it.
+Contract: `BusinessProfile.industryText` (trimmed, max 80, default ""). Migration `0009_business_industry_text.sql` (`businesses.industry_text`, default ''). Onboarding: a text field under the industry chips; with text but no chip it asks for the closest listed one.
+**Vote:** Architect ✅ one optional field, no change to matching · Tester ✅ contract, onboarding and save/read tests · Security ✅ plain text, length-capped by the contract and the DB, rendered as text · Business ✅ · User ✅ nobody is stuck when their field is missing from the list · Pitch ✅ → **6/6**
+**Alternatives rejected:** free text instead of the list (matching needs a listed niche); an "Altceva" niche (changes matching and the creators' list too).
+
+## 2026-12-12 — Sign-up with email + password, only influencer and business (branch `rares`, waiting for Rafa's OK)
+**Why:** Rareș wants real accounts at `/intra`: "Cont nou" offers only Influencer (`creator`) and Business, each followed by its existing onboarding questions (6 and 5). Changes the "login without a password" decision in `docs/PRODUCT.md` for new accounts; Rafa decides in the PR.
+Contract: `SIGNUP_ROLES`, `SignupRole`, `Password` (8–128), `RegisterRequest` + `POST /api/auth/register`, `LoginRequest` = password login **or** demo login. Migration `0008_user_passwords.sql` (`users.password_hash`, nullable; 0008 because Rafa's branch holds 0007). Demo buttons and the other roles in the seed stay as they are.
+**Vote:** Architect ✅ one login route, one session code path (`openSession`), the other roles untouched in the seed · Tester ✅ 8 new tests (hash, register, wrong password, duplicate email, password account refused without password, roles and length) · Security ✅ *with conditions*: scrypt with a random salt, constant-time compare, one message and the same timing for unknown email and wrong password, passwordless only for `@demo.collably.test`, a demo email cannot register, mock mode keeps only a salted SHA-256 in `sessionStorage`; **not done:** rate limiting on login (the 10/min AI limit does not cover it) · Business ✅ real accounts make the business-subscription story credible · User ✅ two clear choices, one form · Pitch ✅ the demo buttons still open in one click → **6/6**
 Rafael's second part, in `docs/MODULES.md`. In by tomorrow: M7 + M8 light + M9 + M12; M10 designed only (fixtures with the exact API shapes, fictional data); M11 a locked card. Built in a separate `engine` worktree (chat 2a) as a pure library; contract types come to `main/` as a proposal, voted before they land.
 **Vote (module level):** Architect ✅ engine as a pure library, fixed routing table, reuses `weightedScore` / `proposeAllocations` / `computeKpi` · Tester ✅ pure functions, each tested; exact optimisation is deterministic · Security ✅ *with conditions*: payments agent = rules only; votes only advise, the human approves money; connectors read-only via owner OAuth, **no real data or live calls in the demo**; cost ceiling + depth 2 · Business ✅ "3/3 verificări ok" is advice, never a commitment · User ✅ every number explains itself ("De unde vine") · Pitch ❌ → ✅ risk: the core path is not finished yet; accepted only with the rule that M7–M12 never delay the core path (cut order unchanged) → **6/6 with the condition**
 Agent votes at run time (Rafael): only for money or irreversible actions.

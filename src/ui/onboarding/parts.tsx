@@ -175,7 +175,7 @@ export function Badge({ children, tone = "violet" }: { children: ReactNode; tone
 const inputClass =
   "ob-input h-14 w-full rounded-md border border-border bg-card px-4 text-base text-foreground placeholder:text-muted-foreground";
 
-export function TextInput(props: { id: string; value: string; onChange: (v: string) => void; placeholder?: string; type?: string; autoComplete?: string; inputMode?: "email" | "text"; list?: string }) {
+export function TextInput(props: { id: string; value: string; onChange: (v: string) => void; placeholder?: string; type?: string; autoComplete?: string; inputMode?: "email" | "text"; list?: string; maxLength?: number }) {
   const { onChange, ...rest } = props;
   return <input {...rest} className={inputClass} onChange={(e) => onChange(e.target.value)} />;
 }
