@@ -13,6 +13,10 @@ const BODY = {
   location: { city: "Bacău", country: "RO" },
   goals: ["sales"],
   budget: { min: 300, max: 750 },
+  offerings: ["physical-store"],
+  website: "https://cafeneaua-din-colt.example",
+  successMetric: "code-sales",
+  customer: { ageRange: "25-34", womenShare: 0.5 },
 };
 
 describe("business industry in its own words", () => {

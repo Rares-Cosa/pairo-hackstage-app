@@ -39,7 +39,7 @@ describe("profiles", () => {
       role: "creator",
       displayName: "Creator Fictiv",
       location: { city: "Bacău", country: "RO" },
-      platforms: [{ platform: "instagram", followers: 15000, engagementRate: 0.045 }],
+      platforms: [{ platform: "instagram", handle: "creator.fictiv", followers: 15000, engagementRate: 0.045 }],
       niches: ["sneakers-streetwear", "local-life"],
       deliverables: [{ deliverable: "reel-short-video", priceFrom: 600 }],
     });
@@ -78,6 +78,10 @@ describe("matching and auth", () => {
       location: { city: "Bacău", country: "RO" },
       goals: ["product-launch"],
       budget: { min: 700, max: 1800 },
+      website: "https://magazin-fictiv.example",
+      offerings: ["physical-store"],
+      successMetric: "code-sales",
+      customer: { ageRange: "18-24", womenShare: 0.5 },
     });
     expect(result.role === "business" && result.plan).toBe("free");
   });

@@ -3,21 +3,18 @@
  * math (computeKpi, campaignCost, commissionFor, proposeAllocations) and the engine (src/engine: M9 optimiser,
  * M8 money checks, "De făcut azi" ranking), with its provenance.
  */
-import { computeKpi } from "@contract/collabs";
-import { campaignCost, commissionFor, proposeAllocations, type Offer } from "@contract/offers";
-import { formatLei, formatLeiPrecise, formatNumber } from "../format";
+import { campaignCost, proposeAllocations } from "@contract/offers";
+import { formatLei, formatNumber } from "../format";
 import { load } from "../mock-store";
 import { ARTISTS, BUSINESS, CREATORS, DEMO_LAUNCH_DATE, FINISHED_METRICS, MATCHES, SEED_BRIEFS, VIDEOGRAPHERS } from "../mock";
 import { AGE_RANGES, type Deliverable } from "@contract/domain";
 import { moneyChecks, type CheckParty } from "@/engine/checks";
 import { estimateKpi, optimizeCampaign, paretoFrontier, sensitivity, type Candidate, type OptimizeInput } from "@/engine/math";
 import { AGENT_LABELS, todayActions, type ActionCandidate } from "@/engine/orchestrator";
-import type { AgentNote, AgentVote, CampaignPick, Interval, Kpi, SensitivityStep, TodayAction } from "./types";
+import type { AgentNote, AgentVote, CampaignPick, Interval, SensitivityStep, TodayAction } from "./types";
 
 /** Meta "art & collectibles" CPA, global (docs/MARKET.md): the ad reference M7 compares cost per sale with. */
 export const AD_COST_PER_SALE_LEI = 172;
-const HELD: Offer["status"][] = ["paid_held", "delivered", "revision_requested"];
-const FINAL: Offer["status"][] = ["declined", "withdrawn", "released", "disputed"];
 
 export function partyName(id: string): string {
   return CREATORS.find((c) => c.id === id)?.displayName ?? VIDEOGRAPHERS.find((v) => v.id === id)?.displayName ?? ARTISTS.find((a) => a.id === id)?.displayName ?? id;
@@ -96,49 +93,6 @@ export function launchOptimum(): Optimum {
     views: pick ? { low: sum("low"), mid: pick.value, high: sum("high") } : null,
     votes: moneyChecks({ parties, budgetLei, plan, date: DEMO_LAUNCH_DATE }),
   };
-}
-
-export function businessKpis(): Kpi[] {
-  const state = load();
-  const offers = state.offers.filter((o) => o.businessId === BUSINESS.id);
-  const plan = BUSINESS.plan ?? "free";
-  const held = offers.filter((o) => HELD.includes(o.status)).reduce((t, o) => t + o.amount + commissionFor(o.amount, plan), 0);
-  const released = offers.filter((o) => o.status === "released");
-  const spent = released.reduce((t, o) => t + o.amount + commissionFor(o.amount, plan), 0);
-  const last = FINISHED_METRICS[FINISHED_METRICS.length - 1];
-  const finished = released[0];
-  const kpi = finished && last ? computeKpi(finished.amount, last, followersOf(finished.creatorId)) : null;
-  const active = offers.filter((o) => !FINAL.includes(o.status)).length;
-  return [
-    {
-      id: "budget",
-      label: "Buget cheltuit",
-      value: formatLei(spent),
-      detail: `Cheltuit · ${formatLei(held)} ținuți până la livrare`,
-      provenance: { formula: "Σ (preț + comision) pe ofertele plătite", inputs: [{ label: "Oferte plătite, nelivrate", value: String(offers.filter((o) => HELD.includes(o.status)).length), source: "measured" }, { label: "Oferte eliberate", value: String(released.length), source: "measured" }, { label: "Comision (plan gratuit)", value: "10 %", source: "declared" }], confidence: "high" },
-    },
-    {
-      id: "sales",
-      label: "Vânzări cu codurile",
-      value: formatNumber(last?.codeSales ?? 0),
-      detail: "În 30 de zile, din colaborările încheiate",
-      provenance: { formula: "Σ vânzări cu codul colaborării, la 30 de zile", inputs: [{ label: "Cod", value: finished?.discountCode ?? "–", source: "measured" }, { label: "Vânzări (24 h / 7 z / 30 z)", value: FINISHED_METRICS.map((m) => m.codeSales).join(" / "), source: "measured" }], confidence: "high" },
-    },
-    {
-      id: "cps",
-      label: "Cost pe vânzare",
-      value: kpi?.costPerSale != null ? formatLeiPrecise(kpi.costPerSale) : "–",
-      detail: `Reclame: ~${formatLei(AD_COST_PER_SALE_LEI)} pe vânzare (referință globală)`,
-      provenance: { formula: "preț plătit creatorului ÷ vânzări cu codul", inputs: [{ label: "Preț plătit", value: formatLei(finished?.amount ?? 0), source: "measured" }, { label: "Vânzări cu codul", value: String(last?.codeSales ?? 0), source: "measured" }, { label: "Referință reclame (Meta, artă și colecții, global)", value: formatLei(AD_COST_PER_SALE_LEI), source: "estimated" }], confidence: "medium" },
-    },
-    {
-      id: "active",
-      label: "Colaborări active",
-      value: String(active),
-      detail: active === 0 ? "Niciuna în lucru acum" : "Trimise, acceptate sau în livrare",
-      provenance: { formula: "oferte care nu sunt refuzate, retrase, eliberate sau în dispută", inputs: [{ label: "Oferte ale firmei", value: String(offers.length), source: "measured" }], confidence: "high" },
-    },
-  ];
 }
 
 /** "De făcut azi": candidates ranked by the engine (money to approve → delivery → reply → results → setup), max 3. */
