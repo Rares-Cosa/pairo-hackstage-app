@@ -56,7 +56,7 @@ export function BusinessRequests({ businessId }: { businessId: string }) {
                 <span className="text-sm text-muted-foreground">{DELIVERABLE_LABEL[r.deliverable]} · <span className="font-mono tabular-nums">{formatLei(r.priceLei)}</span></span>
               </div>
               {r.status === "pending" ? (
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Button variant="ghost" onClick={() => openChat(chatKey(businessId, r.creatorId))}>Mesaj</Button>
                   <Button variant="secondary" onClick={() => swipe.decide(r.id, businessId, "declined")}>Refuzați</Button>
                   <Button onClick={() => swipe.decide(r.id, businessId, "accepted")}>Acceptați</Button>
