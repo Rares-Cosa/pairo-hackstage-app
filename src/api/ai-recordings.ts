@@ -3,13 +3,16 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 /**
- * Plan B (round 17): REAL Claude outputs, saved by running the demo once with `AI_RECORD=1` and a key.
- * Keyed by prompt id + sha256 of the exact prompt, so a recording is only served for the identical input.
- * Never hand-written. Fictional data only; no keys are ever stored here.
+ * Plan B (round 17): saved answers, keyed by prompt id + sha256 of the exact prompt, served only for the identical input.
+ * kind "api": a real Claude API output saved by running the demo with a key and `AI_RECORD=1` (overwrites the rest).
+ * kind "claude-prepared": written beforehand by Claude (Claude Code) for the demo scenario, following the same prompt,
+ * until the key arrives (Rafael, 12.12). Fictional data only; no keys are ever stored here.
  */
 const FILE = path.join(/* turbopackIgnore: true */ process.cwd(), "src", "api", "ai-recordings.json");
 
-type Recordings = Record<string, string>;
+export type RecordingKind = "api" | "claude-prepared";
+export type Recording = { kind: RecordingKind; output: string };
+type Recordings = Record<string, Recording>;
 
 export const recordingKey = (promptId: string, system: string, user: string) =>
   `${promptId}:${createHash("sha256").update(system).update("\n\n").update(user).digest("hex")}`;
@@ -24,17 +27,17 @@ function readAll(): Recordings {
 
 let cache: Recordings | undefined;
 
-export function findRecording(key: string): string | undefined {
+export function findRecording(key: string): Recording | undefined {
   cache ??= readAll();
   return cache[key];
 }
 
 export const isRecording = () => process.env.AI_RECORD === "1" && !process.env.VITEST;
 
-/** Recorder mode only: saves one successful live answer (raw JSON text from the model). */
-export function saveRecording(key: string, output: string): void {
+/** Saves one answer (raw JSON text). Recorder mode saves live API outputs; the prepare step saves Claude's own. */
+export function saveRecording(key: string, recording: Recording): void {
   const all = readAll();
-  all[key] = output;
+  all[key] = recording;
   writeFileSync(FILE, `${JSON.stringify(all, null, 2)}\n`);
   cache = all;
 }

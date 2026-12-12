@@ -13,7 +13,7 @@ export const FIXTURE_SEED: SeedData = {
     {
       id: "bz-01", role: "business", name: "Atelier Talpa (fictiv)", industry: "sneakers-streetwear", reach: "local",
       location: RO("Bacău"), goals: ["sales", "product-launch"], budget: { min: 300, max: 900 }, plan: "free",
-      email: "demo-firma@demo.scoupl.test", website: "https://atelier-talpa.example",
+      email: "demo-firma@demo.collably.test", website: "https://atelier-talpa.example",
     },
   ],
   events: [
@@ -29,7 +29,7 @@ export const FIXTURE_SEED: SeedData = {
       platforms: [ig(15000, 0.045), tt(9000, 0.08)],
       deliverables: [{ deliverable: "reel-short-video", priceFrom: 650 }, { deliverable: "post", priceFrom: 500 }],
       audience: { ageRange: "18-24", womenShare: 0.55, topCities: ["Bacău", "Iași"] },
-      email: "demo-creator@demo.scoupl.test",
+      email: "demo-creator@demo.collably.test",
     },
     {
       id: "cr-02", role: "creator", displayName: "Radu Străzi", location: RO("Bacău"), niches: ["sneakers-streetwear"],

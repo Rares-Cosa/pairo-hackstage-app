@@ -2,7 +2,7 @@ import type { DatabaseSync } from "node:sqlite";
 import type { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { getClaude, MODEL } from "./ai";
-import { findRecording, isRecording, recordingKey, saveRecording } from "./ai-recordings";
+import { findRecording, isRecording, recordingKey, saveRecording, type RecordingKind } from "./ai-recordings";
 import { newId, nowIso } from "./ids";
 
 /** Round 17: after 4 s the recorded answer (or the rule) is served, without a visible break. */
@@ -14,6 +14,7 @@ export type ModelCall = (request: ModelRequest) => Promise<string>;
 
 const claudeCall: ModelCall = async ({ system, user, schema, maxTokens, timeoutMs }) => {
   if (process.env.VITEST) throw new Error("AI disabled in tests");
+  if (!process.env.ANTHROPIC_API_KEY) throw new Error("no ANTHROPIC_API_KEY");
   const format = zodOutputFormat(schema);
   const message = await getClaude().messages.create(
     {
@@ -79,12 +80,12 @@ async function liveAnswer<S extends z.ZodType>(g: Generate<S>, timeoutMs: number
   return { value: g.schema.parse(JSON.parse(raw)), raw };
 }
 
-function recordedAnswer<S extends z.ZodType>(g: Generate<S>, key: string): z.infer<S> | undefined {
-  const raw = findRecording(key);
-  if (raw === undefined) return undefined;
+function recordedAnswer<S extends z.ZodType>(g: Generate<S>, key: string): { value: z.infer<S>; kind: RecordingKind } | undefined {
+  const recording = findRecording(key);
+  if (!recording) return undefined;
   try {
-    const parsed = g.schema.safeParse(JSON.parse(raw));
-    return parsed.success ? parsed.data : undefined;
+    const parsed = g.schema.safeParse(JSON.parse(recording.output));
+    return parsed.success ? { value: parsed.data, kind: recording.kind } : undefined;
   } catch {
     return undefined;
   }
@@ -97,25 +98,25 @@ function recordedAnswer<S extends z.ZodType>(g: Generate<S>, key: string): z.inf
 export async function generateStructured<S extends z.ZodType>(db: DatabaseSync, g: Generate<S>): Promise<Generated<z.infer<S>>> {
   const started = Date.now();
   const key = recordingKey(g.promptId, g.system, g.user);
-  let result: { value: z.infer<S>; source: AnswerSource; raw: string | null; reason: string | null };
+  let result: { value: z.infer<S>; source: AnswerSource; kind: RecordingKind | null; raw: string | null; reason: string | null };
   try {
     const live = await liveAnswer(g, g.timeoutMs ?? AI_TIMEOUT_MS);
-    if (isRecording()) saveRecording(key, live.raw);
-    result = { value: live.value, source: "ai", raw: live.raw, reason: null };
+    if (isRecording()) saveRecording(key, { kind: "api", output: live.raw });
+    result = { value: live.value, source: "ai", kind: null, raw: live.raw, reason: null };
   } catch (error) {
     const reason = error instanceof Error ? error.message.slice(0, 300) : "unknown error";
     const recorded = recordedAnswer(g, key);
-    result = recorded !== undefined
-      ? { value: recorded, source: "recorded", raw: null, reason }
-      : { value: g.fallback(), source: "rule", raw: null, reason };
-    console.warn(`[ai] ${g.promptId} → ${result.source}: ${reason}`);
+    result = recorded
+      ? { value: recorded.value, source: "recorded", kind: recorded.kind, raw: null, reason }
+      : { value: g.fallback(), source: "rule", kind: null, raw: null, reason };
+    console.warn(`[ai] ${g.promptId} → ${result.source}${result.kind ? ` (${result.kind})` : ""}: ${reason}`);
   }
   const aiRunId = newId();
   db.prepare(
-    `INSERT INTO ai_runs (id, prompt_id, model, input_ref, input_hash, source, outcome, reason, duration_ms, output, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO ai_runs (id, prompt_id, model, input_ref, input_hash, source, recording_kind, outcome, reason, duration_ms,
+       output, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).run(
-    aiRunId, g.promptId, MODEL, g.inputRef ?? null, key, result.source, result.source === "ai" ? "ok" : "fallback",
+    aiRunId, g.promptId, MODEL, g.inputRef ?? null, key, result.source, result.kind, result.source === "ai" ? "ok" : "fallback",
     result.reason, Date.now() - started, result.raw, nowIso(),
   );
   return { value: result.value, aiRunId, source: result.source };
