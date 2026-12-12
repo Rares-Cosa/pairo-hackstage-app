@@ -5,7 +5,7 @@ Newest on top. One entry per decision. Format:
 ```
 ## 2026-12-12 — Public profile for creators and businesses (/creatori/[id], /afaceri/[id])
 
-Rafael: a real public profile in the site's tone. It shows past collaborations, results, reviews, number of collaborations, trust and best value for money, built from the functions that already exist.
+The team: a real public profile in the site's tone. It shows past collaborations, results, reviews, number of collaborations, trust and best value for money, built from the functions that already exist.
 - **Data, not a new model:** a pure view-model in `src/ui/profile/`, built from `trackRecord`/`totals`/`creatorRows` (results and the Pareto "best value"), `PAST_COLLABS`, the profile fields and the labels. No contract or db change; the api endpoints (`pastCollabs`, a business profile, a review list) come later as their own PR.
 - **Reviews are consistent:** each past collaboration gets one fictional review from the business (and, for seeded businesses, one from the creator) in `demo/seed-reviews.ts`. `CREATOR_RATINGS` is computed from them, so "4,8 from 3 reviews" always matches "3 collaborations". Creators without collaborations have no rating.
 - **Trust = facts, not an invented score:** a level computed by a rule shown on the page (collaborations finished through Collably + average rating; follower counts are labelled "declared"). Money held until delivery is stated as how Collably works.
