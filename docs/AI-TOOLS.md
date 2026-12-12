@@ -11,6 +11,7 @@ The hackathon requires us to disclose them. Add a line in the same commit that s
 | Blender 4.5 (scripted by Claude Code) | loading screen: the logo as two glass discs, 3 s loop (`docs/brand/loader.py` → `public/brand/loader.*`); not generative AI | The team |
 | Playwright + Chrome | screenshots of the onboarding screens for checking | The team |
 | Higgsfield (model gpt_image_2_6) | FICTIONAL creator portraits for the demo, `public/demo/portraits/*.webp` (people who do not exist; no text, logos or brands) | The team |
+| Claude Code (Anthropic, model Claude Opus 5.5) | landing animations and line-up cards, legal pages (terms, privacy, cookies), checks with headless Chrome | Tudor |
 
 ## AI in the product
 
@@ -36,3 +37,10 @@ Exact versions are pinned in `package.json`.
 | Vitest 5 | tests | MIT |
 | ESLint 9 + eslint-config-next | lint | MIT |
 | Open Props easings (copied as CSS values) | press / spring curves in onboarding | MIT |
+
+## Media (not AI)
+
+| Source | What for | Licence |
+|--------|----------|---------|
+| Pexels stock videos (IDs 8042161, 7722349, 9071016, 7525477), cut to 6 s with macOS `avconvert` | line-up cards on the landing (`public/landing/lineup/`) | Pexels licence, free use |
+| ANPC SAL pictogram, from anpc.ro/sal | consumer-information pictogram in the footer (`public/legal/`) | official, provided for this use |

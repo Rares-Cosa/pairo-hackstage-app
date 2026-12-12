@@ -45,10 +45,10 @@ Vote 6/6:
 ---
 
 ## 2026-12-12 — Businesses can type their industry (branch `rares`, waiting for the team's OK)
-**Why:** Rareș: at "Ce vinde firma ta?" a business must be able to write its own industry, not only pick from the list. The typed text is display only; the listed `industry` stays required because matching uses it.
-Contract: `BusinessProfile.industryText` (trimmed, max 80, default ""). Migration `0009_business_industry_text.sql` (`businesses.industry_text`, default ''). Onboarding: a text field under the industry chips; with text but no chip it asks for the closest listed one.
-**Vote:** Architect ✅ one optional field, no change to matching · Tester ✅ contract, onboarding and save/read tests · Security ✅ plain text, length-capped by the contract and the DB, rendered as text · Business ✅ · User ✅ nobody is stuck when their field is missing from the list · Pitch ✅ → **6/6**
-**Alternatives rejected:** free text instead of the list (matching needs a listed niche); an "Altceva" niche (changes matching and the creators' list too).
+**Why:** Rareș: at "Ce vinde firma ta?" a business must be able to write its own industry, not only pick from the list. The last chip is "Altceva": it opens a text field and the business can go on without a listed industry.
+Contract: `BusinessProfile.industryText` (trimmed, max 80, default ""). Migration `0009_business_industry_text.sql` (`businesses.industry_text`, default ''). `industry` stays a listed niche in the contract and the DB (NOT NULL; changing that needs a `businesses` rebuild): with "Altceva" the onboarding stores the closest niche guessed from the typed words (`src/ui/onboarding/niche-guess.ts`, fallback "Viața din oraș"). Server matching does not read `industry` today; the typed text is what the end screen shows.
+**Vote:** Architect ✅ one optional field, no table rebuild, no change to matching · Tester ✅ contract, onboarding and save/read tests · Security ✅ plain text, length-capped by the contract and the DB, rendered as text · Business ✅ · User ✅ nobody is stuck when their field is missing from the list · Pitch ✅ → **6/6**
+**Alternatives rejected:** `industry` nullable or an `other` value (rebuild of `businesses`, whose DROP cascades with foreign keys on); an "Altceva" niche for everyone (changes the creators' list and the matching niches too).
 
 ## 2026-12-12 — Sign-up with email + password, only influencer and business (branch `rares`, waiting for the team's OK)
 **Why:** Rareș wants real accounts at `/intra`: "Cont nou" offers only Influencer (`creator`) and Business, each followed by its existing onboarding questions (6 and 5). Changes the "login without a password" decision in `docs/PRODUCT.md` for new accounts; the team decides in the PR.
