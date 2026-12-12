@@ -1,0 +1,333 @@
+<title>Scheletul Scoupl</title>
+<meta name="claude:search" content="Scheletul aplicației Scoupl, o platformă de brand partnership din România care potrivește creatori mici cu afaceri: harta ecranelor ca o hartă de metrou cu două linii care se despart și se reunesc la ofertă, machete simple ale ecranelor, paginile, rutele API, tabelele, regula de potrivire, oferta cu plată simulată, codul pe zone și demo-ul live de 3 minute. Plan de produs și arhitectură înainte de construcție.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical plan shown to the team
+   IDEA a transit map: two lines (business, creator) split after the role choice and meet again at the offer
+   PICTURE the route map, full width under the title; demo stations filled
+   COLOUR white / black, app accent orange #eb6a1c for the business line, ink for the creator line, one grey
+   TYPE Archivo wide 800 for titles + Archivo text
+   LAYOUT title + 4 figures across the top, map full width beneath; narrow: map turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5c5f63,#a3a6aa);--line:light-dark(#d9dadc,#2c2d2f);--soft:light-dark(#f4f4f5,#18191a);--acc:#eb6a1c;--acct:light-dark(#b34b02,#ff8a3d);--ok:light-dark(#1d7b3d,#5cc27c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);font-stretch:112%;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:26px;font-stretch:112%;font-weight:800;line-height:1.1;letter-spacing:-.01em;margin:0 0 6px}
+.lead{font-size:18px;max-width:62ch;margin:0}
+.sub{color:var(--mut);margin:0 0 20px;max-width:72ch}
+.top{border-top:6px solid var(--ink)}
+.head{display:grid;gap:24px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.figs div{border-top:2px solid var(--ink);padding-top:6px}
+.figs b{display:block;font-size:40px;font-stretch:112%;font-weight:800;line-height:1}
+.figs span{font-size:14px;color:var(--mut)}
+.fig{position:relative;height:360px;margin-top:20px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mut);margin-top:8px}
+.key i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px}
+section+section{border-top:1px solid var(--line)}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.ph{border:2px solid var(--ink);border-radius:24px;padding:14px 12px;min-height:340px;display:flex;flex-direction:column;gap:8px}
+.ph h3{margin:0;font-size:15px;font-weight:700}
+.ph .url{font-size:13px;color:var(--mut);margin-top:-6px}
+.blk{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--mut)}
+.blk.t{background:none;padding:0;color:var(--ink);font-size:20px;font-weight:700;line-height:1.15}
+.btn{background:var(--acc);color:#0e0c0a;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;text-align:center}
+.btn.o{background:none;border:1.5px solid var(--ink);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1.5px solid var(--line);border-radius:999px;padding:3px 9px;font-size:13px}
+.chips span.on{border-color:var(--acc);background:color-mix(in oklab,var(--acc) 18%,transparent)}
+.bar{height:6px;border-radius:999px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.mc{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px}
+.mc b{font-size:14px}.mc .s{float:right;font-weight:800;color:var(--acct)}
+.over{color:var(--acct);font-weight:600}
+.steps{display:grid;gap:4px;font-size:13px}
+.steps span::before{content:"○ ";color:var(--mut)}.steps span.d::before{content:"● ";color:var(--ok)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px 10px 6px 0}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.must{background:color-mix(in oklab,var(--acc) 20%,transparent);color:var(--acct)}
+.nice{background:var(--soft);color:var(--mut)}
+.new{background:light-dark(#e6f1fb,#10273a);color:light-dark(#0e70ae,#7cc0f0)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.wt{display:grid;grid-template-columns:max-content minmax(0,1fr) 3em;gap:8px 12px;align-items:center;font-size:15px}
+.wt .bar{height:14px}.wt b{text-align:right}
+ul.l{margin:12px 0 0;padding-left:18px}ul.l li{margin:5px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;margin:4px 0 12px}
+.flow span{border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.flow span.k{background:var(--acc);border-color:var(--acc);color:#0e0c0a;font-weight:600}
+.flow em{font-style:normal;color:var(--mut)}
+.zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.zones div{border-top:4px solid var(--ink);padding-top:8px}
+.zones h3{margin:0 0 4px;font-size:18px}
+.zones p{margin:0 0 8px;color:var(--mut);font-size:14px}
+.zones code{display:block;font-size:13px;margin:3px 0}
+.time{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px 16px}
+.time b{font-size:22px;font-stretch:112%;font-weight:800;white-space:nowrap}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.dec div{background:var(--soft);border-radius:24px;padding:16px 18px}
+.dec h3{margin:0 0 6px;font-size:17px}
+.dec p{margin:0;font-size:15px}
+.dec .rec{margin-top:8px;color:var(--acct);font-weight:600}
+@media(max-width:960px){.head,.two{grid-template-columns:minmax(0,1fr)}.zones{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{height:720px}}
+@media(max-width:600px){.figs b{font-size:30px}.zones{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;flex:none}}
+</style>
+
+<header class="band top"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Scheletul Scoupl</h1>
+      <p class="lead">Firma și creatorul pornesc din același loc, merg pe drumuri separate și se întâlnesc la ofertă. Demo-ul live urmează un magazin de sneakers din Bacău (fictiv): brief scris liber, potriviri instant, ofertă, plată simulată.</p>
+    </div>
+    <div class="figs">
+      <div><b id="nPages"></b><span>ecrane</span></div>
+      <div><b id="nApi"></b><span>rute API</span></div>
+      <div><b id="nDb"></b><span>tabele</span></div>
+      <div><b>4</b><span>zone de lucru</span></div>
+    </div>
+  </div>
+  <div class="fig" id="map"><svg aria-label="Harta ecranelor: linia firmei și linia creatorului se reunesc la ofertă"></svg></div>
+  <div class="key"><span><i style="background:var(--acc)"></i>linia firmei</span><span><i style="background:var(--ink)"></i>linia creatorului și drumul comun</span><span>● plin = apare în demo · ○ gol = există, dar nu în demo</span></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>Ecranele cheie</h2>
+  <p class="sub">Machete de structură, nu design: ce e pe ecran și în ce ordine. Stilul final e curat, tip Apple, peste tokenii din <code>src/ui/styles</code>.</p>
+  <div class="screens">
+    <div class="ph"><h3>Intrare fără parolă</h3><div class="url">/intrare</div>
+      <div class="blk t">Intră în Scoupl</div>
+      <div class="blk">Email</div>
+      <div class="chips"><span class="on">Sunt firmă</span><span>Sunt creator</span></div>
+      <div class="btn">Intră</div>
+      <div class="blk">Conturi demo: Magazin de adidași (fictiv) · Creator local (fictiv)</div></div>
+    <div class="ph"><h3>Chestionar creator, pasul 2 din 4</h3><div class="url">/inceput/creator</div>
+      <div class="bar"><i style="width:50%"></i></div>
+      <div class="blk t">Cât de activă e comunitatea ta?</div>
+      <div class="chips"><span>sub 1%</span><span>1–3%</span><span class="on">3–6%</span><span>peste 6%</span></div>
+      <div class="blk">Like-uri + comentarii la 100 de urmăritori. Obligatoriu: e criteriul principal de potrivire.</div>
+      <div style="flex:1"></div><div class="btn">Continuă</div></div>
+    <div class="ph"><h3>Brief nou, scris liber</h3><div class="url">/firma/briefuri/nou</div>
+      <div class="blk" style="min-height:64px">„Vrem un reel filmat în magazinul nostru din Bacău pentru lansarea noilor adidași, pe Instagram, cam 1.000 de lei.”</div>
+      <div class="blk">Citesc brief-ul… (2–3 s)</div>
+      <div class="chips"><span class="on">sneakers</span><span class="on">reel</span><span class="on">Instagram</span><span class="on">≈1.000 lei</span><span class="on">local · Bacău</span></div>
+      <div class="blk">AI a completat câmpurile; cele lipsă se cer aici. Public din oficiu.</div>
+      <div style="flex:1"></div><div class="btn">Găsește creatori</div></div>
+    <div class="ph"><h3>Potriviri instant</h3><div class="url">/firma/briefuri/[id]</div>
+      <div class="mc"><span class="s">94</span><b>Creator A</b><br>Bacău · 15k IG · 5,8% engagement<br>reel de la 600 lei</div>
+      <div class="mc"><span class="s">86</span><b>Creator B</b><br>Bacău · 9k TikTok · 4,1%<br>reel de la 450 lei</div>
+      <div class="mc"><span class="s">79</span><b>Creator C</b><br>Iași · 60k IG · 1,2%<br><span class="over">peste buget: de la 2.200 lei</span></div>
+      <div class="blk">Zero rezultate? Cei mai apropiați + „Măriți bugetul la 400 lei → 3 creatori”</div></div>
+    <div class="ph"><h3>Profil creator + pitch</h3><div class="url">/creatori/[id]</div>
+      <div class="blk t">Creator A · 94</div>
+      <div class="blk">De ce: comunitate foarte activă · aceeași nișă · același oraș · ★ 4,8 (6 recenzii)</div>
+      <div class="btn o">Scrie pitch-ul cu AI</div>
+      <div class="blk">Pitch politicos, la „dumneavoastră”, editabil</div>
+      <div class="blk">Ofertă: 900 lei · reel · termen 20.12 · drept de folosire în reclame ✓</div>
+      <div class="btn">Trimite oferta</div></div>
+    <div class="ph"><h3>Oferta</h3><div class="url">/oferte/[id]</div>
+      <div class="blk t">900 lei · reel</div>
+      <div class="steps"><span class="d">Trimisă</span><span class="d">Acceptată</span><span class="d">Plătită: bani blocați</span><span class="d">Livrat</span><span>Eliberat automat în 7 zile</span></div>
+      <div class="blk">Creatorul: 900 lei · comision Scoupl 10%: 90 lei · firma plătește 990 lei</div>
+      <div class="btn">Eliberează banii</div><div class="btn o">Cere revizia inclusă</div>
+      <div class="blk">Plată simulată, fără bani reali. După revizie: doar dispută.</div></div>
+    <div class="ph"><h3>Panoul creatorului</h3><div class="url">/creator</div>
+      <div class="blk t">Oferte și oportunități</div>
+      <div class="mc"><b>Ofertă nouă: 900 lei</b><br>Magazin de adidași (fictiv) · reel</div>
+      <div class="blk">Sfat de preț: 700–1.100 lei pentru un reel (formulă: urmăritori × engagement × livrabil); AI explică de ce</div>
+      <div class="mc"><span class="s">88</span><b>Brief deschis: cafenea (fictiv)</b><br>postare + story · 400–800 lei · <u>Aplică</u></div>
+      <div class="blk">Firme potrivite pentru tine</div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Paginile</h2>
+  <p class="sub">Toate stau în <code>src/app/</code>, zona <b>ui</b>, cu adrese în română. Fiecare are stările de încărcare, gol și eroare.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Adresa</th><th>Ce vede omul</th><th>Cine</th><th>Demo</th></tr></thead><tbody id="pages"></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>API-ul</h2>
+  <p class="sub">Rutele din <code>src/app/api/</code> sunt subțiri: validează cu contractul, cheamă <code>src/api/</code>, răspund. Zona <b>api</b>. Toate sunt în contractul v3, pe <code>main</code>.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Ruta</th><th>Ce face</th><th>AI</th><th>Contract</th></tr></thead><tbody id="api"></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Potrivirea</h2>
+    <p class="sub">Scorul se calculează pe loc, în cod, fără AI: lista apare instant. Claude scrie fraza „de ce” pentru primii 5, pitch-ul și sfatul de preț.</p>
+    <div class="wt" id="weights"></div>
+    <ul class="l">
+      <li><b>Filtre stricte:</b> creatorul oferă livrabilul cerut și are una din platformele cerute; la brief local, e în același oraș.</li>
+      <li><b>Peste buget:</b> apare, marcat „peste buget”, cu prețul lui; bugetul nu intră în scor.</li>
+      <li><b>Engagement „nu știu”:</b> valoarea medie a nișei, marcată „estimat”.</li>
+      <li><b>Matchul invers:</b> aceeași formulă, întoarsă: creatorul vede firmele și briefurile deschise potrivite.</li>
+      <li><b>Dacă AI-ul pică:</b> rămân motivele din cod („același oraș”, „5,8% engagement”). Demo-ul nu se oprește.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Oferta și banii</h2>
+    <p class="sub">Prima mișcare o poate face oricine: firma trimite ofertă, sau creatorul aplică la un brief deschis și firma răspunde cu ofertă.</p>
+    <div class="flow"><span>Trimisă</span><em>→</em><span>Acceptată</span><em>→</em><span class="k">Plătită · blocat</span><em>→</em><span>Livrat</span><em>→</em><span class="k">Eliberat</span><em>sau</em><span>Revizie (o dată)</span><em>→</em><span>Dispută</span></div>
+    <ul class="l">
+      <li>Oferta conține prețul, livrabilul, termenul, brieful atașat și dreptul de folosire în reclame.</li>
+      <li>Înainte de plată: <b>refuzată</b> sau <b>retrasă</b>. După livrare: banii se eliberează automat în <b>7 zile</b> dacă firma nu contestă.</li>
+      <li>Comisionul de <b>10%</b> îl plătește firma peste preț: creatorul primește tot prețul lui.</li>
+      <li>Planuri: <b>Gratis</b> (3 briefuri pe lună) și <b>Pro 99 lei/lună</b> (nelimitat, comision mai mic). Plata e simulată, fără date de card.</li>
+      <li>La final, recenzii 1–5 de la ambele părți; media intră în scor.</li>
+    </ul>
+    <h2 style="margin-top:24px">Datele</h2>
+    <p class="sub">SQLite, un fișier; sumele în lei, numere întregi. Listele stau ca JSON, verificate cu schema din contract.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Tabel</th><th>Ce ține</th></tr></thead><tbody id="db"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Codul, pe zone</h2>
+  <p class="sub">Fiecare zonă scrie doar în folderele ei. Zonele se leagă doar prin <code>contract/</code>. Tu ești pe backend, AI și logică, adică zona <b>api</b> plus contractul.</p>
+  <div class="zones">
+    <div><h3>ui</h3><p>pagini și componente</p><code>src/app/(pagini)</code><code>src/ui/Stepper</code><code>src/ui/ChoiceChips</code><code>src/ui/BudgetRange</code><code>src/ui/MatchCard</code><code>src/ui/OfferTimeline</code><code>src/ui/PitchPanel</code><code>src/ui/States</code><code>src/ui/copy.ro.ts (tot textul)</code></div>
+    <div><h3>api</h3><p>server, date, AI</p><code>src/app/api/*</code><code>src/api/db.ts · ai.ts</code><code>src/api/auth.ts</code><code>src/api/profiles.ts · briefs.ts</code><code>src/api/matching/score.ts</code><code>src/api/matching/explain.ts</code><code>src/api/offers.ts (stările)</code><code>src/api/pitch.ts · price-advice.ts</code><code>db/migrations/0001_init.sql</code></div>
+    <div><h3>demo</h3><p>date fictive, scenariu</p><code>demo/seed.json (30 creatori, 10 firme)</code><code>demo/seed.ts (npm run seed)</code><code>demo/script.md (3 min live)</code><code>demo/reset.ts (repornire curată)</code></div>
+    <div><h3>main</h3><p>contract, reguli, unire</p><code>contract/domain.ts</code><code>contract/api.ts</code><code>AGENTS.md · CLAUDE.md</code><code>docs/PRODUCT.md</code><code>docs/DECISIONS.md</code><code>docs/AI-TOOLS.md</code></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Demo-ul live, 3 minute</h2>
+    <p class="sub">Doar live, fără video de rezervă, deci <code>npm run demo:reset</code> înainte și conturile demo pregătite.</p>
+    <div class="time" id="demo"></div>
+  </div>
+  <div>
+    <h2>Ordinea de construcție</h2>
+    <p class="sub">Întâi drumul care merge cap-coadă, apoi restul. Termen: azi sau mâine.</p>
+    <div class="time" id="order"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Hotărât</h2>
+  <p class="sub">Aprobat de Rafael pe 12.12, cu recomandările și răspunsurile din runda 2. Contractul v3 e pe <code>main</code>, vot 6/6.</p>
+  <div class="dec" id="dec"></div>
+</div></section>
+
+<script>
+{
+const pages=[
+["/","Problema pe ambele părți, două butoane: firmă sau creator","must"],
+["/intrare","Email + rol, fără parolă; conturi demo gata făcute","must"],
+["/inceput/creator","4 pași: platforme + urmăritori, engagement (obligatoriu), nișe, livrabile + prețuri + oraș","must"],
+["/inceput/firma","4 pași: raza + oraș, industrie, obiective, buget","nice"],
+["/firma","Briefurile tale, ofertele trimise","must"],
+["/firma/briefuri/nou","Brief în text liber; AI extrage câmpurile, firma completează ce lipsește","must"],
+["/firma/briefuri/[id]","Potrivirile instant + aplicanții la brief","must"],
+["/creatori/[id]","Profilul, motivele, pitch-ul AI, butonul de ofertă","must"],
+["/oferte/[id]","Oferta: termen, drept de folosire, stările plății, revizie, comision, recenzie la final","must"],
+["/creator","Oferte primite, sfat de preț AI, briefuri deschise, firme potrivite","must"],
+["/briefuri/[id]","Brieful deschis văzut de creator, butonul „Aplică”","nice"],
+["/oferte","Toate ofertele tale, pe stări","nice"],
+["/preturi","Planurile Gratis și Pro (99 lei/lună); primul tăiat dacă nu ajunge timpul","nice"]];
+const api=[
+["POST /api/auth/login","Email + rol, fără parolă; creează contul dacă nu există; cookie de sesiune","—","yes"],
+["POST /api/auth/logout · GET /api/me","Ieșire; cine e logat","—","yes"],
+["POST /api/profiles","Salvează răspunsurile din chestionar","—","yes"],
+["POST /api/briefs/parse","Text liber → câmpurile briefului + ce lipsește","Claude","yes"],
+["POST /api/briefs · GET /api/briefs","Salvează brieful (Gratis: 3 pe lună); lista (ale firmei, sau cele deschise)","—","yes"],
+["POST /api/matches","Scorul instant; la zero rezultate: cei mai apropiați + sugestii","—","yes"],
+["POST /api/matches/explain","Fraza „de ce” pentru primii 5","Claude","yes"],
+["GET /api/matches/for-creator","Matchul invers: firme și briefuri deschise potrivite","—","yes"],
+["POST /api/briefs/[id]/applications","Creatorul aplică la un brief deschis","—","yes"],
+["POST /api/pitch","Pitch-ul pentru creatorul ales","Claude","yes"],
+["POST /api/offers · GET /api/offers","Trimite oferta; ofertele mele","—","yes"],
+["POST /api/offers/[id]/status","Următoarea stare: acceptată, plătită, livrat, revizie, dispută, eliberat; eliberare automată la 7 zile","—","yes"],
+["POST /api/offers/[id]/review","Recenzie 1–5, de la ambele părți, după eliberare","—","yes"],
+["POST /api/me/plan","Trece firma pe Gratis / Pro (simulat)","—","yes"],
+["POST /api/price-advice","Sfatul de preț pentru creator","Claude","yes"],
+["GET /api/creators/[id]","Profilul public al creatorului","—","yes"]];
+const db=[
+["users","id, email, rol, plan (Gratis / Pro), data"],
+["creators","user_id, nume, oraș, bio, platforme cu urmăritori + engagement (JSON), nișe (JSON), prețuri în lei (JSON)"],
+["businesses","user_id, nume, industrie, raza, oraș, obiective (JSON), buget min/max"],
+["briefs","id, firmă, idee, nișă, livrabil, platforme, buget, raza, oraș, public da/nu"],
+["applications","brief, creator, mesaj, data"],
+["offers","id, firmă, creator, brief, livrabil, sumă, comision, total firmă, termen, drept de folosire, stare, istoricul stărilor"],
+["reviews","ofertă, de la, pentru, stele 1–5, text"],
+["pitches","brief, creator, subiect, text (ca să nu plătim AI-ul de două ori)"]];
+const weights=[["Engagement",40],["Nișă",25],["Locație",15],["Recenzii",10],["Platformă",10]];
+const demo=[
+["0:00","Problema, pe ambele părți: firmele mici nu găsesc creatori, creatorii mici nu găsesc firme."],
+["0:20","Intrăm fără parolă ca magazin de adidași fictiv din Bacău."],
+["0:35","Brief scris liber într-o frază; „citesc brief-ul…” 2–3 s; potrivirile apar sub o secundă."],
+["1:00","Primul: un creator local cu 15k și 5,8% engagement. Unul mare apare marcat „peste buget”."],
+["1:20","Profil, motive, recenzii, pitch AI la „dumneavoastră”, oferta de 900 lei cu termen și drept de folosire."],
+["1:45","Schimbăm rolul: creatorul vede oferta și sfatul de preț, acceptă. În panou: briefuri deschise."],
+["2:15","Firma plătește 990 lei (simulat): bani blocați → livrat → eliberat; creatorul primește 900."],
+["2:40","Modelul de business: 10% comision + Pro 99 lei/lună. Cele 4 diferențe. Închidere."]];
+const order=[
+["Pas 1","Contractul nou + migrația + datele fictive (main, api, demo)."],
+["Pas 2","Scorul de potrivire cu teste; brief → potriviri cap-coadă (api, ui)."],
+["Pas 3","Profil creator, pitch AI, oferta și stările plății (api, ui)."],
+["Pas 4","Intrarea fără parolă, panoul creatorului, sfatul de preț (api, ui)."],
+["Pas 5","Chestionarul creatorului, aplicarea la brief (ui, api)."],
+["Pas 6","Stilul final, repetiția demo-ului, resetarea (ui, demo)."]];
+const dec=[
+["Comisionul și planurile","10% plătit de firmă peste preț; Gratis (3 briefuri/lună) și Pro 99 lei/lună cu comision mai mic (7% provizoriu).","Hotărât, runda 2"],
+["Chestionarul firmei în demo","Intrăm direct cu firma demo: 30 de secunde în plus pentru wow.","Hotărât"],
+["Brieful public","Public din oficiu, cu bifă, ca creatorii să poată aplica.","Hotărât"],
+["Culoarea de accent","Portocaliul e provizoriu; o alegi pe primul ecran real.","Deschis"]];
+const tag=(k)=>k==="must"?'<span class="tag must">în demo</span>':k==="nice"?'<span class="tag nice">după demo</span>':k==="new"?'<span class="tag new">nou</span>':'<span class="tag new">în contract</span>';
+const $=(id)=>document.getElementById(id);
+$("nPages").textContent=pages.length;$("nApi").textContent=api.length;$("nDb").textContent=db.length;
+$("pages").innerHTML=pages.map(p=>`<tr><td data-l="Adresa"><code>${p[0]}</code></td><td data-l="Ce vede">${p[1]}</td><td data-l="Cine">ui</td><td data-l="Demo">${tag(p[2])}</td></tr>`).join("");
+$("api").innerHTML=api.map(p=>`<tr><td data-l="Ruta"><code>${p[0]}</code></td><td data-l="Ce face">${p[1]}</td><td data-l="AI">${p[2]}</td><td data-l="Contract">${tag(p[3])}</td></tr>`).join("");
+$("db").innerHTML=db.map(p=>`<tr><td data-l="Tabel"><code>${p[0]}</code></td><td data-l="Ce ține">${p[1]}</td></tr>`).join("");
+$("weights").innerHTML=weights.map(w=>`<span>${w[0]}</span><div class="bar"><i style="width:${w[1]/40*100}%"></i></div><b>${w[1]}</b>`).join("");
+$("demo").innerHTML=demo.map(d=>`<b>${d[0]}</b><span>${d[1]}</span>`).join("");
+$("order").innerHTML=order.map(d=>`<b>${d[0]}</b><span>${d[1]}</span>`).join("");
+$("dec").innerHTML=dec.map(d=>`<div><h3>${d[0]}</h3><p>${d[1]}</p><p class="rec">${d[2]}</p></div>`).join("");
+
+// Route map: shared start, then two lines, then shared end at the offer.
+const start=[["Prima pagină",1],["Intrare",1],["Rol",1]];
+const biz=[["Brief nou",1],["Potriviri instant",1],["Profil creator",1],["Pitch AI",1],["Trimite oferta",1]];
+const cre=[["Chestionar",0],["Panou creator",1],["Aplică la brief",0]];
+const end=[["Acceptă",1],["Plătit · blocat",1],["Livrat · eliberat",1]];
+const s=$("map").querySelector("svg");
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,v=W<860,m=v?24:56;
+  const cols=start.length+biz.length+end.length;
+  const step=((v?H:W)-2*m)/(cols-1);
+  const lanePos={0:v?.5:.5,1:v?.38:.24,2:v?.62:.78};
+  const P=(i,lane)=>{const a=m+i*step,b=(v?W:H)*lanePos[lane];return v?[b,a]:[a,b];};
+  const S=start.map((x,i)=>({n:x[0],d:x[1],p:P(i,0)}));
+  const B=biz.map((x,i)=>({n:x[0],d:x[1],p:P(start.length+i,1)}));
+  const C=cre.map((x,i)=>({n:x[0],d:x[1],p:P(start.length+0.5+i*((biz.length-2)/(cre.length-1)),2)}));
+  const E=end.map((x,i)=>({n:x[0],d:x[1],p:P(start.length+biz.length+i,0)}));
+  const pl=(a)=>"M"+a.map(p=>p.join(",")).join(" L");
+  const sl=S[S.length-1].p,e0=E[0].p;
+  let o=`<path d="${pl(S.map(x=>x.p))}" stroke="var(--ink)" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+  o+=`<path d="${pl([sl,...C.map(x=>x.p),e0])}" stroke="var(--ink)" stroke-width="8" fill="none" stroke-linejoin="round"/>`;
+  o+=`<path d="${pl([sl,...B.map(x=>x.p),e0])}" stroke="var(--acc)" stroke-width="8" fill="none" stroke-linejoin="round"/>`;
+  o+=`<path d="${pl(E.map(x=>x.p))}" stroke="var(--ink)" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  const fs=v?13:14;
+  const lab=(x,where)=>{const [px,py]=x.p;let tx,ty,a;
+    if(v){a=where==="l"?"end":"start";tx=px+(where==="l"?-16:16);ty=py+5;}
+    else{a="middle";tx=px;ty=where==="u"?py-20:py+30;}
+    return `<text x="${tx}" y="${ty}" text-anchor="${a}" font-size="${fs}" font-weight="600" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${x.n}</text>`;};
+  const dot=(x,c)=>`<circle cx="${x.p[0]}" cy="${x.p[1]}" r="9" fill="${x.d?c:"var(--bg)"}" stroke="${c}" stroke-width="4"/>`;
+  o+=S.map(x=>dot(x,"var(--ink)")+lab(x,v?"r":"d")).join("");
+  o+=E.map(x=>dot(x,"var(--ink)")+lab(x,v?"r":"d")).join("");
+  o+=B.map(x=>dot(x,"var(--acc)")+lab(x,v?"l":"u")).join("");
+  o+=C.map(x=>dot(x,"var(--ink)")+lab(x,v?"r":"d")).join("");
+  s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
