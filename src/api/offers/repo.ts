@@ -1,11 +1,16 @@
 import type { DatabaseSync } from "node:sqlite";
 import { Offer, type Actor, type OfferStatus } from "@contract/offers";
+import { transaction } from "../db";
 import { newId } from "../ids";
 
 type Row = Record<string, unknown>;
 
 /** Saves an offer and its whole history (the seed passes older steps; the app passes the first "sent"). */
 export function insertOffer(db: DatabaseSync, offer: Offer): void {
+  transaction(db, () => writeOffer(db, offer));
+}
+
+function writeOffer(db: DatabaseSync, offer: Offer): void {
   const first = offer.history[0]?.at ?? new Date().toISOString();
   const last = offer.history.at(-1)?.at ?? first;
   db.prepare(
@@ -26,10 +31,12 @@ export function insertOffer(db: DatabaseSync, offer: Offer): void {
 
 /** The only way an offer changes status: one event row + the mirrored status. Caller checks `canTransition`. */
 export function appendOfferEvent(db: DatabaseSync, offerId: string, status: OfferStatus, by: Actor, at: string): void {
-  db.prepare("INSERT INTO offer_events (id, offer_id, status, by_actor, at) VALUES (?, ?, ?, ?, ?)").run(
-    newId(), offerId, status, by, at,
-  );
-  db.prepare("UPDATE offers SET status = ?, updated_at = ? WHERE id = ?").run(status, at, offerId);
+  transaction(db, () => {
+    db.prepare("INSERT INTO offer_events (id, offer_id, status, by_actor, at) VALUES (?, ?, ?, ?, ?)").run(
+      newId(), offerId, status, by, at,
+    );
+    db.prepare("UPDATE offers SET status = ?, updated_at = ? WHERE id = ?").run(status, at, offerId);
+  });
 }
 
 function toOffer(db: DatabaseSync, row: Row): Offer {

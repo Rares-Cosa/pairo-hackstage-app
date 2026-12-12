@@ -1,5 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
 import { Brief } from "@contract/domain";
+import { transaction } from "../db";
+import { AppError } from "../errors";
 import { newId, nowIso } from "../ids";
 
 type Row = Record<string, unknown>;
@@ -7,6 +9,12 @@ type Row = Record<string, unknown>;
 /** Saves a validated brief. The seed passes its fixed id and time; the app gets new ones. */
 export function insertBrief(db: DatabaseSync, brief: Omit<Brief, "id" | "createdAt"> & Partial<Brief>): Brief {
   const saved = Brief.parse({ ...brief, id: brief.id ?? newId(), createdAt: brief.createdAt ?? nowIso() });
+  const duplicate = db.prepare("SELECT 1 FROM briefs WHERE business_id = ? AND idea = ?").get(saved.businessId, saved.idea);
+  if (duplicate) throw new AppError(409, "duplicate_brief", "Aveți deja un brief cu exact același text.");
+  return transaction(db, () => writeBrief(db, saved));
+}
+
+function writeBrief(db: DatabaseSync, saved: Brief): Brief {
   db.prepare(
     `INSERT INTO briefs (id, business_id, idea, niche, budget_min, budget_max, reach, city, country, is_public,
        created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
