@@ -68,10 +68,13 @@ export function EndScreen({ role, answers, tone, headingRef }: { role: Role; ans
   const built = useMemo(() => buildProfile(role, answers), [role, answers]);
   const status: Save = built.ok ? save : { state: "error", message: built.error };
 
+  // One request per attempt, even when React runs the effect twice (dev): the promise is kept, not re-sent.
+  const inflight = useRef<{ attempt: number; promise: ReturnType<typeof saveProfile> } | null>(null);
   useEffect(() => {
     if (!built.ok) return;
+    if (inflight.current?.attempt !== attempt) inflight.current = { attempt, promise: saveProfile(built.body) };
     let alive = true;
-    saveProfile(built.body)
+    inflight.current.promise
       .then((r) => alive && setSave({ state: "saved", id: r.data, mock: r.mock }))
       .catch((e: unknown) =>
         alive &&

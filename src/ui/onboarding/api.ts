@@ -49,10 +49,21 @@ export async function login(email: string, role: Role): Promise<Result<Me>> {
   return { data: Me.parse(await response.json()), mock: false };
 }
 
-/** POST /api/profiles → the new profile id. */
+/** POST /api/profiles → the new profile id. A 409 (the account already has one) returns the existing id. */
 export async function saveProfile(body: CreateProfileRequest): Promise<Result<string>> {
-  const response = await call("POST", "/api/profiles", body);
-  if (!response) return { data: mockProfileId(body.role), mock: true };
+  const response = await fetch("/api/profiles", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (response.status === 409) {
+    const me = await currentUser();
+    if (me?.profileId) return { data: me.profileId, mock: false };
+  }
+  if (response.status === 404) return { data: mockProfileId(body.role), mock: true };
+  if (response.status === 401) throw new OnboardingError("Nu ești în cont sau sesiunea a expirat. Intră din nou; răspunsurile rămân.", true);
+  if (!response.ok) throw new OnboardingError(`Nu am putut salva profilul (serverul a răspuns ${response.status}).`);
   const json = (await response.json()) as { id?: unknown };
   if (typeof json.id !== "string") throw new OnboardingError("Profilul nu a primit un cod.");
   return { data: json.id, mock: false };
