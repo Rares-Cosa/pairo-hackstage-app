@@ -3,7 +3,7 @@ import { CreateProfileRequest } from "./api";
 import { parseHandle, profileInputIssues, socialUrl, WebsiteUrl } from "./profile";
 
 const business = {
-  role: "business", name: "Magazin Fictiv", industry: "sneakers-streetwear", reach: "local", location: { city: "Bacău", country: "RO" },
+  role: "business", name: "Magazin Fictiv", industry: "sneakers-streetwear", reach: "local", location: { city: "Botoșani", country: "RO" },
   goals: ["sales"], budget: { min: 500, max: 2000 }, offerings: ["online-shop"], successMetric: "code-sales", customer: { ageRange: "18-24", womenShare: 0.5 },
 };
 

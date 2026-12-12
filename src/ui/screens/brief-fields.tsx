@@ -83,7 +83,7 @@ export function BriefFields({ draft, missing, onChange }: { draft: BriefDraft; m
       </Field>
       {draft.reach === "local" && (
         <Field label="Orașul" missing={missing.has("location")}>
-          <input value={draft.location?.city ?? ""} onChange={(e) => set({ location: { city: e.target.value, country: "RO" } })} placeholder="de exemplu Bacău" className="h-11 w-64 rounded-md border border-input bg-card px-4 text-base" />
+          <input value={draft.location?.city ?? ""} onChange={(e) => set({ location: { city: e.target.value, country: "RO" } })} placeholder="de exemplu Botoșani" className="h-11 w-64 rounded-md border border-input bg-card px-4 text-base" />
         </Field>
       )}
     </div>

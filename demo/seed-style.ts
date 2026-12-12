@@ -37,8 +37,8 @@ export const STYLE_PROFILES = z.array(StyleProfile).parse([
     palette: ["#1F1F1F", "#F2F0EB", "#E4572E"], temperature: "neutral", saturation: "vivid",
     tone: tone([4, 4, 2, 4, 4, 5]),
     messages: {
-      key: ["Perechi originale, verificate în magazin", "Sfaturi de mărime de la oameni care poartă ce vând", "Magazin local din Bacău"],
-      mustSay: ["Produse originale", "Magazinul e în Bacău", "Codul de reducere al colaborării"],
+      key: ["Perechi originale, verificate în magazin", "Sfaturi de mărime de la oameni care poartă ce vând", "Magazin local din Botoșani"],
+      mustSay: ["Produse originale", "Magazinul e în Botoșani", "Codul de reducere al colaborării"],
       neverSay: ["Cel mai ieftin din oraș", "Replică sau „inspirat de”", "Stoc nelimitat"],
       cta: "Treceți pe la magazin sau scrieți-ne pe Instagram.",
     },

@@ -41,7 +41,7 @@ export const RO_CITIES = [
 ] as const;
 
 /** Quick picks shown as chips (the prototype's ten); any other city is typed. */
-export const QUICK_CITIES = ["București", "Cluj-Napoca", "Iași", "Timișoara", "Constanța", "Brașov", "Bacău", "Oradea", "Sibiu", "Craiova"] as const;
+export const QUICK_CITIES = ["București", "Cluj-Napoca", "Iași", "Timișoara", "Constanța", "Brașov", "Botoșani", "Oradea", "Sibiu", "Craiova"] as const;
 
 /** "sasiu" finds "șasiu": compare without diacritics. */
 export const fold = (text: string) =>

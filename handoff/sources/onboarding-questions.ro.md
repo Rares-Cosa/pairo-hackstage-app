@@ -12,7 +12,7 @@ Toate câmpurile există deja în `contract/domain.ts` și `contract/videographe
 | 4 | Despre ce creezi? | max 3 nișe | niches (al 2-lea criteriu din scor) |
 | 5 | Cine te urmărește cel mai mult? | vârstă (1 chip) + mai mult femei / bărbați / mixt + orașele publicului (până la 3, orașul creatorului precompletat) | audience (M3) + audience.topCities (brief local ↔ creator din alt oraș) — opțional, „Sari peste” |
 | 6 | Ce poți livra și de la cât? | livrabile; prețul vine precompletat din formulă, îl ajustează | deliverables.priceFrom |
-Rezultat: „Micro-creator · Sneakers & streetwear · Bacău · Comunitate foarte activă”.
+Rezultat: „Micro-creator · Sneakers & streetwear · Botoșani · Comunitate foarte activă”.
 
 ## Business — 5 ecrane
 | # | Întrebarea | Răspuns | Alimentează |

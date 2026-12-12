@@ -45,7 +45,7 @@ Small businesses can't find creators who fit them, and small creators can't find
 - Business model: **commission per collaboration + subscription for businesses**.
 
 **Round 2 (the team, 12.12.2026 — binding, overrides round 1 where they differ)**
-- *Differentiation (for the "idea" score):* small and local creators · brief → instant result · AI explains why · money held = trust. Demo scenario: a local sneaker shop in Bacău (fictional). Competitors are never mentioned.
+- *Differentiation (for the "idea" score):* small and local creators · brief → instant result · AI explains why · money held = trust. Demo scenario: a local sneaker shop in Botoșani (fictional). Competitors are never mentioned.
 - *Money (for the "business" score):* commission **10%, paid by the business on top of the price** (the creator receives their full price). Plans: **Free** (3 briefs/month) and **Pro 99 lei/month** (unlimited briefs + lower commission). The pricing page is in the app and is **the first thing cut** if time runs out.
 - *Offer:* price + deliverable + **delivery deadline** + **the brief attached** + **usage rights** (may the business reuse the content in ads). Money is **released automatically 7 days after delivery** unless the business objects. **One revision included, then a dispute.**
 - *Reviews:* both sides, **1–5 stars**; the average feeds the match score.
@@ -83,7 +83,7 @@ Small businesses can't find creators who fit them, and small creators can't find
 - **Insight (M3):** collapsible panel, open on first visit; 2 personas, editable (matching recalculates).
 - **Creator:** first screen "Oportunități pentru tine" with received offers on top; price advice in onboarding + on every offer; simple public profile (numbers, niches, prices, palette, reviews, past collabs with KPI); one-click apply with prefilled price + editable AI message.
 - **Design:** left sidebar, discreet animations, skeleton cards + "citesc brief-ul…". Fonts stay **Outfit + JetBrains Mono** (the team confirmed; #37 "Geist" cancelled).
-- **Seed:** 30 creators, 10 businesses, 4 artists, 4 videographers, 2 events + 1 finished campaign with KPI; invented Romanian names + handles; mostly Bacău + Iași, București, Cluj; demo reset by a hidden keyboard shortcut (demo mode only).
+- **Seed:** 30 creators, 10 businesses, 4 artists, 4 videographers, 2 events + 1 finished campaign with KPI; invented Romanian names + handles; mostly Botoșani + Iași, București, Cluj; demo reset by a hidden keyboard shortcut (demo mode only).
 - **Security and quality:** AI limit per user per minute + daily cost ceiling (`contract/limits.ts`); unit tests on logic + one end-to-end test of the demo scenario before the freeze; internal "apeluri AI" page (duration, cost), team only.
 - **Process:** `main/` merges whenever a branch is green, at most every hour; Rareș's and Tudor's branches are brought in at every merge if they pass the check (only pieces that fit our stack — no second app). "Done" = works in the demo scenario + test + green check. Build order: core → campaigns → negotiation → KPI → style → pre-post check; cut from the end: pricing, videographer, pre-post check.
 
@@ -98,7 +98,7 @@ Small businesses can't find creators who fit them, and small creators can't find
 - **Presenters:** the team talks, Rareș clicks.
 - **Plan B (required in `api` and `demo`):** the demo scenario's AI answers are **saved beforehand** (brief parse, reasons, campaign ideas, the 4 negotiation threads, pre-post check). If the AI does not answer within **4 s**, the saved answer is served, without a visible break. Condition (vote): the saved answers are **real outputs recorded from the same code path** (a cache), never hand-written, and we never claim they are generated live if asked. Plus a phone hotspot as a network backup.
 - **First line of the pitch:** „76% din postările sponsorizate vin de la creatori sub 50.000 de urmăritori. Dar nimeni nu-i găsește.” (the 76% is sourced in `docs/MARKET.md`).
-- **The close, what we ask for:** a pilot in Bacău — 100 creators and 20 businesses in 30 days.
+- **The close, what we ask for:** a pilot in Botoșani — 100 creators and 20 businesses in 30 days.
 
 ## Onboarding (the team, 12.12.2026 — binding)
 Clicks only, one question per screen, under 60 s. Constants: `contract/onboarding.ts`.

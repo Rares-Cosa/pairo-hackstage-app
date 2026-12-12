@@ -7,11 +7,11 @@ describe("directory", () => {
     expect(businessRows()).toHaveLength(10);
   });
 
-  it("finds Bacău when typing without diacritics and combines filters", () => {
+  it("finds Botoșani when typing without diacritics and combines filters", () => {
     const rows = businessRows();
-    const bacau = filterRows(rows, { text: "bacau", niche: "", city: "" });
-    expect(bacau.length).toBeGreaterThan(0);
-    expect(bacau.every((r) => r.city === "Bacău")).toBe(true);
-    expect(filterRows(rows, { text: "", niche: "gaming", city: "Bacău" }).map((r) => r.id)).toEqual(["bz-09"]);
+    const botosani = filterRows(rows, { text: "botosani", niche: "", city: "" });
+    expect(botosani.length).toBeGreaterThan(0);
+    expect(botosani.every((r) => r.city === "Botoșani")).toBe(true);
+    expect(filterRows(rows, { text: "", niche: "gaming", city: "Botoșani" }).map((r) => r.id)).toEqual(["bz-09"]);
   });
 });

@@ -30,7 +30,7 @@
 
 ### Diferențiere (puncte la „idee”)
 - Toate patru: **creatori mici și locali**, **brief → rezultat instant**, **AI explică de ce**, **bani blocați = încredere**.
-- Scenariul demo: **magazin local de sneakers din Bacău**.
+- Scenariul demo: **magazin local de sneakers din Botoșani**.
 - Concurenții: nu contează, nu-i pomenim.
 
 ### Bani (puncte la „business”)
@@ -99,7 +99,7 @@ Detaliile sunt în `hackaton-collably-chestionar-runda3-2026-12-12.md`. Pe scurt
 - Intră **artiștii** (muzicieni, DJ, trupe) și **evenimentele**, cu 4 livrabile noi (set live, product placement, jingle, apariție) și 4 perechi (firmă → creator/artist, eveniment → artiști + creatori, firmă → eveniment, creator ↔ creator).
 - Rezultatele vin prin **cod de reducere + link unic** pe fiecare colaborare (cifre simulate în demo).
 - **Campanie cu 3–5 creatori**: AI-ul împarte bugetul, firma ajustează.
-- Scenariul: **sneakers Bacău + DJ la lansare**. Lansarea pe piață: oraș cu oraș, întâi Bacău.
+- Scenariul: **sneakers Botoșani + DJ la lansare**. Lansarea pe piață: oraș cu oraș, întâi Botoșani.
 - Comision Pro: **7%** (confirmat).
 
 ## Runda 3b (chatul 2a, ~12:30), ÎNLOCUIEȘTE runda 3 unde se contrazic
@@ -150,7 +150,7 @@ Echipa a fost întrebat explicit despre contradicții și a ales:
 - **Prezentatorii: echipa vorbește, Rareș dă clic.**
 - **Planul B:** răspunsurile AI pentru scenariul demo sunt **salvate dinainte**. Dacă AI-ul nu răspunde în 4 s, apare răspunsul pregătit, fără să se observe. (Plus hotspot.)
 - **Prima frază:** „76% din postările sponsorizate vin de la creatori sub 50.000 de urmăritori. Dar nimeni nu-i găsește.” (cifra MOCAPP + HypeAuditor 2026 ✓)
-- **Încheierea, ce cerem:** **pilot în Bacău: 100 de creatori și 20 de firme în 30 de zile.**
+- **Încheierea, ce cerem:** **pilot în Botoșani: 100 de creatori și 20 de firme în 30 de zile.**
 
 ## Runda mare: 50 de întrebări despre aplicație (chatul 2a, ~14:00). Toate pe varianta recomandată.
 
@@ -213,7 +213,7 @@ Echipa a fost întrebat explicit despre contradicții și a ales:
 40. **30 creatori, 10 firme, 4 artiști, 4 videografi, 2 evenimente** + 1 campanie încheiată cu KPI.
 41. **Nume românești inventate + handle**, verificat că nu sunt conturi reale cunoscute.
 42. Resetarea demo-ului: **scurtătură de tastatură ascunsă**, doar în modul demo.
-43. Orașe: **majoritatea Bacău** + Iași, București, Cluj.
+43. Orașe: **majoritatea Botoșani** + Iași, București, Cluj.
 
 **Securitate și calitate**
 44. Limită AI **pe utilizator pe minut + plafon zilnic de cost.**

@@ -61,7 +61,7 @@ Brief liber ──► extragere ──► [Matching] ◄── Creatori + [M2 Vi
 - Claude alege 3 și scrie conceptul și motivul.
 - KPI-urile vin din formulă, nu de la AI: vizualizări estimate = urmăritori × rata de reach a formatului. Ratele de reach vin din surse (în cercetare).
 
-**În demo:** butonul pe cardul primului creator, cu 3 idei pentru magazinul de sneakers din Bacău.
+**În demo:** butonul pe cardul primului creator, cu 3 idei pentru magazinul de sneakers din Botoșani.
 
 **În contract:**
 - `CAMPAIGN_TYPES`;
@@ -510,7 +510,7 @@ Cercetarea (curs BNR 11.12.2026: 1 USD = 4,94 lei) arată:
 - **Ce face firma în reclame:** ce rulează, cât cheltuie, ce reach are, cât o costă o vânzare.
 - **Audiențele:** vârste, orașe; persona actualizate din date.
 - **Potențialul de creștere pe zone.** Orașele cu semnale de cerere (cereri de traseu, interacțiuni mari la reclame, dar reach mic) se pun lângă **câți creatori potriviți există acolo**. Exemplu: „Iași: cerere în creștere, 6 creatori potriviți, ~1.800 lei pentru o campanie.”
-- **Bani puși greșit:** „40% din bugetul de reclame merge în București, dar 70% din vânzări vin din Bacău.”
+- **Bani puși greșit:** „40% din bugetul de reclame merge în București, dar 70% din vânzări vin din Botoșani.”
 
 **În demo:** fișiere de date fictive cu **exact forma răspunsurilor API**, marcate „date demo”. După hackathon, conectorul real doar înlocuiește sursa.
 
@@ -523,7 +523,7 @@ Cercetarea (curs BNR 11.12.2026: 1 USD = 4,94 lei) arată:
 
 ## M11. Vocea: „Pro · în curând” (card blocat, bine descris)
 
-- **Ce face:** spuneți ce vreți. De exemplu: „Vreau 3 creatori din Bacău și un DJ pentru lansarea de sâmbătă, buget 3.000 lei.” AI-ul face brief-ul, potrivirea și împărțirea optimă, propune data, pornește negocierile și vă arată totul pentru aprobare.
+- **Ce face:** spuneți ce vreți. De exemplu: „Vreau 3 creatori din Botoșani și un DJ pentru lansarea de sâmbătă, buget 3.000 lei.” AI-ul face brief-ul, potrivirea și împărțirea optimă, propune data, pornește negocierile și vă arată totul pentru aprobare.
 - **Ce salvează:** timp (o frază în loc de 5 ecrane). Merge și din mașină sau din magazin, fără tastatură.
 - **Cum va funcționa:** vocea devine text (direct în browser), apoi trece prin același orchestrator, cu aceleași reguli și același vot. Omul aprobă la final.
 - **Acum:** cardul arată descrierea și eticheta „Pro · în curând”. Nu se construiește până la hackathon.

@@ -78,9 +78,9 @@ function creatorMatch(id: string, score: number, reasons: string[], overBudget =
 
 /** Ranked matches for br-01 ("3 reeluri + un DJ house la lansare", 3.000 lei). */
 export const MATCHES: In<typeof Match>[] = [
-  creatorMatch("cr-02", 93, ["Engagement 8,3 % pe TikTok, cel mai mare din oraș", "Public de 18–24 de ani, ca persona «Andrei, student»", "Tot în Bacău"]),
-  creatorMatch("cr-08", 90, ["Engagement 6,9 % pe TikTok", "Modă și sneakers, ca magazinul", "Tot în Bacău"]),
-  creatorMatch("cr-09", 87, ["Engagement 8,1 %, unboxing-uri de sneakers", "Cel mai mic preț pentru un reel", "Tot în Bacău"]),
+  creatorMatch("cr-02", 93, ["Engagement 8,3 % pe TikTok, cel mai mare din oraș", "Public de 18–24 de ani, ca persona «Andrei, student»", "Tot în Botoșani"]),
+  creatorMatch("cr-08", 90, ["Engagement 6,9 % pe TikTok", "Modă și sneakers, ca magazinul", "Tot în Botoșani"]),
+  creatorMatch("cr-09", 87, ["Engagement 8,1 %, unboxing-uri de sneakers", "Cel mai mic preț pentru un reel", "Tot în Botoșani"]),
   creatorMatch("cr-01", 85, ["Engagement 7,1 % pe TikTok", "Sneakers și streetwear", "A mai lucrat cu Pasul Sneakers"]),
   creatorMatch("cr-03", 81, ["22.300 de urmăritori pe TikTok, 6,1 % engagement", "Clipuri cu muzică, bune pentru lansare"]),
   creatorMatch("cr-05", 70, ["31.500 de urmăritori pe Instagram", "Engagement mai mic: 3,4 %"], true),
@@ -89,12 +89,12 @@ export const MATCHES: In<typeof Match>[] = [
     partyRole: "videographer",
     deliverable: "video-shoot",
     score: 80,
-    reasons: ["Clipuri de produs pentru magazine", "Livrează în 4 zile", "Lucrează în Bacău"],
+    reasons: ["Clipuri de produs pentru magazine", "Livrează în 4 zile", "Lucrează în Botoșani"],
     price: 450,
     overBudget: false,
     styleScore: STYLE_FITS["vg-01"]?.score ?? null,
     palette: STYLE_PROFILES.find((s) => s.ownerId === "vg-01")?.palette ?? [],
   },
-  { creatorId: "ar-01", partyRole: "artist", deliverable: "live-set", score: 89, reasons: ["DJ house din Bacău", "Liber pe 19 decembrie", "Acceptă seturi scurte la lansări"], price: 1500, overBudget: false, estimatedViews: 374 },
+  { creatorId: "ar-01", partyRole: "artist", deliverable: "live-set", score: 89, reasons: ["DJ house din Botoșani", "Liber pe 19 decembrie", "Acceptă seturi scurte la lansări"], price: 1500, overBudget: false, estimatedViews: 374 },
   { creatorId: "ar-02", partyRole: "artist", deliverable: "live-set", score: 58, reasons: ["Trupă pop-rock din Iași", "Ocupată pe 19 decembrie"], price: 2500, overBudget: true },
 ];

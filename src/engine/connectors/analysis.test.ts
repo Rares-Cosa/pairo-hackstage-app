@@ -41,7 +41,7 @@ describe("reviewStats", () => {
 describe("adsByRegion + misplacedBudget", () => {
   const regions = adsByRegion(META_INSIGHTS.response);
   it("parses Meta's string numbers and computes cost per purchase", () => {
-    expect(regions.map((r) => r.region)).toEqual(["Bucharest", "Bacău County", "Iași County", "Neamț County"]);
+    expect(regions.map((r) => r.region)).toEqual(["Bucharest", "Botoșani County", "Iași County", "Neamț County"]);
     expect(regions[1]).toMatchObject({ spendLei: 820, purchases: 9, costPerPurchaseLei: 91.11 });
     expect(regions.reduce((t, r) => t + r.spendShare, 0)).toBeCloseTo(1, 1);
   });
@@ -57,23 +57,23 @@ describe("activeAds", () => {
   it("keeps the ads still running, by reach", () => {
     const ads = activeAds(AD_LIBRARY.response, "2026-12-12");
     expect(ads.map((a) => a.id)).toEqual(["demo-ad-1", "demo-ad-2"]);
-    expect(ads[0]!.locations).toEqual(["Bacău", "Iași"]);
+    expect(ads[0]!.locations).toEqual(["Botoșani", "Iași"]);
   });
 });
 
 describe("zonePotential", () => {
   // The demo's sneakers creators (cr-01, cr-02, cr-03, cr-09): city + audience top cities, from demo/seed.ts.
   const creators = [
-    { city: "Bacău", topCities: ["Bacău", "Onești", "Iași"] },
-    { city: "Bacău", topCities: ["Bacău", "Roman", "Iași"] },
-    { city: "Bacău", topCities: ["Bacău", "Onești", "Piatra Neamț"] },
-    { city: "Bacău", topCities: ["Bacău", "Onești", "Buhuși"] },
+    { city: "Botoșani", topCities: ["Botoșani", "Dorohoi", "Iași"] },
+    { city: "Botoșani", topCities: ["Botoșani", "Roman", "Iași"] },
+    { city: "Botoșani", topCities: ["Botoșani", "Dorohoi", "Piatra Neamț"] },
+    { city: "Botoșani", topCities: ["Botoșani", "Dorohoi", "Săveni"] },
   ];
   it("compares where followers are with creators who reach them", () => {
     expect(zonePotential(INSTAGRAM.response, creators)).toEqual([
-      { city: "Bacău", followerShare: 0.59, creators: 4, signal: "covered" },
+      { city: "Botoșani", followerShare: 0.59, creators: 4, signal: "covered" },
       { city: "Iași", followerShare: 0.18, creators: 2, signal: "opportunity" },
-      { city: "Onești", followerShare: 0.1, creators: 3, signal: "covered" },
+      { city: "Dorohoi", followerShare: 0.1, creators: 3, signal: "covered" },
       { city: "Piatra Neamț", followerShare: 0.08, creators: 1, signal: "covered" },
       { city: "Bucharest", followerShare: 0.05, creators: 0, signal: "no-creators" },
     ]);

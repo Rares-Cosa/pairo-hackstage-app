@@ -9,8 +9,8 @@ export type DemoAccount = { email: string; role: Role; profileId: string; label:
 
 /** UI wording per seeded profile (buttons that switch side, e.g. on the offer screen). */
 const WORDING: Record<string, { label: string; detail: string }> = {
-  "bz-01": { label: "Intrați ca firmă", detail: "Pasul Sneakers, magazin de sneakers din Bacău" },
-  "cr-02": { label: "Intrați ca creator", detail: "Bianca Toma, Bacău: oferta și verificarea înainte de postare" },
+  "bz-01": { label: "Intrați ca firmă", detail: "Pasul Sneakers, magazin de sneakers din Botoșani" },
+  "cr-02": { label: "Intrați ca creator", detail: "Bianca Toma, Botoșani: oferta și verificarea înainte de postare" },
   "cr-01": { label: "Intrați ca Vlad Mocanu", detail: "Creatorul colaborării încheiate" },
 };
 

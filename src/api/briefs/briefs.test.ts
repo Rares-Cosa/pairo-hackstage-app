@@ -5,15 +5,15 @@ import { createBrief } from "./service";
 import { listBriefs } from "./repo";
 
 const input = {
-  idea: "Reels cu colecția nouă, în Bacău.", niche: "sneakers-streetwear" as const,
+  idea: "Reels cu colecția nouă, în Botoșani.", niche: "sneakers-streetwear" as const,
   deliverables: ["reel-short-video" as const], seeking: ["creator" as const], platforms: ["instagram" as const],
-  budget: { min: 300, max: 800 }, reach: "local" as const, location: { city: "Bacău", country: "RO" }, isPublic: true,
+  budget: { min: 300, max: 800 }, reach: "local" as const, location: { city: "Botoșani", country: "RO" }, isPublic: true,
 };
 
 describe("briefs", () => {
   it("rules extract fields from Romanian free text", () => {
-    const e = extractByRules("Magazin de sneakers din Bacău, vrem 2 reels pe Instagram și TikTok, buget 800 lei");
-    expect(e).toMatchObject({ niche: "sneakers-streetwear", deliverables: ["reel-short-video"], reach: "local", city: "Bacău", budgetMax: 800 });
+    const e = extractByRules("Magazin de sneakers din Botoșani, vrem 2 reels pe Instagram și TikTok, buget 800 lei");
+    expect(e).toMatchObject({ niche: "sneakers-streetwear", deliverables: ["reel-short-video"], reach: "local", city: "Botoșani", budgetMax: 800 });
     expect(e.platforms).toEqual(["instagram", "tiktok"]);
   });
 

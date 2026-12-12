@@ -24,5 +24,5 @@
 - Animations: `transform` / `opacity` only, 150 / 250 / 400 ms, respect `prefers-reduced-motion`.
 
 ## Taken from the landing — and not taken
-Not taken: invented figures ("3h → 30s", "78% din audiență"), budgets in €, real brand names, Twitch. Every figure shown comes from `docs/MARKET.md`; money in lei; the business is fictional ("Pasul Sneakers", Bacău); copy uses "dumneavoastră".
+Not taken: invented figures ("3h → 30s", "78% din audiență"), budgets in €, real brand names, Twitch. Every figure shown comes from `docs/MARKET.md`; money in lei; the business is fictional ("Pasul Sneakers", Botoșani); copy uses "dumneavoastră".
 The match card shows without a click: score + 2 reasons, price + "peste buget", style % + palette, estimated views + engagement. Small creators are the point — never feature only big accounts.

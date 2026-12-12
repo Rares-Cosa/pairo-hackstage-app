@@ -15,9 +15,9 @@ type Draft = z.input<typeof BriefDraft>;
 type Idea = z.input<typeof CampaignIdea>;
 type Message = z.input<typeof NegotiationMessage>;
 
-const CITIES = ["Bacău", "Iași", "București", "Cluj-Napoca", "Timișoara", "Brașov", "Constanța", "Roman", "Suceava"];
+const CITIES = ["Botoșani", "Iași", "București", "Cluj-Napoca", "Timișoara", "Brașov", "Constanța", "Roman", "Suceava"];
 
-/** "Bacău" → "bacau": search ignores diacritics. */
+/** "Botoșani" → "botosani": search ignores diacritics. */
 export function plain(text: string): string {
   return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }

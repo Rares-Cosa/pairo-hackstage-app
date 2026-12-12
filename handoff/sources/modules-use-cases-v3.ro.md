@@ -18,7 +18,7 @@
 
 | Actor | Cine e (fictiv în demo) | Ce vrea | Ce oferă |
 |---|---|---|---|
-| **Firmă** | „Pasul Sneakers”, magazin în Bacău | clienți noi, conținut, vânzări măsurabile | bani, produse, brief-uri |
+| **Firmă** | „Pasul Sneakers”, magazin în Botoșani | clienți noi, conținut, vânzări măsurabile | bani, produse, brief-uri |
 | **Eveniment** | club, festival, lansare | artiști care cântă + creatori care promovează + sponsori | scenă, public, vizibilitate |
 | **Creator** | influencer mic/micro, local | colaborări plătite, constante | postări, reels, UGC, video |
 | **Artist** | DJ, trupă, muzician | booking-uri, bani, vizibilitate | set live, product placement, jingle, apariții |
@@ -99,7 +99,7 @@ Toate patru folosesc **același motor**: brief → potrivire → ofertă → pla
 ### C. Briefuri
 | ID | Funcție | Stare |
 |---|---|---|
-| C1 | **Brief în text liber** („Vreau 3 reels pentru lansarea colecției de iarnă, Bacău, până în 3.000 lei, plus un DJ la eveniment”) → **AI extrage**: nișă, livrabile, platforme, buget, oraș, dată → firma confirmă câmpurile | 🟢 (~2–3 s, animația „citesc brief-ul…”) |
+| C1 | **Brief în text liber** („Vreau 3 reels pentru lansarea colecției de iarnă, Botoșani, până în 3.000 lei, plus un DJ la eveniment”) → **AI extrage**: nișă, livrabile, platforme, buget, oraș, dată → firma confirmă câmpurile | 🟢 (~2–3 s, animația „citesc brief-ul…”) |
 | C2 | Câmpuri lipsă → AI întreabă doar ce lipsește (`missing`) | 🟢 |
 | C3 | **Brief deschis** (public): creatorii/artiștii potriviți îl văd și aplică | 🟢 |
 | C4 | Brief cu mai multe livrabile → devine automat **campanie** (G) | 🟢 |
@@ -123,7 +123,7 @@ Toate patru folosesc **același motor**: brief → potrivire → ofertă → pla
 | D7 | Filtre în listă (platformă, buget, oraș), favorite | ⚪ (din ClickUp nice to have) |
 | D8 | Vectori locali pentru stil (varianta A, decisă) | 🟢 doar ajută scorul de stil; motivele vin din câmpuri clare |
 
-**UC-D1 · Lista pentru brief-ul de sneakers.** 12 rezultate: primii 3 sunt creatori din Bacău, cu engagement de 6–8% și 12–25k urmăritori; un creator de 300k e pe locul 7, marcat „peste buget”; DJ-ul apare separat, în secțiunea „Pentru eveniment”.
+**UC-D1 · Lista pentru brief-ul de sneakers.** 12 rezultate: primii 3 sunt creatori din Botoșani, cu engagement de 6–8% și 12–25k urmăritori; un creator de 300k e pe locul 7, marcat „peste buget”; DJ-ul apare separat, în secțiunea „Pentru eveniment”.
 **Gata când:** testele dovedesc ordinea (engagement bate nișa, nișa bate locația), eticheta „peste buget” și filtrul de rază pentru artiști; lista se calculează în < 300 ms.
 
 ### E. AI (Claude)
@@ -249,26 +249,26 @@ Detaliile sunt în `hackaton-scoupl-module-noi-2026-12-12.md`, „Partea a doua�
 ## 5. Scenariul demo (≤ 3 min, live, laptop + proiector, **Echipa vorbește, Rareș dă clic**, runda 17)
 
 **Prima frază:** „76% din postările sponsorizate vin de la creatori sub 50.000 de urmăritori. Dar nimeni nu-i găsește.”
-**Încheierea:** pilot în Bacău: 100 de creatori și 20 de firme în 30 de zile.
+**Încheierea:** pilot în Botoșani: 100 de creatori și 20 de firme în 30 de zile.
 **Planul B:** răspunsurile AI din scenariu sunt salvate dinainte și se servesc dacă AI-ul nu răspunde în **4 s**.
-**Povestea:** „Pasul Sneakers” din Bacău lansează colecția de iarnă și vrea o lansare în magazin, cu DJ și creatori locali.
+**Povestea:** „Pasul Sneakers” din Botoșani lansează colecția de iarnă și vrea o lansare în magazin, cu DJ și creatori locali.
 
 | Timp | Ce se vede | Module |
 |---|---|---|
 | 0:00 | Problema, într-o frază: firmele mici nu găsesc creatori, iar creatorii mici nu găsesc firme. Prima pagină Collably. | Q |
 | 0:15 | „Intră ca firmă” → panoul, cu „Collably a analizat afacerea dvs.” (o privire) | A, L |
-| 0:25 | **Brief liber** → „citesc brief-ul…” → câmpurile se completează → **matchuri instant**: creatori din Bacău primii, unul marcat „peste buget”, DJ-ul la „Pentru eveniment”, un videograf etichetat, „Potrivire de stil 87%” | C, D, E, M |
+| 0:25 | **Brief liber** → „citesc brief-ul…” → câmpurile se completează → **matchuri instant**: creatori din Botoșani primii, unul marcat „peste buget”, DJ-ul la „Pentru eveniment”, un videograf etichetat, „Potrivire de stil 87%” | C, D, E, M |
 | 1:00 | Cardul Anei → **„Ce campanii puteți face”** → 3 idei → „Unboxing + cod de reducere” | F ⭐ |
 | 1:25 | Bifează 3 creatori + DJ → **AI-ul împarte bugetul**, firma mută un slider → „Trimite tuturor” → 4 fire **AI ↔ AI** în paralel (max 3 mesaje fiecare) → „Aprobați toate” | G ⭐, N |
 | 1:50 | „Intră ca creator” (Ana) → oferta primită + sfatul de preț → acceptă → codul `ANA10` e generat | B, H, E3, K1 |
 | 2:10 | Înapoi la firmă → **plătește** (simulat) → bani blocați, comisionul la vedere → Ana „Am livrat” → firma confirmă → eliberat | I, J |
 | 2:30 | **Rezultatele:** 23 de comenzi cu `ANA10`, cost pe vânzare 33 lei, totalul campaniei + KPI (vânzare pe cost, nu CPM brut) | K ⭐, 2a/M5 |
-| 2:45 | Modelul de bani (10% / Pro 7%) + piața: 121 mil. €, 76% sub 50k + lansarea oraș cu oraș, întâi Bacău | P, Q |
+| 2:45 | Modelul de bani (10% / Pro 7%) + piața: 121 mil. €, 76% sub 50k + lansarea oraș cu oraș, întâi Botoșani | P, Q |
 
 **Ce tăiem, în ordine, dacă nu ajunge timpul:** pagina de prețuri → analiza afacerii (rămâne doar verbal) → contraoferta . **Atenție (pitch 3b):** problema 30 s + demo 2 min + bani + piață; tabelul de mai sus trebuie strâns la 2 minute de demo.
 
 ## 6. Lansarea pe piață (pentru pitch)
-1. **Bacău:** 50–100 de creatori și artiști locali invitați gratuit (fără niciun comision din partea lor, niciodată).
+1. **Botoșani:** 50–100 de creatori și artiști locali invitați gratuit (fără niciun comision din partea lor, niciodată).
 2. Firmele locale văd că au deja creatori în oraș → primul brief e gratuit.
 3. Evenimentele locale (cluburi, festivaluri) aduc dintr-odată artiști, creatori și sponsori.
 4. Orașul următor, după același model.

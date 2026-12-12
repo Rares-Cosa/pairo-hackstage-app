@@ -22,14 +22,14 @@ Continuă `hackaton-scoupl-chestionar-2026-12-12.md` (rundele 1–2). Răspunsur
 | Ce construim efectiv pentru demo? | **Nucleul + 3 vedete.** Merg de-adevăratelea: brief → matchuri, ofertă, plată simulată, **campanii AI pe cardul de match**, **rezultate cu cod de reducere**, **campanie cu mai mulți creatori**. **Ecrane statice pregătite:** analiza afacerii, potrivirea de stil, email AI ↔ AI, videograful. |
 | Scorul în demo | **Simplu: engagement 50 · nișă 30 · locație 20.** Stilul și persona apar pe card ca etichete separate, fără să intre în scor. (Propunerea cu 7 criterii, 30/20/15/15/10/5/5, rămâne pentru după hackathon.) |
 | Comisionul la Pro (99 lei/lună) | **7%** (Gratuit: 10%). Îl plătește firma, peste preț. |
-| Lansarea pe piață („oul sau găina”) | **Oraș cu oraș, întâi Bacău:** 50–100 de creatori și artiști locali invitați gratuit, apoi firmele locale, apoi orașul următor. |
+| Lansarea pe piață („oul sau găina”) | **Oraș cu oraș, întâi Botoșani:** 50–100 de creatori și artiști locali invitați gratuit, apoi firmele locale, apoi orașul următor. |
 
 ## Runda 5
 | Întrebare | Decizia |
 |---|---|
 | Ce oferă artiștii | **Toate patru:** set live / concert la eveniment · product placement în videoclip · muzică / jingle pentru reclamă · apariție / meet & greet. |
 | Ce perechi intră | **Toate patru:** firmă → creator/artist · eveniment → artiști + creatori · firmă → eveniment (sponsorizare) · creator ↔ creator (colaborare). |
-| Scenariul demo | **Sneakers Bacău + lansare cu DJ:** 3 creatori locali pentru reels + un DJ la evenimentul de lansare din magazin. |
+| Scenariul demo | **Sneakers Botoșani + lansare cu DJ:** 3 creatori locali pentru reels + un DJ la evenimentul de lansare din magazin. |
 | Împărțirea bugetului în campanie | **AI-ul propune** (după prețul și scorul fiecăruia), **firma ajustează** din slidere; totalul nu poate depăși bugetul. |
 
 ## Ce schimbă în contract (le face chatul `main/`)
