@@ -27,7 +27,6 @@ import { VideographerProfile } from "@contract/videographer";
 import { ArtistProfile } from "@contract/artist";
 import { ApiClientError, BAD_RESPONSE_ERROR, NETWORK_ERROR } from "./api-error";
 import * as mock from "./mock-server";
-import { parseBriefText } from "./mock-ai";
 
 export const USE_MOCK = process.env.NEXT_PUBLIC_USE_MOCK !== "0";
 
@@ -91,7 +90,7 @@ export const api = {
       : post(StyleProfile, `/api/style/business/${businessId}/analyze`),
 
   parseBrief: (text: string) =>
-    USE_MOCK ? mocked(ParseBriefResponse, 2500, () => parseBriefText(text)) : post(ParseBriefResponse, "/api/briefs/parse", { text }),
+    USE_MOCK ? mocked(ParseBriefResponse, 2500, () => mock.parseBrief(text)) : post(ParseBriefResponse, "/api/briefs/parse", { text }),
   createBrief: (input: BriefInput) =>
     USE_MOCK ? mocked(Brief, 300, () => mock.createBrief(input)) : post(Brief, "/api/briefs", input),
   brief: async (id: string) => {

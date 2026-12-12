@@ -219,11 +219,11 @@ export function negotiationMessages(input: {
 export function precheck(request: { caption: string; coverImage?: string }, discountCode: string | null) {
   const caption = plain(request.caption);
   const hasCode = discountCode ? caption.includes(plain(discountCode)) : true;
-  const neverSay = /cel mai ieftin|garantat|cel mai bun din oras/.test(caption);
+  const neverSay = /cel mai ieftin|replica|stoc nelimitat/.test(caption);
   const adMark = /#reclama|colaborare platita|parteneriat platit/.test(caption);
   const checks = [
     { kind: "mustSay" as const, label: "Codul de reducere apare în text", ok: hasCode, fix: hasCode ? undefined : `Adăugați codul ${discountCode ?? ""} în descriere.` },
-    { kind: "neverSay" as const, label: "Fără promisiuni interzise de brand", ok: !neverSay, fix: neverSay ? "Scoateți „cel mai ieftin” sau „garantat”: brandul nu le folosește." : undefined },
+    { kind: "neverSay" as const, label: "Fără promisiuni interzise de brand", ok: !neverSay, fix: neverSay ? "Scoateți „cel mai ieftin din oraș”, „replică” sau „stoc nelimitat”: brandul nu le folosește." : undefined },
     { kind: "adMark" as const, label: "Marcajul de reclamă", ok: adMark, fix: adMark ? undefined : "Adăugați „#reclamă” sau „colaborare plătită” la început." },
     { kind: "tone" as const, label: "Ton relaxat, ca al brandului", ok: true },
     { kind: "colors" as const, label: request.coverImage ? "Coperta are culorile brandului" : "Coperta nu a fost încărcată", ok: Boolean(request.coverImage), fix: request.coverImage ? undefined : "Încărcați coperta ca să verificăm culorile." },
