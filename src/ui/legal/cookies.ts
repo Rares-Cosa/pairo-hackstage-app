@@ -21,6 +21,7 @@ export const COOKIES: LegalDoc = {
         "collably-onboarding (sessionStorage): păstrează răspunsurile din chestionar dacă reîncărcați pagina. Se șterge la finalul chestionarului sau când închideți fila.",
         "collably-agent-rules (sessionStorage): păstrează regulile alese în centrul de comandă până închideți fila.",
         "collably-mock-v4 (sessionStorage, doar în modul demo): păstrează datele fictive ale demo-ului dacă reîncărcați pagina.",
+        "collably-swipe-v2 (sessionStorage, doar în modul demo): păstrează cererile de colaborare și alegerile „Interesat / Nu” din demo până închideți fila.",
       ],
     },
     {
