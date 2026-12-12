@@ -9,8 +9,8 @@ import type { ARTIST_KINDS, MUSIC_GENRES } from "@contract/artist";
 import type { EVENT_KINDS } from "@contract/event";
 
 export const ROLE_LABELS: Record<Role, { title: string; line: string }> = {
-  creator: { title: "Creator", line: "Influencer, UGC, conținut" },
-  business: { title: "Brand", line: "Firmă care caută creatori" },
+  creator: { title: "Influencer", line: "Creator de conținut, UGC" },
+  business: { title: "Business", line: "Firmă care caută influenceri" },
   videographer: { title: "Videograf", line: "Filmezi pentru branduri" },
   artist: { title: "Artist", line: "DJ, trupă sau muzician" },
   event: { title: "Eveniment", line: "Club, festival, lansare" },
