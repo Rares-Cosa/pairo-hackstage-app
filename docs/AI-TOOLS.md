@@ -8,6 +8,7 @@ The hackathon requires us to disclose them. Add a line in the same commit that s
 |------|----------|-----|
 | Claude Code (Anthropic, model Claude Opus 5.5) | writing code, docs, project setup | Rafael |
 | Blender 4.5 (scripted by Claude Code) | 3D role icons for onboarding (artist, event); not generative AI | Rafael |
+| Blender 4.5 (scripted by Claude Code) | loading screen: the logo as two glass discs, 3 s loop (`docs/brand/loader.py` → `public/brand/loader.*`); not generative AI | Rafael |
 | Playwright + Chrome | screenshots of the onboarding screens for checking | Rafael |
 | Higgsfield (model gpt_image_2_6) | FICTIONAL creator portraits for the demo, `public/demo/portraits/*.webp` (people who do not exist; no text, logos or brands) | Rafael |
 
