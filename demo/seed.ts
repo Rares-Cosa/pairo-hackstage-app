@@ -26,6 +26,7 @@ import type { SeedData } from "../src/api/seed";
 import { ARTISTS, EVENTS } from "./seed-launch";
 import { OFFERS, REVIEWS, DEMO_COLLAB_METRICS } from "./seed-collab";
 import { BUSINESS_EXTRAS, demoCollabTerms, demoHandle } from "./seed-profile-links";
+import { creatorStars } from "./seed-reviews";
 
 export { EMAIL_SKILLS, SHARED_EMAIL_RULES } from "./seed-skills";
 export { STYLE_PROFILES } from "./seed-style";
@@ -121,19 +122,19 @@ export const CREATORS = z.array(CreatorProfile).parse([
   creator("cr-30", "Ovidiu Pârvu", "Craiova", [["youtube", 41_000, 0.036], ["tiktok", 12_000, 0.05]], ["music", "gaming"], { [L]: 2_500, [R]: 1_600 }, ["18-24", 0.31, ["Craiova", "București", "Timișoara"]], "Producție muzicală pentru jocuri și cover-uri."),
 ]);
 
-/** Average of the 1–5 star reviews per creator. Null average = no reviews yet (left out of the score). */
-export const CREATOR_RATINGS = z.record(z.string(), RatingSummary).parse({
-  "cr-01": { average: 4.9, count: 14 }, "cr-02": { average: 4.7, count: 9 }, "cr-03": { average: 4.6, count: 11 },
-  "cr-04": { average: 4.8, count: 5 }, "cr-05": { average: 4.4, count: 18 }, "cr-06": { average: null, count: 0 },
-  "cr-07": { average: 4.5, count: 3 }, "cr-08": { average: 4.8, count: 7 }, "cr-09": { average: null, count: 0 },
-  "cr-10": { average: 4.6, count: 22 }, "cr-11": { average: 4.9, count: 16 }, "cr-12": { average: 4.3, count: 12 },
-  "cr-13": { average: 4.7, count: 6 }, "cr-14": { average: 4.5, count: 8 }, "cr-15": { average: 5, count: 4 },
-  "cr-16": { average: 4.2, count: 10 }, "cr-17": { average: 4.8, count: 2 }, "cr-18": { average: 4.9, count: 13 },
-  "cr-19": { average: 4.1, count: 5 }, "cr-20": { average: 4.6, count: 3 }, "cr-21": { average: 4.7, count: 19 },
-  "cr-22": { average: 4.4, count: 6 }, "cr-23": { average: 4.8, count: 4 }, "cr-24": { average: null, count: 0 },
-  "cr-25": { average: null, count: 0 }, "cr-26": { average: 4.5, count: 15 }, "cr-27": { average: null, count: 0 },
-  "cr-28": { average: 3.9, count: 7 }, "cr-29": { average: 4.7, count: 8 }, "cr-30": { average: 4.3, count: 9 },
-});
+/**
+ * Average of the 1–5 star reviews per creator, computed from demo/seed-reviews.ts (one review per past collaboration),
+ * so the count always matches the collaborations. Null average = no reviews yet (left out of the score).
+ */
+export const CREATOR_RATINGS = z.record(z.string(), RatingSummary).parse(
+  Object.fromEntries(
+    CREATORS.map((c) => {
+      const stars = creatorStars(c.id);
+      const average = stars.length ? Math.round((stars.reduce((t, s) => t + s, 0) / stars.length) * 10) / 10 : null;
+      return [c.id, { average, count: stars.length }];
+    }),
+  ),
+);
 
 // ── Businesses (10) ───────────────────────────────────────────────────────────
 

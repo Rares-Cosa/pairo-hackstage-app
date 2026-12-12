@@ -4,6 +4,9 @@
  */
 const PORTRAITS = new Set<string>(["cr-02", "cr-05", "cr-06", "cr-09"]);
 
+/** True when a real (fictional, AI-made) photo exists; without one a layout can use a small monogram instead. */
+export const hasPortrait = (id: string) => PORTRAITS.has(id);
+
 const TONES = ["bg-chart-1/25", "bg-chart-2/25", "bg-chart-3/25", "bg-chart-4/25", "bg-chart-5/25"];
 
 const initials = (name: string) =>
