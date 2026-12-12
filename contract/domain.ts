@@ -135,6 +135,8 @@ export const BusinessProfile = z.object({
   location: Location,
   /** At most 2 (onboarding decision, 12.12). */
   goals: z.array(Goal).min(1).max(2),
+  /** "Cine e clientul tău tipic?" (optional onboarding screen). Feeds the M3 persona and the audience criterion. */
+  customer: Audience.omit({ topCities: true }).optional(),
   budget: BudgetRange,
   plan: Plan.default("free"),
 });
