@@ -132,8 +132,9 @@ CREATE TABLE ai_runs (
   prompt_id    TEXT NOT NULL,                                          -- e.g. 'brief-parse@1'
   model        TEXT NOT NULL,
   input_ref    TEXT,                                                   -- e.g. 'brief:<id>'
-  outcome      TEXT NOT NULL CHECK (outcome IN ('ok','fallback')),
-  reason       TEXT,                                                   -- why the fallback ran
+  input_hash   TEXT NOT NULL,                                          -- sha256 of the prompt: the recording key
+  source       TEXT NOT NULL CHECK (source IN ('ai','recorded','rule')),  -- who answered (Plan B, round 17)
+  reason       TEXT,                                                   -- why the live call was not used
   duration_ms  INTEGER NOT NULL CHECK (duration_ms >= 0),
   output       TEXT,                                                   -- raw model output (JSON allowed here)
   created_at   TEXT NOT NULL
