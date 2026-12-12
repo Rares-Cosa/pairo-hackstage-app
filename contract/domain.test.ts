@@ -1,47 +1,76 @@
 import { describe, expect, it } from "vitest";
-import { CreateProfileRequest, MatchRequest } from "./api";
-import { Brief } from "./domain";
+import { CreateProfileRequest, LoginRequest, MatchRequest } from "./api";
+import { BriefInput, Match } from "./domain";
 
 // Fictional example (hackathon rule: no real people or companies).
 const localSneakerBrief = {
-  idea: "Launch reel for our new limited sneaker drop, filmed in the shop.",
+  idea: "Reel filmat în magazin pentru lansarea noilor adidași.",
   niche: "sneakers-streetwear",
   deliverable: "reel-short-video",
   platforms: ["instagram"],
-  budget: { min: 150, max: 400 },
+  budget: { min: 700, max: 1800 },
   reach: "local",
   location: { city: "Bacău", country: "ro" },
 };
 
-describe("contract", () => {
-  it("accepts a local brief and normalises the country code", () => {
-    const brief = Brief.parse(localSneakerBrief);
+describe("brief", () => {
+  it("accepts a local brief, normalises the country, and is public by default", () => {
+    const brief = BriefInput.parse(localSneakerBrief);
     expect(brief.location?.country).toBe("RO");
+    expect(brief.isPublic).toBe(true);
   });
 
   it("rejects a local brief without a location", () => {
-    const result = Brief.safeParse({ ...localSneakerBrief, location: undefined });
-    expect(result.success).toBe(false);
+    expect(BriefInput.safeParse({ ...localSneakerBrief, location: undefined }).success).toBe(false);
   });
 
   it("rejects a budget where min > max", () => {
-    const result = Brief.safeParse({ ...localSneakerBrief, budget: { min: 500, max: 100 } });
-    expect(result.success).toBe(false);
+    expect(BriefInput.safeParse({ ...localSneakerBrief, budget: { min: 2000, max: 100 } }).success).toBe(false);
   });
 
-  it("defaults the match limit to 5", () => {
-    expect(MatchRequest.parse({ brief: localSneakerBrief }).limit).toBe(5);
+  it("rejects amounts that are not whole lei", () => {
+    expect(BriefInput.safeParse({ ...localSneakerBrief, budget: { min: 700.5, max: 1800 } }).success).toBe(false);
   });
+});
 
-  it("accepts a small creator profile without engagement data", () => {
+describe("profiles", () => {
+  it("accepts a small creator with an estimated engagement", () => {
     const result = CreateProfileRequest.safeParse({
       role: "creator",
-      displayName: "Fictional Creator",
+      displayName: "Creator Fictiv",
       location: { city: "Bacău", country: "RO" },
-      platforms: [{ platform: "instagram", followers: 15000 }],
+      platforms: [{ platform: "instagram", followers: 15000, engagementRate: 0.02, engagementEstimated: true }],
       niches: ["sneakers-streetwear", "local-life"],
-      deliverables: [{ deliverable: "reel-short-video", priceFrom: 120 }],
+      deliverables: [{ deliverable: "reel-short-video", priceFrom: 600 }],
     });
     expect(result.success).toBe(true);
+  });
+
+  it("requires an engagement rate (the main matching signal)", () => {
+    const result = CreateProfileRequest.safeParse({
+      role: "creator",
+      displayName: "Creator Fictiv",
+      location: { city: "Bacău", country: "RO" },
+      platforms: [{ platform: "instagram", followers: 15000 }],
+      niches: ["local-life"],
+      deliverables: [{ deliverable: "post", priceFrom: 300 }],
+    });
+    expect(result.success).toBe(false);
+  });
+});
+
+describe("matching and auth", () => {
+  it("defaults the match limit to 5", () => {
+    expect(MatchRequest.parse({ briefId: "b1" }).limit).toBe(5);
+  });
+
+  it("keeps over-budget creators with their price", () => {
+    const match = Match.parse({ creatorId: "c3", score: 79, reasons: ["60k pe Instagram"], price: 2200, overBudget: true });
+    expect(match.overBudget).toBe(true);
+  });
+
+  it("logs in with email and role only", () => {
+    expect(LoginRequest.safeParse({ email: "demo@scoupl.test", role: "business" }).success).toBe(true);
+    expect(LoginRequest.safeParse({ email: "demo@scoupl.test", role: "admin" }).success).toBe(false);
   });
 });

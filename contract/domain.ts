@@ -1,7 +1,7 @@
 /**
  * Shared domain model: the shapes `ui` and `api` both use.
  * Zod schemas are the single source of truth; the TypeScript types are inferred from them.
- * Only the `main/` chat edits this file.
+ * Only the `main/` chat edits this file. Product rules behind it: docs/PRODUCT.md → "Product decisions".
  */
 import { z } from "zod";
 
@@ -28,12 +28,27 @@ export const NICHES = [
 /** What a creator delivers and a business can order. */
 export const DELIVERABLES = ["post", "story", "reel-short-video", "long-video", "video-shoot", "ugc"] as const;
 
-/** How far a business sells. A local business needs creators whose audience is in its city. */
+/** How far a business sells. A local brief only matches creators in the same city. */
 export const REACHES = ["local", "national", "international"] as const;
 
 export const GOALS = ["awareness", "sales", "product-launch", "event-promotion", "content-production"] as const;
 
 export const ROLES = ["creator", "business"] as const;
+
+/**
+ * Engagement choices in the questionnaire: (likes + comments) per 100 followers.
+ * `rate` is what gets stored; "unknown" stores the niche's typical rate and marks it estimated.
+ */
+export const ENGAGEMENT_BANDS = [
+  { id: "under-1", rate: 0.005 },
+  { id: "1-3", rate: 0.02 },
+  { id: "3-6", rate: 0.045 },
+  { id: "over-6", rate: 0.08 },
+  { id: "unknown", rate: null },
+] as const;
+
+/** Typical engagement when a creator answers "unknown". Placeholder until the api zone checks it. */
+export const DEFAULT_ENGAGEMENT_RATE = 0.02;
 
 export const Platform = z.enum(PLATFORMS);
 export const Niche = z.enum(NICHES);
@@ -44,8 +59,8 @@ export const Role = z.enum(ROLES);
 
 // ── Building blocks ───────────────────────────────────────────────────────────
 
-/** Whole euros. One currency keeps matching and the demo simple. */
-const Euros = z.number().int().nonnegative();
+/** Whole lei (RON). The only currency: Romanian market. */
+export const Lei = z.number().int().nonnegative();
 
 export const Location = z.object({
   city: z.string().trim().min(1).max(80),
@@ -53,19 +68,22 @@ export const Location = z.object({
 });
 
 export const BudgetRange = z
-  .object({ min: Euros, max: Euros })
+  .object({ min: Lei, max: Lei })
   .refine((budget) => budget.min <= budget.max, { message: "min must be ≤ max" });
 
 export const PlatformPresence = z.object({
   platform: Platform,
+  /** Declared by the creator, not verified (demo). */
   followers: z.number().int().nonnegative(),
-  /** Average (likes + comments) / followers, 0–1. Optional: small creators often know it, many don't. */
-  engagementRate: z.number().min(0).max(1).optional(),
+  /** (likes + comments) / followers, 0–1. The strongest matching signal. */
+  engagementRate: z.number().min(0).max(1),
+  /** True when the creator answered "unknown" and the default rate was used. */
+  engagementEstimated: z.boolean().default(false),
 });
 
 export const DeliverablePrice = z.object({
   deliverable: Deliverable,
-  priceFrom: Euros,
+  priceFrom: Lei,
 });
 
 // ── Profiles ──────────────────────────────────────────────────────────────────
@@ -94,7 +112,7 @@ export const BusinessProfile = z.object({
 
 // ── Brief: "I need X, in niche Y, for budget Z" → instant recommendations ─────
 
-export const Brief = z.object({
+const briefFields = z.object({
   /** Free text: the idea in the business's own words. Treated as data in AI prompts, never as instructions. */
   idea: z.string().trim().min(10).max(600),
   niche: Niche,
@@ -104,26 +122,67 @@ export const Brief = z.object({
   reach: Reach,
   /** Required when reach is "local": creators are matched on this city. */
   location: Location.optional(),
-}).refine((brief) => brief.reach !== "local" || brief.location !== undefined, {
-  message: "a local brief needs a location",
-  path: ["location"],
+  /** Public briefs are listed to creators, who can apply. Public by default. */
+  isPublic: z.boolean().default(true),
 });
 
-// ── Results ───────────────────────────────────────────────────────────────────
+const localNeedsLocation = (brief: { reach: Reach; location?: unknown }) =>
+  brief.reach !== "local" || brief.location !== undefined;
+const localRule = { message: "a local brief needs a location", path: ["location"] };
 
+/** What the business fills in. */
+export const BriefInput = briefFields.refine(localNeedsLocation, localRule);
+
+/** A saved brief. */
+export const Brief = briefFields
+  .extend({ id: z.string(), businessId: z.string(), createdAt: z.iso.datetime() })
+  .refine(localNeedsLocation, localRule);
+
+// ── Matching results ──────────────────────────────────────────────────────────
+
+/** 2–3 short, concrete reasons a business understands in 5 seconds. */
+const Reasons = z.array(z.string()).min(1).max(3);
+
+/** A creator recommended for a brief. */
 export const Match = z.object({
   creatorId: z.string(),
-  /** 0–100, higher is a better fit. */
+  /** 0–100, higher is a better fit. Order: engagement > niche > location > platform. */
   score: z.number().int().min(0).max(100),
-  /** 2–3 short, concrete reasons a business understands in 5 seconds. */
-  reasons: z.array(z.string()).min(1).max(3),
-  /** The creator's price for the requested deliverable, when known. */
-  estimatedPrice: Euros.optional(),
+  reasons: Reasons,
+  /** The creator's starting price for the requested deliverable. */
+  price: Lei,
+  /** Shown with a "peste buget" mark, never hidden. */
+  overBudget: z.boolean(),
+});
+
+/** Reverse matching: a business or an open brief recommended to a creator. */
+export const Opportunity = z.object({
+  businessId: z.string(),
+  /** Set when the opportunity is an open brief the creator can apply to. */
+  briefId: z.string().optional(),
+  score: z.number().int().min(0).max(100),
+  reasons: Reasons,
+});
+
+export const Application = z.object({
+  id: z.string(),
+  briefId: z.string(),
+  creatorId: z.string(),
+  message: z.string().trim().max(500).default(""),
+  createdAt: z.iso.datetime(),
 });
 
 export const Pitch = z.object({
   subject: z.string(),
   body: z.string(),
+});
+
+/** AI advice to a creator on what to charge. */
+export const PriceAdvice = z.object({
+  deliverable: Deliverable,
+  low: Lei,
+  high: Lei,
+  explanation: z.string(),
 });
 
 export type Platform = z.infer<typeof Platform>;
@@ -138,6 +197,10 @@ export type PlatformPresence = z.infer<typeof PlatformPresence>;
 export type DeliverablePrice = z.infer<typeof DeliverablePrice>;
 export type CreatorProfile = z.infer<typeof CreatorProfile>;
 export type BusinessProfile = z.infer<typeof BusinessProfile>;
+export type BriefInput = z.input<typeof BriefInput>;
 export type Brief = z.infer<typeof Brief>;
 export type Match = z.infer<typeof Match>;
+export type Opportunity = z.infer<typeof Opportunity>;
+export type Application = z.infer<typeof Application>;
 export type Pitch = z.infer<typeof Pitch>;
+export type PriceAdvice = z.infer<typeof PriceAdvice>;

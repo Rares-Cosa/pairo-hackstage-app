@@ -80,7 +80,7 @@ Six perspectives each vote yes/no with one concrete reason:
 ```
 AGENTS.md              ← this file (rules)
 CLAUDE.md              ← zones for parallel AI chats + imports this file
-contract/api.ts        ← request/response types for every /api route (owner: main)
+contract/              ← domain.ts (shapes), offers.ts (offer state machine), api.ts (routes) (owner: main)
 src/
   app/                 ← Next.js routes: pages + layout (owner: ui)
     api/<route>/       ← route handlers, thin: validate → call src/api → return (owner: api)

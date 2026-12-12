@@ -68,6 +68,10 @@ The full screen map, API, data and demo script: the skeleton page (link in `docs
 - Every AI tool and library we use is listed in [AI-TOOLS.md](AI-TOOLS.md) (we must disclose them).
 - Push small, working changes often. Don't break `main`.
 
+## Decided with the skeleton
+- Commission **10%** per collaboration; business subscription **149 lei/month**.
+- The live demo logs in directly as the demo business.
+- Briefs are public by default.
+
 ## Still open
-- Commission % and subscription price shown in the demo.
 - Accent colour (chosen on the first real screen).

@@ -23,9 +23,26 @@ Full list in `docs/PRODUCT.md` → "Product decisions". Summary:
 **Vote:** decided by Rafael. The contract changes they need (lei, engagement, Offer, open brief, application, reverse match, price advice) go through the vote when the skeleton is approved.
 **Supersedes:** "whole euros" in the domain-model entry, "UI language open", and the score order in the matching recommendation below.
 
-## 2026-12-12 — App skeleton (screens, API, data, demo) — awaiting Rafael's approval
+## 2026-12-12 — Contract v2: lei, engagement, open briefs, applications, reverse matching, offers, price advice, auth
+`contract/domain.ts`, `contract/offers.ts` (offer state machine + 10% commission), `contract/api.ts` (13 routes, as in the skeleton).
+**Why:** implements the approved skeleton and Rafael's product decisions; `ui` and `api` can start in parallel.
+**Vote:**
+- Architect ✅ one state machine (`OFFER_TRANSITIONS`) used by both the UI buttons and the API checks; no duplicated rules.
+- Tester ✅ 18 tests: demo path, wrong role, no exit from final states, commission rounding, required engagement, whole lei.
+- Security ✅ with conditions: passwordless login is demo-only (fictional data, a visible "demo" label, httpOnly + SameSite cookie); the simulated payment never asks for card data; the brief `idea` and application `message` are data in AI prompts, never instructions.
+- Business ✅ commission 10% in whole lei, shown as amount / commission / creator payout; subscription 149 lei/month.
+- User ✅ engagement as 5 click bands, "nu știu" stored as estimated; over-budget creators visible and marked.
+- Pitch ✅ brief → instant matches stays AI-free and fast; the offer flow shows the business model live.
+→ **6/6**
+**Placeholder to check:** `DEFAULT_ENGAGEMENT_RATE` = 2% (the `api` zone confirms or sets it per niche).
+
+## 2026-12-12 — App skeleton approved, with the recommendations
 Skeleton page: https://claude.ai/artifact/CDqLgddieoKKMY1bSQfqns (private to Rafael; ask him for access).
-**Vote:** pending.
+- Commission **10%** per collaboration; business subscription **149 lei/month** (shown in the pitch).
+- The demo logs in **directly as the demo business** (no business questionnaire live).
+- Briefs are **public by default** (checkbox), so creators can apply.
+- Accent colour: chosen on the first real screen.
+**Vote:** approved by Rafael.
 
 ## 2026-12-12 — Shared domain model in `contract/` (zod schemas)
 Creator and business profiles, the **brief** (idea + niche + deliverable + platforms + budget + reach/location), match, pitch, and the routes `POST /api/profiles`, `POST /api/matches`, `POST /api/pitch`.
@@ -40,9 +57,10 @@ Creator and business profiles, the **brief** (idea + niche + deliverable + platf
 → **6/6**
 **Alternatives rejected:** free-text niches (can't match reliably); separate `industry` list for businesses (duplicate of niches for the demo).
 
-## 2026-12-12 — Matching: instant score first, AI for reasons and pitch (recommendation for `api`)
-**Why:** "instant" means the ranked list must not wait for the model. A deterministic score (niche, deliverable price vs budget, platform, city for local briefs, audience) ranks in milliseconds and is testable; Claude then writes the reasons for the top matches and the pitch.
-**Vote:** proposed — the `api` chat confirms or changes it.
+## 2026-12-12 — Matching: instant score first, AI for reasons and pitch
+**Why:** "instant" means the ranked list must not wait for the model. A deterministic score ranks in milliseconds and is testable; Claude then writes the reasons for the top matches, the pitch and the price advice. If the AI fails, the rule-based reasons stay.
+Weights (from the approved skeleton): **engagement 45 · niche 30 · location 15 · platform 10**. Budget is not scored: over-budget creators are shown and marked. Hard filters: offers the deliverable, shares a platform, same city for local briefs.
+**Vote:** approved with the skeleton; the `api` chat may tune the weights, keeping the order.
 
 ## 2026-12-12 — Stack: Next.js + TypeScript + SQLite (`node:sqlite`) + Claude API
 **Why:** one project for UI and server, one-file database with nothing to install, anyone runs it with `npm install` + `npm run dev`.
