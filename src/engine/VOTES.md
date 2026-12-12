@@ -17,4 +17,17 @@ Below: one vote per function. ✅ = yes, ❌ = no. Each function has tests in th
 | `sensitivity` | ✅ reuses the optimiser | ✅ | ✅ | ❌→✅ risk of reading as upsell; shown only as a number ("+200 lei → +1 creator, +700 vizualizări"), no nudge text | ✅ | ✅ | 6/6 after the change |
 | `commissionRate` | ✅ reads `PLANS`, no copy | ✅ | ✅ | ✅ | ✅ | ✅ | 6/6 |
 
+## M8 — Orchestrator core (`orchestrator.ts`, `checks.ts`, tests `orchestrator.test.ts`)
+
+Not repeated here (already in `src/api/ai-runs.ts`): the 4 s timeout, the input_hash cache and the recorded fallback.
+
+| Function | Arch | Test | Sec | Biz | User | Pitch | Result |
+|---|---|---|---|---|---|---|---|
+| `ROUTES` / `routeEvent` | ✅ a fixed table, no AI routing | ✅ every type routed, every agent reachable | ✅ predictable: no prompt can choose the agent | ✅ | ✅ a feed with 8 named agents | ✅ | 6/6 |
+| `followUp` + `MAX_DEPTH` | ✅ | ✅ stops at depth 2 | ✅ no loops, so the cost is bounded | ✅ | ✅ | ✅ | 6/6 |
+| `aiGate` | ✅ enforces `AI_LIMITS` (nobody did before) | ✅ 4 tests | ✅ payments can never reach a model; 429 above 10/min | ✅ $5/day ceiling | ✅ Romanian message; rule answers with no visible break | ✅ | 6/6 |
+| `todayActions` | ✅ generic, so e5's actions can use it as they are | ✅ | ✅ | ✅ money first | ✅ at most 3 | ✅ | 6/6 |
+| `moneyChecks` / `canApprove` / `checksSummary` | ✅ same shape as e5's mock, so it is a swap | ✅ 5 tests (budget, under price, booked, AI warning) | ❌→✅ first draft let the AI risk vote block alone: an AI could then hold a payment hostage. Changed: AI = `advisory` warning only, rules keep the veto | ✅ commission counted in the budget | ✅ "3/3 verificări ok" | ✅ | 6/6 after the change |
+| `needsChecks` | ✅ | ✅ | ✅ votes only on money or irreversible actions (Rafael) | ✅ | ✅ no vote noise elsewhere | ✅ | 6/6 |
+
 Not checked: real-device speed in the browser (the engine runs on the server in `api`).
