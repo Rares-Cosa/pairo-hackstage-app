@@ -1,5 +1,6 @@
 "use client";
 /** /creatori — every creator as a photo card: three numbers, Refuz (gone) or Interesat (then a message). Details on tap. */
+import Link from "next/link";
 import { useState } from "react";
 import type { Me } from "@contract/api";
 import { Button } from "../components/button";
@@ -63,14 +64,14 @@ function Card({ row, businessId, focus, interested, onOpen }: { row: CreatorRow;
         <Portrait id={row.id} name={row.name} className={styles.photo} textClass="text-2xl" />
       </button>
       <div className="flex flex-col gap-4 p-4">
-        <button type="button" onClick={onOpen} className="flex flex-col text-left">
+        <div className="flex flex-col">
           <span className="flex items-center gap-2">
-            <span className="text-lg font-semibold">{row.name}</span>
+            <Link href={`/creatori/${row.id}`} className="text-lg font-semibold underline-offset-4 hover:underline">{row.name}</Link>
             {row.bestValue && <span className="rounded-full bg-primary/15 px-2 text-xs font-medium text-primary-text">Top raport</span>}
           </span>
           <span className="text-sm text-muted-foreground">{row.city} · {NICHE_LABELS[row.niches[0]!]}</span>
           {main && <span className="truncate font-mono text-xs text-muted-foreground" title={PLATFORM_LABELS[main.platform]}>@{main.handle}</span>}
-        </button>
+        </div>
         <div className="grid grid-cols-3 gap-2">
           <Number3 label="urmăritori" value={compact(row.followers)} />
           <Number3 label="engagement" value={formatPercent(row.engagementRate)} />
@@ -111,6 +112,7 @@ function Sheet({ row, businessId, interested, onClose }: { row: CreatorRow; busi
           {row.results.collabs > 0 && <p className="text-sm text-muted-foreground">{collabWord(row.results.collabs)} · profit adus {row.results.profitLei.toLocaleString("ro-RO")} lei</p>}
           <CollabHistory collabs={row.collabs} />
           <Actions row={row} businessId={businessId} interested={interested} onRefuse={() => { swipe.interest(businessId, row.id, "no"); onClose(); }} />
+          <Link href={`/creatori/${row.id}`} className="self-center text-base font-medium text-primary-text underline-offset-4 hover:underline">Vezi profilul</Link>
         </div>
       </section>
     </>
