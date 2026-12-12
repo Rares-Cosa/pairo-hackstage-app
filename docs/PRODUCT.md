@@ -1,38 +1,67 @@
 # Scoupl — product
 
+> **Every AI and every teammate reads this before building.** The "Product decisions" section is Rafael's answers to the product questionnaire (12.12.2026). They are binding; changing one needs Rafael.
+
 ## One line
-A web app that matches creators with businesses for brand partnerships: AI finds the best matches, explains why each one fits, and drafts the pitch.
+A web app for the Romanian market that matches small creators with businesses for brand partnerships: a brief returns instant matches, AI explains the fit and drafts the pitch, and the deal runs through an in-app offer with a simulated payment.
+
+## The problem (both sides equally)
+Small businesses can't find creators who fit them, and small creators can't find businesses to work with.
 
 ## Who uses it
-- **Creator:** influencers, artists, anyone with an online presence.
-- **Business:** brands looking for creators to promote them.
-- Small creators count: a tight 15k community can beat a big, cold audience for a local business.
+- **Creator:** influencers, artists, anyone with an online presence. Small creators count: a tight 15k community can beat a big, cold audience for a local business.
+- **Business:** local, national or international businesses looking for social media collaborators.
 - Later: more roles (videographers, editors).
 
-## Two core use cases
-1. **A business finds creators.** Local, national or international businesses look for social media collaborators.
-   Example (fictional): a local sneaker shop finds a creator in the same city with 15k Instagram followers and a tight community, who wants to earn from partnerships.
-2. **Instant recommendations from a brief.** Someone wants a clip in niche X: they describe the idea, what they need and the budget, and the platform instantly recommends who fits.
+## Core use cases
+1. **A business finds creators.** Example (fictional): a local sneaker shop finds a creator in the same city with 15k Instagram followers and a very active community, who wants to earn from partnerships.
+2. **Instant recommendations from a brief.** Someone wants a clip in niche X: they describe the idea, what they need and the budget, and the platform instantly recommends who fits. **This is the demo's wow moment.**
+3. **The creator side.** The creator sees businesses that fit them (reverse matching), open briefs they can apply to, and AI advice on what to charge.
+4. **The deal.** Either side can make the first move: the business sends an offer, or the creator applies to an open brief. The offer is paid in the app (simulated).
+
+## Product decisions (Rafael, 12.12.2026 — binding)
+
+**Hackathon**
+- The jury scores **innovation/idea** and **business/market**.
+- Deadline today/tomorrow. Demo **≤ 3 minutes, live only** (no backup video).
+
+**Market and language**
+- UI in **Romanian**, market **Romania**, prices in **lei (RON)**.
+- Style: **clean, Apple-like**.
+
+**Accounts and data**
+- Login **without a password**: email + choose a role. Ready-made demo accounts.
+- Follower counts are **declared, not verified** (demo).
+- Fictional data only: about **30 creators and 10 businesses**.
+
+**Matching**
+- Score order: **engagement first, then niche, then location**.
+- Creators above the budget **still appear**, marked **"peste buget"** (over budget).
+- The ranked list is instant; AI adds the "why", the pitch and the price advice.
+
+**Offer and money**
+- After the pitch: an **offer with payment inside the app**, **simulated** (no real money, no card data).
+- Payment steps: **paid → money held → delivered → released**, with **Scoupl's commission visible** on the offer.
+- Business model: **commission per collaboration + subscription for businesses**.
+
+**Rafael's role (with Claude):** backend, AI, pitch, features, modules, logic, use cases.
 
 ## The flow
-1. Sign up and choose a role: creator or business.
+1. Log in without a password, choose a role (or use a demo account).
 2. Short click-based questionnaire:
-   - creators: platforms + followers, niches (max 3), what they deliver + price from, city;
+   - creators: platforms + followers, engagement, niches (max 3), deliverables + starting price in lei, city;
    - businesses: reach (local / national / international) + city, industry, goals, budget.
-3. A business writes a **brief**: the idea, niche, deliverable (post, reel, video shoot…), platforms, budget.
-4. Instant ranked matches, each with 2–3 reasons it fits and the creator's price.
-5. One click drafts a partnership pitch for a chosen match.
+3. A business writes a **brief**: idea, niche, deliverable (post, reel, video shoot…), platforms, budget; public by default so creators can apply.
+4. Instant ranked matches, each with reasons; over-budget creators marked.
+5. Creator profile → AI pitch → offer sent.
+6. Creator accepts (or applied first) → business pays (simulated) → money held → creator delivers → money released, commission shown.
 
-The exact shapes are in `contract/domain.ts`.
-
-## Features
-The backlog lives in ClickUp → Features & Ideas → List, tagged `must have` (needed for the demo) or `nice to have`.
-The team keeps the must haves and splits them in a 10-minute meeting.
+The full screen map, API, data and demo script: the skeleton page (link in `docs/DECISIONS.md`). The exact shapes: `contract/domain.ts`.
 
 ## Team roles
-- **Product + Backend + Pitch:** server, database, AI matching, final pitch.
+- **Product + Backend + Pitch:** server, database, AI matching, final pitch (Rafael).
 - **Frontend:** pages, questionnaire screens, dashboard.
-- **Design + Demo video:** look & feel, logo, screens, demo video.
+- **Design + Demo:** look & feel, logo, screens, live demo rehearsal.
 
 ## Hackathon rules
 - No real people or companies in the data. Fictional test data only.
@@ -40,6 +69,5 @@ The team keeps the must haves and splits them in a 10-minute meeting.
 - Push small, working changes often. Don't break `main`.
 
 ## Still open
-- UI language (English assumed).
-- The judging criteria, and how the demo hits each one.
-- The exact demo script (≤ 3 minutes).
+- Commission % and subscription price shown in the demo.
+- Accent colour (chosen on the first real screen).

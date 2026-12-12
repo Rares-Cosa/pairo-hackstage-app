@@ -11,6 +11,22 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — Product decisions from Rafael's questionnaire (binding)
+Full list in `docs/PRODUCT.md` → "Product decisions". Summary:
+- UI in Romanian, Romanian market, prices in lei (RON). Clean, Apple-like style.
+- Passwordless login with role choice; demo accounts; declared followers; ~30 creators + ~10 businesses, fictional.
+- Matching: engagement > niche > location; over-budget creators shown and marked "peste buget".
+- Offer + simulated in-app payment: paid → held → delivered → released, commission visible. Either side moves first (offer or application to an open brief).
+- Creator side: reverse matching, open briefs, AI price advice.
+- Money: commission per collaboration + subscription for businesses.
+- Demo: ≤ 3 min, live only.
+**Vote:** decided by Rafael. The contract changes they need (lei, engagement, Offer, open brief, application, reverse match, price advice) go through the vote when the skeleton is approved.
+**Supersedes:** "whole euros" in the domain-model entry, "UI language open", and the score order in the matching recommendation below.
+
+## 2026-12-12 — App skeleton (screens, API, data, demo) — awaiting Rafael's approval
+Skeleton page: https://claude.ai/artifact/CDqLgddieoKKMY1bSQfqns (private to Rafael; ask him for access).
+**Vote:** pending.
+
 ## 2026-12-12 — Shared domain model in `contract/` (zod schemas)
 Creator and business profiles, the **brief** (idea + niche + deliverable + platforms + budget + reach/location), match, pitch, and the routes `POST /api/profiles`, `POST /api/matches`, `POST /api/pitch`.
 **Why:** `ui` and `api` must speak the same shapes; zod gives one source for validation and types.
@@ -47,5 +63,3 @@ Creator and business profiles, the **brief** (idea + niche + deliverable + platf
 
 ## Open
 - [ ] Hosting for the demo
-- [ ] UI language
-- [ ] Demo flow in `docs/PRODUCT.md`
