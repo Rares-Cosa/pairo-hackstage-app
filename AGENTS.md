@@ -21,6 +21,7 @@ Every change must serve the flow in `docs/PRODUCT.md`. If it doesn't, don't buil
   | `ui`   | `src/ui/`, `src/app/` except `src/app/api/` |
   | `api`  | `src/api/`, `src/app/api/`, `db/migrations/` |
   | `demo` | `demo/` |
+  | `onboarding` | `src/app/onboarding/**`, `src/ui/onboarding/**` (the `ui` branch does not write there) |
 
   Anyone may add a line to `docs/AI-TOOLS.md`. Read anything, write only in your zone. Need a change elsewhere (a type in `contract/`, a new dependency)? Ask the owner.
 - **Only `main` merges.** Get merged work into your branch with `git merge main`.
@@ -107,3 +108,13 @@ Keep this tree up to date in the same commit that changes it.
 - Real content only. No emoji as icons, no purple gradients, no lorem, no generic "AI look" (identical cards, spaced CAPS labels everywhere).
 - Must work on a phone with nothing cut off. Animations: `transform`/`opacity` only, 150/250/400 ms, respect `prefers-reduced-motion`.
 - Design tokens live in `src/ui/styles/` (generated: change the accent there, not in components). No raw hex or arbitrary pixel values in components.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

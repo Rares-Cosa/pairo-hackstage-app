@@ -72,6 +72,12 @@ Small businesses can't find creators who fit them, and small creators can't find
 - **Modules:** the artist (DJ) has no dashboard of their own (results + offer only); an event is a business's brief. Counter-offers only through the AI agent. The **pre-post check (M6) is in the demo** (caption + cover → AI checks must-say / never-say / ad mark / tone / colours). Notifications: a bell in the app.
 - **Branches and demo:** Rareș and Tudor work in Rareș's repo on their own branches (`rares/*`, `tudor/*`); `main/` brings them in and merges them; `sales379` stays Rafael's only (no invites). The demo runs **locally on the laptop**. **Code freeze 3 hours before the demo**; tag `demo-final` on `main`.
 
+## Round 17 — the presentation (Rafael, 12.12.2026 — binding)
+- **Presenters:** Rafael talks, Rareș clicks.
+- **Plan B (required in `api` and `demo`):** the demo scenario's AI answers are **saved beforehand** (brief parse, reasons, campaign ideas, the 4 negotiation threads, pre-post check). If the AI does not answer within **4 s**, the saved answer is served, without a visible break. Condition (vote): the saved answers are **real outputs recorded from the same code path** (a cache), never hand-written, and we never claim they are generated live if asked. Plus a phone hotspot as a network backup.
+- **First line of the pitch:** „76% din postările sponsorizate vin de la creatori sub 50.000 de urmăritori. Dar nimeni nu-i găsește.” (the 76% is sourced in `docs/MARKET.md`).
+- **The close, what we ask for:** a pilot in Bacău — 100 creators and 20 businesses in 30 days.
+
 ## Onboarding (Rafael, 12.12.2026 — binding)
 Clicks only, one question per screen, under 60 s. Constants: `contract/onboarding.ts`.
 - **Creator (6):** city · platforms + followers (<5k · 5–15k · 15–50k · 50–150k · 150k+) · likes + comments on a usual post (the **rate** is stored = interactions ÷ followers; the band is only a label) · niches (max 3) · **"Cine te urmărește?" (optional, "Sari peste")**: age, mostly women / men / mixed, **the audience's cities (up to 3, the creator's city prefilled)** · deliverables with the price prefilled from the formula.
