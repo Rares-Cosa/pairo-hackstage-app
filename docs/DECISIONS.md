@@ -11,6 +11,10 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — No API key yet: demo AI answers prepared by Claude, real API later
+Rafael: "rulăm după pe API și cheie; momentan face cum este cu Claude". Until the key is added, the demo scenario's AI answers are written by Claude (the `api` agent) following the same prompts, validated by the contract schemas, stored as recorded answers with `source: "claude-prepared"`. With the key, the recorder overwrites them with real API outputs. Other inputs use the rule-based fallbacks.
+**Honesty (Pitch condition, unchanged):** if asked, say the scenario answers were prepared with Claude beforehand; never claim they were generated live.
+
 ## 2026-12-12 — The app is built on Tudor's Collably design (dark, violet + coral, Outfit + JetBrains Mono)
 Rafael: "tot ce construim, construim pe acest design". Replaces the light theme + electric blue from rounds 13–16. Details in `docs/PRODUCT.md` → "Design"; exception written in `design-rules.json` → `exceptii.design_aprobat`.
 New dependencies: `@fontsource-variable/outfit` 5.3.0 and `@fontsource-variable/jetbrains-mono` 5.3.0 (exact, published 19.07.2026, OFL-1.1, local files, both include latin-ext with ș ț).
