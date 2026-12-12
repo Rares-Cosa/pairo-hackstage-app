@@ -32,7 +32,9 @@ function Thread({ c, side, onBack }: { c: Conversation; side: ChatSide; onBack: 
   const end = useRef<HTMLDivElement>(null);
   const mine: ChatMessage["from"] = side.kind;
   const all = [c.opener, ...c.messages];
-  useEffect(() => end.current?.scrollIntoView({ block: "end" }), [all.length]);
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: "end" });
+  }, [all.length]);
   const send = () => {
     if (!text.trim()) return;
     swipe.send(c.key, mine, text);
