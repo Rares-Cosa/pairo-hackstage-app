@@ -26,7 +26,8 @@ Exact versions are pinned in `package.json`.
 | Tailwind CSS 4 | styling (only our design tokens) | MIT |
 | @anthropic-ai/sdk | Claude API client | Apache-2.0 |
 | zod 4 | input validation | MIT |
-| Geist / Geist Mono (@fontsource-variable) | fonts | OFL-1.1 |
+| Geist / Geist Mono (@fontsource-variable) | fonts (until the ui switches) | OFL-1.1 |
+| Outfit + JetBrains Mono (@fontsource-variable 5.3.0, served locally) | fonts of the approved design | OFL-1.1 |
 | node:sqlite (built into Node ≥ 24) | database | MIT (Node.js) |
 | Vitest 5 | tests | MIT |
 | ESLint 9 + eslint-config-next | lint | MIT |
