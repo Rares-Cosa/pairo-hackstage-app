@@ -18,7 +18,8 @@ const ROLE_LABEL: Record<Role, string> = {
   event: "Eveniment",
 };
 
-const homeFor = (role: Role) => (role === "business" ? "/afacere" : "/oferte");
+/** Every role lands on the command centre (M7); it renders the right home per role. */
+const HOME = "/centru";
 
 export function LoginScreen({ initialRole }: { initialRole?: Role } = {}) {
   const router = useRouter();
@@ -33,7 +34,7 @@ export function LoginScreen({ initialRole }: { initialRole?: Role } = {}) {
     setError(null);
     try {
       const me = await api.login(loginEmail, loginRole);
-      router.push(me.profileId ? homeFor(loginRole) : `/onboarding?rol=${loginRole}`);
+      router.push(me.profileId ? HOME : `/onboarding?rol=${loginRole}`);
     } catch (failure) {
       setError(errorMessage(failure));
       setBusy(null);
