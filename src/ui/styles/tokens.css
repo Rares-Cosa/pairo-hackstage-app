@@ -1,4 +1,5 @@
-/* Generat de design-app/scripts/tokeni.py din design-rules.json — nu edita de mână. */
+/* Generat de design-app/scripts/tokeni.py din design-rules.json — nu edita de mână.
+   Excepție: fonturile Outfit + JetBrains Mono (design aprobat 12.12), până când design-rules.json → fonturi.familii e actualizat pe main. */
 /* 1. golim valorile implicite Tailwind; 2. doar treptele proiectului; 3. culorile semantice din tema.css */
 @theme {
   --color-*: initial;
@@ -16,8 +17,8 @@
   --animate-*: initial;
   --aspect-*: initial;
 
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
   --text-xs: 0.75rem; --text-xs--line-height: 1rem;  /* 12 / 16 px */
   --text-sm: 0.875rem; --text-sm--line-height: 1.25rem;  /* 14 / 20 px */
   --text-base: 1rem; --text-base--line-height: 1.5rem;  /* 16 / 24 px */
@@ -59,6 +60,7 @@
   --color-destructive-soft: var(--destructive-soft);
   --color-destructive-text: var(--destructive-text);
   --color-foreground: var(--foreground);
+  --color-highlight: var(--highlight);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
   --color-info-soft: var(--info-soft);

@@ -1,0 +1,91 @@
+"use client";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import type { ReactNode } from "react";
+import type { Me } from "@contract/api";
+import { api, USE_MOCK } from "../api-client";
+import { Icon } from "../icons";
+import { useAsync } from "../use-async";
+import { Bell } from "./bell";
+import { BrandMark } from "./brand-mark";
+import { ButtonLink } from "./button";
+import { Loading } from "./states";
+
+const BUSINESS_NAV = [
+  { href: "/afacere", label: "Acasă" },
+  { href: "/brief", label: "Brief nou" },
+  { href: "/oferte", label: "Oferte" },
+];
+const PARTY_NAV = [{ href: "/oferte", label: "Oferte" }];
+
+/** Header + session for every signed-in screen. Children get the logged-in user. */
+export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { state } = useAsync("me", api.me);
+
+  if (state.status === "loading") return <Page><Loading label="Se deschide contul…" /></Page>;
+  if (state.status === "error") {
+    return (
+      <Page>
+        <div className="flex flex-col items-start gap-4 py-16">
+          <h1 className="text-xl font-semibold">Intrați în cont</h1>
+          <p className="text-base text-muted-foreground">{state.error}</p>
+          <ButtonLink href="/">Mergeți la autentificare</ButtonLink>
+        </div>
+      </Page>
+    );
+  }
+
+  const me = state.data;
+  const nav = me.role === "business" ? BUSINESS_NAV : PARTY_NAV;
+  const logout = async () => {
+    await api.logout();
+    router.push("/");
+  };
+
+  return (
+    <>
+      <header className="sticky top-0 z-20 border-b border-border bg-background">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 md:px-8">
+          <Link href={nav[0]?.href ?? "/"} aria-label="Scoupl, acasă">
+            <BrandMark />
+          </Link>
+          <nav aria-label="Meniu" className="flex flex-1 items-center gap-1 overflow-x-auto">
+            {nav.map((item) => {
+              const active = pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-full px-3 py-2 text-base whitespace-nowrap ${active ? "bg-muted font-semibold" : "text-muted-foreground hover:text-foreground"}`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+          <span className="hidden text-sm text-muted-foreground lg:inline">{me.email}</span>
+          <Bell />
+          <button type="button" onClick={logout} aria-label="Ieșiți din cont" className="inline-flex size-11 items-center justify-center rounded-full hover:bg-muted">
+            <Icon name="log-out" size={20} />
+          </button>
+        </div>
+      </header>
+      <Page>{children(me)}</Page>
+      {USE_MOCK && (
+        <footer className="mx-auto w-full max-w-6xl px-4 pb-8 text-sm text-muted-foreground md:px-8">
+          Date fictive (mod demo).{" "}
+          <button type="button" className="underline" onClick={() => void api.resetDemo().then(() => router.push("/afacere"))}>
+            Reîncepeți demo-ul
+          </button>
+        </footer>
+      )}
+    </>
+  );
+}
+
+export function Page({ children }: { children: ReactNode }) {
+  return <main className="mx-auto w-full max-w-6xl px-4 py-8 md:px-8">{children}</main>;
+}
