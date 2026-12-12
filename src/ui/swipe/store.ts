@@ -29,13 +29,21 @@ export type SwipeState = {
   passed: Record<string, string[]>;
   /** Business id → creator id → "Interesat" or "Nu". */
   interest: Record<string, Record<string, Interest>>;
+  /** Conversation key (`chatKey`) → messages, oldest first. */
+  messages: Record<string, ChatMessage[]>;
 };
+
+export type ChatMessage = { from: "business" | "seller"; text: string; at: string };
+
+/** One conversation per business × seller pair. */
+export const chatKey = (businessId: string, sellerId: string) => `${businessId}:${sellerId}`;
 
 export function freshSwipe(): SwipeState {
   return {
     requests: SEED_REQUESTS.map((r) => ({ ...r, businessId: briefById(r.briefId)?.businessId ?? "" })),
     passed: {},
     interest: {},
+    messages: {},
   };
 }
 
@@ -72,12 +80,18 @@ export function setInterest(state: SwipeState, businessId: string, creatorId: st
   return { ...state, interest: { ...state.interest, [businessId]: { ...state.interest[businessId], [creatorId]: value } } };
 }
 
+export function sendMessage(state: SwipeState, key: string, message: ChatMessage): SwipeState {
+  const text = message.text.trim().slice(0, 500);
+  if (!text) return state;
+  return { ...state, messages: { ...state.messages, [key]: [...(state.messages[key] ?? []), { ...message, text }] } };
+}
+
 export const requestsForSeller = (state: SwipeState, sellerId: string) => state.requests.filter((r) => r.creatorId === sellerId);
 export const requestsForBusiness = (state: SwipeState, businessId: string) => state.requests.filter((r) => r.businessId === businessId);
 
 // ── Storage + React ─────────────────────────────────────────────────────────────
 
-const KEY = "collably-swipe-v1";
+const KEY = "collably-swipe-v2";
 let memory: SwipeState | null = null;
 const listeners = new Set<() => void>();
 const SERVER_STATE = freshSwipe();
@@ -134,5 +148,6 @@ export const swipe = {
   pass: (sellerId: string, briefId: string) => write(pass(read(), sellerId, briefId)),
   unpassAll: (sellerId: string) => write(unpassAll(read(), sellerId)),
   interest: (businessId: string, creatorId: string, value: Interest) => write(setInterest(read(), businessId, creatorId, value)),
+  send: (key: string, from: ChatMessage["from"], text: string) => write(sendMessage(read(), key, { from, text, at: new Date().toISOString() })),
   reset: () => write(freshSwipe()),
 };

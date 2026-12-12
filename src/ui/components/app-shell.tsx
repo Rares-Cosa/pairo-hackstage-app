@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import type { Me } from "@contract/api";
 import { api, USE_MOCK } from "../api-client";
 import { Icon } from "../icons";
+import { ChatDock } from "../swipe/chat";
 import { swipe } from "../swipe/store";
 import { useAsync } from "../use-async";
 import { Bell } from "./bell";
@@ -86,6 +87,7 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
         </div>
       </header>
       <Page>{children(me)}</Page>
+      <ChatDock me={me} />
       {USE_MOCK && (
         <footer className="mx-auto w-full max-w-6xl px-4 pb-8 text-sm text-muted-foreground md:px-8">
           Date fictive (mod demo).{" "}
