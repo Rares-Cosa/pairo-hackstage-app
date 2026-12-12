@@ -34,11 +34,11 @@ export function LandingNav() {
   );
 }
 
-function ProfileCard({ profile, label, tone, className }: { profile: Pick<LandingProfile, "name" | "initials" | "detail">; label: string; tone: "primary" | "highlight"; className: string }) {
+function ProfileCard({ profile, label, tone, className = "" }: { profile: Pick<LandingProfile, "name" | "initials" | "detail">; label: string; tone: "primary" | "highlight"; className?: string }) {
   const initialsColor = tone === "primary" ? "text-primary-text" : "text-highlight";
   const edge = tone === "primary" ? "border-primary/40" : "border-highlight/40";
   return (
-    <div className={`absolute h-64 w-44 overflow-hidden rounded-lg border bg-card sm:w-56 ${edge} ${className}`}>
+    <div className={`relative h-64 w-full overflow-hidden rounded-lg border bg-card ${edge} ${className}`}>
       <div className={`landing-display absolute inset-0 flex items-center justify-center opacity-30 ${initialsColor}`}>{profile.initials}</div>
       <span className="landing-eyebrow absolute top-4 left-4 rounded-full bg-background/70 px-3 py-1 text-foreground">{label}</span>
       <div className="absolute inset-x-0 bottom-0 bg-background/70 p-4">
@@ -49,12 +49,15 @@ function ProfileCard({ profile, label, tone, className }: { profile: Pick<Landin
   );
 }
 
+/** The two profiles side by side (the brand one a step lower), the match card under them: nothing overlaps. */
 function MatchMockup() {
   return (
-    <div className="landing-rise-2 relative mx-auto h-144 w-full max-w-md">
-      <ProfileCard profile={HERO.creator} label="Creator" tone="highlight" className="top-0 left-0" />
-      <ProfileCard profile={HERO.brand} label="Firmă" tone="primary" className="top-8 right-0" />
-      <div className="landing-glass landing-glow absolute bottom-0 left-1/2 w-11/12 -translate-x-1/2 rounded-lg border border-primary/40 p-6">
+    <div className="landing-rise-2 mx-auto flex w-full max-w-md flex-col gap-6">
+      <div className="grid grid-cols-2 items-start gap-4">
+        <ProfileCard profile={HERO.creator} label="Creator" tone="highlight" />
+        <ProfileCard profile={HERO.brand} label="Firmă" tone="primary" className="mt-8" />
+      </div>
+      <div className="landing-glass landing-glow rounded-lg border border-primary/40 p-6">
         <div className="flex items-end justify-between gap-4">
           <p className="landing-eyebrow text-muted-foreground">Potrivire · {HERO.price} / reel</p>
           <p className="landing-display text-primary-text">{HERO.score}</p>

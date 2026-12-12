@@ -89,19 +89,22 @@ export type Answers = {
   platforms: PlatformAnswer[];
   interactions: number | null;
   niches: Niche[];
+  /** What they do, in their own words (optional). Creator: shown to brands. Business: one sentence. */
+  bio: string;
   ageRange: AgeRange | null;
   gender: GenderChoice | null;
   topCities: string[];
   prices: Partial<Record<Deliverable, number>>;
   collabTerms: CollabTerm[];
   companyName: string;
-  bio: string;
   offerings: BusinessOffering[];
   website: string;
   /** Business socials, typed text per platform (cleaned with `parseHandle`). */
   socials: Partial<Record<Platform, string>>;
   successMetric: SuccessMetric | null;
   industry: Niche | null;
+  /** Business: its industry typed in, when the list has no exact fit (the listed one is still asked, for matching). */
+  industryText: string;
   reach: Reach | null;
   goals: Goal[];
   budgetBand: string | null;
@@ -126,18 +129,19 @@ export const EMPTY_ANSWERS: Answers = {
   platforms: [],
   interactions: null,
   niches: [],
+  bio: "",
   ageRange: null,
   gender: null,
   topCities: [],
   prices: {},
   collabTerms: [],
   companyName: "",
-  bio: "",
   offerings: [],
   website: "",
   socials: {},
   successMetric: null,
   industry: null,
+  industryText: "",
   reach: null,
   goals: [],
   budgetBand: null,
@@ -217,7 +221,7 @@ export function missing(id: StepId, a: Answers, role: Role): string | null {
       return priced(a, ARTIST_DELIVERABLES).length > 0 ? null : "Alege ce poți oferi.";
     case "company":
       if (!a.companyName.trim()) return "Scrie numele firmei.";
-      if (!a.industry) return "Alege domeniul.";
+      if (!a.industry) return a.industryText.trim() ? "Alege și cel mai apropiat domeniu din listă: după el te potrivim." : "Alege domeniul.";
       return a.offerings.length > 0 ? null : "Bifează cum vinzi.";
     case "reach":
       if (!a.reach) return "Alege unde sunt clienții.";

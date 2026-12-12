@@ -39,10 +39,21 @@ export type HealthResponse = { ok: true; migrations: number };
 /** Every error response: `{ error: { code, message } }` with a non-2xx status. `message` is Romanian, shown to the user. */
 export const ApiError = z.object({ error: z.object({ code: z.string(), message: z.string() }) });
 
-// ── Auth (demo: passwordless, email + role, httpOnly session cookie) ──────────
+// ── Auth (email + password accounts; passwordless only for demo accounts; httpOnly session cookie) ──
 
-/** POST /api/auth/login — creates the account if the email is new. */
-export const LoginRequest = z.object({ email: z.email(), role: Role });
+/** The roles a new account can choose at sign-up. The other roles exist only in the demo seed. */
+export const SIGNUP_ROLES = ["creator", "business"] as const;
+export const SignupRole = z.enum(SIGNUP_ROLES);
+export const PASSWORD_MIN = 8;
+export const Password = z.string().min(PASSWORD_MIN).max(128);
+
+/** POST /api/auth/register — a new account with a password → Me (profileId null) + session cookie. 409 if the email exists. */
+export const RegisterRequest = z.object({ email: z.email(), password: Password, role: SignupRole });
+/** POST /api/auth/login with a password: an account made with /register. */
+export const PasswordLoginRequest = z.object({ email: z.email(), password: z.string().min(1).max(128) });
+/** POST /api/auth/login without a password: demo accounts only (demo email domain); creates a demo account if new. */
+export const DemoLoginRequest = z.object({ email: z.email(), role: Role });
+export const LoginRequest = z.union([PasswordLoginRequest, DemoLoginRequest]);
 /** GET /api/me (and the login response). `profileId` is null until the questionnaire is done. */
 export const Me = z.object({
   userId: z.string(),
@@ -261,6 +272,8 @@ export const NotificationList = z.object({ notifications: z.array(Notification),
 export const MarkReadRequest = z.object({ ids: z.array(z.string()).min(1).max(100) });
 
 export type ApiError = z.infer<typeof ApiError>;
+export type SignupRole = z.infer<typeof SignupRole>;
+export type RegisterRequest = z.infer<typeof RegisterRequest>;
 export type LoginRequest = z.infer<typeof LoginRequest>;
 export type Me = z.infer<typeof Me>;
 export type ChangePlanRequest = z.infer<typeof ChangePlanRequest>;

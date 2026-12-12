@@ -7,8 +7,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Role } from "@contract/domain";
-import type { StyleProfile } from "@contract/style";
-import { OnboardingError, analyzeStyle, hasStyle, saveProfile } from "./api";
+import { OnboardingError, saveProfile } from "./api";
 import { mainFollowers, type Answers } from "./flow";
 import {
   BUDGET_LABELS,
@@ -40,6 +39,7 @@ function factsFor(role: Role, a: Answers): [string, string][] {
         ["Urmăritori (cea mai mare platformă)", num(mainFollowers(a))],
         ["Engagement", pct(engagementRate(a))],
         ["Nișe", a.niches.map((n) => NICHE_LABELS[n]).join(", ")],
+        ...(a.bio.trim() ? [["Ce faci", a.bio.trim()] as [string, string]] : []),
         ["Publicul", a.ageRange ? `${a.ageRange} ani · ${gender(a.gender)} · ${a.topCities.join(", ")}` : "sărit"],
         ["De la", prices.length ? lei(Math.min(...prices.map(([, v]) => v))) : "—"],
       ];
@@ -127,7 +127,7 @@ export function EndScreen({ role, answers, tone, headingRef }: { role: Role; ans
             {status.message}
           </p>
           {status.needsLogin ? (
-            <Link href={`/intra?rol=${role}`} className="ob-press inline-flex h-14 items-center rounded-full border border-input px-8 text-base font-bold hover:border-foreground">
+            <Link href="/intra" className="ob-press inline-flex h-14 items-center rounded-full border border-input px-8 text-base font-bold hover:border-foreground">
               Intră în cont
             </Link>
           ) : (
@@ -138,7 +138,6 @@ export function EndScreen({ role, answers, tone, headingRef }: { role: Role; ans
         </div>
       )}
 
-      {hasStyle(role) && status.state === "saved" && <StyleBox role={role} id={status.id} answers={answers} />}
       {status.state === "saved" && status.mock && (
         <p className="mt-3 text-xs text-muted-foreground">Mod local: serverul nu are încă ruta profilului; răspunsurile au rămas în browser.</p>
       )}
@@ -146,94 +145,6 @@ export function EndScreen({ role, answers, tone, headingRef }: { role: Role; ans
       <div className="mt-8 flex justify-end max-lg:[&>*]:flex-1">
         <Button variant={tone} onClick={finish} state={status.state === "saving" ? "loading" : "idle"} disabled={status.state === "error"}>
           Vezi primele potriviri →
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-/** "Analizează automat": starts by itself, scans once, then shows palette, tone and content, each marked AI. */
-function StyleBox({ role, id, answers }: { role: "creator" | "business" | "videographer"; id: string; answers: Answers }) {
-  const [style, setStyle] = useState<StyleProfile | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [scanning, setScanning] = useState(false);
-  const started = useRef(false);
-
-  const run = () => {
-    if (started.current) return;
-    started.current = true;
-    setScanning(true);
-    setError(null);
-    analyzeStyle(role, id, answers)
-      .then((r) => setStyle(r.data))
-      .catch(() => {
-        setError("Analiza nu a mers. O poți porni din nou.");
-        started.current = false;
-      })
-      .finally(() => setScanning(false));
-  };
-
-  useEffect(() => {
-    const t = setTimeout(run, 900);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const conf = (field: "palette" | "tone" | "content") => Math.round((style?.confidence[field] ?? 0) * 100);
-  const tone = style?.tone;
-  const toneText = tone ? `${(tone.calmEnergetic ?? 3) >= 4 ? "energic" : "calm"}, ${(tone.formalRelaxed ?? 3) >= 4 ? "prietenos" : "elegant"}` : "";
-
-  return (
-    <div className={`ob-rise relative mt-4 overflow-hidden rounded-lg border border-border bg-card p-6 ${scanning ? "ob-scanning" : ""}`}>
-      <div className="ob-scan" aria-hidden="true" />
-      <div className="flex items-center justify-between gap-3">
-        <span className="ob-label">Stilul tău · 15% din potrivire</span>
-        <span className="ob-ai-tag">AI</span>
-      </div>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {style ? "Completat automat. Fiecare câmp e marcat AI și îl poți schimba oricând." : "Îl completăm automat din răspunsurile tale."}
-      </p>
-      {style && (
-        <dl className="ob-stagger mt-3">
-          {style.palette && (
-            <div className="ob-rise flex items-center justify-between gap-3 border-t border-border py-3 text-sm">
-              <dt className="text-muted-foreground">Paletă</dt>
-              <dd className="flex items-center gap-2">
-                {style.palette.map((c) => (
-                  <i key={c} className="ob-swatch size-8 rounded-md border border-border" style={{ backgroundColor: c }} title={c} />
-                ))}
-                <span className="ob-ai-tag">AI · {conf("palette")}%</span>
-              </dd>
-            </div>
-          )}
-          {tone && (
-            <div className="ob-rise flex items-center justify-between gap-3 border-t border-border py-3 text-sm">
-              <dt className="text-muted-foreground">Ton</dt>
-              <dd>
-                {toneText} <span className="ob-ai-tag">AI · {conf("tone")}%</span>
-              </dd>
-            </div>
-          )}
-          {style.content && (
-            <div className="ob-rise flex items-center justify-between gap-3 border-t border-border py-3 text-sm">
-              <dt className="text-muted-foreground">Conținut</dt>
-              <dd>
-                {style.content.pace === "fast" ? "ritm alert" : "ritm calm"}
-                {style.content.faceOnCamera ? ", cu fața în cadru" : ""} <span className="ob-ai-tag">AI · {conf("content")}%</span>
-              </dd>
-            </div>
-          )}
-        </dl>
-      )}
-      {error && (
-        <p className="mt-3 inline-flex items-center gap-2 text-sm text-destructive-text" role="alert">
-          <AlertIcon />
-          {error}
-        </p>
-      )}
-      <div className="mt-4">
-        <Button variant="ghost" block onClick={run} state={scanning ? "loading" : "idle"} disabled={Boolean(style)}>
-          {style ? "Stilul se editează din profil" : "Analizează automat"}
         </Button>
       </div>
     </div>

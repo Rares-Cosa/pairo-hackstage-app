@@ -12,19 +12,30 @@ import { ROLE_LABELS } from "./labels";
 /** Creator and event share the coral accent, the others violet (same as the onboarding screens). */
 const coral = (role: Role) => role === "creator" || role === "event";
 
-export function RolePicker({ value, onChange, label = "Rolul tău" }: { value: Role | null; onChange: (role: Role) => void; label?: string }) {
+/** `roles` limits the cards (sign-up offers only influencer and business); default: all five. */
+export function RolePicker<R extends Role = Role>({
+  value,
+  onChange,
+  label = "Rolul tău",
+  roles = ROLES as readonly Role[] as readonly R[],
+}: {
+  value: R | null;
+  onChange: (role: R) => void;
+  label?: string;
+  roles?: readonly R[];
+}) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKey = (e: KeyboardEvent, index: number) => {
     const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
-    const next = (index + step + ROLES.length) % ROLES.length;
+    const next = (index + step + roles.length) % roles.length;
     refs.current[next]?.focus();
-    onChange(ROLES[next] as Role);
+    onChange(roles[next] as R);
   };
   return (
-    <div role="radiogroup" aria-label={label} className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-      {ROLES.map((role, index) => {
+    <div role="radiogroup" aria-label={label} className={`grid grid-cols-2 gap-3 ${roles.length > 2 ? "sm:grid-cols-3" : ""}`}>
+      {roles.map((role, index) => {
         const on = value === role;
         const edge = on ? (coral(role) ? "border-highlight" : "border-primary") : "border-border hover:border-muted-foreground";
         return (
