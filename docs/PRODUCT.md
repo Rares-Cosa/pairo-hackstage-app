@@ -6,15 +6,24 @@ A web app that matches creators with businesses for brand partnerships: AI finds
 ## Who uses it
 - **Creator:** influencers, artists, anyone with an online presence.
 - **Business:** brands looking for creators to promote them.
+- Small creators count: a tight 15k community can beat a big, cold audience for a local business.
 - Later: more roles (videographers, editors).
+
+## Two core use cases
+1. **A business finds creators.** Local, national or international businesses look for social media collaborators.
+   Example (fictional): a local sneaker shop finds a creator in the same city with 15k Instagram followers and a tight community, who wants to earn from partnerships.
+2. **Instant recommendations from a brief.** Someone wants a clip in niche X: they describe the idea, what they need and the budget, and the platform instantly recommends who fits.
 
 ## The flow
 1. Sign up and choose a role: creator or business.
 2. Short click-based questionnaire:
-   - creators: audience size, content type, platforms;
-   - businesses: goals, budget, industry.
-3. AI returns the best matches, ranked, each with the reasons it fits.
-4. One click drafts a partnership pitch for a chosen match.
+   - creators: platforms + followers, niches (max 3), what they deliver + price from, city;
+   - businesses: reach (local / national / international) + city, industry, goals, budget.
+3. A business writes a **brief**: the idea, niche, deliverable (post, reel, video shoot…), platforms, budget.
+4. Instant ranked matches, each with 2–3 reasons it fits and the creator's price.
+5. One click drafts a partnership pitch for a chosen match.
+
+The exact shapes are in `contract/domain.ts`.
 
 ## Features
 The backlog lives in ClickUp → Features & Ideas → List, tagged `must have` (needed for the demo) or `nice to have`.

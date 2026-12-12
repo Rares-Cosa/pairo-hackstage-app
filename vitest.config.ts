@@ -6,5 +6,5 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
       "@contract": fileURLToPath(new URL("./contract", import.meta.url)),
     } },
-  test: { environment: "node", include: ["src/**/*.test.ts"] },
+  test: { environment: "node", include: ["src/**/*.test.ts", "contract/**/*.test.ts"] },
 });
