@@ -63,7 +63,7 @@ function useCountTo(target: number) {
   const [shown, setShown] = useState(target);
   const from = useRef(target);
   useEffect(() => {
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("ob-lite");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       setShown(target);
       from.current = target;
