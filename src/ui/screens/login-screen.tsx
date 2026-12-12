@@ -20,10 +20,10 @@ const ROLE_LABEL: Record<Role, string> = {
 
 const homeFor = (role: Role) => (role === "business" ? "/afacere" : "/oferte");
 
-export function LoginScreen() {
+export function LoginScreen({ initialRole }: { initialRole?: Role } = {}) {
   const router = useRouter();
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState<Role>("business");
+  const [role, setRole] = useState<Role>(initialRole ?? "business");
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
