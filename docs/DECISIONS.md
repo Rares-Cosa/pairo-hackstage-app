@@ -16,7 +16,7 @@ Newest on top. One entry per decision. Format:
 - Seed prices must stay in the real RO grid (nano 300–750 lei, micro 750–2,250 lei per post).
 - `PriceAdviceRequest.usageRights` + `USAGE_RIGHTS_SURCHARGE` (+30–50%).
 **Vote:** Architect ✅ one constant, one flag · Tester ✅ default tested · Security ✅ no new input risk · Business ✅ real prices make the demo credible · User ✅ creators see what rights are worth · Pitch ✅ sourced numbers for the business score → **6/6**
-**Note:** competitors stay unnamed (Rafael); the "below marketplace fees" line is used only once its figure is verified.
+**Note:** competitors stay unnamed (Rafael). Checked 12.12: the usual brand fee is also 10%, so the pitch line is "the creator keeps their full price; we charge once, not both sides" — not "cheaper". See `docs/MARKET.md`.
 
 ## 2026-12-12 — Contract v3: Rafael's round 2 (offer terms, revision/dispute, auto-release, reviews, plans, free-text brief)
 - `engagementRate` required (no "unknown" band).

@@ -14,7 +14,7 @@ Do not use: any "Europe only" figure (no reliable one exists), any "% of small b
 | 51% of marketers plan more nano-creator work, 53% more micro ✓ | 2026 | Influencer Marketing Hub, Benchmark Report 2026 |
 | Engagement on 1–10k accounts: TikTok 8.1% / Reels 7.9%; on 1M+ accounts: 7.6% / 4.5% ✓ | 2025 | Influencer Marketing Hub |
 | RO price per Instagram post: **nano €60–150, micro €150–450** (~750–2,250 lei); ad usage rights add **+30–50%** ✓ | 2026 | https://quasa.io/ro/media/cat-costa-un-influencer-in-romania-cand-tariful-nu-este-public |
-| Marketplace-type platforms take ~15% from the creator + 5–10% from the brand ~ | 2025–2026 | a competitor's pricing page (verify) |
+| A large creator marketplace: **brand fee 10%** added to the price (5% on its top paid plan) ✓ (search result of its own pricing page; the page blocks automated reading); **~15% taken from the creator** ~ (third-party reviews only, e.g. https://www.elev8or.io/blog/collabstr-review) | 2026 | the platform's pricing page + third-party reviews (checked 12.12) |
 | Advertising in RO: €818 m, online +19% ✓ | 2025 | BRAT |
 
 ## Pitch lines (Romanian, as spoken)
@@ -22,7 +22,9 @@ Do not use: any "Europe only" figure (no reliable one exists), any "% of small b
 2. „Avem peste 324.000 de conturi de creatori și un milion de IMM-uri (26 de milioane în UE). O postare micro costă 150–450 €, un preț pe care și-l permite orice afacere mică.”
 3. „Creatorii au de 3 ori engagement-ul brandurilor, iar peste jumătate dintre marketeri vor mai mult nano și micro.”
 
-**Commission argument:** our 10% is below typical marketplace fees (~15% + 5–10%, **unverified**). Rafael's rule: competitors are never named — say "below typical marketplace fees", only after the figure is verified.
+**Commission argument (checked 12.12, competitors never named — Rafael):** on the business side we are *not* cheaper (10% is the usual brand fee). The difference is the creator side: **we take nothing from the creator**. Say:
+„La noi, creatorul primește tot prețul lui. Comisionul de 10% îl plătește firma, o singură dată, nu din ambele părți.”
+Do **not** say "cheaper than other platforms" and do not quote the ~15% creator fee: it is not confirmed by a primary source.
 
 ## Rules for the repo
 - **Seed data (`demo/`):** fictional creators' prices stay inside the real grid — nano 300–750 lei, micro 750–2,250 lei per post; a reel slightly above. Otherwise the jury notices.
