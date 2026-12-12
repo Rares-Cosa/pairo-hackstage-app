@@ -89,12 +89,12 @@ function Results({ matches, brief, businessId }: { matches: Match[]; brief: Brie
     <>
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-semibold">Creatori și videografi</h2>
-        <div className="grid gap-4 lg:grid-cols-2">{people.map(card)}</div>
+        <div className="grid items-start gap-4 lg:grid-cols-2">{people.map(card)}</div>
       </section>
       {forEvent.length > 0 && (
         <section className="flex flex-col gap-4">
           <h2 className="text-xl font-semibold">Pentru eveniment</h2>
-          <div className="grid gap-4 lg:grid-cols-2">{forEvent.map(card)}</div>
+          <div className="grid items-start gap-4 lg:grid-cols-2">{forEvent.map(card)}</div>
         </section>
       )}
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-card">
@@ -135,7 +135,7 @@ function ZeroResults({ closest, suggestions, brief, businessId }: { closest: Mat
       {closest.length > 0 && (
         <section className="flex flex-col gap-4">
           <h2 className="text-xl font-semibold">Cei mai apropiați</h2>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid items-start gap-4 lg:grid-cols-2">
             {closest.map((m) => (
               <MatchCard key={m.creatorId} match={m} briefId={brief.id} businessId={businessId} />
             ))}

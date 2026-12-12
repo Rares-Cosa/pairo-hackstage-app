@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { ROLES, type Role } from "@contract/domain";
+import type { Role } from "@contract/domain";
 import { api } from "../api-client";
 import { errorMessage } from "../api-error";
 import { DEMO_ACCOUNTS, type DemoAccount } from "../demo-accounts";
@@ -9,16 +9,10 @@ import { Icon } from "../icons";
 import { Button } from "../components/button";
 import { ErrorState } from "../components/states";
 import { BrandMark } from "../components/brand-mark";
+import { RolePicker } from "../onboarding/role-picker";
 
-const ROLE_LABEL: Record<Role, string> = {
-  business: "Firmă",
-  creator: "Creator",
-  artist: "Artist",
-  videographer: "Videograf",
-  event: "Eveniment",
-};
-
-const homeFor = (role: Role) => (role === "business" ? "/afacere" : "/oferte");
+/** Every role lands on the command centre (M7); it renders the right home per role. */
+const HOME = "/centru";
 
 export function LoginScreen({ initialRole }: { initialRole?: Role } = {}) {
   const router = useRouter();
@@ -33,7 +27,7 @@ export function LoginScreen({ initialRole }: { initialRole?: Role } = {}) {
     setError(null);
     try {
       const me = await api.login(loginEmail, loginRole);
-      router.push(me.profileId ? homeFor(loginRole) : `/onboarding?rol=${loginRole}`);
+      router.push(me.profileId ? HOME : `/onboarding?rol=${loginRole}`);
     } catch (failure) {
       setError(errorMessage(failure));
       setBusy(null);
@@ -94,19 +88,7 @@ export function LoginScreen({ initialRole }: { initialRole?: Role } = {}) {
           </label>
           <fieldset className="flex flex-col gap-2">
             <legend className="pb-2 text-sm font-medium">Sunteți</legend>
-            <div className="flex flex-wrap gap-2">
-              {ROLES.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  aria-pressed={role === item}
-                  onClick={() => setRole(item)}
-                  className={`h-11 rounded-full border px-4 text-base ${role === item ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:bg-muted"}`}
-                >
-                  {ROLE_LABEL[item]}
-                </button>
-              ))}
-            </div>
+            <RolePicker value={role} onChange={setRole} label="Sunteți" />
           </fieldset>
           <Button type="submit" busy={busy === "form"} busyLabel="Se intră…">
             Intrați în cont
