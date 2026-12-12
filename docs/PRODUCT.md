@@ -1,30 +1,36 @@
 # Scoupl — product
 
-> Fill the TODOs together before writing feature code. Keep this page under one screen.
-
 ## One line
-An AI that matches creators with brands that fit them, and drafts the partnership pitch.
+A web app that matches creators with businesses for brand partnerships: AI finds the best matches, explains why each one fits, and drafts the pitch.
 
 ## Who uses it
-- **Creator:** TODO — who exactly (platform, audience size)?
-- **Brand:** TODO — who exactly (size, industry)?
+- **Creator:** influencers, artists, anyone with an online presence.
+- **Business:** brands looking for creators to promote them.
+- Later: more roles (videographers, editors).
 
-## The problem
-TODO — one sentence, with a real number if we have one (and its source).
+## The flow
+1. Sign up and choose a role: creator or business.
+2. Short click-based questionnaire:
+   - creators: audience size, content type, platforms;
+   - businesses: goals, budget, industry.
+3. AI returns the best matches, ranked, each with the reasons it fits.
+4. One click drafts a partnership pitch for a chosen match.
 
-## The demo flow (what the jury sees, ≤ 3 minutes)
-1. TODO
-2. TODO
-3. TODO
+## Features
+The backlog lives in ClickUp → Features & Ideas → List, tagged `must have` (needed for the demo) or `nice to have`.
+The team keeps the must haves and splits them in a 10-minute meeting.
 
-## In scope for the hackathon
-- TODO
+## Team roles
+- **Product + Backend + Pitch:** server, database, AI matching, final pitch.
+- **Frontend:** pages, questionnaire screens, dashboard.
+- **Design + Demo video:** look & feel, logo, screens, demo video.
 
-## Out of scope (say no to these)
-- TODO
+## Hackathon rules
+- No real people or companies in the data. Fictional test data only.
+- Every AI tool and library we use is listed in [AI-TOOLS.md](AI-TOOLS.md) (we must disclose them).
+- Push small, working changes often. Don't break `main`.
 
-## UI language
-TODO — English or Romanian.
-
-## How we win
-TODO — the judging criteria, and how the demo hits each one.
+## Still open
+- UI language (English assumed).
+- The judging criteria, and how the demo hits each one.
+- The exact demo script (≤ 3 minutes).

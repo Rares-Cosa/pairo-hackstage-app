@@ -1,0 +1,32 @@
+# AI tools and libraries we use
+
+The hackathon requires us to disclose them. Add a line in the same commit that starts using something new.
+
+## AI tools (used to build)
+
+| Tool | What for | Who |
+|------|----------|-----|
+| Claude Code (Anthropic, model Claude Opus 5.5) | writing code, docs, project setup | Rafael |
+
+## AI in the product
+
+| Service | What for |
+|---------|----------|
+| Claude API (`claude-opus-5-5`, via `@anthropic-ai/sdk`) | matching, match explanations, pitch drafts |
+
+## Libraries
+
+Exact versions are pinned in `package.json`.
+
+| Library | What for | License |
+|---------|----------|---------|
+| Next.js 16 | web framework (pages + API routes) | MIT |
+| React 19 | UI | MIT |
+| TypeScript 5.9 | types | Apache-2.0 |
+| Tailwind CSS 4 | styling (only our design tokens) | MIT |
+| @anthropic-ai/sdk | Claude API client | Apache-2.0 |
+| zod 4 | input validation | MIT |
+| Geist / Geist Mono (@fontsource-variable) | fonts | OFL-1.1 |
+| node:sqlite (built into Node ≥ 24) | database | MIT (Node.js) |
+| Vitest 5 | tests | MIT |
+| ESLint 9 + eslint-config-next | lint | MIT |
