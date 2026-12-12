@@ -28,7 +28,7 @@ export const SeedData = z.object({
   creators: z.array(CreatorProfile.extend(email)).default([]),
   artists: z.array(ArtistProfile.extend(email)).default([]),
   videographers: z.array(VideographerProfile.extend(email)).default([]),
-  businesses: z.array(BusinessProfile.extend({ ...email, website: z.url().optional() })).default([]),
+  businesses: z.array(BusinessProfile.extend(email)).default([]),
   events: z.array(EventProfile.extend(email)).default([]),
   briefs: z.array(Brief).default([]),
   offers: z.array(Offer).default([]),
@@ -44,12 +44,12 @@ export type SeedData = z.input<typeof SeedData>;
 
 export const seedUserId = (profileId: string) => `user-${profileId}`;
 
-function insertSeedProfile(db: DatabaseSync, profile: NewProfile & { email?: string; website?: string }): void {
+function insertSeedProfile(db: DatabaseSync, profile: NewProfile & { email?: string }): void {
   const now = nowIso();
   db.prepare("INSERT INTO users (id, email, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)").run(
     seedUserId(profile.id), profile.email ?? `${profile.id}@demo.collably.test`, profile.role, now, now,
   );
-  insertProfile(db, seedUserId(profile.id), profile, profile.website);
+  insertProfile(db, seedUserId(profile.id), profile);
 }
 
 function insertSeedReviews(db: DatabaseSync, data: z.infer<typeof SeedData>): void {

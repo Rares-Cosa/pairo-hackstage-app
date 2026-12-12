@@ -9,7 +9,8 @@ const base: Answers = { ...EMPTY_ANSWERS, email: "ana.pop@demo.collably.ro", cit
 const FILLED: Record<Role, Answers> = {
   creator: {
     ...base,
-    platforms: [{ platform: "instagram", band: "15-50k", followers: 15_000 }],
+    platforms: [{ platform: "instagram", band: "15-50k", followers: 15_000, handle: "@ana.pop" }],
+    collabTerms: ["usage-rights-ads"],
     interactions: 600,
     niches: ["sneakers-streetwear"],
     ageRange: "18-24",
@@ -17,7 +18,20 @@ const FILLED: Record<Role, Answers> = {
     topCities: ["Bacău", "Iași"],
     prices: { post: 820, "reel-short-video": 1_000 },
   },
-  business: { ...base, companyName: "Sneakers Corner", industry: "sneakers-streetwear", reach: "local", goals: ["sales"], budgetBand: "300-750" },
+  business: {
+    ...base,
+    companyName: "Sneakers Corner",
+    industry: "sneakers-streetwear",
+    offerings: ["physical-store", "online-shop"],
+    website: "sneakers-corner.example",
+    socials: { instagram: "https://www.instagram.com/sneakers.corner/" },
+    reach: "local",
+    goals: ["sales"],
+    successMetric: "code-sales",
+    budgetBand: "300-750",
+    ageRange: "18-24",
+    gender: "mixed",
+  },
   videographer: {
     ...base,
     travelRadiusKm: 50,
@@ -77,6 +91,25 @@ describe("onboarding → POST /api/profiles", () => {
   it("business: at most 2 goals, the city is always asked", () => {
     expect(missing("reach", { ...FILLED.business, reach: "national", city: "" }, "business")).not.toBeNull();
     expect(buildProfile("business", { ...FILLED.business, goals: ["sales", "awareness", "product-launch"] }).ok).toBe(false);
+  });
+
+  it("handles: '@ana', a pasted profile link or the bare name all save the bare handle", () => {
+    const built = buildProfile("business", FILLED.business);
+    if (!built.ok || built.body.role !== "business") throw new Error("expected a business body");
+    expect(built.body.socials).toEqual([{ platform: "instagram", handle: "sneakers.corner" }]);
+    expect(built.body.website).toBe("https://sneakers-corner.example");
+    const creator = buildProfile("creator", FILLED.creator);
+    if (!creator.ok || creator.body.role !== "creator") throw new Error("expected a creator body");
+    expect(creator.body.platforms[0]?.handle).toBe("ana.pop");
+  });
+
+  it("creator without a handle, business without any link or customer: the screen says what is missing", () => {
+    expect(missing("platforms", { ...FILLED.creator, platforms: [{ platform: "tiktok", band: "5-15k", followers: 9_000, handle: "" }] }, "creator")).toMatch(/numele de utilizator/);
+    expect(missing("platforms", { ...FILLED.creator, platforms: [{ platform: "tiktok", band: "5-15k", followers: 9_000, handle: "https://www.instagram.com/ana" }] }, "creator")).not.toBeNull();
+    expect(missing("links", { ...FILLED.business, website: "", socials: {} }, "business")).toMatch(/cel puțin un profil/);
+    expect(missing("links", { ...FILLED.business, website: "ftp://x" }, "business")).not.toBeNull();
+    expect(missing("customer", { ...FILLED.business, ageRange: null }, "business")).not.toBeNull();
+    expect(missing("company", { ...FILLED.business, offerings: [] }, "business")).toMatch(/vinzi/);
   });
 
   it("a missing answer stops the screen with words", () => {
