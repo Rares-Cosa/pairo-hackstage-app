@@ -64,11 +64,11 @@ describe("M4 negotiation limits", () => {
 describe("M5 KPI", () => {
   const m = { at: "7d", views: 20000, reach: 15000, likes: 900, comments: 60, shares: 30, saves: 210, linkClicks: 120, codeSales: 12 } as const;
   it("computes engagement, CPM, CPE and cost per sale", () => {
-    expect(computeKpi(600, m)).toEqual({ engagementRate: 0.08, cpm: 30, cpe: 0.5, costPerSale: 50 });
+    expect(computeKpi(600, m, 24000)).toEqual({ engagementRate: 0.08, engagementPerFollower: 0.05, cpm: 30, cpe: 0.5, costPerSale: 50 });
   });
   it("returns null instead of dividing by zero", () => {
     const zero = { ...m, views: 0, reach: 0, likes: 0, comments: 0, shares: 0, saves: 0, codeSales: 0 };
-    expect(computeKpi(600, zero)).toEqual({ engagementRate: null, cpm: null, cpe: null, costPerSale: null });
+    expect(computeKpi(600, zero, 0)).toEqual({ engagementRate: null, engagementPerFollower: null, cpm: null, cpe: null, costPerSale: null });
   });
   it("refuses a benchmark without a source", () => {
     expect(CpmBenchmark.safeParse({ platform: "instagram", cpmLei: 10, retrievedAt: "2026-12-12" }).success).toBe(false);

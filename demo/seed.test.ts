@@ -223,7 +223,11 @@ describe("the finished collaboration of-01 (M5)", () => {
     expect(daily).toHaveLength(7);
     expect(daily[0]?.views).toBe(seed.DEMO_COLLAB_METRICS[0]?.views);
     expect(daily.reduce((t, d) => t + d.views, 0)).toBe(seed.DEMO_COLLAB_METRICS[1]?.views);
-    expect(computeKpi(offer.amount, seed.DEMO_COLLAB_METRICS[2]!)).toEqual({ engagementRate: 0.3563, cpm: 318.79, cpe: 2.78, costPerSale: 67.86 });
+    const creator = seed.CREATORS.find((c) => c.id === offer.creatorId)!;
+    const followers = Math.max(...creator.platforms.map((p) => p.followers));
+    const kpi = computeKpi(offer.amount, seed.DEMO_COLLAB_METRICS[2]!, followers);
+    expect(kpi).toMatchObject({ engagementRate: 0.3563, cpm: 318.79, cpe: 2.78, costPerSale: 67.86 });
+    expect(kpi.engagementPerFollower).toBeGreaterThan(0.0171);
   });
 });
 

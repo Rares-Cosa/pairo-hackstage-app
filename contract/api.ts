@@ -149,7 +149,7 @@ export const CampaignResponse = z.object({
   threads: z.array(Thread),
   offers: z.array(Offer),
   cost: z.number().int(),
-  /** Set when the split exceeds the budget: the suggested fix, e.g. "480 lei pentru al treilea creator". */
+  /** Set when the split exceeds the budget: the suggested fix, e.g. "470 lei pentru al treilea creator" (each commission is rounded per offer). */
   overBudgetHint: z.string().nullable(),
 });
 /** POST /api/campaigns/[id]/replacements — the business approves the AI's replacement for a party who declined. */
