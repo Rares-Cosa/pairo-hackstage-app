@@ -1,6 +1,6 @@
 /*
  * Onboarding motion and the few Collably details tokens can't express (approved prototype: _landing-local/app.html).
- * Only transform / opacity animate; "Mod ușor" (html.ob-lite) and prefers-reduced-motion switch every motion off.
+ * Only transform / opacity animate; prefers-reduced-motion switches every motion off.
  * Curves: Open Props (biblioteca-design/7-externe/open-props@1.7.23).
  */
 :root {
@@ -182,7 +182,3 @@
   .ob-in, .ob-in-back, .ob-enter, .ob-rise, .ob-pop, .ob-shake, .ob-float, .ob-scanning .ob-scan { animation: none !important; }
   .ob-press, .ob-progress, .ob-chip-tick { transition: none !important; }
 }
-html.ob-lite .ob-in, html.ob-lite .ob-in-back, html.ob-lite .ob-enter, html.ob-lite .ob-rise, html.ob-lite .ob-pop,
-html.ob-lite .ob-shake, html.ob-lite .ob-float, html.ob-lite .ob-scanning .ob-scan, html.ob-lite .ob-btn-dots i { animation: none !important; }
-html.ob-lite .ob-press, html.ob-lite .ob-progress, html.ob-lite .ob-chip-tick { transition: none !important; }
-html.ob-lite .ob-float { filter: none; }

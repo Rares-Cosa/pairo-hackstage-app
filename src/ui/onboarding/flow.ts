@@ -83,12 +83,16 @@ export type Answers = {
   platforms: PlatformAnswer[];
   interactions: number | null;
   niches: Niche[];
+  /** Creator: what they make, in their own words (optional, shown to brands). */
+  bio: string;
   ageRange: AgeRange | null;
   gender: GenderChoice | null;
   topCities: string[];
   prices: Partial<Record<Deliverable, number>>;
   companyName: string;
   industry: Niche | null;
+  /** Business: its industry typed in, when the list has no exact fit (the listed one is still asked, for matching). */
+  industryText: string;
   reach: Reach | null;
   goals: Goal[];
   budgetBand: string | null;
@@ -113,12 +117,14 @@ export const EMPTY_ANSWERS: Answers = {
   platforms: [],
   interactions: null,
   niches: [],
+  bio: "",
   ageRange: null,
   gender: null,
   topCities: [],
   prices: {},
   companyName: "",
   industry: null,
+  industryText: "",
   reach: null,
   goals: [],
   budgetBand: null,
@@ -170,7 +176,8 @@ export function missing(id: StepId, a: Answers, role: Role): string | null {
       return priced(a, ARTIST_DELIVERABLES).length > 0 ? null : "Alege ce poți oferi.";
     case "company":
       if (!a.companyName.trim()) return "Scrie numele firmei.";
-      return a.industry ? null : "Alege domeniul.";
+      if (a.industry) return null;
+      return a.industryText.trim() ? "Alege și cel mai apropiat domeniu din listă: după el te potrivim." : "Alege domeniul.";
     case "reach":
       if (!a.reach) return "Alege unde sunt clienții.";
       // The city is always asked: the schema needs it for any reach (M3 personas use it).

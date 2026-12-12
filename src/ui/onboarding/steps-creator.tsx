@@ -1,12 +1,12 @@
 "use client";
 /** Creator screens (Rafael, 12.12): city · platforms · interactions · niches · audience (optional) · deliverables. */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { AGE_RANGES, NICHES, PLATFORMS, type Deliverable } from "@contract/domain";
 import { FOLLOWER_BANDS, engagementBand } from "@contract/onboarding";
 import { QUICK_CITIES } from "./cities";
 import { CREATOR_DELIVERABLES, mainFollowers, type PlatformAnswer } from "./flow";
 import { AGE_LABELS, DELIVERABLE_LABELS, FOLLOWER_LABELS, GENDER_CHOICES, NICHE_LABELS, PLATFORM_LABELS, lei } from "./labels";
-import { Badge, Chip, CityPicker, Group, Row, Stepper } from "./parts";
+import { Badge, Chip, CityPicker, Field, Group, Row, Stepper } from "./parts";
 import { suggestPrice } from "./price";
 import { engagementRate } from "./profile";
 import { toggle, type StepProps, type StepScreens } from "./steps-shared";
@@ -63,7 +63,7 @@ function useCountTo(target: number) {
   const [shown, setShown] = useState(target);
   const from = useRef(target);
   useEffect(() => {
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("ob-lite");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       setShown(target);
       from.current = target;
@@ -110,9 +110,10 @@ function InteractionsBody({ a, set }: StepProps) {
   );
 }
 
-export function NichesBody({ a, set, tone, hint }: StepProps) {
+export function NichesBody({ a, set, tone, hint, role }: StepProps) {
   return (
-    <div className="mt-6 flex flex-wrap gap-2">
+    <>
+      <div className="mt-6 flex flex-wrap gap-2">
       {NICHES.map((n) => (
         <Chip
           key={n}
@@ -128,7 +129,33 @@ export function NichesBody({ a, set, tone, hint }: StepProps) {
           {NICHE_LABELS[n]}
         </Chip>
       ))}
-    </div>
+      </div>
+      {role === "creator" && <BioField value={a.bio} onChange={(bio) => set({ bio })} />}
+    </>
+  );
+}
+
+/** Same cap as the profile's bio (contract/domain.ts → CreatorProfile.bio). */
+const BIO_MAX = 280;
+
+/** "Ce faci exact?": optional, in the creator's own words; brands see it on the public profile. */
+function BioField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const id = useId();
+  return (
+    <Field id={id} label="Ce faci exact? (opțional)">
+      <textarea
+        id={id}
+        value={value}
+        rows={3}
+        maxLength={BIO_MAX}
+        placeholder="ex. Recenzii de sneakers și ținute de stradă, în clipuri scurte"
+        onChange={(e) => onChange(e.target.value)}
+        className="ob-input w-full resize-none rounded-md border border-border bg-card p-4 text-base text-foreground placeholder:text-muted-foreground"
+      />
+      <span className="self-end font-mono text-xs tabular-nums text-muted-foreground">
+        {value.length}/{BIO_MAX}
+      </span>
+    </Field>
   );
 }
 

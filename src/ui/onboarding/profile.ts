@@ -43,6 +43,7 @@ function bodyFor(role: Role, a: Answers): unknown {
         location: RO(a.city),
         platforms: a.platforms.map((p) => ({ platform: p.platform, followers: p.followers, engagementRate: rate })),
         niches: a.niches,
+        bio: a.bio,
         deliverables: pricesOf(a, CREATOR_DELIVERABLES),
         audience: audienceOf(a),
       };
@@ -53,6 +54,7 @@ function bodyFor(role: Role, a: Answers): unknown {
         role,
         name: a.companyName.trim(),
         industry: a.industry,
+        industryText: a.industryText,
         reach: a.reach,
         location: RO(a.city),
         goals: a.goals,
@@ -108,7 +110,7 @@ export type Category = { title: string; facts: string[] };
 /** What the end screen says about the person: computed, never asked. */
 export function categoryOf(role: Role, a: Answers): Category {
   const niche = a.niches[0] ?? a.industry;
-  const nicheLabel = niche ? NICHE_LABELS[niche] : null;
+  const nicheLabel = (role === "business" && a.industryText.trim()) || (niche ? NICHE_LABELS[niche] : null);
   const city = a.city.trim();
   if (role === "creator") {
     const followers = mainFollowers(a);

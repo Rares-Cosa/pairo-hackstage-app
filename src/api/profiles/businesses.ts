@@ -8,10 +8,10 @@ type Row = Record<string, unknown>;
 export function insertBusiness(db: DatabaseSync, userId: string, profile: BusinessProfile, website?: string): void {
   const now = nowIso();
   db.prepare(
-    `INSERT INTO businesses (id, user_id, name, industry, reach, city, country, budget_min, budget_max, plan, website,
-       customer_age_range, customer_women_share, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO businesses (id, user_id, name, industry, industry_text, reach, city, country, budget_min, budget_max, plan, website,
+       customer_age_range, customer_women_share, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).run(
-    profile.id, userId, profile.name, profile.industry, profile.reach, profile.location.city,
+    profile.id, userId, profile.name, profile.industry, profile.industryText, profile.reach, profile.location.city,
     profile.location.country, profile.budget.min, profile.budget.max, profile.plan, website ?? null,
     profile.customer?.ageRange ?? null, profile.customer?.womenShare ?? null, now, now,
   );
@@ -28,6 +28,7 @@ export function getBusiness(db: DatabaseSync, id: string): BusinessProfile | und
     role: "business",
     name: row.name,
     industry: row.industry,
+    industryText: row.industry_text,
     reach: row.reach,
     location: { city: row.city, country: row.country },
     goals: goals.map((g) => g.goal),
