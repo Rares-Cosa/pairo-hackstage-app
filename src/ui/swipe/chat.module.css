@@ -1,0 +1,93 @@
+/* Chat dock motion — the approved FABRICA curves: one that lands (slight overshoot), one for appearances.
+   Brand colours only: violet (--primary) and coral (--highlight). transform/opacity only; off with reduced motion. */
+.panel {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 40;
+  width: min(75vw, 72rem);
+  height: 75vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: bottom left;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-top-color: rgb(255 255 255 / 0.22);
+  background: color-mix(in srgb, var(--card) 84%, transparent);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: var(--shadow-lg);
+  animation: open 400ms cubic-bezier(0.32, 1.2, 0.58, 1) both;
+}
+.closing {
+  animation: close 250ms cubic-bezier(0.3, 0, 1, 1) both;
+}
+@keyframes open {
+  from { opacity: 0; transform: scale(0.08); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes close {
+  to { opacity: 0; transform: scale(0.08); }
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 18rem 1fr;
+  min-height: 0;
+  flex: 1;
+}
+
+/* The logo's two circles grow out of the button and fade: violet first, coral 60 ms later. */
+.burst {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  z-index: 39;
+  pointer-events: none;
+}
+.burst::before,
+.burst::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  animation: burst 400ms cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+.burst::before { background: var(--primary); }
+.burst::after { background: var(--highlight); animation-delay: 60ms; }
+@keyframes burst {
+  from { opacity: 0.5; transform: scale(1); }
+  to { opacity: 0; transform: scale(10); }
+}
+
+.launcher .dotA,
+.launcher .dotB {
+  transition: transform 250ms cubic-bezier(0.32, 1.42, 0.58, 1);
+}
+.launcher:hover .dotA { transform: translateX(-3px); }
+.launcher:hover .dotB { transform: translateX(3px); }
+
+.cascade > * { animation: rise 400ms cubic-bezier(0.22, 0.8, 0.24, 1) both; }
+.cascade > *:nth-child(2) { animation-delay: 50ms; }
+.cascade > *:nth-child(3) { animation-delay: 100ms; }
+.cascade > *:nth-child(4) { animation-delay: 150ms; }
+.cascade > *:nth-child(5) { animation-delay: 200ms; }
+.cascade > *:nth-child(n + 6) { animation-delay: 250ms; }
+.bubble { animation: rise 250ms cubic-bezier(0.22, 0.8, 0.24, 1) both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 640px) {
+  .panel { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; height: 88vh; }
+  .body { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .closing, .burst::before, .burst::after, .cascade > *, .bubble { animation: none; }
+  .launcher .dotA, .launcher .dotB { transition: none; }
+}

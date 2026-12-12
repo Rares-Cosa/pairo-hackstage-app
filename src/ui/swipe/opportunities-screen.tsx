@@ -9,7 +9,8 @@ import type { Goal } from "@contract/domain";
 import { DELIVERABLE_LABELS, NICHE_LABELS, PLATFORM_LABELS } from "../onboarding/labels";
 import { businessById, opportunitiesFor, sellerFor, type Opportunity, type SellerRole } from "./logic";
 import { Chip, Tabs } from "./parts";
-import { requestsForSeller, swipe, useSwipe, type SwipeRequest } from "./store";
+import { openChat } from "./chat";
+import { chatKey, requestsForSeller, swipe, useSwipe, type SwipeRequest } from "./store";
 
 /** The business's goals, said from the creator's side (onboarding labels are in the business's first person). */
 const INTEREST: Record<Goal, string> = { awareness: "să fie cunoscută", sales: "vânzări", "product-launch": "lansare de produs", "event-promotion": "promovare eveniment", "content-production": "conținut pentru reclame" };
@@ -67,6 +68,7 @@ function RequestRow({ r }: { r: SwipeRequest }) {
         </span>
       </span>
       <StateBadge tone={s.tone}>{s.label}</StateBadge>
+      {r.status !== "declined" && <Button variant="secondary" onClick={() => openChat(chatKey(r.businessId, r.creatorId))}>Mesaj</Button>}
     </li>
   );
 }

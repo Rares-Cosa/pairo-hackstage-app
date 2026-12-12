@@ -148,8 +148,8 @@ export function trackRecord(creatorId: string): { collabs: CollabResult[]; resul
   return { collabs, results: totals(collabs) };
 }
 
-export type CreatorRow = { id: string; name: string; city: string; niches: Niche[]; followers: number; results: Results; collabs: CollabResult[]; bestValue: boolean };
-export const CREATOR_SORTS = ["roas", "revenue", "sales", "costPerSale"] as const;
+export type CreatorRow = { id: string; name: string; city: string; niches: Niche[]; followers: number; engagementRate: number; results: Results; collabs: CollabResult[]; bestValue: boolean };
+export const CREATOR_SORTS = ["roas", "revenue", "sales", "costPerSale", "followers"] as const;
 export type CreatorSort = (typeof CREATOR_SORTS)[number];
 
 const SORT_KEY: Record<CreatorSort, (r: Results) => number> = {
@@ -157,21 +157,28 @@ const SORT_KEY: Record<CreatorSort, (r: Results) => number> = {
   revenue: (r) => r.revenueLei,
   sales: (r) => r.sales,
   costPerSale: (r) => -(r.costPerSale ?? Number.POSITIVE_INFINITY),
+  followers: () => 0,
 };
 
 /**
- * Creators who already have results, sorted. `bestValue` = on the engine's Pareto frontier of
- * ROAS against the average price per collaboration: nobody brings more per leu for less money.
+ * Creators sorted by results relative to cost. `withoutResults` adds the ones with no collaboration yet, after the others.
+ * `bestValue` = on the engine's Pareto frontier of ROAS against the average price per collaboration:
+ * nobody brings more per leu for less money.
  */
-export function creatorRows(sort: CreatorSort = "roas", niche?: Niche): CreatorRow[] {
+export function creatorRows(sort: CreatorSort = "roas", niche?: Niche, withoutResults = false): CreatorRow[] {
   const rows = CREATORS.filter((c) => !niche || c.niches.includes(niche)).flatMap((c) => {
     const { collabs, results } = trackRecord(c.id);
-    if (collabs.length === 0) return [];
+    if (collabs.length === 0 && !withoutResults) return [];
     const followers = c.platforms.reduce((t, p) => t + p.followers, 0);
-    return [{ id: c.id, name: c.displayName, city: c.location.city, niches: c.niches, followers, results, collabs, bestValue: false }];
+    const engagementRate = Math.max(...c.platforms.map((p) => p.engagementRate));
+    return [{ id: c.id, name: c.displayName, city: c.location.city, niches: c.niches, followers, engagementRate, results, collabs, bestValue: false }];
   });
-  const frontier = new Set(paretoFrontier(rows.map((r) => ({ id: r.id, score: r.results.roas ?? 0, priceLei: r.results.costLei / r.results.collabs }))));
-  return rows.map((r) => ({ ...r, bestValue: frontier.has(r.id) })).sort((a, b) => SORT_KEY[sort](b.results) - SORT_KEY[sort](a.results));
+  const proven = rows.filter((r) => r.results.collabs > 0);
+  const frontier = new Set(paretoFrontier(proven.map((r) => ({ id: r.id, score: r.results.roas ?? 0, priceLei: r.results.costLei / r.results.collabs }))));
+  const key = (r: CreatorRow) => (sort === "followers" ? r.followers : SORT_KEY[sort](r.results));
+  return rows
+    .map((r) => ({ ...r, bestValue: frontier.has(r.id) }))
+    .sort((a, b) => Number(b.results.collabs > 0) - Number(a.results.collabs > 0) || key(b) - key(a));
 }
 
 /** Creators a business would see first: its niche, best value and ROAS first. */
