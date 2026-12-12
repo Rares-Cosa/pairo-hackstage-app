@@ -10,6 +10,7 @@ import { NICHE_LABEL } from "../labels";
 import { filterOptions, filterRows, type DirectoryFilter, type DirectoryRow } from "./directory-data";
 import { Face } from "./home-widgets";
 import { SectionTitle } from "./parts";
+import { profileHrefFor } from "../profile/profile-data";
 
 const PAGE = 12;
 const FIELD = "h-11 rounded-full border border-input bg-card px-4 text-base";
@@ -59,7 +60,7 @@ export function Directory({ title, rows, noun, more }: { title: string; rows: Di
             <li key={r.id} className="flex items-start gap-4 border-b border-border py-4">
               <Face id={r.id} name={r.name} />
               <div className="flex min-w-0 flex-col gap-1">
-                <span className="font-semibold">{r.name}</span>
+                <Link href={profileHrefFor(r.id)} className="font-semibold underline-offset-4 hover:underline">{r.name}</Link>
                 <span className="flex items-center gap-1 text-sm text-muted-foreground">
                   <Icon name="map-pin" /> {r.city} · {r.niches.map((n) => NICHE_LABEL[n]).join(", ")}
                 </span>

@@ -1,7 +1,8 @@
 "use client";
-/** M12 "Ce face Collably": the FEATURES registry as one page. */
+/** "Cum funcționează" (/ce-face): steps per role, prices and commissions, the KPI dictionary, then every feature (M12). */
 import { Panel, StateBadge } from "../components/states";
 import { FEATURES } from "./features";
+import { KpiGlossary, PricesAndCommissions, RoleSteps } from "./how-it-works";
 import { STATUS_LABEL } from "./parts";
 
 const TONE = { live: "success", demo: "info", soon: "neutral" } as const;
@@ -10,14 +11,18 @@ export function FeaturesPage() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">Ce face Collably</h1>
-        <p className="text-base text-muted-foreground">Fiecare funcție: ce face, cum și ce câștigați. În demo, datele sunt fictive.</p>
+        <h1 className="text-2xl font-semibold">Cum funcționează</h1>
+        <p className="text-base text-muted-foreground">Ce puteți face, cât costă și cum calculăm fiecare cifră. În demo, datele sunt fictive.</p>
       </div>
+      <RoleSteps />
+      <PricesAndCommissions />
+      <KpiGlossary />
+      <h2 className="text-xl font-semibold">Toate funcțiile</h2>
       <div className="grid gap-4 md:grid-cols-2">
         {FEATURES.map((f) => (
           <Panel key={f.id} className="flex flex-col gap-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-semibold">{f.name}</h2>
+              <h3 className="text-lg font-semibold">{f.name}</h3>
               <span className="flex gap-2">
                 {f.plan === "pro" && <StateBadge tone="neutral" icon="lock">Pro</StateBadge>}
                 <StateBadge tone={TONE[f.status]}>{STATUS_LABEL[f.status]}</StateBadge>

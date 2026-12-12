@@ -13,21 +13,39 @@ import { BrandMark } from "./brand-mark";
 import { ButtonLink } from "./button";
 import { Loading } from "./states";
 
-const BUSINESS_NAV = [
-  { href: "/centru", label: "Centru" },
-  { href: "/afacere", label: "Acasă" },
+type NavItem = { href: string; label: string; also?: string[] };
+
+const BUSINESS_NAV: NavItem[] = [
+  { href: "/centru", label: "Acasă" },
+  { href: "/creatori", label: "Creatori", also: ["/profil/creator/"] },
   { href: "/cereri", label: "Cereri" },
-  { href: "/creatori", label: "Creatori" },
-  { href: "/brief", label: "Brief nou" },
-  { href: "/oferte", label: "Oferte" },
-  { href: "/ce-face", label: "Ce face Collably" },
+  { href: "/oferte", label: "Oferte", also: ["/brief", "/potriviri", "/campanie", "/colaborari"] },
 ];
-const PARTY_NAV = [
-  { href: "/centru", label: "Centru" },
-  { href: "/afaceri", label: "Afaceri" },
-  { href: "/oferte", label: "Oferte" },
-  { href: "/ce-face", label: "Ce face Collably" },
+const PARTY_NAV: NavItem[] = [
+  { href: "/centru", label: "Acasă" },
+  { href: "/afaceri", label: "Afaceri", also: ["/profil/afacere/"] },
+  { href: "/oferte", label: "Oferte", also: ["/colaborari"] },
 ];
+const HELP: NavItem = { href: "/ce-face", label: "Cum funcționează" };
+
+/** The logged-in account's own public profile ("Profil" in the menu); null for roles without one. */
+export function ownProfileHref(me: Me): string | null {
+  if (me.role === "business") return `/profil/afacere/${me.profileId ?? "bz-01"}`;
+  if (me.role === "creator") return `/profil/creator/${me.profileId ?? "cr-01"}`;
+  return null;
+}
+
+function menuFor(me: Me): NavItem[] {
+  const base = me.role === "business" ? BUSINESS_NAV : PARTY_NAV.filter((item) => me.role !== "event" || item.href !== "/afaceri");
+  const own = ownProfileHref(me);
+  return [...base, ...(own ? [{ href: own, label: "Profil", also: me.role === "business" ? ["/afacere"] : [] }] : []), HELP];
+}
+
+/** Active = this page or one of its sub-pages; another party's profile counts under the list it came from. */
+function isActive(item: NavItem, pathname: string, own: string | null): boolean {
+  if (pathname === own) return item.href === own;
+  return pathname.startsWith(item.href) || (item.also ?? []).some((p) => pathname === p || pathname.startsWith(p));
+}
 
 /** Header + session for every signed-in screen. Children get the logged-in user. */
 export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
@@ -49,7 +67,8 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
   }
 
   const me = state.data;
-  const nav = me.role === "business" ? BUSINESS_NAV : PARTY_NAV.filter((item) => me.role !== "event" || item.href !== "/afaceri");
+  const nav = menuFor(me);
+  const own = ownProfileHref(me);
   const logout = async () => {
     await api.logout();
     router.push("/intra");
@@ -65,7 +84,7 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
           {/* Phone: the menu drops to its own full-width row and wraps, so no link is cut off. */}
           <nav aria-label="Meniu" className="order-last flex w-full flex-wrap items-center gap-1 md:order-none md:w-auto md:min-w-0 md:flex-1 md:flex-nowrap">
             {nav.map((item) => {
-              const active = pathname.startsWith(item.href);
+              const active = isActive(item, pathname, own);
               return (
                 <Link
                   key={item.href}

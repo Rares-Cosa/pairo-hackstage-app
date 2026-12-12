@@ -25,7 +25,7 @@ function Bar({ budget }: { budget: Results["budget"] }) {
 }
 
 export function ResultsWidget({ results, role }: { results: Results; role: "business" | "creator" }) {
-  const { budget, tiles, per100, estimated } = results;
+  const { budget, tiles, per100, estimated, basis } = results;
   return (
     <Panel className="flex flex-col gap-6">
       <SectionTitle featureId="m5">{role === "business" ? "Buget și rezultate" : "Câștiguri și rezultate"}</SectionTitle>
@@ -33,18 +33,19 @@ export function ResultsWidget({ results, role }: { results: Results; role: "busi
         <span className="text-sm text-muted-foreground">{budget.label}</span>
         <span className="font-mono text-2xl font-semibold tabular-nums">
           {formatLei(budget.spentLei)}
-          <span className="text-base font-normal text-muted-foreground"> {role === "business" ? "investiți" : "câștigați"}</span>
+          <span className="text-base font-normal text-muted-foreground"> {role === "business" ? "cheltuiți, cu comisionul" : "câștigați"}</span>
         </span>
       </div>
       {role === "business" && <Bar budget={budget} />}
       {per100 && (
         <p className="text-base">
-          Fiecare {formatLei(100)} {role === "business" ? "investiți" : "primiți"} au adus{" "}
+          Fiecare {formatLei(100)} {role === "business" ? "dați creatorului" : "primiți"} au adus{" "}
           <span className="font-mono tabular-nums">{formatNumber(per100.views)}</span> vizualizări,{" "}
           <span className="font-mono tabular-nums">{formatNumber(per100.engagements)}</span> interacțiuni și{" "}
           <span className="font-mono tabular-nums">{formatDecimal(per100.sales)}</span> vânzări.
         </p>
       )}
+      {basis && <p className="text-sm text-muted-foreground">{basis}</p>}
       {estimated && <p className="text-sm text-muted-foreground">Încă nicio colaborare încheiată: cifrele sunt estimate pentru un reel la prețul vostru.</p>}
       <div className={`grid gap-4 sm:grid-cols-2 ${tiles.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         {tiles.map((k) => <KpiTile key={k.id} kpi={k} />)}
