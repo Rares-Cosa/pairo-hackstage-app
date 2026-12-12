@@ -40,7 +40,7 @@ CREATE TABLE style_colors (
 CREATE TABLE style_formats (
   owner_type  TEXT NOT NULL,
   owner_id    TEXT NOT NULL,
-  format      TEXT NOT NULL CHECK (format IN ('post','story','reel-short-video','long-video','video-shoot','ugc')),
+  format      TEXT NOT NULL CHECK (format IN ('post','story','reel-short-video','long-video','video-shoot','ugc','live-set','product-placement','jingle-license','appearance')),
   PRIMARY KEY (owner_type, owner_id, format),
   FOREIGN KEY (owner_type, owner_id) REFERENCES style_profiles(owner_type, owner_id) ON DELETE CASCADE
 );
@@ -87,11 +87,11 @@ CREATE INDEX personas_age ON personas(age_range);
 -- ── 5. Campaign ideas (M1) — cached per brief × party ────────────────────────
 CREATE TABLE campaign_ideas (
   brief_id               TEXT NOT NULL REFERENCES briefs(id) ON DELETE CASCADE,
-  creator_id             TEXT NOT NULL,                                -- creator or videographer
+  creator_id             TEXT NOT NULL,                                -- any party
   position               INTEGER NOT NULL CHECK (position BETWEEN 1 AND 3),
   type                   TEXT NOT NULL CHECK (type IN ('unboxing-review','behind-the-scenes','tutorial','giveaway','in-store-event','three-episode-series','ugc-for-ads','tiktok-trend','testimonial-day-with','local-collab-discount-code','product-shoot','brand-film','ad-clip-pack','event-filming','monthly-content')),
   concept                TEXT NOT NULL CHECK (length(concept) BETWEEN 1 AND 200),
-  format                 TEXT NOT NULL CHECK (format IN ('post','story','reel-short-video','long-video','video-shoot','ugc')),
+  format                 TEXT NOT NULL CHECK (format IN ('post','story','reel-short-video','long-video','video-shoot','ugc','live-set','product-placement','jingle-license','appearance')),
   platform               TEXT NOT NULL CHECK (platform IN ('instagram','tiktok','youtube','facebook')),
   why                    TEXT NOT NULL CHECK (length(why) BETWEEN 1 AND 200),
   estimated_views        INTEGER CHECK (estimated_views >= 0),         -- formula, never the model
@@ -106,7 +106,7 @@ CREATE TABLE campaign_ideas (
 
 -- ── 6. AI ↔ AI negotiation (M4) ──────────────────────────────────────────────
 CREATE TABLE creator_agent_rules (                                       -- edited only by the human owner
-  creator_id    TEXT PRIMARY KEY,                                      -- creator or videographer
+  creator_id    TEXT PRIMARY KEY,                                      -- any delivering party
   min_price     INTEGER NOT NULL CHECK (min_price >= 0),
   max_discount  REAL NOT NULL CHECK (max_discount BETWEEN 0 AND 0.5),
   available     INTEGER NOT NULL DEFAULT 1 CHECK (available IN (0,1)),
@@ -121,7 +121,7 @@ CREATE TABLE creator_refused_niches (
 );
 
 CREATE TABLE business_agent_rules (
-  business_id  TEXT PRIMARY KEY REFERENCES businesses(id) ON DELETE CASCADE,
+  business_id  TEXT PRIMARY KEY,                                      -- business or event
   max_price    INTEGER NOT NULL CHECK (max_price >= 0),
   created_at   TEXT NOT NULL,
   updated_at   TEXT NOT NULL
@@ -138,8 +138,9 @@ CREATE TABLE email_skill_custom_rules (                                  -- the 
 CREATE TABLE negotiation_threads (
   id           TEXT PRIMARY KEY,
   brief_id     TEXT NOT NULL REFERENCES briefs(id) ON DELETE CASCADE,
-  business_id  TEXT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  business_id  TEXT NOT NULL,                                         -- the paying side: business or event
   creator_id   TEXT NOT NULL,
+  campaign_id  TEXT REFERENCES campaigns(id) ON DELETE CASCADE,
   status       TEXT NOT NULL CHECK (status IN ('running','awaiting_approval','approved','stopped')),
   offer_id     TEXT REFERENCES offers(id),
   created_at   TEXT NOT NULL,

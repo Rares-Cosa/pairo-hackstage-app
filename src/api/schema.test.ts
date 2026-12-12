@@ -7,13 +7,16 @@ import {
   DELIVERABLES,
   GOALS,
   NICHES,
+  PARTY_ROLES,
   PLAN_IDS,
   PLATFORMS,
   REACHES,
   ROLES,
 } from "@contract/domain";
-import { OFFER_STATUSES } from "@contract/offers";
+import { Allocation, OFFER_STATUSES } from "@contract/offers";
 import { CAMPAIGN_TYPES } from "@contract/campaigns";
+import { ARTIST_KINDS, MUSIC_GENRES } from "@contract/artist";
+import { EVENT_KINDS } from "@contract/event";
 import { EQUIPMENT_LEVELS, VIDEO_SPECIALTIES } from "@contract/videographer";
 import { NegotiationMessage, THREAD_STATUSES } from "@contract/negotiation";
 import { METRIC_CHECKPOINTS } from "@contract/collabs";
@@ -53,10 +56,20 @@ const EXPECTED: Record<string, readonly string[]> = {
   "businesses.reach": REACHES,
   "businesses.plan": PLAN_IDS,
   "business_goals.goal": GOALS,
+  "artists.kind": ARTIST_KINDS,
+  "artist_genres.genre": MUSIC_GENRES,
+  "artist_prices.deliverable": DELIVERABLES,
+  "artist_platforms.platform": PLATFORMS,
+  "events.kind": EVENT_KINDS,
+  "event_niches.niche": NICHES,
+  "event_seeking.role": PARTY_ROLES.filter((r) => r !== "event"),
   "briefs.niche": NICHES,
-  "briefs.deliverable": DELIVERABLES,
+  "brief_deliverables.deliverable": DELIVERABLES,
+  "brief_seeking.role": PARTY_ROLES,
   "briefs.reach": REACHES,
   "brief_platforms.platform": PLATFORMS,
+  "campaign_allocations.deliverable": DELIVERABLES,
+  "campaign_allocations.source": Allocation.shape.source.options,
   "offers.deliverable": DELIVERABLES,
   "offers.status": OFFER_STATUSES,
   "offer_events.status": OFFER_STATUSES,
@@ -97,7 +110,7 @@ describe("schema CHECK lists equal contract lists", () => {
   it("applies cleanly with foreign keys on", () => {
     const db = new DatabaseSync(":memory:");
     db.exec("PRAGMA foreign_keys = ON;");
-    expect(migrate(db, DIR).length).toBeGreaterThanOrEqual(2);
+    expect(migrate(db, DIR).length).toBeGreaterThanOrEqual(3);
     expect(db.prepare("PRAGMA foreign_key_check").all()).toEqual([]);
   });
 });

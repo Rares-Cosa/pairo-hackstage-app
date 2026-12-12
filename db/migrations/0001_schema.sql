@@ -1,14 +1,15 @@
 -- Scoupl — schema v1. Owner: `api`. Shapes and enum lists come from contract/ (CHECK lists are tested against it:
 -- src/api/schema.test.ts). Rules: text ids · lei as INTEGER · times as ISO-8601 UTC TEXT · JSON only for raw AI output
 -- and field_sources/confidence · offer status changes only through offer_events · every AI text points to ai_runs.
--- Creator and videographer ids share one id space (random UUIDs), so offers/ideas/threads reference either by
--- `creator_id` (the contract's name); the API checks which table it belongs to.
+-- All profile ids (creator, artist, videographer, business, event) share one id space (random UUIDs). The paying side
+-- (`business_id`: business or event) and the delivering side (`creator_id`: creator, artist, videographer or event)
+-- are polymorphic, so they carry no FK; the API resolves which table a profile id belongs to (src/api/profiles).
 
 -- ── 1. Accounts ──────────────────────────────────────────────────────────────
 CREATE TABLE users (
   id          TEXT PRIMARY KEY,
   email       TEXT NOT NULL UNIQUE COLLATE NOCASE,
-  role        TEXT NOT NULL CHECK (role IN ('creator','business','videographer')),
+  role        TEXT NOT NULL CHECK (role IN ('creator','artist','videographer','business','event')),
   created_at  TEXT NOT NULL,
   updated_at  TEXT NOT NULL
 );
@@ -58,7 +59,7 @@ CREATE INDEX platform_presences_platform ON platform_presences(platform);
 
 CREATE TABLE creator_prices (
   creator_id   TEXT NOT NULL REFERENCES creators(id) ON DELETE CASCADE,
-  deliverable  TEXT NOT NULL CHECK (deliverable IN ('post','story','reel-short-video','long-video','video-shoot','ugc')),
+  deliverable  TEXT NOT NULL CHECK (deliverable IN ('post','story','reel-short-video','long-video','video-shoot','ugc','live-set','product-placement','jingle-license','appearance')),
   price_from   INTEGER NOT NULL CHECK (price_from >= 0),
   PRIMARY KEY (creator_id, deliverable)
 );
@@ -142,10 +143,9 @@ CREATE INDEX ai_runs_prompt ON ai_runs(prompt_id, created_at);
 -- ── 4. Briefs & matching ─────────────────────────────────────────────────────
 CREATE TABLE briefs (
   id           TEXT PRIMARY KEY,
-  business_id  TEXT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  business_id  TEXT NOT NULL,                                         -- business or event (the paying side)
   idea         TEXT NOT NULL CHECK (length(idea) BETWEEN 10 AND 600),
   niche        TEXT NOT NULL CHECK (niche IN ('fashion','sneakers-streetwear','beauty','fitness','food-drinks','travel','tech','gaming','music','art-design','home-living','parenting','local-life')),
-  deliverable  TEXT NOT NULL CHECK (deliverable IN ('post','story','reel-short-video','long-video','video-shoot','ugc')),
   budget_min   INTEGER NOT NULL CHECK (budget_min >= 0),
   budget_max   INTEGER NOT NULL CHECK (budget_max >= budget_min),
   reach        TEXT NOT NULL CHECK (reach IN ('local','national','international')),
@@ -158,6 +158,20 @@ CREATE TABLE briefs (
 );
 CREATE INDEX briefs_business ON briefs(business_id, created_at);
 CREATE INDEX briefs_public ON briefs(is_public, niche, created_at);
+
+CREATE TABLE brief_deliverables (
+  brief_id     TEXT NOT NULL REFERENCES briefs(id) ON DELETE CASCADE,
+  deliverable  TEXT NOT NULL CHECK (deliverable IN ('post','story','reel-short-video','long-video','video-shoot','ugc','live-set','product-placement','jingle-license','appearance')),
+  position     INTEGER NOT NULL CHECK (position BETWEEN 1 AND 4),
+  PRIMARY KEY (brief_id, deliverable)
+);
+CREATE INDEX brief_deliverables_deliverable ON brief_deliverables(deliverable);
+
+CREATE TABLE brief_seeking (
+  brief_id  TEXT NOT NULL REFERENCES briefs(id) ON DELETE CASCADE,
+  role      TEXT NOT NULL CHECK (role IN ('creator','artist','videographer','event')),
+  PRIMARY KEY (brief_id, role)
+);
 
 CREATE TABLE brief_platforms (
   brief_id  TEXT NOT NULL REFERENCES briefs(id) ON DELETE CASCADE,
@@ -177,7 +191,7 @@ CREATE TABLE applications (
 
 CREATE TABLE pitches (                                                   -- AI pitch, cached per brief × party
   brief_id    TEXT NOT NULL REFERENCES briefs(id) ON DELETE CASCADE,
-  creator_id  TEXT NOT NULL,
+  creator_id  TEXT NOT NULL,                                          -- any party
   subject     TEXT NOT NULL,
   body        TEXT NOT NULL,
   ai_run_id   TEXT NOT NULL REFERENCES ai_runs(id),
@@ -190,19 +204,31 @@ CREATE TABLE pitches (                                                   -- AI p
 CREATE TABLE campaigns (                                                 -- one brief, 2–5 offers (one per creator)
   id           TEXT PRIMARY KEY,
   brief_id     TEXT NOT NULL REFERENCES briefs(id),
-  business_id  TEXT NOT NULL REFERENCES businesses(id),
+  business_id  TEXT NOT NULL,                                         -- business or event
   name         TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 80),
+  budget_lei   INTEGER NOT NULL CHECK (budget_lei >= 0),
   created_at   TEXT NOT NULL,
   updated_at   TEXT NOT NULL
+);
+
+CREATE TABLE campaign_allocations (
+  campaign_id  TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+  position     INTEGER NOT NULL CHECK (position BETWEEN 1 AND 5),
+  creator_id   TEXT NOT NULL,
+  deliverable  TEXT NOT NULL CHECK (deliverable IN ('post','story','reel-short-video','long-video','video-shoot','ugc','live-set','product-placement','jingle-license','appearance')),
+  amount_lei   INTEGER NOT NULL CHECK (amount_lei >= 1),
+  source       TEXT NOT NULL CHECK (source IN ('ai','manual')),
+  PRIMARY KEY (campaign_id, position),
+  UNIQUE (campaign_id, creator_id)
 );
 
 CREATE TABLE offers (
   id              TEXT PRIMARY KEY,
   brief_id        TEXT NOT NULL REFERENCES briefs(id),
-  business_id     TEXT NOT NULL REFERENCES businesses(id),
-  creator_id      TEXT NOT NULL,                                       -- creator or videographer (the delivering side)
+  business_id     TEXT NOT NULL,                                       -- the paying side: business or event
+  creator_id      TEXT NOT NULL,                                       -- the delivering side
   campaign_id     TEXT REFERENCES campaigns(id),
-  deliverable     TEXT NOT NULL CHECK (deliverable IN ('post','story','reel-short-video','long-video','video-shoot','ugc')),
+  deliverable     TEXT NOT NULL CHECK (deliverable IN ('post','story','reel-short-video','long-video','video-shoot','ugc','live-set','product-placement','jingle-license','appearance')),
   amount          INTEGER NOT NULL CHECK (amount >= 1),                -- the creator receives exactly this
   commission      INTEGER NOT NULL CHECK (commission >= 0),
   business_total  INTEGER NOT NULL CHECK (business_total = amount + commission),
