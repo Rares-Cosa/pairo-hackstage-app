@@ -4,6 +4,7 @@
  * on its own; the person then goes to their home page.
  */
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Role } from "@contract/domain";
 import type { StyleProfile } from "@contract/style";
@@ -27,7 +28,7 @@ import { buildProfile, categoryOf, engagementRate } from "./profile";
 /** Where each role lands after onboarding (the app's pages, branch app-design-functions). */
 export const homeFor = (role: Role) => (role === "business" ? "/afacere" : "/oferte");
 
-type Save = { state: "saving" } | { state: "saved"; id: string; mock: boolean } | { state: "error"; message: string };
+type Save = { state: "saving" } | { state: "saved"; id: string; mock: boolean } | { state: "error"; message: string; needsLogin?: boolean };
 
 function factsFor(role: Role, a: Answers): [string, string][] {
   const gender = (id: string | null) => GENDER_CHOICES.find((g) => g.id === id)?.label ?? "";
@@ -72,7 +73,14 @@ export function EndScreen({ role, answers, tone, headingRef }: { role: Role; ans
     let alive = true;
     saveProfile(built.body)
       .then((r) => alive && setSave({ state: "saved", id: r.data, mock: r.mock }))
-      .catch((e: unknown) => alive && setSave({ state: "error", message: e instanceof OnboardingError ? e.message : "Nu am putut salva profilul." }));
+      .catch((e: unknown) =>
+        alive &&
+        setSave(
+          e instanceof OnboardingError
+            ? { state: "error", message: e.message, needsLogin: e.needsLogin }
+            : { state: "error", message: "Nu am putut salva profilul." },
+        ),
+      );
     return () => {
       alive = false;
     };
@@ -114,9 +122,15 @@ export function EndScreen({ role, answers, tone, headingRef }: { role: Role; ans
             <AlertIcon />
             {status.message}
           </p>
-          <Button variant="ghost" onClick={retry}>
-            Reîncearcă
-          </Button>
+          {status.needsLogin ? (
+            <Link href={`/intra?rol=${role}`} className="ob-press inline-flex h-14 items-center rounded-full border border-input px-8 text-base font-bold hover:border-foreground">
+              Intră în cont
+            </Link>
+          ) : (
+            <Button variant="ghost" onClick={retry}>
+              Reîncearcă
+            </Button>
+          )}
         </div>
       )}
 

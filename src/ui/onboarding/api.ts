@@ -9,7 +9,11 @@ import { StyleProfile } from "@contract/style";
 import type { Answers } from "./flow";
 import { mockProfileId, mockStyle } from "./mock";
 
-export class OnboardingError extends Error {}
+export class OnboardingError extends Error {
+  constructor(message: string, readonly needsLogin = false) {
+    super(message);
+  }
+}
 
 type Result<T> = { data: T; mock: boolean };
 
@@ -21,6 +25,7 @@ async function call(method: "GET" | "POST", url: string, body?: unknown): Promis
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (response.status === 404) return null;
+  if (response.status === 401) throw new OnboardingError("Nu ești în cont sau sesiunea a expirat. Intră din nou; răspunsurile rămân.", true);
   if (!response.ok) {
     const detail = await response.json().catch(() => null);
     const message = typeof detail?.error === "string" ? detail.error : `Serverul a răspuns ${response.status}.`;
