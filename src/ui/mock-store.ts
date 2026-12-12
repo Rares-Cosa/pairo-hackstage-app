@@ -19,7 +19,7 @@ type State = {
   notifications: z.input<typeof Notification>[];
 };
 
-const KEY = "scoupl-mock-v4";
+const KEY = "collably-mock-v4";
 let memory: State | null = null;
 
 function fresh(me: State["me"]): State {

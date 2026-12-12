@@ -102,3 +102,41 @@ Engagement stays first (binding). A criterion with no data (no style profile, no
 - **Database:** text ids · lei as integers · ISO UTC times · `created_at`/`updated_at` everywhere · `CHECK` lists identical to `contract/` (add a test that compares them) · foreign keys + indexes on what we search (city, niche, role, status) · no JSON for anything searched or computed (JSON only for raw AI output and `field_sources`) · offer state changes through `offer_events` · every AI text has an `ai_run_id` · numbered migrations, seed separate from schema · no real personal data.
 - **Schema proposal:** iCloud `documente/hackaton-scoupl-0001_schema.sql` (40 tables, tested on Node 26). The `api` chat decides whether to take it whole or in parts, and checks it against `contract/` as voted here.
 - **Embeddings:** Rafael chose a **local multilingual model** (no key, no cost, nothing sent out). Table `embeddings(owner_type, owner_id, kind, model, dim, vector BLOB, text_hash)` with `UNIQUE(owner_type, owner_id, kind, model)`; recomputed only when `text_hash` changes. Cosine in code (~40 profiles); `sqlite-vec` only past a few thousand. The package is picked by `api`, pinned, approved by `main` and listed in `AI-TOOLS.md`. The vector only *helps* the score; if the model fails to load, style fit runs on the explicit fields alone.
+
+---
+
+# Part two: M7–M12 (Rafael, 12.12.2026 — "a light, useful command centre, AI everywhere, efficient")
+
+Source (Romanian): iCloud `documente/hackaton-scoupl-module-noi-2026-12-12.md` → "Partea a doua".
+**In by tomorrow:** M7 + M8 (light) + M9 + M12. M10 is designed only (demo runs on fixtures with the exact API shapes). M11 is a locked "Pro · în curând" card.
+**Owners:** M8, M9, M10 fixtures and the M12 texts → `engine` (`src/engine/`, pure library); `api` wires them into routes and the `events` table; `ui` builds M7, M11 and the "i" buttons from M12.
+
+## M7 — Command centre (business; same structure for the creator)
+- "De făcut azi": at most 3 actions proposed by the orchestrator.
+- 4 KPIs: budget held / spent · sales with codes · cost per sale vs the ~172 lei ad reference (`docs/MARKET.md`) · active collaborations.
+- The "Brief nou" box + the campaigns; the agents' feed (short sentences); an assistant chat on the right + voice locked (Pro).
+- **Every number can be tapped → "De unde vine"**: formula, data, confidence.
+
+## M8 — Orchestrator
+- `events` table (append only) = the perception bus. **Event → agent routing is a FIXED table, no AI.**
+- 8 sector agents: matching, campaigns, negotiation, payments (**rules only**), results, style, assistant, updates.
+- Efficiency: rules first · cache by `input_hash` (also serves Plan B) · the smallest model that does the job · batches (top-10 reasons in one call) · 4 s timeout · max depth 2 · cost ceiling (`contract/limits.ts`).
+- **Votes only on money or irreversible actions:** rule validator (**veto**) + value check (no AI) + a risk agent (one short AI call) → "3/3 verificări ok" next to the "Aprob" button. **The human decides.** Table `agent_votes`.
+
+## M9 — Maths
+- Per-criterion normalisation 0–1 (followers on a log scale) → `weightedScore` with rescaling.
+- Estimated KPIs as a low / mid / high range, corrected by finished collaborations (starting from the market references).
+- Pareto frontier → badge "Cel mai bun raport".
+- Optimal campaign: at most 5 from the top 20, maximising sales (or reach for awareness), Σ(price + commission) ≤ budget, each ≥ their price, penalty for overlapping audiences; **exact** search (15,504 combinations, a few ms); amounts via `proposeAllocations`.
+- Sensitivity: "+200 lei → …". Confidence on every number.
+
+## M10 — Connectors (designed only)
+Google Business Profile, Meta Marketing API, Meta Ad Library, Instagram business — owner's OAuth, **read only**. Demo: fictional fixture files with the exact API shapes (`source = 'demo-fixture'`). Analysis: review themes, which ads run and where, audiences, zone potential (demand vs available creators), misplaced budget. Tables: `connector_accounts`, `business_metrics`.
+
+## M11 — Voice
+Only the locked card + its description ("Pro · în curând").
+
+## M12 — FEATURES registry (in `contract/`)
+Name, what it does, how, what it saves (time / money / image / risk), plan, status. Used by the "i" buttons, the "Ce face Collably" page and the Pro cards. **"What it saves" figures come only from a calculation or from `docs/MARKET.md`.**
+
+**Cut order stays as voted:** core → campaigns → negotiation → KPI → style → pre-post check; cut from the end. M7–M12 come after the core path works end to end.

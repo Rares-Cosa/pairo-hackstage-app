@@ -20,10 +20,10 @@ const ROLE_LABEL: Record<Role, string> = {
 
 const homeFor = (role: Role) => (role === "business" ? "/afacere" : "/oferte");
 
-export function LoginScreen() {
+export function LoginScreen({ initialRole }: { initialRole?: Role } = {}) {
   const router = useRouter();
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState<Role>("business");
+  const [role, setRole] = useState<Role>(initialRole ?? "business");
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
@@ -32,8 +32,8 @@ export function LoginScreen() {
     setBusy(key);
     setError(null);
     try {
-      await api.login(loginEmail, loginRole);
-      router.push(homeFor(loginRole));
+      const me = await api.login(loginEmail, loginRole);
+      router.push(me.profileId ? homeFor(loginRole) : `/onboarding?rol=${loginRole}`);
     } catch (failure) {
       setError(errorMessage(failure));
       setBusy(null);
@@ -56,7 +56,7 @@ export function LoginScreen() {
         <BrandMark />
         <h1 className="text-2xl font-semibold text-balance">Creatorii potriviți pentru afacerea dumneavoastră, în câteva secunde.</h1>
         <p className="text-lg text-muted-foreground">
-          Scrieți ce vă trebuie. Scoupl găsește creatorii, artiștii și videografii potriviți, explică de ce și negociază oferta pentru dumneavoastră.
+          Scrieți ce vă trebuie. Collably găsește creatorii, artiștii și videografii potriviți, explică de ce și negociază oferta pentru dumneavoastră.
         </p>
       </section>
 

@@ -11,6 +11,11 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — M7–M12: command centre, orchestrator, maths, connectors (designed), voice (locked), features registry
+Rafael's second part, in `docs/MODULES.md`. In by tomorrow: M7 + M8 light + M9 + M12; M10 designed only (fixtures with the exact API shapes, fictional data); M11 a locked card. Built in a separate `engine` worktree (chat 2a) as a pure library; contract types come to `main/` as a proposal, voted before they land.
+**Vote (module level):** Architect ✅ engine as a pure library, fixed routing table, reuses `weightedScore` / `proposeAllocations` / `computeKpi` · Tester ✅ pure functions, each tested; exact optimisation is deterministic · Security ✅ *with conditions*: payments agent = rules only; votes only advise, the human approves money; connectors read-only via owner OAuth, **no real data or live calls in the demo**; cost ceiling + depth 2 · Business ✅ "3/3 verificări ok" is advice, never a commitment · User ✅ every number explains itself ("De unde vine") · Pitch ❌ → ✅ risk: the core path is not finished yet; accepted only with the rule that M7–M12 never delay the core path (cut order unchanged) → **6/6 with the condition**
+Agent votes at run time (Rafael): only for money or irreversible actions.
+
 ## 2026-12-12 — Renamed Scoupl → Collably
 Rafael: "da, redenumește în Collably". Docs, contract comments, package name and demo emails (`@demo.collably.test`) changed on main; `ui` and `api` rename in their zones (titles, brand mark, session cookie, db file). Routes and API unchanged. Older entries below keep the old name as history; applied migrations are not edited.
 **Vote:** decided by Rafael.

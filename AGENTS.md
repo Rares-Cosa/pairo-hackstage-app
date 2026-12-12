@@ -21,7 +21,7 @@ Every change must serve the flow in `docs/PRODUCT.md`. If it doesn't, don't buil
   | `ui`   | `src/ui/`, `src/app/` except `src/app/api/` |
   | `api`  | `src/api/`, `src/app/api/`, `db/migrations/` |
   | `demo` | `demo/` |
-  | `onboarding` | `src/app/onboarding/**`, `src/ui/onboarding/**` (the `ui` branch does not write there) |
+  | `onboarding` | `src/app/onboarding/**`, `src/ui/onboarding/**`, `src/ui/modules/**` (M4/M5/M7/M8/M9/M11/M12 on mocks), `src/app/{centru,ce-face,voce,videograf,artist,eveniment}/**`, one link line each in `src/ui/components/app-shell.tsx` (the `ui` branch does not write there) |
   | `engine` | `src/engine/` — pure TypeScript library (M8 orchestrator core, M9 math, M10 fixtures, M12 texts); no routes, no UI, no new dependencies |
 
   Anyone may add a line to `docs/AI-TOOLS.md`. Read anything, write only in your zone. Need a change elsewhere (a type in `contract/`, a new dependency)? Ask the owner.
