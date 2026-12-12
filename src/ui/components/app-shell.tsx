@@ -15,11 +15,9 @@ import { Loading } from "./states";
 
 const BUSINESS_NAV = [
   { href: "/centru", label: "Acasă" },
-  { href: "/afacere", label: "Firma mea" },
   { href: "/cereri", label: "Cereri" },
   { href: "/creatori", label: "Creatori" },
   { href: "/brief", label: "Brief nou" },
-  { href: "/oferte", label: "Oferte" },
   { href: "/ce-face", label: "Ce face Pairo" },
 ];
 const PARTY_NAV = [
