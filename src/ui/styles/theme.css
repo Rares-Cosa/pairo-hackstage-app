@@ -1,4 +1,4 @@
-/* Collably design (Rafael, 12.12.2026, docs/PRODUCT.md → "Design"): dark ink theme, violet accent, cream text.
+/* Collably design (the team, 12.12.2026, docs/PRODUCT.md → "Design"): dark ink theme, violet accent, cream text.
    States come from design-app/scripts/paleta.py --accent "#7C5CFF" (dark block); neutrals are the approved Collably values.
    --primary is #7C5CFF darkened to #7253F5 so white button text passes WCAG AA (4,92:1; #7C5CFF gives 4,34:1).
    --highlight (coral) is the second accent: decoration and highlights only, never a state. */

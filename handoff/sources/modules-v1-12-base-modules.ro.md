@@ -1,7 +1,7 @@
 # Scoupl — funcțiile și modulele aplicației (12.12.2026, actualizat 11:35 după contractul v3)
 
-**Surse:** chestionarul lui Rafael (`hackaton-scoupl-chestionar-2026-12-12.md`), lista din ClickUp „Features & Ideas → List” (21 must have + 9 nice to have + 3 adăugate), `docs/PRODUCT.md`, `docs/DECISIONS.md`, `contract/domain.ts` + `api.ts` din `sales379/brand-partnership-hackaton`. Repo-ul lui Rareș (`hackstage-app`) are doar commitul inițial; chatul echipei din ClickUp nu are idei de produs.
-**Regula de prioritate:** unde ClickUp și chestionarul se contrazic, câștigă chestionarul (e mai nou și e decizia lui Rafael).
+**Surse:** chestionarul echipei (`hackaton-scoupl-chestionar-2026-12-12.md`), lista din ClickUp „Features & Ideas → List” (21 must have + 9 nice to have + 3 adăugate), `docs/PRODUCT.md`, `docs/DECISIONS.md`, `contract/domain.ts` + `api.ts` din repo-ul privat al echipei. Repo-ul lui Rareș (`hackstage-app`) are doar commitul inițial; chatul echipei din ClickUp nu are idei de produs.
+**Regula de prioritate:** unde ClickUp și chestionarul se contrazic, câștigă chestionarul (e mai nou și e decizia echipei).
 
 **Prioritate:** **P0** = intră în demo (fără el demo-ul pică) · **P1** = dacă rămâne timp azi/mâine · **P2** = doar în pitch, ca „ce urmează”.
 
@@ -72,7 +72,7 @@ Transversal (în toate modulele): interfață în **română**, prețuri în **l
 - P0 **Scor instant (fără AI, în milisecunde):** engagement → nișă → locație, în această ordine de importanță. Propunere de ponderi: **engagement 50 · nișă 30 · locație 20** (locația contează doar la briefuri locale; la cele naționale primește toată lumea punctajul).
   - Engagement lipsă → valoare implicită pe nișă, marcată „estimat”.
   - Filtre dure: oferă livrabilul cerut, pe cel puțin una din platformele cerute.
-- P0 **Peste buget:** creatorii scumpi **apar**, dar marcați „peste buget” și puși după ceilalți (decizia lui Rafael).
+- P0 **Peste buget:** creatorii scumpi **apar**, dar marcați „peste buget” și puși după ceilalți (decizia echipei).
 - P0 **Matchul invers:** creatorul vede firmele potrivite și **briefurile deschise** potrivite (aceeași formulă, în oglindă).
 - P1 filtre în listă: platformă, buget, oraș (ClickUp nice to have).
 - P1 favorite (ClickUp nice to have).
@@ -118,7 +118,7 @@ Transversal (în toate modulele): interfață în **română**, prețuri în **l
 - P0 **Comision pe colaborare**, afișat în M9.
 - P0 **Abonament pentru firme** (contract v3): **Gratuit** 0 lei, 3 briefuri/lună, comision 10% · **Pro** 99 lei/lună, briefuri nelimitate, comision 7% (7% e provizoriu). Pagina „Prețuri” doar afișează, plățile nu funcționează.
 - P2 abonamente reale, facturare.
-**Decis în contract v3 (main/, 12.12):** comisionul îl plătește firma peste preț; Gratuit 10%, Pro 99 lei + 7%. **Rămâne de fixat de Rafael:** cei 7% de la Pro.
+**Decis în contract v3 (main/, 12.12):** comisionul îl plătește firma peste preț; Gratuit 10%, Pro 99 lei + 7%. **Rămâne de fixat de echipă:** cei 7% de la Pro.
 
 ## M12 — Prima pagină, demo și pitch (P0)
 - P0 **Prima pagină:** în 5 secunde: „Firmele mici găsesc creatori, creatorii mici găsesc firme”, cu două butoane (firmă / creator). Fără cifre sau testimoniale inventate.
@@ -131,7 +131,7 @@ Transversal (în toate modulele): interfață în **română**, prețuri în **l
   6. (2:45) modelul de business: comision + abonament.
 - P0 prezentarea finală: problemă, soluție, demo, business (ClickUp).
 - P0 lista uneltelor AI și a bibliotecilor (ClickUp, regula hackathonului).
-- ClickUp „Demo video”: **scos** (Rafael: doar live, fără video de rezervă). Rezerva reală e M7 P1.
+- ClickUp „Demo video”: **scos** (echipa: doar live, fără video de rezervă). Rezerva reală e M7 P1.
 
 ---
 
@@ -153,13 +153,13 @@ Transversal (în toate modulele): interfață în **română**, prețuri în **l
 - Arhitect ✅ 12 module, fiecare cu datele lui; scorul e separat de AI; nimic dublat.
 - Tester ✅ cu condiție: teste pe ordinea scorului, pe „peste buget” și pe trecerile de stare ale plății; rezerva AI pentru demo-ul live.
 - Securitate ✅ fără bani reali, fără date personale (fără email în demo), textul liber delimitat în prompturi, plata marcată „simulată”.
-- Business ✅ cu condiție: Rafael fixează comisionul și prețurile planurilor înainte de pitch.
+- Business ✅ cu condiție: echipa fixează comisionul și prețurile planurilor înainte de pitch.
 - Utilizator ✅ ambele părți au un drum clar; „peste buget” și „estimat” se înțeleg dintr-o privire.
 - Pitch ✅ demo-ul atinge ideea (match instant + AI) și business-ul (comision + abonament) în 3 minute.
 → **6/6, cu cele 2 condiții de mai sus.**
 
-## De decis de Rafael
+## De decis de echipÄ
 1. Comisionul la Pro (provizoriu 7%; Gratuit 10% și Pro 99 lei sunt deja în contractul v3).
 2. Numele aplicației: **Scoupl** (repo-ul nostru) sau **Collably** (pagina lui Tudor din 12.12, 11:25).
 3. Ponderile scorului (propunere: 50 / 30 / 20).
-4. Cine construiește ce: Rafael (backend, AI, logică, pitch), Rareș și Tudor (interfață, design?).
+4. Cine construiește ce: echipa (backend, AI, logică, pitch), Rareș și Tudor (interfață, design?).

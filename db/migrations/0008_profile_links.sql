@@ -1,4 +1,4 @@
--- Collably — profile links and tick answers (Rafael, 12.12; contract/profile.ts). Owner: `api`.
+-- Collably — profile links and tick answers (the team, 12.12; contract/profile.ts). Owner: `api`.
 -- Links are stored and shown, never fetched by the server.
 
 ALTER TABLE businesses ADD COLUMN bio TEXT NOT NULL DEFAULT '' CHECK (length(bio) <= 120);

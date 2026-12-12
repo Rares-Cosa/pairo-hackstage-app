@@ -9,15 +9,15 @@ import { EventProfile } from "../contract/event";
 import { Allocation, Campaign } from "../contract/offers";
 import { PrecheckRequest, PrecheckResult } from "../contract/style";
 
-const bacau = { city: "Bacău", country: "RO" };
+const botosani = { city: "Botoșani", country: "RO" };
 
 export const ARTISTS = z.array(ArtistProfile).parse([
   {
-    id: "ar-01", role: "artist", displayName: "DJ Albastru", kind: "dj", genres: ["house", "electronic"], location: bacau, travelRadiusKm: 100,
+    id: "ar-01", role: "artist", displayName: "DJ Albastru", kind: "dj", genres: ["house", "electronic"], location: botosani, travelRadiusKm: 100,
     deliverables: [{ deliverable: "live-set", priceFrom: 1_500 }, { deliverable: "appearance", priceFrom: 800 }, { deliverable: "product-placement", priceFrom: 600 }],
     bookedDates: ["2026-12-31"], platforms: [{ platform: "instagram", followers: 6_800 }, { platform: "tiktok", followers: 4_200 }],
     samples: ["https://example.com/ar-01/set-iarna", "https://example.com/ar-01/lansare-magazin"],
-    bio: "DJ house din Bacău. Seturi de club, lansări în magazine și petreceri private.",
+    bio: "DJ house din Botoșani. Seturi de club, lansări în magazine și petreceri private.",
   },
   {
     id: "ar-02", role: "artist", displayName: "Trupa Fereastra", kind: "band", genres: ["rock", "pop"], location: { city: "Iași", country: "RO" }, travelRadiusKm: 200,
@@ -43,13 +43,13 @@ export const DEMO_LAUNCH_DATE = "2026-12-19";
 
 export const EVENTS = z.array(EventProfile).parse([
   {
-    id: "ev-01", role: "event", name: "Noaptea House de pe Bistrița", kind: "club", date: "2027-01-23", location: bacau,
+    id: "ev-01", role: "event", name: "Noaptea House din Centrul Vechi", kind: "club", date: "2027-01-23", location: botosani,
     expectedAudience: 350, niches: ["music", "local-life"], seeking: ["artist", "videographer"],
     sponsorPackages: [
       { name: "Partener principal", priceLei: 1_500, includes: ["Logo pe scenă și pe bilete", "5 invitații", "Mențiune în clipul de după eveniment"] },
       { name: "Partener de bar", priceLei: 700, includes: ["Produsul la bar toată seara", "Mențiune în postarea evenimentului"] },
     ],
-    bio: "Seară de club cu DJ locali, într-un spațiu de lângă râul Bistrița.",
+    bio: "Seară de club cu DJ locali, într-un spațiu de din Centrul Vechi.",
   },
 ]);
 
@@ -87,10 +87,10 @@ export const DEMO_CAMPAIGN_FIXED = Campaign.parse({
  * (fallback when the AI is offline).
  */
 const failingCaption =
-  "Colecția de iarnă a ajuns la Pasul Sneakers! Perechi originale, direct din magazinul din Bacău. Cu codul PASUL-BIANCA10 aveți 10% reducere la lansare, sâmbătă, 19 decembrie.";
+  "Colecția de iarnă a ajuns la Pasul Sneakers! Perechi originale, direct din magazinul din Botoșani. Cu codul PASUL-BIANCA10 aveți 10% reducere la lansare, sâmbătă, 19 decembrie.";
 
 const checks = (adMarkOk: boolean) => [
-  { kind: "mustSay" as const, label: "Mesaje obligatorii: produse originale, Bacău, codul de reducere", ok: true },
+  { kind: "mustSay" as const, label: "Mesaje obligatorii: produse originale, Botoșani, codul de reducere", ok: true },
   { kind: "neverSay" as const, label: "Fără „cel mai ieftin din oraș”, „replică” sau „stoc nelimitat”", ok: true },
   adMarkOk
     ? { kind: "adMark" as const, label: "Marcaj de reclamă: „colaborare plătită” / #reclamă", ok: true }

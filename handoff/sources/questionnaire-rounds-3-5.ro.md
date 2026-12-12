@@ -1,8 +1,8 @@
-# Collably: răspunsurile lui Rafael, rundele 3–5 (12.12.2026, ~11:40–12:00, chatul a9)
+# Collably: răspunsurile echipei, rundele 3–5 (12.12.2026, ~11:40–12:00, chatul a9)
 
-Continuă `hackaton-scoupl-chestionar-2026-12-12.md` (rundele 1–2). Răspunsurile sunt **decizii ale lui Rafael** (obligatorii). Toate variantele marcate „recomandat” au fost alese.
+Continuă `hackaton-scoupl-chestionar-2026-12-12.md` (rundele 1–2). Răspunsurile sunt **decizii ale echipei** (obligatorii). Toate variantele marcate „recomandat” au fost alese.
 
-> **⚠ ÎNLOCUIT PARȚIAL (~12:30, „Runda 3b” din `hackaton-scoupl-chestionar-2026-12-12.md`):** Rafael a ales ulterior: **toate modulele merg PE BUNE în demo** (campanii, email AI ↔ AI, KPI, stil; fără ecrane statice) și **scorul are 7 criterii: engagement 30 · nișă 20 · stil 15 · locație 15 · persona 10 · recenzii 5 · platformă 5** (50/30/20 e anulat). Emailul AI ↔ AI: agenții negociază singuri, maxim 3 mesaje, omul aprobă. Analiza afacerii (M3): **pregătită în seed** (runda 12). Campania: câte un fir de negociere AI pentru fiecare creator/DJ, în paralel, aprobate odată. Demo-ul îl prezintă doi oameni. Restul de mai jos rămâne valabil.
+> **⚠ ÎNLOCUIT PARȚIAL (~12:30, „Runda 3b” din `hackaton-scoupl-chestionar-2026-12-12.md`):** echipa a ales ulterior: **toate modulele merg PE BUNE în demo** (campanii, email AI ↔ AI, KPI, stil; fără ecrane statice) și **scorul are 7 criterii: engagement 30 · nișă 20 · stil 15 · locație 15 · persona 10 · recenzii 5 · platformă 5** (50/30/20 e anulat). Emailul AI ↔ AI: agenții negociază singuri, maxim 3 mesaje, omul aprobă. Analiza afacerii (M3): **pregătită în seed** (runda 12). Campania: câte un fir de negociere AI pentru fiecare creator/DJ, în paralel, aprobate odată. Demo-ul îl prezintă doi oameni. Restul de mai jos rămâne valabil.
 
 ## Decizii date direct în chat
 - **Numele aplicației: Collably** (nu Scoupl).
@@ -22,14 +22,14 @@ Continuă `hackaton-scoupl-chestionar-2026-12-12.md` (rundele 1–2). Răspunsur
 | Ce construim efectiv pentru demo? | **Nucleul + 3 vedete.** Merg de-adevăratelea: brief → matchuri, ofertă, plată simulată, **campanii AI pe cardul de match**, **rezultate cu cod de reducere**, **campanie cu mai mulți creatori**. **Ecrane statice pregătite:** analiza afacerii, potrivirea de stil, email AI ↔ AI, videograful. |
 | Scorul în demo | **Simplu: engagement 50 · nișă 30 · locație 20.** Stilul și persona apar pe card ca etichete separate, fără să intre în scor. (Propunerea cu 7 criterii, 30/20/15/15/10/5/5, rămâne pentru după hackathon.) |
 | Comisionul la Pro (99 lei/lună) | **7%** (Gratuit: 10%). Îl plătește firma, peste preț. |
-| Lansarea pe piață („oul sau găina”) | **Oraș cu oraș, întâi Bacău:** 50–100 de creatori și artiști locali invitați gratuit, apoi firmele locale, apoi orașul următor. |
+| Lansarea pe piață („oul sau găina”) | **Oraș cu oraș, întâi Botoșani:** 50–100 de creatori și artiști locali invitați gratuit, apoi firmele locale, apoi orașul următor. |
 
 ## Runda 5
 | Întrebare | Decizia |
 |---|---|
 | Ce oferă artiștii | **Toate patru:** set live / concert la eveniment · product placement în videoclip · muzică / jingle pentru reclamă · apariție / meet & greet. |
 | Ce perechi intră | **Toate patru:** firmă → creator/artist · eveniment → artiști + creatori · firmă → eveniment (sponsorizare) · creator ↔ creator (colaborare). |
-| Scenariul demo | **Sneakers Bacău + lansare cu DJ:** 3 creatori locali pentru reels + un DJ la evenimentul de lansare din magazin. |
+| Scenariul demo | **Sneakers Botoșani + lansare cu DJ:** 3 creatori locali pentru reels + un DJ la evenimentul de lansare din magazin. |
 | Împărțirea bugetului în campanie | **AI-ul propune** (după prețul și scorul fiecăruia), **firma ajustează** din slidere; totalul nu poate depăși bugetul. |
 
 ## Ce schimbă în contract (le face chatul `main/`)

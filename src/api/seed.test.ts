@@ -27,7 +27,7 @@ describe("seed loader", () => {
   it("round-trips every profile, the brief and the offer", () => {
     const db = openDb(":memory:");
     resetDemo(db, FIXTURE_SEED);
-    expect(getCreator(db, "cr-01")?.audience?.topCities).toEqual(["Bacău", "Iași"]);
+    expect(getCreator(db, "cr-01")?.audience?.topCities).toEqual(["Botoșani", "Iași"]);
     expect(getArtist(db, "ar-01")?.bookedDates).toEqual(["2026-12-31"]);
     expect(getEvent(db, "ev-01")?.sponsorPackages[0]?.includes).toHaveLength(2);
     expect(getVideographer(db, "vg-01")?.prices.fullDay).toBe(1600);

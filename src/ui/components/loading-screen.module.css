@@ -37,7 +37,7 @@
 
 /* The word above the mark: crisp letter edges (clipped text + a thin light stroke); inside, the brand colours blurred
    into each other (the overlap's pink in the middle), a light from above, fading towards the bottom.
-   Gradient text is an approved exception (Rafael, 12.12.2026). */
+   Gradient text is an approved exception (the team, 12.12.2026). */
 .word {
   position: fixed;
   z-index: 51;

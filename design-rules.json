@@ -1,7 +1,7 @@
 {
-  "_info": "Regulile măsurabile ale aplicației (skill design-app). Sursa unică pentru audit_static.py, audit_runtime.mjs și contrast.py. Câmp lipsă sau null = regula nu se verifică. Cifrele vin din cercetarea din 01.12.2026 (references/cercetare-2026-12.md). Orice schimbare: cu acordul lui Rafael, notată în jurnalul proiectului.",
+  "_info": "Regulile măsurabile ale aplicației (skill design-app). Sursa unică pentru audit_static.py, audit_runtime.mjs și contrast.py. Câmp lipsă sau null = regula nu se verifică. Cifrele vin din cercetarea din 01.12.2026 (references/cercetare-2026-12.md). Orice schimbare: cu acordul echipei, notată în jurnalul proiectului.",
   "profil": "admin",
-  "descriere": "Aplicație de birou / ERP dens, cu mouse (PinoHub, Eleazar): tabele, formulare, dashboard cu KPI. Pe telefon aceeași aplicație trece pe regulile tactile (ținte 44 px, câmpuri 16 px).",
+  "descriere": "Aplicație de birou / ERP dens, cu mouse: tabele, formulare, dashboard cu KPI. Pe telefon aceeași aplicație trece pe regulile tactile (ținte 44 px, câmpuri 16 px).",
   "versiune": "2026-12-01b",
   "fonturi": {
     "familii": [
@@ -18,7 +18,7 @@
     "max_greutati": 4,
     "_greutati": "400 text · 500 etichete, butoane, antete de tabel · 600 titluri · 700 DOAR cifre KPI. Nimic sub 400.",
     "italic": false,
-    "_aprobat": "Outfit + JetBrains Mono (confirmat de Rafael 12.12; Geist anulat)"
+    "_aprobat": "Outfit + JetBrains Mono (confirmat de echipÄ 12.12; Geist anulat)"
   },
   "text": {
     "marimi_px": [
@@ -146,7 +146,7 @@
     "_durate": "150 hover/apăsare/toggle/fade · 250 meniu, popover, toast, dialog · 400 pagină, foaie, expandări mari; nimic peste 500 ms",
     "max_durate": 3,
     "max_curbe": 2,
-    "_curbe": "2 curbe: lină cubic-bezier(0.2, 0, 0, 1) pentru apariții și mutări + ieșire cubic-bezier(0.3, 0, 1, 1); linear doar la progres/spinner. În designul aprobat FABRICA rămân curbele lui (arc .32,1.42,.58,1 doar pe elemente mici care aterizează + lină .22,.8,.24,1). Fără transition-all, fără animații de layout (width/height/top/margin).",
+    "_curbe": "2 curbe: lină cubic-bezier(0.2, 0, 0, 1) pentru apariții și mutări + ieșire cubic-bezier(0.3, 0, 1, 1); linear doar la progres/spinner.",
     "bucle_infinite": "interzis",
     "animatii_interzise": [
       "animate-bounce",
@@ -201,11 +201,11 @@
     ],
     "_exceptii": "graficele au paleta lor (chart-1…6, ≤ 6 serii, fiecare ≥ 3:1 față de fundal); orice excepție nouă se scrie aici, cu motivul",
     "design_aprobat": {
-      "sursa": "Rafael, 12.12.2026: „tot ce construim, construim pe acest design” = landing-ul Collably al lui Tudor (prototip: _landing-local/index.html, app.html)",
+      "sursa": "echipa, 12.12.2026: „tot ce construim, construim pe acest design” = landing-ul Collably al lui Tudor (prototip: _landing-local/index.html, app.html)",
       "tema": "întunecată: ink #07060B, panel #0E0D14, line #1E1C26, cream #F4F1EA (text), textură grain",
       "accent": "violet #7C5CFF (acțiune principală); coral #FF6B4A al doilea accent, doar decorativ/evidențiere — NU pentru stări",
       "fonturi": "Outfit (text) + JetBrains Mono (cifre, coduri), @fontsource-variable 5.3.0, locale",
-      "motiv": "designul aprobat explicit de Rafael bate regula generică „fără violet”; stările rămân roșu/chihlimbar/verde/albastru cu iconiță + text"
+      "motiv": "designul aprobat explicit de echipÄ bate regula generică „fără violet”; stările rămân roșu/chihlimbar/verde/albastru cu iconiță + text"
     }
   },
   "_breakpoints": "în codul nostru doar md 768 / lg 1024 / xl 1280 (sm și 2xl rămân doar pentru componentele shadcn); componentele răspund la container queries; la 320 px fără derulare orizontală",
@@ -228,7 +228,7 @@
     "kpi_pe_rand_max": 4,
     "negativ": "cu semn; roșul doar în plus",
     "minus": null,
-    "_minus": "decide Rafael: „-” (CLDR) sau „−” (tipografic)",
+    "_minus": "decide echipa: „-” (CLDR) sau „−” (tipografic)",
     "text_taiat": "doar cu tooltip/title",
     "kpi": "[data-kpi] + [data-kpi-delta] cu semn, săgeată și data-bine=\"sus|jos\"",
     "_sursa": "references/cercetare-tabele-tipar-2026-12.md"
@@ -316,7 +316,7 @@
     "eticheta": "deasupra, 1–3 cuvinte, fără „:”",
     "eticheta_max_cuvinte": 3,
     "marcaj": "* la obligatorii + legenda „* obligatoriu” o dată",
-    "validare": "onTouched (prima dată la ieșirea din câmp, apoi la fiecare tastă) — decide Rafael",
+    "validare": "onTouched (prima dată la ieșirea din câmp, apoi la fiecare tastă) — decide echipa",
     "buton_dezactivat": "doar după trimitere sau lipsă de drepturi, cu motivul scris",
     "reset": "interzis",
     "latimi_ch": {
@@ -335,7 +335,7 @@
     "toast_actiune_ms": 10000,
     "toast_eroare": "persistent (duration: Infinity) sau mesaj în pagină",
     "toast_max_vizibile": 3,
-    "toast_pozitie": "bottom-right desktop, jos-centru telefon — decide Rafael (PinoHub are acum top-right)",
+    "toast_pozitie": "bottom-right desktop, jos-centru telefon — decizia echipei",
     "toast_max_randuri": 2,
     "sonner": "<Toaster duration={5000} />",
     "asteptare": {
@@ -351,10 +351,10 @@
     "buton_max_cuvinte": 3,
     "buton_max_caractere": 24,
     "persoana": null,
-    "_persoana": "decide Rafael: „Salvează” (singular) sau „Salvați” (plural) — o singură formă pe aplicație; propunere: interne singular, site plural",
+    "_persoana": "decide echipa: „Salvează” (singular) sau „Salvați” (plural) — o singură formă pe aplicație; propunere: interne singular, site plural",
     "ghilimele": "„…” (în interior «…»)",
     "interval": null,
-    "_interval": "decide Rafael: 08:30-16:30 (cratimă, Ghidul UE) sau 08:30–16:30 (linie); fără spații în ambele",
+    "_interval": "decide echipa: 08:30-16:30 (cratimă, Ghidul UE) sau 08:30–16:30 (linie); fără spații în ambele",
     "title_case": "interzis",
     "lang": "ro",
     "_sursa": "references/cercetare-interactiune-2026-12.md · references/cercetare-tabele-tipar-2026-12.md"

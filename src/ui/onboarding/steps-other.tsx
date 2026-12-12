@@ -1,7 +1,7 @@
 "use client";
 /**
- * Videographer screens (Rafael, 12.12) and the artist / event proposal (built from contract/artist.ts and
- * contract/event.ts until Rafael decides their questions).
+ * Videographer screens (the team, 12.12) and the artist / event proposal (built from contract/artist.ts and
+ * contract/event.ts until the team decides their questions).
  */
 import { VIDEO_SPECIALTIES, EQUIPMENT_LEVELS } from "@contract/videographer";
 import { ARTIST_KINDS, MUSIC_GENRES } from "@contract/artist";
