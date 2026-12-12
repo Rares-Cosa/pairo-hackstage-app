@@ -1,7 +1,7 @@
 # AGENTS.md — rules for every AI and every human on this repo
 
 Read this file before writing any code. It is the single source of truth.
-Claude Code reads it through `CLAUDE.md` (which also says who writes where); Cursor, Codex and Copilot read it directly.
+Claude Code reads it through `CLAUDE.md` (which also holds the branch workflow); Cursor, Codex and Copilot read it directly.
 
 ## 1. The product in one line
 
@@ -13,24 +13,15 @@ Every change must serve the flow in `docs/PRODUCT.md`. If it doesn't, don't buil
 
 ## 2. How we work
 
-- **One branch per zone, one worker per branch.** Each zone has a git worktree and a branch:
-
-  | Branch | Owns (writes only here) |
-  |--------|-------------------------|
-  | `main` | `contract/`, `AGENTS.md`, `CLAUDE.md`, config files, `docs/DECISIONS.md`, `docs/PRODUCT.md`, merges |
-  | `ui`   | `src/ui/`, `src/app/` except `src/app/api/` |
-  | `api`  | `src/api/`, `src/app/api/`, `db/migrations/` |
-  | `demo` | `demo/` |
-  | `onboarding` | `src/app/onboarding/**`, `src/ui/onboarding/**` (the `ui` branch does not write there) |
-  | `engine` | `src/engine/` — pure TypeScript library (M8 orchestrator core, M9 math, M10 fixtures, M12 texts); no routes, no UI, no new dependencies |
-
-  Anyone may add a line to `docs/AI-TOOLS.md`. Read anything, write only in your zone. Need a change elsewhere (a type in `contract/`, a new dependency)? Ask the owner.
-- **Only `main` merges.** Get merged work into your branch with `git merge main`.
+- **Two people, three branches:** `main` (what works and what we demo), `rafa` (Rafa) and `rares` (Rareș). No other branches on GitHub. Full workflow rules for AIs: `CLAUDE.md`. Diagram: [docs/WORKFLOW.md](docs/WORKFLOW.md).
+- **Write only on your own branch.** Nobody pushes to `main` directly: work enters through a pull request, and a human merges it.
+- **Different parts.** Say which files you take before you start. Shared files (`contract/`, `package.json` + lock, `db/migrations/`, `AGENTS.md`, `CLAUDE.md`, config files, `docs/PRODUCT.md`) change only when both agree, one change per PR. Anyone may add a line to `docs/AI-TOOLS.md`.
+- **Stay current.** At the start of a session and after every merge into `main`: `git pull && git merge origin/main` on your branch.
 - **Commits:** small and often, one logical change each, imperative, ≤ 72 chars: `feat: match score for creator–brand pairs`.
   Prefixes: `feat` `fix` `refactor` `docs` `test` `chore`. Push your branch after each commit.
-- **Before you change a file:** `git status` + `git pull`. If someone else changed it, stop and say so.
-- **Decisions** that affect more than one zone or person go in [docs/DECISIONS.md](docs/DECISIONS.md) — one entry, dated, with the vote.
-- **The repo is private.** Don't make it public, move it, or invite anyone without Rafael's OK.
+- **Before you change a file:** `git status`. If the other person is working on it, stop and say so.
+- **Decisions** that affect both people go in [docs/DECISIONS.md](docs/DECISIONS.md) — one entry, dated, with the vote.
+- **The repo is private** (`Rares-Cosa/hackstage-app`). Don't make it public, move it, or invite anyone without both Rafa's and Rareș's OK.
 
 ## 3. How AIs must behave here
 
@@ -81,24 +72,24 @@ Six perspectives each vote yes/no with one concrete reason:
 
 ```
 AGENTS.md              ← this file (rules)
-CLAUDE.md              ← zones for parallel AI chats + imports this file
+CLAUDE.md              ← branch workflow for AIs + imports this file
 contract/              ← domain.ts (shapes), offers.ts (offer state machine), scoring.ts (weights), api.ts (routes),
                          one file per module/role (campaigns, videographer, artist, event, insight, negotiation,
-                         collabs, style, notifications, onboarding, limits) (owner: main)
+                         collabs, style, notifications, onboarding, limits)
 src/
-  app/                 ← Next.js routes: pages + layout (owner: ui)
-    api/<route>/       ← route handlers, thin: validate → call src/api → return (owner: api)
-  ui/                  ← components + styles/tokens (owner: ui)
-  api/                 ← server logic: db.ts, ai.ts, domain code (owner: api)
-  engine/              ← pure library: orchestrator core, maths, connector fixtures (owner: engine)
-db/migrations/         ← NNNN_name.sql, applied in order on startup (owner: api)
-demo/                  ← demo script, seed data marked as demo (owner: demo)
+  app/                 ← Next.js routes: pages + layout
+    api/<route>/       ← route handlers, thin: validate → call src/api → return
+  ui/                  ← components + styles/tokens
+  api/                 ← server logic: db.ts, ai.ts, domain code
+  engine/              ← pure library: orchestrator core, maths, connector fixtures
+db/migrations/         ← NNNN_name.sql, applied in order on startup
+demo/                  ← demo script, seed data marked as demo
 docs/                  ← PRODUCT.md, MODULES.md (M1–M6), DECISIONS.md, MARKET.md (sourced figures), AI-TOOLS.md (disclosure list)
 design-rules.json      ← design budget read by the audit scripts
 ```
 
 **Stack:** Next.js 16 · React 19 · TypeScript 5.9 strict · Tailwind 4 (defaults blocked, only our tokens) · SQLite via `node:sqlite` (Node ≥ 24, no server to run) · Claude via `@anthropic-ai/sdk`, model in `src/api/ai.ts` only · Vitest.
-**Run:** `npm install` → `npx next dev -p <your port>` · before every push: `npm run check` (types + lint + tests).
+**Run:** `npm install` → `npm run dev` · before every push: `npm run check` (types + lint + tests).
 
 Keep this tree up to date in the same commit that changes it.
 
