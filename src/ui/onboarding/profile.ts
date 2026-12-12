@@ -43,6 +43,7 @@ function bodyFor(role: Role, a: Answers): unknown {
         location: RO(a.city),
         platforms: a.platforms.map((p) => ({ platform: p.platform, followers: p.followers, engagementRate: rate })),
         niches: a.niches,
+        bio: a.bio,
         deliverables: pricesOf(a, CREATOR_DELIVERABLES),
         audience: audienceOf(a),
       };

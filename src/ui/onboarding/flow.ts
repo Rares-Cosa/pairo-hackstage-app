@@ -83,6 +83,8 @@ export type Answers = {
   platforms: PlatformAnswer[];
   interactions: number | null;
   niches: Niche[];
+  /** Creator: what they make, in their own words (optional, shown to brands). */
+  bio: string;
   ageRange: AgeRange | null;
   gender: GenderChoice | null;
   topCities: string[];
@@ -113,6 +115,7 @@ export const EMPTY_ANSWERS: Answers = {
   platforms: [],
   interactions: null,
   niches: [],
+  bio: "",
   ageRange: null,
   gender: null,
   topCities: [],

@@ -39,6 +39,7 @@ function factsFor(role: Role, a: Answers): [string, string][] {
         ["Urmăritori (cea mai mare platformă)", num(mainFollowers(a))],
         ["Engagement", pct(engagementRate(a))],
         ["Nișe", a.niches.map((n) => NICHE_LABELS[n]).join(", ")],
+        ...(a.bio.trim() ? [["Ce faci", a.bio.trim()] as [string, string]] : []),
         ["Publicul", a.ageRange ? `${a.ageRange} ani · ${gender(a.gender)} · ${a.topCities.join(", ")}` : "sărit"],
         ["De la", prices.length ? lei(Math.min(...prices.map(([, v]) => v))) : "—"],
       ];

@@ -56,6 +56,14 @@ describe("onboarding → POST /api/profiles", () => {
     expect(built.body.audience).toBeUndefined();
   });
 
+  it("creator: the optional 'what I do' text goes into the bio, trimmed; empty is fine", () => {
+    const built = buildProfile("creator", { ...FILLED.creator, bio: "  Recenzii de sneakers în clipuri scurte  " });
+    if (!built.ok || built.body.role !== "creator") throw new Error("expected a creator body");
+    expect(built.body.bio).toBe("Recenzii de sneakers în clipuri scurte");
+    expect(buildProfile("creator", { ...FILLED.creator, bio: "" }).ok).toBe(true);
+    expect(buildProfile("creator", { ...FILLED.creator, bio: "x".repeat(281) }).ok).toBe(false);
+  });
+
   it("business: at most 2 goals, the city is always asked", () => {
     expect(missing("reach", { ...FILLED.business, reach: "national", city: "" }, "business")).not.toBeNull();
     expect(buildProfile("business", { ...FILLED.business, goals: ["sales", "awareness", "product-launch"] }).ok).toBe(false);
