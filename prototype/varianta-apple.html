@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collably — creatorul potrivit, firma potrivită</title>
+<meta name="description" content="Scrii brief-ul cu cuvintele tale și primești pe loc creatorii potriviți, cu motivul, prețul în lei și oferta gata de trimis.">
+<style>
+/* Fonturi locale (Geist, din proiect) — fără CDN */
+@font-face { font-family: "Geist"; src: url(fonts/geist-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Geist"; src: url(fonts/geist-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist Mono"; src: url(fonts/geist-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* Tokenii lui Rafael (main/src/ui/styles/theme.css + tokens.css) */
+:root {
+  --background: #F7FAFE; --foreground: #262729;
+  --card: #FFFFFF; --muted: #EFEFF0; --muted-foreground: #686B70;
+  --border: #D4D6D8; --ring: #D67748;
+  --primary: #EB6A1C; --primary-foreground: #0E0C0A; --primary-text: #B34B02;
+  --success-text: #1D7B3D; --success-soft: #E7F2E8;
+  --warning-text: #926100; --warning-soft: #F7EEE1;
+  --info-text: #0E70AE; --info-soft: #E6F1FB;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r-sm: 12px; --r-lg: 24px; --r-full: 9999px;
+  --shadow-lg: 0 8px 24px -6px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.08);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--background); color: var(--foreground); font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body { font-size: 16px; line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+section { padding: 64px 0; }
+.eyebrow { font-size: 14px; font-weight: 500; color: var(--primary-text); margin-bottom: 8px; }
+h1 { font-size: 56px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
+h2 { font-size: 32px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; }
+h3 { font-size: 20px; line-height: 1.4; font-weight: 600; }
+.lead { font-size: 20px; line-height: 1.4; color: var(--muted-foreground); max-width: 60ch; }
+.muted { color: var(--muted-foreground); }
+.small { font-size: 14px; line-height: 1.43; }
+.xs { font-size: 12px; line-height: 1.33; }
+.num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.accent { color: var(--primary-text); }
+
+/* Butoane */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 24px;
+  border-radius: var(--r-full); font-size: 16px; font-weight: 500; border: 1px solid transparent; cursor: pointer;
+  transition: transform .2s var(--ease-out), background-color .2s var(--ease-out); }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.btn-primary:hover { background: #D85E12; }
+.btn-ghost { background: var(--card); border-color: var(--border); color: var(--foreground); }
+.btn-ghost:hover { background: var(--muted); }
+
+/* Navigație */
+.nav { position: sticky; top: 0; z-index: 10; background: rgb(247 250 254 / .8);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--muted-foreground); }
+.nav-links a:hover { color: var(--foreground); }
+.nav .btn { height: 40px; padding: 0 16px; font-size: 14px; }
+
+/* Hero */
+.hero { padding: 64px 0; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+.hero h1 { margin: 16px 0 24px; }
+.hero .cta { display: flex; gap: 12px; margin: 32px 0 16px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: var(--r-full);
+  background: var(--card); border: 1px solid var(--border); font-size: 14px; color: var(--muted-foreground); }
+.dot { width: 8px; height: 8px; border-radius: var(--r-full); background: var(--primary); }
+
+/* Cardul demo din hero */
+.demo { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; box-shadow: var(--shadow-lg); }
+.brief { background: var(--muted); border-radius: var(--r-sm); padding: 12px 16px; font-size: 14px; }
+.brief b { font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.chip { font-size: 12px; line-height: 1.33; padding: 4px 8px; border-radius: var(--r-full); background: var(--info-soft); color: var(--info-text); font-weight: 500; }
+.match { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); }
+.avatar { width: 48px; height: 48px; border-radius: var(--r-full); background: var(--muted); display: grid; place-items: center;
+  font-size: 14px; font-weight: 600; color: var(--muted-foreground); }
+.match .meta { font-size: 12px; line-height: 1.33; color: var(--muted-foreground); }
+.score { font-size: 24px; font-weight: 700; text-align: right; }
+.tag { display: inline-block; font-size: 12px; line-height: 1.33; padding: 2px 8px; border-radius: var(--r-full); font-weight: 500; margin-top: 4px; }
+.tag-ok { background: var(--success-soft); color: var(--success-text); }
+.tag-warn { background: var(--warning-soft); color: var(--warning-text); }
+.why { font-size: 12px; line-height: 1.33; color: var(--muted-foreground); margin-top: 4px; }
+
+/* Bandă de nișe (statică: nimic nu se mișcă în gol) */
+.niches { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--card); padding: 16px 0; }
+.niches .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; font-size: 16px; font-weight: 500; color: var(--muted-foreground); }
+
+/* Grile și carduri */
+.grid { display: grid; gap: 16px; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; }
+.card h3 { margin: 8px 0; }
+.card p { font-size: 14px; line-height: 1.43; color: var(--muted-foreground); }
+.big { font-size: 32px; line-height: 1.25; font-weight: 700; }
+.head { margin-bottom: 32px; max-width: 720px; }
+.head p { margin-top: 12px; }
+.step-n { font-family: var(--font-mono); font-size: 12px; color: var(--muted-foreground); }
+
+/* Modulele */
+.mod { display: flex; flex-direction: column; gap: 8px; }
+.mod .code { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--primary-text); }
+.mod .live { align-self: flex-start; }
+.mod ul { list-style: none; display: grid; gap: 4px; margin-top: 4px; }
+.mod li { font-size: 14px; line-height: 1.43; color: var(--muted-foreground); padding-left: 16px; position: relative; }
+.mod li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: var(--r-full); background: var(--border); }
+
+/* Line-up */
+.creator { display: flex; flex-direction: column; gap: 12px; }
+.creator .top { display: flex; justify-content: space-between; align-items: center; }
+.creator .avatar { width: 56px; height: 56px; font-size: 16px; }
+.kv { display: flex; justify-content: space-between; font-size: 14px; border-top: 1px solid var(--border); padding-top: 8px; }
+.kv span:first-child { color: var(--muted-foreground); }
+
+/* Plata simulată */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
+.flow div { padding: 24px; border-right: 1px solid var(--border); }
+.flow div:last-child { border-right: 0; }
+.flow .st { font-size: 14px; font-weight: 500; }
+.receipt { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+/* Prețuri */
+.price { display: flex; flex-direction: column; gap: 12px; }
+.price.rec { border: 2px solid var(--primary); }
+.price .amount { font-size: 32px; line-height: 1.25; font-weight: 700; }
+.price .amount span { font-size: 16px; font-weight: 400; color: var(--muted-foreground); }
+.price ul { list-style: none; display: grid; gap: 8px; font-size: 14px; }
+.price li::before { content: "✓  "; color: var(--success-text); font-weight: 600; }
+.price .btn { margin-top: auto; }
+
+/* Întrebări */
+details { border-top: 1px solid var(--border); padding: 16px 0; }
+details:last-of-type { border-bottom: 1px solid var(--border); }
+summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::after { content: "+"; color: var(--primary-text); font-size: 20px; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details p { margin-top: 8px; font-size: 14px; line-height: 1.43; color: var(--muted-foreground); max-width: 70ch; }
+
+/* Final */
+.final { background: var(--foreground); color: #FBF7F2; border-radius: var(--r-lg); padding: 64px 32px; text-align: center; }
+.final h2 { font-size: 48px; line-height: 1.1; }
+.final p { color: rgb(251 247 242 / .7); margin: 16px auto 32px; }
+.final .btn-ghost { background: transparent; color: #FBF7F2; border-color: rgb(251 247 242 / .3); }
+.final .btn-ghost:hover { background: rgb(251 247 242 / .1); }
+footer { padding: 32px 0 48px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+/* Apariție o singură dată, lentă */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Telefon */
+@media (max-width: 900px) {
+  .hero .wrap, .g2, .g3, .g4, .receipt { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr 1fr; }
+  .flow div:nth-child(2) { border-right: 0; }
+  .flow div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .nav-links { display: none; }
+  h1 { font-size: 40px; }
+  .final h2 { font-size: 32px; }
+  section { padding: 48px 0; }
+  .hero .cta .btn { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Meniu principal">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#EB6A1C"/><circle cx="18" cy="10" r="9" fill="#262729" fill-opacity=".85"/></svg>
+      collably
+    </a>
+    <div class="nav-links">
+      <a href="#cum">Cum funcționează</a>
+      <a href="#module">Module</a>
+      <a href="#creatori">Creatori</a>
+      <a href="#plata">Plata</a>
+      <a href="#preturi">Prețuri</a>
+      <a href="#intrebari">Întrebări</a>
+    </div>
+    <a class="btn btn-primary" href="#start">Începe gratuit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><span class="dot"></span>Potrivire cu AI · creatori + firme · România</span>
+      <h1>Creatorul potrivit.<br>Firma potrivită.<br><span class="accent">În câteva secunde.</span></h1>
+      <p class="lead">Scrii brief-ul cu cuvintele tale. Collably îți arată pe loc creatorii potriviți, de ce se potrivesc, cât costă în lei și scrie oferta în locul tău.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#start">Sunt firmă</a>
+        <a class="btn btn-ghost" href="#start">Sunt creator</a>
+      </div>
+      <p class="small muted">Fără mesaje la rece · fără tabele · prima potrivire în sub 1 secundă</p>
+    </div>
+
+    <div class="demo reveal" aria-label="Exemplu de potrivire (date fictive)">
+      <p class="xs muted" style="margin-bottom:8px">Brief-ul firmei</p>
+      <div class="brief">„Cafenea nouă în Cluj, vrem <b>2 clipuri TikTok</b> cu deschiderea, buget <b>1.500 lei</b>, publicul 18–30.”</div>
+      <div class="chips" aria-label="Ce a extras AI-ul">
+        <span class="chip">food</span><span class="chip">Cluj-Napoca</span><span class="chip">TikTok</span><span class="chip">2 clipuri</span><span class="chip">1.500 lei</span>
+      </div>
+      <div class="match">
+        <div class="avatar">IC</div>
+        <div>
+          <div style="font-weight:500">Ioana Cooks</div>
+          <div class="meta">food · TikTok 48K · engagement 6,1% · Cluj</div>
+          <span class="tag tag-ok">În buget · 1.200 lei</span>
+          <div class="why">Engagement de 2× peste media nișei · aceeași nișă · același oraș</div>
+        </div>
+        <div class="score num">94%</div>
+      </div>
+      <div class="match">
+        <div class="avatar">AR</div>
+        <div>
+          <div style="font-weight:500">Andrei Roastery</div>
+          <div class="meta">food · TikTok 22K · engagement 5,4% · Cluj</div>
+          <span class="tag tag-ok">În buget · 800 lei</span>
+        </div>
+        <div class="score num">89%</div>
+      </div>
+      <div class="match">
+        <div class="avatar">DK</div>
+        <div>
+          <div style="font-weight:500">DJ Kosmo</div>
+          <div class="meta">lifestyle · TikTok 310K · engagement 3,2% · București</div>
+          <span class="tag tag-warn">Peste buget · 2.250 lei</span>
+        </div>
+        <div class="score num">71%</div>
+      </div>
+      <p class="xs muted" style="margin-top:12px">Exemplu demo · profiluri fictive</p>
+    </div>
+  </div>
+</header>
+
+<div class="niches" aria-label="Nișe">
+  <div class="wrap"><span>Food</span><span>Beauty</span><span>Fitness</span><span>Lifestyle</span><span>Muzică</span><span>Gaming</span><span>Parenting</span><span>Festivaluri</span><span>TikTok</span><span>Instagram</span><span>YouTube</span></div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Problema</p>
+      <h2>Colaborările bune se pierd în DM-uri.</h2>
+      <p class="lead">Firmele mici nu găsesc creatori. Creatorii mici nu găsesc firme. Ambele părți pierd la fel.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal"><div class="big">Ore</div><p>pierdute de firme căutând manual creatori pe Instagram și TikTok.</p></div>
+      <div class="card reveal"><div class="big">Zeci</div><p>de mesaje trimise de creatori, la care nu răspunde nimeni.</p></div>
+      <div class="card reveal"><div class="big accent">Zero</div><p>claritate despre cine se potrivește cu cine și cât ar trebui să coste.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cum">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Cum funcționează</p>
+      <h2>Patru pași. Zero ghicit.</h2>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><span class="step-n">01</span><h3>Scrii brief-ul</h3><p>Liber, cu cuvintele tale. AI-ul extrage nișa, livrabilul, bugetul, orașul și platformele.</p></div>
+      <div class="card reveal"><span class="step-n">02</span><h3>Matchuri instant</h3><p>Lista ordonată apare sub o secundă: engagement, apoi nișă, apoi locație. Cei peste buget apar marcați.</p></div>
+      <div class="card reveal"><span class="step-n">03</span><h3>Oferta, gata scrisă</h3><p>Propunere politicoasă, cu livrabil, preț în lei, termen și drepturi de folosire. Tu o aprobi.</p></div>
+      <div class="card reveal"><span class="step-n">04</span><h3>Plată protejată</h3><p>Banii stau blocați până la livrare, apoi se eliberează. Comisionul e la vedere.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="module">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Modulele</p>
+      <h2>Mai mult decât o listă de creatori.</h2>
+      <p class="lead">Șase module construite în jurul potrivirii. AI-ul propune, omul decide.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card mod reveal">
+        <span class="code">M1</span><h3>Idei de campanie</h3>
+        <p>Pe fiecare potrivire, un buton îți arată 3 campanii pentru acest creator.</p>
+        <ul><li>tip, concept, format și platformă</li><li>de ce se potrivește</li><li>cost în lei și KPI estimat din formulă</li></ul>
+      </div>
+      <div class="card mod reveal">
+        <span class="code">M2</span><h3>Videografi</h3>
+        <p>Uneori ai nevoie de conținut, nu de audiență.</p>
+        <ul><li>oraș și rază de deplasare</li><li>specialitate, portofoliu, termen de livrare</li><li>scor propriu: locație, specialitate, preț</li></ul>
+      </div>
+      <div class="card mod reveal">
+        <span class="code">M3</span><h3>Analiza firmei cu AI</h3>
+        <p>Din recenzii și prezența online, un raport care hrănește potrivirea.</p>
+        <ul><li>puncte tari și slabe</li><li>scor de prezență online 0–100</li><li>persona clientului și ce creator îi trebuie</li></ul>
+      </div>
+      <div class="card mod reveal">
+        <span class="code">M4</span><h3>Negociere AI ↔ AI</h3>
+        <p>Agentul firmei și agentul creatorului schimbă 3 mesaje în 20 de secunde, nu în 3 zile.</p>
+        <ul><li>reguli pe nișă (fără promisiuni medicale la beauty)</li><li>prețul doar în limitele stăpânului</li><li>la final, omul aprobă</li></ul>
+      </div>
+      <div class="card mod reveal">
+        <span class="code">M5</span><h3>KPI pe colaborare</h3>
+        <p>Rezultate la 24 de ore, 7 zile și 30 de zile.</p>
+        <ul><li>cost pe vânzare cu codul de reducere</li><li>cost pe interacțiune, engagement</li><li>conținutul rămâne al firmei</li></ul>
+      </div>
+      <div class="card mod reveal">
+        <span class="code">M6</span><h3>Potrivire de stil</h3>
+        <p>ADN-ul firmei lângă ADN-ul conținutului.</p>
+        <ul><li>paletă, ton, mesaje, tip de conținut</li><li>„Potrivire de stil 87%” pe card, cu motive</li><li>brief creativ atașat ofertei</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="creatori">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Potrivirile săptămânii</p>
+      <h2>Line-up-ul tău de colaborări.</h2>
+      <p class="small muted">Profiluri demo, fictive.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card creator reveal">
+        <div class="top"><div class="avatar">AR</div><span class="score num">96%</span></div>
+        <div><h3>Andra Rise</h3><p class="xs muted">artist pop · Instagram 120K</p></div>
+        <div class="kv"><span>Engagement</span><span class="num">5,8%</span></div>
+        <div class="kv"><span>De la</span><span class="num">1.900 lei</span></div>
+      </div>
+      <div class="card creator reveal">
+        <div class="top"><div class="avatar">DK</div><span class="score num">91%</span></div>
+        <div><h3>DJ Kosmo</h3><p class="xs muted">DJ · TikTok 310K</p></div>
+        <div class="kv"><span>Engagement</span><span class="num">3,2%</span></div>
+        <div class="kv"><span>De la</span><span class="num">2.250 lei</span></div>
+      </div>
+      <div class="card creator reveal">
+        <div class="top"><div class="avatar">PG</div><span class="score num">88%</span></div>
+        <div><h3>Pixel Gabi</h3><p class="xs muted">gaming · YouTube 85K</p></div>
+        <div class="kv"><span>Engagement</span><span class="num">4,4%</span></div>
+        <div class="kv"><span>De la</span><span class="num">1.500 lei</span></div>
+      </div>
+      <div class="card creator reveal">
+        <div class="top"><div class="avatar">IC</div><span class="score num">86%</span></div>
+        <div><h3>Ioana Cooks</h3><p class="xs muted">food · TikTok 48K</p></div>
+        <div class="kv"><span>Engagement</span><span class="num">6,1%</span></div>
+        <div class="kv"><span>De la</span><span class="num">600 lei</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid g2">
+    <div class="card reveal">
+      <p class="eyebrow">Pentru creatori și artiști</p>
+      <h2>Firmele vin la tine.</h2>
+      <div class="mod" style="margin-top:16px"><ul>
+        <li>Firme potrivite pentru tine, după audiența reală, nu doar după urmăritori</li>
+        <li>Briefuri deschise la care aplici direct</li>
+        <li>Sfat de preț de la AI: o plajă în lei, cu explicație</li>
+        <li>Îți păstrezi prețul întreg: comisionul îl plătește firma</li>
+      </ul></div>
+      <a class="btn btn-ghost" href="#start" style="margin-top:24px">Intră ca creator</a>
+    </div>
+    <div class="card reveal">
+      <p class="eyebrow">Pentru firme</p>
+      <h2>Creatorii care îți mișcă cifrele.</h2>
+      <div class="mod" style="margin-top:16px"><ul>
+        <li>Scrii brief-ul liber și primești o listă scurtă, ordonată</li>
+        <li>Fiecare potrivire vine cu motivul clar, „de ce se potrivește”</li>
+        <li>Idei de campanie și ofertă gata de trimis</li>
+        <li>Plătești în aplicație, banii se eliberează la livrare</li>
+      </ul></div>
+      <a class="btn btn-primary" href="#start" style="margin-top:24px">Intră ca firmă</a>
+    </div>
+  </div>
+</section>
+
+<section id="plata">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Plata (simulată în demo)</p>
+      <h2>Banii se mișcă doar când se livrează.</h2>
+      <p class="lead">O revizie inclusă. Banii se eliberează automat la 7 zile după livrare, dacă firma nu are obiecții.</p>
+    </div>
+    <div class="flow reveal">
+      <div><span class="step-n">01</span><p class="st">Plătit</p><p class="small muted">Firma plătește oferta.</p></div>
+      <div><span class="step-n">02</span><p class="st">Bani blocați</p><p class="small muted">Stau în siguranță la Collably.</p></div>
+      <div><span class="step-n">03</span><p class="st">Livrat</p><p class="small muted">Creatorul livrează conținutul.</p></div>
+      <div><span class="step-n">04</span><p class="st">Eliberat</p><p class="small muted">Creatorul primește banii.</p></div>
+    </div>
+    <div class="receipt">
+      <div class="card reveal"><p class="small muted">Prețul creatorului</p><div class="big num">1.000 lei</div></div>
+      <div class="card reveal"><p class="small muted">Comision Collably (10%, plătit de firmă)</p><div class="big num">100 lei</div></div>
+      <div class="card reveal"><p class="small muted">Creatorul primește</p><div class="big num accent">1.000 lei</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Încredere</p>
+      <h2>Fără cutii negre.</h2>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><span class="step-n">01</span><h3>AI care se explică</h3><p>Fiecare potrivire vine cu motive concrete, din profil. Vezi exact de ce.</p></div>
+      <div class="card reveal"><span class="step-n">02</span><h3>AI-ul nu mută bani</h3><p>Propune, iar omul aprobă. Nimic nu se trimite fără acordul tău.</p></div>
+      <div class="card reveal"><span class="step-n">03</span><h3>Date minime</h3><p>Răspunzi din câteva click-uri. Nu cerem parole sau date sensibile.</p></div>
+      <div class="card reveal"><span class="step-n">04</span><h3>Transparent cu AI</h3><p>Tot ce e generat de AI e marcat clar ca atare.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preturi">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Prețuri</p>
+      <h2>Simplu. Plătești când colaborezi.</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card price reveal">
+        <p class="eyebrow">Creatori și artiști</p>
+        <div class="amount num">0 lei</div>
+        <p class="small muted">Înscriere gratuită. Îți păstrezi prețul întreg.</p>
+        <ul><li>Potriviri nelimitate</li><li>Briefuri deschise</li><li>Sfat de preț AI</li></ul>
+        <a class="btn btn-ghost" href="#start">Intră ca creator</a>
+      </div>
+      <div class="card price reveal">
+        <p class="eyebrow">Firmă · Free</p>
+        <div class="amount num">0 lei</div>
+        <p class="small muted">Pentru a testa platforma. Comision 10% pe colaborare.</p>
+        <ul><li>3 briefuri pe lună</li><li>Potriviri explicate</li><li>Ofertă scrisă de AI</li></ul>
+        <a class="btn btn-ghost" href="#start">Începe gratuit</a>
+      </div>
+      <div class="card price rec reveal">
+        <p class="eyebrow">Firmă · Pro · recomandat</p>
+        <div class="amount num">99 lei <span>/ lună</span></div>
+        <p class="small muted">Pentru firme și agenții care lucrează constant cu creatori.</p>
+        <ul><li>Briefuri nelimitate</li><li>Comision redus</li><li>Idei de campanie și KPI</li></ul>
+        <a class="btn btn-primary" href="#start">Alege Pro</a>
+      </div>
+    </div>
+    <p class="xs muted" style="margin-top:16px">Prețuri orientative pentru prototip.</p>
+  </div>
+</section>
+
+<section id="intrebari">
+  <div class="wrap" style="max-width:768px">
+    <div class="head reveal"><p class="eyebrow">Întrebări</p><h2>Întrebări frecvente</h2></div>
+    <details><summary>Cât costă?</summary><p>Pentru creatori, nimic. Firmele încep gratuit (3 briefuri pe lună) sau aleg Pro, 99 lei pe lună. La fiecare colaborare, firma plătește un comision de 10% peste prețul creatorului.</p></details>
+    <details><summary>Cum decide AI-ul cine se potrivește?</summary><p>Lista e ordonată de o formulă clară: întâi engagement-ul, apoi nișa, apoi locația. AI-ul scrie motivele, oferta și sfatul de preț, dar nu schimbă ordinea în ascuns.</p></details>
+    <details><summary>Trebuie să am mulți urmăritori?</summary><p>Nu. Contează engagement-ul și potrivirea cu firma. Creatorii mici, cu public implicat, apar sus.</p></details>
+    <details><summary>Ce se întâmplă cu banii?</summary><p>Stau blocați până la livrare. Firma are o revizie inclusă, iar banii se eliberează automat la 7 zile după livrare, dacă firma nu are obiecții. În demo, plata e simulată.</p></details>
+    <details><summary>Ce se întâmplă cu datele mele?</summary><p>Cerem doar ce trebuie pentru potrivire. Fără parole, fără date sensibile. În demo, toate profilurile sunt fictive.</p></details>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2>Următoarea ta colaborare e aici.</h2>
+      <p>Un brief, câteva secunde, creatorii potriviți.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary" href="#">Sunt firmă</a>
+        <a class="btn btn-ghost" href="#">Sunt creator</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#"><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#EB6A1C"/><circle cx="18" cy="10" r="9" fill="#262729" fill-opacity=".85"/></svg>collably</a>
+    <p class="xs muted">Construit la HackStage · București · 2026 · Potrivirile și propunerile sunt generate cu AI · Toate profilurile afișate sunt fictive</p>
+  </div>
+</footer>
+
+<script>
+  // Apariție o singură dată; apoi observatorul se oprește (nimic nu rulează în gol).
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(function (e) { e.classList.add('in'); }); return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
