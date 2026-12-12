@@ -20,6 +20,7 @@ import { EVENT_KINDS } from "@contract/event";
 import { EQUIPMENT_LEVELS, VIDEO_SPECIALTIES } from "@contract/videographer";
 import { NegotiationMessage, THREAD_STATUSES } from "@contract/negotiation";
 import { METRIC_CHECKPOINTS } from "@contract/collabs";
+import { NOTIFICATION_KINDS } from "@contract/notifications";
 import { CONTENT_STYLES, StyleProfile, TONE_AXES } from "@contract/style";
 import { migrate } from "./db";
 
@@ -90,6 +91,7 @@ const EXPECTED: Record<string, readonly string[]> = {
   "negotiation_messages.from_role": NegotiationMessage.shape.fromRole.options,
   "negotiation_messages.intent": NegotiationMessage.shape.intent.options,
   "collab_metrics.checkpoint": METRIC_CHECKPOINTS,
+  "notifications.kind": NOTIFICATION_KINDS,
 };
 
 describe("schema CHECK lists equal contract lists", () => {
@@ -110,7 +112,7 @@ describe("schema CHECK lists equal contract lists", () => {
   it("applies cleanly with foreign keys on", () => {
     const db = new DatabaseSync(":memory:");
     db.exec("PRAGMA foreign_keys = ON;");
-    expect(migrate(db, DIR).length).toBeGreaterThanOrEqual(3);
+    expect(migrate(db, DIR).length).toBeGreaterThanOrEqual(4);
     expect(db.prepare("PRAGMA foreign_key_check").all()).toEqual([]);
   });
 });
