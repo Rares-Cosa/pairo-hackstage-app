@@ -1,4 +1,5 @@
-import { CtaLink, Eyebrow, Heading, Logo, Section } from "./parts";
+import { LegalFooter } from "../legal/legal-links";
+import { CtaLink, Eyebrow, Heading, Section } from "./parts";
 
 /** Plans and commission as decided in docs/PRODUCT.md (Free 3 briefs/month · Pro 99 lei/month, commission 10% → 7%). */
 const PLANS = [
@@ -87,15 +88,5 @@ export function FinalCta() {
 }
 
 export function LandingFooter() {
-  return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-6 py-10 md:flex-row">
-        <Logo />
-        <div className="landing-eyebrow flex flex-col gap-1 text-muted-foreground md:text-right">
-          <p>Construit la HackStage · 2026</p>
-          <p>Potrivirile și ofertele sunt generate cu AI · Toate profilurile afișate sunt fictive</p>
-        </div>
-      </div>
-    </footer>
-  );
+  return <LegalFooter />;
 }
