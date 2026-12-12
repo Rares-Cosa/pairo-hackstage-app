@@ -140,6 +140,11 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
             <Button type="submit" busy={busy === "form"} busyLabel={mode === "signup" ? "Se creează contul…" : "Se intră…"}>
               {mode === "signup" ? "Creați contul" : "Intrați în cont"}
             </Button>
+            <p className="text-sm text-muted-foreground">
+              Continuând, sunteți de acord cu{" "}
+              <Link href="/termeni" className="underline underline-offset-4 hover:text-foreground">Termenii și condițiile</Link> și confirmați că ați citit{" "}
+              <Link href="/confidentialitate" className="underline underline-offset-4 hover:text-foreground">Politica de confidențialitate</Link>.
+            </p>
             {mode === "signup" && (
               <p className="text-sm text-muted-foreground">
                 Urmează câteva întrebări despre {role === "creator" ? "conținutul și audiența dumneavoastră" : "firma dumneavoastră"}, din clicuri, sub un minut.

@@ -9,6 +9,7 @@ The hackathon requires us to disclose them. Add a line in the same commit that s
 | Claude Code (Anthropic, model Claude Opus 5.5) | writing code, docs, project setup | Rafael |
 | Blender 4.5 (scripted by Claude Code) | 3D role icons for onboarding (artist, event); not generative AI | Rafael |
 | Playwright + Chrome | screenshots of the onboarding screens for checking | Rafael |
+| Claude Code (Anthropic, model Claude Opus 5.5) | landing animations and line-up cards, legal pages (terms, privacy, cookies), checks with headless Chrome | Tudor |
 
 ## AI in the product
 
@@ -34,3 +35,10 @@ Exact versions are pinned in `package.json`.
 | Vitest 5 | tests | MIT |
 | ESLint 9 + eslint-config-next | lint | MIT |
 | Open Props easings (copied as CSS values) | press / spring curves in onboarding | MIT |
+
+## Media (not AI)
+
+| Source | What for | Licence |
+|--------|----------|---------|
+| Pexels stock videos (IDs 8042161, 7722349, 9071016, 7525477), cut to 6 s with macOS `avconvert` | line-up cards on the landing (`public/landing/lineup/`) | Pexels licence, free use |
+| ANPC SAL pictogram, from anpc.ro/sal | consumer-information pictogram in the footer (`public/legal/`) | official, provided for this use |
