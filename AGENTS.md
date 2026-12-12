@@ -13,15 +13,15 @@ Every change must serve the flow in `docs/PRODUCT.md`. If it doesn't, don't buil
 
 ## 2. How we work
 
-- **Two people, three branches:** `main` (what works and what we demo), `rafa` (Rafa) and `rares` (Rareș). No other branches on GitHub. Full workflow rules for AIs: `CLAUDE.md`. Diagram: [docs/WORKFLOW.md](docs/WORKFLOW.md).
+- **Three people, four branches:** `main` (what works and what we demo), `rafa` (Rafa), `rares` (Rareș) and `tudor` (Tudor). No other branches on GitHub. Full workflow rules for AIs: `CLAUDE.md`. Diagram: [docs/WORKFLOW.md](docs/WORKFLOW.md).
 - **Write only on your own branch.** Nobody pushes to `main` directly: work enters through a pull request, and a human merges it.
-- **Different parts.** Say which files you take before you start. Shared files (`contract/`, `package.json` + lock, `db/migrations/`, `AGENTS.md`, `CLAUDE.md`, config files, `docs/PRODUCT.md`) change only when both agree, one change per PR. Anyone may add a line to `docs/AI-TOOLS.md`.
+- **Different parts.** Say which files you take before you start. Shared files (`contract/`, `package.json` + lock, `db/migrations/`, `AGENTS.md`, `CLAUDE.md`, config files, `docs/PRODUCT.md`) change only when all three agree, one change per PR. Anyone may add a line to `docs/AI-TOOLS.md`.
 - **Stay current.** At the start of a session and after every merge into `main`: `git pull && git merge origin/main` on your branch.
 - **Commits:** small and often, one logical change each, imperative, ≤ 72 chars: `feat: match score for creator–brand pairs`.
   Prefixes: `feat` `fix` `refactor` `docs` `test` `chore`. Push your branch after each commit.
-- **Before you change a file:** `git status`. If the other person is working on it, stop and say so.
-- **Decisions** that affect both people go in [docs/DECISIONS.md](docs/DECISIONS.md) — one entry, dated, with the vote.
-- **The repo is private** (`Rares-Cosa/hackstage-app`). Don't make it public, move it, or invite anyone without both Rafa's and Rareș's OK.
+- **Before you change a file:** `git status`. If someone else is working on it, stop and say so.
+- **Decisions** that affect the team go in [docs/DECISIONS.md](docs/DECISIONS.md) — one entry, dated, with the vote.
+- **The repo is private** (`Rares-Cosa/hackstage-app`). Don't make it public, move it, or invite anyone without Rafa's, Rareș's and Tudor's OK.
 
 ## 3. How AIs must behave here
 
