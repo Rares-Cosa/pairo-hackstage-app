@@ -3,6 +3,24 @@
 Newest on top. One entry per decision. Format:
 
 ```
+## 2026-12-12 — Profile links and tick answers (contract/profile.ts)
+
+Rafael: businesses add their online shop or page and their Instagram / TikTok / Facebook; creators add theirs. Both answer in ticks, short: what they do, who the audience is, what result they want / how they work. No long descriptions.
+
+- Business: `bio` (one sentence, ≤ 120), `offerings` (≤ 3 ticks), `website` (https), `socials` (handles), `successMetric` (one tick; orders the M5 KPIs, sets the M9 objective), `customer` mandatory for new profiles.
+- Creator: `handle` on every platform (mandatory for new profiles), `website` (optional), `collabTerms` (≤ 5 ticks).
+- Stored profiles stay tolerant (old rows have no handle); new ones are strict through `profileInputIssues` on POST /api/profiles.
+- Links are stored and shown, never fetched by the server. The demo shows fictional handles (`_demo`) as text, not links.
+- Content style ("cum creezi") is NOT a new field: it is `StyleProfile.content` (M6), so onboarding writes it there.
+
+Vote 6/6:
+- Architect: yes. One file and one validation, and it reuses PLATFORMS and the M6 style.
+- Tester: yes. 5 new contract tests, and schema CHECK lists are tested against the contract.
+- Security: yes. No fetch (no SSRF/scraping), https only, the handle regex, the profile URL built by us, and no clickable fictional handles.
+- Business: yes. `successMetric` makes "cost per sale" the default view for shops.
+- User: yes. Every answer is a click or a few words; the error sits under the field, in Romanian.
+- Pitch: yes. The match explains itself with real links and ticks, not paragraphs.
+
 ## YYYY-MM-DD — <decision in one line>
 **Why:** one or two sentences.
 **Vote:** Architect ✅ · Tester ✅ · Security ✅ · Business ✅ · User ✅ · Pitch ✅ → 6/6

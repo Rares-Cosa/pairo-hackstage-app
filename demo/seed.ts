@@ -25,6 +25,7 @@ import { LoginRequest } from "../contract/api";
 import type { SeedData } from "../src/api/seed";
 import { ARTISTS, EVENTS } from "./seed-launch";
 import { OFFERS, REVIEWS, DEMO_COLLAB_METRICS } from "./seed-collab";
+import { BUSINESS_EXTRAS, demoCollabTerms, demoHandle } from "./seed-profile-links";
 
 export { EMAIL_SKILLS, SHARED_EMAIL_RULES } from "./seed-skills";
 export { STYLE_PROFILES } from "./seed-style";
@@ -73,11 +74,12 @@ function creator(
     role: "creator" as const,
     displayName,
     location: { city, country: "RO" },
-    platforms: platforms.map(([platform, followers, engagementRate]) => ({ platform, followers, engagementRate })),
+    platforms: platforms.map(([platform, followers, engagementRate]) => ({ platform, handle: demoHandle(displayName), followers, engagementRate })),
     niches,
     deliverables: Object.entries(prices).map(([deliverable, priceFrom]) => ({ deliverable, priceFrom })),
     bio,
     audience: { ageRange: audience[0], womenShare: audience[1], topCities: audience[2] },
+    collabTerms: demoCollabTerms(Object.keys(prices), city, Number(id.slice(3))),
   };
 }
 
@@ -136,7 +138,7 @@ export const CREATOR_RATINGS = z.record(z.string(), RatingSummary).parse({
 // ── Businesses (10) ───────────────────────────────────────────────────────────
 
 function business(id: string, name: string, industry: Niche, reach: "local" | "national" | "international", city: string, goals: string[], budget: [number, number], plan: "free" | "pro") {
-  return { id, role: "business" as const, name, industry, reach, location: { city, country: "RO" }, goals, budget: { min: budget[0], max: budget[1] }, plan };
+  return { id, role: "business" as const, name, industry, reach, location: { city, country: "RO" }, goals, budget: { min: budget[0], max: budget[1] }, plan, ...BUSINESS_EXTRAS[id] };
 }
 
 export const BUSINESSES = z.array(BusinessProfile).parse([
@@ -225,7 +227,7 @@ export const DEMO_SEED: SeedData = {
   creators: CREATORS.map(withEmail),
   artists: ARTISTS.map(withEmail),
   videographers: VIDEOGRAPHERS.map(withEmail),
-  businesses: BUSINESSES.map((b) => ({ ...withEmail(b), ...(b.id === "bz-01" ? { website: "https://pasul-sneakers.example" } : {}) })),
+  businesses: BUSINESSES.map(withEmail),
   events: EVENTS.map(withEmail),
   briefs: BRIEFS,
   offers: OFFERS,
