@@ -14,8 +14,8 @@ import { ButtonLink } from "./button";
 import { Loading } from "./states";
 
 const BUSINESS_NAV = [
-  { href: "/centru", label: "Centru" },
-  { href: "/afacere", label: "Acasă" },
+  { href: "/centru", label: "Acasă" },
+  { href: "/afacere", label: "Firma mea" },
   { href: "/cereri", label: "Cereri" },
   { href: "/creatori", label: "Creatori" },
   { href: "/brief", label: "Brief nou" },
@@ -23,7 +23,7 @@ const BUSINESS_NAV = [
   { href: "/ce-face", label: "Ce face Collably" },
 ];
 const PARTY_NAV = [
-  { href: "/centru", label: "Centru" },
+  { href: "/centru", label: "Acasă" },
   { href: "/afaceri", label: "Afaceri" },
   { href: "/oferte", label: "Oferte" },
   { href: "/ce-face", label: "Ce face Collably" },
