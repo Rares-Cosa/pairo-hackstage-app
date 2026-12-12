@@ -4,7 +4,6 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { PASSWORD_MIN, SIGNUP_ROLES, type Me, type SignupRole } from "@contract/api";
 import { api } from "../api-client";
 import { ApiClientError, errorMessage } from "../api-error";
-import { DEMO_ACCOUNTS, type DemoAccount } from "../demo-accounts";
 import { Icon } from "../icons";
 import { Button } from "../components/button";
 import { ErrorState } from "../components/states";
@@ -143,24 +142,6 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
         </form>
         {error && <ErrorState message={error} />}
 
-        <div className="flex flex-col gap-4 border-t border-border pt-6">
-          <div className="flex flex-col gap-1">
-            <h2 className="text-lg font-semibold">Conturi demo</h2>
-            <p className="text-sm text-muted-foreground">Un clic, fără parolă, cu date fictive.</p>
-          </div>
-          <ul className="flex flex-col gap-2">
-            {DEMO_ACCOUNTS.map((account) => (
-              <li key={account.email}>
-                <DemoButton
-                  account={account}
-                  busy={busy === account.email}
-                  disabled={busy !== null}
-                  onClick={() => void enter(account.email, () => api.login(account.email, account.role))}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
     </main>
   );
@@ -190,22 +171,5 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
         )
       )}
     </div>
-  );
-}
-
-function DemoButton({ account, busy, disabled, onClick }: { account: DemoAccount; busy: boolean; disabled: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="flex w-full items-center gap-4 rounded-md border border-border p-4 text-left transition-transform duration-150 hover:bg-muted active:scale-98 disabled:opacity-60"
-    >
-      <span className="flex flex-1 flex-col">
-        <span className="text-base font-semibold">{account.label}</span>
-        <span className="text-sm text-muted-foreground">{account.detail}</span>
-      </span>
-      <Icon name={busy ? "loader" : "arrow-right"} size={20} className={busy ? "animate-spin" : ""} />
-    </button>
   );
 }
