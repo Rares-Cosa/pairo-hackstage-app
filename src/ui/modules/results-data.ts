@@ -95,7 +95,7 @@ export function creatorResults(creatorId: string): Results {
   const followers = followersOf(creatorId);
   const m = released[0]?.id === FINISHED_OFFER.id ? FINISHED_METRICS[FINISHED_METRICS.length - 1] : undefined;
   const reel = creator?.deliverables.find((d) => d.deliverable === "reel-short-video") ?? creator?.deliverables[0];
-  const budget = { budgetLei: Math.max(earned + heldLei, 1), spentLei: earned, heldLei, leftLei: 0, label: `Câștigat ${formatLei(earned)} · ${formatLei(heldLei)} ținuți până la livrare` };
+  const budget = { budgetLei: Math.max(earned + heldLei, 1), spentLei: earned, heldLei, leftLei: 0, label: `Din colaborări încheiate · ${formatLei(heldLei)} ținuți până la livrare` };
   if (m && released[0]) {
     const cost = released[0].amount;
     return { budget, tiles: tiles(cost, m, followers, "creator"), per100: { sales: per100(m.codeSales, cost), views: per100(m.views, cost), engagements: per100(engagementsOf(m), cost) }, estimated: false };
@@ -105,7 +105,7 @@ export function creatorResults(creatorId: string): Results {
   const est = estimateKpi({ followers, engagementRate: best, estimatedViews: null, priceLei: price, source: "declared" });
   const estimate: Kpi[] = [
     { id: "views", label: "Vizualizări estimate pe reel", value: `${formatNumber(est.views.low)}–${formatNumber(est.views.high)}`, detail: `La prețul vostru: ${formatLei(price)}`, provenance: { formula: "urmăritori × rata de acoperire a unui reel (4,1–6,65 %)", inputs: [{ label: "Urmăritori", value: formatNumber(followers), source: "declared" }, { label: "Preț reel", value: formatLei(price), source: "declared" }], confidence: est.confidence } },
-    { id: "engagements", label: "Interacțiuni estimate", value: formatNumber(est.engagements.mid), detail: `Engagement ${formatPercent(best)} · media creatorilor ~${formatPercent(ENGAGEMENT_CREATORS)}`, provenance: { formula: "urmăritori × engagement", inputs: [{ label: "Engagement declarat", value: formatPercent(best), source: "declared" }], confidence: est.confidence } },
+    { id: "engagement", label: "Engagement", value: formatPercent(best), detail: `Media creatorilor ~${formatPercent(ENGAGEMENT_CREATORS)}, conturi de firmă ~${formatPercent(ENGAGEMENT_BRANDS)}`, provenance: { formula: "(aprecieri + comentarii) ÷ urmăritori, cea mai bună platformă", inputs: [{ label: "Engagement declarat", value: formatPercent(best), source: "declared" }, { label: "Media RO (MOCAPP + HypeAuditor)", value: `${formatPercent(ENGAGEMENT_CREATORS)} / ${formatPercent(ENGAGEMENT_BRANDS)}`, source: "measured" }], confidence: "medium" } },
     { id: "cpm", label: "Cât plătește firma la 1.000 de vizualizări", value: Number.isFinite(est.cpmLei.mid) ? formatLeiPrecise(est.cpmLei.mid) : "–", detail: `Creatori Reels SUA/UK: ${REELS_CPM.low}–${REELS_CPM.high} lei`, provenance: { formula: "preț × 1.000 ÷ vizualizări estimate", inputs: [{ label: "Creatori Reels, SUA/UK (Modash)", value: `${REELS_CPM.low}–${REELS_CPM.high} lei`, source: "estimated" }], confidence: est.confidence } },
   ];
   return { budget, tiles: estimate, per100: null, estimated: true };

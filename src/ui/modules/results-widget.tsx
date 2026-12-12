@@ -5,6 +5,8 @@ import { formatLei, formatNumber } from "../format";
 import { KpiTile, SectionTitle } from "./parts";
 import type { Results } from "./results-data";
 
+const formatDecimal = (n: number) => n.toLocaleString("ro-RO", { maximumFractionDigits: 1 });
+
 function Bar({ budget }: { budget: Results["budget"] }) {
   const part = (n: number) => `${Math.min(100, (n / Math.max(1, budget.budgetLei)) * 100)}%`;
   return (
@@ -40,7 +42,7 @@ export function ResultsWidget({ results, role }: { results: Results; role: "busi
           Fiecare {formatLei(100)} {role === "business" ? "investiți" : "primiți"} au adus{" "}
           <span className="font-mono tabular-nums">{formatNumber(per100.views)}</span> vizualizări,{" "}
           <span className="font-mono tabular-nums">{formatNumber(per100.engagements)}</span> interacțiuni și{" "}
-          <span className="font-mono tabular-nums">{per100.sales.toLocaleString("ro-RO")}</span> vânzări.
+          <span className="font-mono tabular-nums">{formatDecimal(per100.sales)}</span> vânzări.
         </p>
       )}
       {estimated && <p className="text-sm text-muted-foreground">Încă nicio colaborare încheiată: cifrele sunt estimate pentru un reel la prețul vostru.</p>}
