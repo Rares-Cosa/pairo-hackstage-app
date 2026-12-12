@@ -77,6 +77,9 @@ export const AgeRange = z.enum(AGE_RANGES);
 
 // ── Building blocks ───────────────────────────────────────────────────────────
 
+/** "Peste buget" parties are shown only up to +50% above the brief's max budget (50 questions, #5). Above that: hidden. */
+export const OVER_BUDGET_MAX_RATIO = 0.5;
+
 /** Whole lei (RON). The only currency: Romanian market. */
 export const Lei = z.number().int().nonnegative();
 
@@ -147,8 +150,20 @@ export const RatingSummary = z.object({
   count: z.number().int().nonnegative(),
 });
 
-/** A creator as businesses see them: the profile plus their rating. */
-export const CreatorPublic = CreatorProfile.extend({ rating: RatingSummary });
+/** A creator as businesses see them (simple public profile, #34): the profile, rating and past collaborations. */
+export const CreatorPublic = CreatorProfile.extend({
+  rating: RatingSummary,
+  pastCollabs: z
+    .array(
+      z.object({
+        offerId: z.string(),
+        businessName: z.string(),
+        views: z.number().int().nonnegative(),
+        codeSales: z.number().int().nonnegative(),
+      }),
+    )
+    .default([]),
+});
 
 // ── Brief: "I need X, in niche Y, for budget Z" → instant recommendations ─────
 

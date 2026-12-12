@@ -172,6 +172,36 @@ export const Campaign = z.object({
   createdAt: z.iso.datetime(),
 });
 
+/**
+ * The budget split (#9): every party gets at least their own price; what is left (after all commissions) goes to the
+ * higher scores, proportionally. Null when even the prices don't fit — the UI then shows the over-budget hint.
+ */
+export function proposeAllocations(
+  budgetLei: number,
+  parties: { creatorId: string; deliverable: Allocation["deliverable"]; priceLei: number; score: number }[],
+  plan: Plan,
+): Allocation[] | null {
+  const base = campaignCost(parties.map((p) => ({ amountLei: p.priceLei })), plan);
+  if (base > budgetLei) return null;
+  const rate = PLANS[plan].commissionRate;
+  const extra = Math.floor((budgetLei - base) / (1 + rate));
+  const totalScore = parties.reduce((t, p) => t + p.score, 0) || 1;
+  const allocations = parties.map((p) => ({
+    creatorId: p.creatorId,
+    deliverable: p.deliverable,
+    amountLei: p.priceLei + Math.floor((extra * p.score) / totalScore),
+    source: "ai" as const,
+  }));
+  while (campaignCost(allocations, plan) > budgetLei) {
+    const top = allocations.reduce((a, b) => (b.amountLei - priceOf(parties, b) > a.amountLei - priceOf(parties, a) ? b : a));
+    top.amountLei -= 1;
+  }
+  return allocations;
+}
+
+const priceOf = (parties: { creatorId: string; priceLei: number }[], a: { creatorId: string }) =>
+  parties.find((p) => p.creatorId === a.creatorId)?.priceLei ?? 0;
+
 /** What the business pays for these allocations: each amount + its commission. Must be ≤ the budget to send. */
 export function campaignCost(allocations: { amountLei: number }[], plan: Plan): number {
   return allocations.reduce((total, a) => total + a.amountLei + commissionFor(a.amountLei, plan), 0);

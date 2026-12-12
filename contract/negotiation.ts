@@ -47,7 +47,18 @@ export const NegotiationMessage = z.object({
   aiRunId: z.string(),
 });
 
+/**
+ * "awaiting_approval": the agents agreed, the human approves. "stopped": 3 messages without agreement (or a proposal
+ * outside the limits) → the UI shows "Necesită decizia dvs." + `bestProposalLei` (#15).
+ */
 export const THREAD_STATUSES = ["running", "awaiting_approval", "approved", "stopped"] as const;
+
+/** The business agent may go at most 10% above the allocation, never above what is left of the total budget (#13). */
+export const BUSINESS_AGENT_MAX_OVER = 0.1;
+
+export function businessAgentMax(allocationLei: number, budgetLeftLei: number): number {
+  return Math.min(Math.floor(allocationLei * (1 + BUSINESS_AGENT_MAX_OVER)), budgetLeftLei);
+}
 
 export const Thread = z.object({
   id: z.string(),
@@ -60,6 +71,8 @@ export const Thread = z.object({
   status: z.enum(THREAD_STATUSES),
   /** Set when the business approves: the offer created from the agreed price (status "sent"; the creator still accepts it). */
   offerId: z.string().nullable(),
+  /** The best price proposed so far; shown with "Necesită decizia dvs.". */
+  bestProposalLei: Lei.nullable().default(null),
 });
 
 /** May this agent propose this price? Anything else is dropped and the thread goes to the humans. */

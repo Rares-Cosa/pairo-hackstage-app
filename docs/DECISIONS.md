@@ -11,6 +11,11 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — The 50 questions: contract additions
+`OVER_BUDGET_MAX_RATIO` (+50%) · `proposeAllocations` (each ≥ own price, rest by score, within budget incl. commissions) · `businessAgentMax` (+10%, never over the budget left) · `Thread.bestProposalLei` (status `stopped` = "Necesită decizia dvs.", no new status → no table rebuild) · `sumMetrics` (campaign total) · `MatchRequest` top 10 + filters · `CreatorPublic.pastCollabs` · `ApplyRequest.priceLei` + application draft route · `UpdatePersonasRequest` · `AiRunList` (internal page) · `contract/limits.ts` (10 calls/user/min, 5 USD/day — defaults, Rafael may change).
+**Vote:** Architect ✅ split and limits as pure functions, shared by ui and api · Tester ✅ split, agent max, totals tested · Security ✅ AI limits + daily ceiling; internal page team-only · Business ✅ nobody below their price; commission per offer · User ✅ · Pitch ✅ → **6/6**
+**Process:** Rareș/Tudor branches come in at every merge only as pieces compatible with Next.js + SQLite (a9: Rareș's main is a different app — never merged whole).
+
 ## 2026-12-12 — No API key yet: demo AI answers prepared by Claude, real API later
 Rafael: "rulăm după pe API și cheie; momentan face cum este cu Claude". Until the key is added, the demo scenario's AI answers are written by Claude (the `api` agent) following the same prompts, validated by the contract schemas, stored as recorded answers with `source: "claude-prepared"`. With the key, the recorder overwrites them with real API outputs. Other inputs use the rule-based fallbacks.
 **Honesty (Pitch condition, unchanged):** if asked, say the scenario answers were prepared with Claude beforehand; never claim they were generated live.

@@ -83,7 +83,7 @@ AGENTS.md              ← this file (rules)
 CLAUDE.md              ← zones for parallel AI chats + imports this file
 contract/              ← domain.ts (shapes), offers.ts (offer state machine), scoring.ts (weights), api.ts (routes),
                          one file per module/role (campaigns, videographer, artist, event, insight, negotiation,
-                         collabs, style, notifications, onboarding) (owner: main)
+                         collabs, style, notifications, onboarding, limits) (owner: main)
 src/
   app/                 ← Next.js routes: pages + layout (owner: ui)
     api/<route>/       ← route handlers, thin: validate → call src/api → return (owner: api)

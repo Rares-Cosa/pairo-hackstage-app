@@ -6,6 +6,8 @@
 import { z } from "zod";
 import {
   Application,
+  PartyRole,
+  Platform,
   Brief,
   BriefDraft,
   BriefInput,
@@ -24,7 +26,7 @@ import { ArtistProfile } from "./artist";
 import { EventProfile } from "./event";
 import { VideographerProfile } from "./videographer";
 import { CampaignIdea } from "./campaigns";
-import { BusinessInsight } from "./insight";
+import { BusinessInsight, Persona } from "./insight";
 import { CreatorAgentRules, BusinessAgentRules, EmailSkill, Thread } from "./negotiation";
 import { CollabKpi, CollabMetrics, CpmBenchmark } from "./collabs";
 import { CreativeBrief, PrecheckRequest as PrecheckRequestSchema, PrecheckResult, StyleFit, StyleProfile } from "./style";
@@ -84,14 +86,28 @@ export const BriefListQuery = z.object({ scope: z.enum(["mine", "open"]).default
 export const BriefList = z.object({ briefs: z.array(Brief) });
 
 /** POST /api/briefs/[id]/applications — a creator applies to an open brief → Application. */
-export const ApplyRequest = z.object({ message: z.string().trim().max(500).default("") });
+export const ApplyRequest = z.object({ message: z.string().trim().max(500).default(""), priceLei: z.number().int().positive().optional() });
+/** POST /api/briefs/[id]/application-draft — one-click apply (#35): prefilled price + an AI message the creator can edit. */
+export const ApplicationDraftResponse = z.object({ message: z.string().max(500), priceLei: z.number().int().positive() });
 /** GET /api/briefs/[id]/applications — the business sees who applied. */
 export const ApplicationList = z.object({ applications: z.array(Application) });
 
 // ── Matching ──────────────────────────────────────────────────────────────────
 
 /** POST /api/matches — instant ranked creators for a saved brief. No AI: must answer in milliseconds. */
-export const MatchRequest = z.object({ briefId: z.string(), limit: z.number().int().min(1).max(20).default(5) });
+/** Top 10 + "Vedeți mai mulți" (#3); quick filter chips re-rank at once (#4, #8). */
+export const MatchRequest = z.object({
+  briefId: z.string(),
+  limit: z.number().int().min(1).max(50).default(10),
+  filters: z
+    .object({
+      city: z.string().trim().min(1).max(80).optional(),
+      maxPriceLei: z.number().int().positive().optional(),
+      platform: Platform.optional(),
+      role: PartyRole.optional(),
+    })
+    .default({}),
+});
 export const MatchResponse = z.object({
   matches: z.array(Match),
   /** Filled only when `matches` is empty: the nearest creators and what to change in the brief. */
@@ -171,6 +187,24 @@ export const CampaignIdeasResponse = z.object({ ideas: z.array(CampaignIdea).min
 
 /** M3 POST /api/businesses/[id]/insight — make (or return the stored) report. GET returns the stored one. */
 export const BusinessInsightResponse = z.object({ insight: BusinessInsight });
+
+/** M3 PUT /api/businesses/[id]/personas — the business edits its 2 personas (#31); matching recalculates. */
+export const UpdatePersonasRequest = z.object({ personas: z.array(Persona).min(1).max(2) });
+
+/** GET /api/internal/ai-runs — team-only page "apeluri AI" (#46): duration, cost, source. Hidden in demo mode. */
+export const AiRunList = z.object({
+  runs: z.array(
+    z.object({
+      id: z.string(),
+      route: z.string(),
+      source: z.enum(["ai", "recorded", "claude-prepared", "rule"]),
+      durationMs: z.number().int().nonnegative(),
+      costUsd: z.number().nonnegative(),
+      at: z.iso.datetime(),
+    }),
+  ),
+  todayCostUsd: z.number().nonnegative(),
+});
 
 /** M4 POST /api/negotiations — start the AI ↔ AI thread for a brief and a creator; runs ≤ 3 messages → Thread. */
 export const StartNegotiationRequest = z.object({ briefId: z.string(), creatorId: z.string() });
@@ -268,3 +302,6 @@ export type PrecheckResponse = z.infer<typeof PrecheckResponse>;
 export type NotificationList = z.infer<typeof NotificationList>;
 export type MarkReadRequest = z.infer<typeof MarkReadRequest>;
 export type AnalyzeStyleRequest = z.infer<typeof AnalyzeStyleRequest>;
+export type ApplicationDraftResponse = z.infer<typeof ApplicationDraftResponse>;
+export type UpdatePersonasRequest = z.infer<typeof UpdatePersonasRequest>;
+export type AiRunList = z.infer<typeof AiRunList>;

@@ -51,6 +51,25 @@ const ratio = (top: number, bottom: number) => (bottom > 0 ? Math.round((top / b
 
 const share = (top: number, bottom: number) => (bottom > 0 ? Math.round((top / bottom) * 10000) / 10000 : null);
 
+/** Campaign total (#21): the latest checkpoint of each collaboration, added up. Feed it to `computeKpi` with the summed cost. */
+export function sumMetrics(list: CollabMetrics[]): CollabMetrics {
+  const zero: CollabMetrics = { at: "30d", views: 0, reach: 0, likes: 0, comments: 0, shares: 0, saves: 0, linkClicks: 0, codeSales: 0 };
+  return list.reduce(
+    (t, m) => ({
+      at: t.at,
+      views: t.views + m.views,
+      reach: t.reach + m.reach,
+      likes: t.likes + m.likes,
+      comments: t.comments + m.comments,
+      shares: t.shares + m.shares,
+      saves: t.saves + m.saves,
+      linkClicks: t.linkClicks + m.linkClicks,
+      codeSales: t.codeSales + m.codeSales,
+    }),
+    zero,
+  );
+}
+
 /** cost = what the business paid the creator, in lei (commission excluded); followers = the creator's on that platform. */
 export function computeKpi(costLei: number, m: CollabMetrics, followers: number): CollabKpi {
   const engagements = m.likes + m.comments + m.shares + m.saves;

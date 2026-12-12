@@ -60,8 +60,8 @@ describe("profiles", () => {
 });
 
 describe("matching and auth", () => {
-  it("defaults the match limit to 5", () => {
-    expect(MatchRequest.parse({ briefId: "b1" }).limit).toBe(5);
+  it("defaults the match limit to 10", () => {
+    expect(MatchRequest.parse({ briefId: "b1" }).limit).toBe(10);
   });
 
   it("keeps over-budget creators with their price", () => {

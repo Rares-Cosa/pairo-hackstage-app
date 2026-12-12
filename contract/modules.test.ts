@@ -3,13 +3,13 @@ import { compareMatches, CREATOR_WEIGHTS, VIDEOGRAPHER_WEIGHTS, weightedScore } 
 import { creatorTier, engagementBand, engagementRateFrom } from "./onboarding";
 import { PrecheckRequest } from "./style";
 import { Notification } from "./notifications";
-import { isProposalAllowed, NEGOTIATION_MAX_ROUNDS, Thread } from "./negotiation";
-import { computeKpi, CpmBenchmark } from "./collabs";
+import { businessAgentMax, isProposalAllowed, NEGOTIATION_MAX_ROUNDS, Thread } from "./negotiation";
+import { computeKpi, CpmBenchmark, sumMetrics } from "./collabs";
 import { mergeAiSuggestion, StyleProfile } from "./style";
 import { CampaignIdea } from "./campaigns";
 import { VideographerProfile } from "./videographer";
 import { CreateProfileRequest } from "./api";
-import { autoReleaseDate, offerActor, canTransition, campaignCost, Offer } from "./offers";
+import { autoReleaseDate, offerActor, canTransition, campaignCost, Offer, proposeAllocations } from "./offers";
 import { CreateCampaignRequest } from "./api";
 import { Match } from "./domain";
 
@@ -189,5 +189,33 @@ describe("business typical customer", () => {
     const b = { role: "business", name: "Pasul Sneakers", industry: "sneakers-streetwear", reach: "local", location: { city: "Bacău", country: "RO" }, goals: ["sales"], budget: { min: 750, max: 2250 } };
     expect(CreateProfileRequest.parse({ ...b, customer: { ageRange: "18-24", womenShare: 0.5 } })).toMatchObject({ customer: { ageRange: "18-24" } });
     expect(CreateProfileRequest.safeParse(b).success).toBe(true);
+  });
+});
+
+describe("50 questions: split, agent max, totals", () => {
+  const parties = [
+    { creatorId: "cr-01", deliverable: "reel-short-video", priceLei: 700, score: 90 },
+    { creatorId: "cr-02", deliverable: "reel-short-video", priceLei: 650, score: 80 },
+    { creatorId: "cr-03", deliverable: "reel-short-video", priceLei: 400, score: 60 },
+    { creatorId: "ar-01", deliverable: "live-set", priceLei: 900, score: 70 },
+  ] as const;
+  it("gives everyone at least their price and stays within the budget with commissions", () => {
+    const split = proposeAllocations(3000, [...parties], "free")!;
+    split.forEach((a, i) => expect(a.amountLei).toBeGreaterThanOrEqual(parties[i]!.priceLei));
+    expect(campaignCost(split, "free")).toBeLessThanOrEqual(3000);
+    expect(campaignCost(split, "free")).toBeGreaterThan(2990);
+    expect(split[0]!.amountLei - 700).toBeGreaterThan(split[2]!.amountLei - 400);
+  });
+  it("returns null when even the prices don't fit", () => {
+    expect(proposeAllocations(2000, [...parties], "free")).toBeNull();
+  });
+  it("lets the business agent go +10% over the allocation, never above the budget left", () => {
+    expect(businessAgentMax(500, 10000)).toBe(550);
+    expect(businessAgentMax(500, 520)).toBe(520);
+  });
+  it("adds up campaign metrics", () => {
+    const m = { at: "30d", views: 100, reach: 80, likes: 5, comments: 1, shares: 1, saves: 1, linkClicks: 3, codeSales: 1 } as const;
+    expect(sumMetrics([m, m]).views).toBe(200);
+    expect(sumMetrics([]).codeSales).toBe(0);
   });
 });
