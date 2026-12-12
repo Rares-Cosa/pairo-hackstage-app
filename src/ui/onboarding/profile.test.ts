@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Role } from "@contract/domain";
 import { EMPTY_ANSWERS, STEPS, missing, type Answers } from "./flow";
 import { suggestPrice } from "./price";
+import { guessNiche } from "./niche-guess";
 import { buildProfile, categoryOf, nameFromEmail } from "./profile";
 
 const base: Answers = { ...EMPTY_ANSWERS, email: "ana.pop@demo.collably.ro", city: "Bacău" };
@@ -78,14 +79,30 @@ describe("onboarding → POST /api/profiles", () => {
     expect(buildProfile("creator", { ...FILLED.creator, bio: "x".repeat(281) }).ok).toBe(false);
   });
 
-  it("business: its own words for the industry are kept and shown; a listed one is still needed", () => {
-    const answers = { ...FILLED.business, industryText: " Cafenea de specialitate " };
+  it("business: \"Altceva\" + its own words goes on without a listed industry; the closest one is stored", () => {
+    const answers = { ...FILLED.business, industry: null, industryOther: true, industryText: " Cafenea de specialitate " };
+    expect(missing("company", answers, "business")).toBeNull();
     const built = buildProfile("business", answers);
     if (!built.ok || built.body.role !== "business") throw new Error("expected a business body");
     expect(built.body.industryText).toBe("Cafenea de specialitate");
-    expect(built.body.industry).toBe("sneakers-streetwear");
+    expect(built.body.industry).toBe("food-drinks");
     expect(categoryOf("business", answers).facts).toContain("Cafenea de specialitate");
-    expect(missing("company", { ...answers, industry: null }, "business")).toMatch(/cel mai apropiat/);
+    expect(missing("company", { ...answers, industryText: " " }, "business")).toMatch(/Scrie domeniul/);
+  });
+
+  it("business: a listed industry ignores text typed earlier under \"Altceva\"", () => {
+    const built = buildProfile("business", { ...FILLED.business, industryOther: false, industryText: "Cafenea" });
+    if (!built.ok || built.body.role !== "business") throw new Error("expected a business body");
+    expect(built.body).toMatchObject({ industry: "sneakers-streetwear", industryText: "" });
+  });
+
+  it("the closest niche comes from word starts, longest first; otherwise Viața din oraș", () => {
+    expect(guessNiche("Barbershop în centru")).toBe("beauty");
+    expect(guessNiche("Bar de cartier")).toBe("food-drinks");
+    expect(guessNiche("Salon de înfrumusețare")).toBe("beauty");
+    expect(guessNiche("Mobilă la comandă")).toBe("home-living");
+    expect(guessNiche("Aplicații mobile")).toBe("tech");
+    expect(guessNiche("Servicii de curățenie")).toBe("local-life");
   });
 
   it("business: at most 2 goals, the city is always asked", () => {

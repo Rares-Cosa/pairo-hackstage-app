@@ -19,7 +19,7 @@ const SOCIAL_PLATFORMS: Platform[] = ["instagram", "tiktok", "facebook"];
 export const BUSINESS_SCREENS: StepScreens = {
   company: {
     title: () => "Ce vinde firma ta?",
-    line: () => "Numele, domeniul și cum vinzi. Dacă domeniul nu e exact în listă, îl scrii tu.",
+    line: () => "Numele, domeniul și cum vinzi. Dacă domeniul nu e în listă, alegi „Altceva” și îl scrii tu.",
     Body: ({ a, set, tone, hint }) => (
       <div>
         <Field id="company" label="Numele firmei">
@@ -46,14 +46,21 @@ export const BUSINESS_SCREENS: StepScreens = {
         </Group>
         <Group label="Domeniul">
           {NICHES.map((n) => (
-            <Chip key={n} tone={tone} selected={a.industry === n} onClick={() => set({ industry: n })}>
+            <Chip key={n} tone={tone} selected={!a.industryOther && a.industry === n} onClick={() => set({ industry: n, industryOther: false })}>
               {NICHE_LABELS[n]}
             </Chip>
           ))}
+          <Chip tone={tone} selected={a.industryOther} onClick={() => set({ industry: null, industryOther: true })}>
+            Altceva
+          </Chip>
         </Group>
-        <Field id="industry-text" label="Nu e exact în listă? Scrie domeniul tău">
-          <TextInput id="industry-text" value={a.industryText} onChange={(industryText) => set({ industryText })} placeholder="ex. Cafenea de specialitate" maxLength={80} />
-        </Field>
+        {a.industryOther && (
+          <div className="ob-enter">
+            <Field id="industry-text" label="Ce domeniu?">
+              <TextInput id="industry-text" value={a.industryText} onChange={(industryText) => set({ industryText })} placeholder="ex. Cafenea de specialitate" maxLength={80} />
+            </Field>
+          </div>
+        )}
       </div>
     ),
   },
