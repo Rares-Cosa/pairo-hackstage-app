@@ -24,6 +24,9 @@ export function NicheStrip() {
   );
 }
 
+/** Stock clips from Pexels (free licence), cut to 6 s and served locally; one per line-up card. Illustrative only. */
+const LINE_UP_CLIPS = ["/landing/lineup/clip-1", "/landing/lineup/clip-2", "/landing/lineup/clip-3", "/landing/lineup/clip-4"];
+
 /** Sourced figures only (docs/MARKET.md). */
 const PROBLEM = [
   { value: "76%", text: "din postările sponsorizate pe Instagram în România vin de la creatori sub 50.000 de urmăritori." },
@@ -81,27 +84,40 @@ export function LineUp() {
       <Section>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <Heading eyebrow="Brief-ul demo · lansarea de iarnă">Line-up-ul tău de colaborări</Heading>
-          <Eyebrow tone="muted">Profiluri demo · fictive</Eyebrow>
+          <Eyebrow tone="muted">Profiluri demo · fictive · video ilustrativ: Pexels</Eyebrow>
         </div>
         <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {LINE_UP.map((profile, index) => (
-            <li
-              key={profile.id}
-              className="landing-reveal landing-glow-card group aspect-square rounded-lg sm:aspect-photo lg:aspect-square"
-              style={{ "--glow": index % 2 ? "var(--primary)" : "var(--highlight)", "--glow-delay": `${-index}s` } as CSSProperties}
-            >
-              <div className="absolute inset-0 overflow-hidden rounded-lg border border-border bg-card">
-                <span className={`landing-display absolute inset-0 flex items-center justify-center opacity-20 transition-transform duration-400 group-hover:scale-110 ${index % 2 ? "text-primary-text" : "text-highlight"}`}>
-                  {profile.initials}
-                </span>
-                <span className="absolute top-4 right-4 text-2xl font-bold">{profile.score}</span>
-                <div className="absolute inset-x-0 bottom-0 bg-background/70 p-4">
-                  <p className="text-xl font-bold">{profile.name}</p>
-                  <p className="landing-eyebrow mt-1 text-muted-foreground">{profile.detail}</p>
+          {LINE_UP.map((profile, index) => {
+            const clip = LINE_UP_CLIPS[index % LINE_UP_CLIPS.length];
+            return (
+              <li
+                key={profile.id}
+                className="landing-reveal landing-glow-card group aspect-[3/4] rounded-lg"
+                style={{ "--glow": index % 2 ? "var(--primary)" : "var(--highlight)", "--glow-delay": `${-index}s` } as CSSProperties}
+              >
+                <div className="absolute inset-0 overflow-hidden rounded-lg border border-border bg-card">
+                  <Image src={`${clip}.jpg`} alt="" fill sizes="(min-width: 1024px) 18rem, 50vw" className="object-cover" />
+                  <video
+                    className="landing-lineup-video absolute inset-0 size-full object-cover transition-transform duration-400 group-hover:scale-105"
+                    src={`${clip}.mp4`}
+                    poster={`${clip}.jpg`}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-hidden="true"
+                  />
+                  <div className="landing-lineup-shade absolute inset-0" />
+                  <span className="landing-lineup-text absolute top-4 right-4 text-2xl font-bold">{profile.score}%</span>
+                  <div className="landing-lineup-text absolute inset-x-0 bottom-0 p-5">
+                    <p className="text-xl font-bold">{profile.name}</p>
+                    <p className="landing-eyebrow mt-1 text-foreground/70">{profile.detail}</p>
+                  </div>
                 </div>
-              </div>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
       </Section>
     </div>

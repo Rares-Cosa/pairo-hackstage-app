@@ -158,6 +158,16 @@
   }
 }
 
+/* Line-up cards with a clip behind (Tudor's landing): darker at the bottom so the name stays readable. */
+.landing-lineup-shade {
+  background:
+    linear-gradient(to top, color-mix(in oklab, var(--background) 88%, transparent), transparent 55%),
+    color-mix(in oklab, var(--background) 20%, transparent);
+}
+.landing-lineup-text {
+  text-shadow: 0 1px 8px color-mix(in oklab, var(--background) 60%, transparent);
+}
+
 /* Entrance: once, on load (hero) or when the block scrolls into view (CSS only, no JS on scroll). */
 @keyframes landing-rise {
   from {
@@ -208,6 +218,9 @@
   }
   .landing-typing::after {
     content: none;
+  }
+  .landing-lineup-video {
+    display: none;
   }
   .landing-press:active,
   .landing-role:hover img {
