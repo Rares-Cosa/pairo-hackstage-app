@@ -31,7 +31,7 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
         <div className="flex flex-col items-start gap-4 py-16">
           <h1 className="text-xl font-semibold">Intrați în cont</h1>
           <p className="text-base text-muted-foreground">{state.error}</p>
-          <ButtonLink href="/">Mergeți la autentificare</ButtonLink>
+          <ButtonLink href="/intra">Mergeți la autentificare</ButtonLink>
         </div>
       </Page>
     );
@@ -41,14 +41,14 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
   const nav = me.role === "business" ? BUSINESS_NAV : PARTY_NAV;
   const logout = async () => {
     await api.logout();
-    router.push("/");
+    router.push("/intra");
   };
 
   return (
     <>
       <header className="sticky top-0 z-20 border-b border-border bg-background">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 md:px-8">
-          <Link href={nav[0]?.href ?? "/"} aria-label="Scoupl, acasă">
+          <Link href={nav[0]?.href ?? "/"} aria-label="Collably, acasă">
             <BrandMark />
           </Link>
           <nav aria-label="Meniu" className="flex flex-1 items-center gap-1 overflow-x-auto">

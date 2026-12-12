@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export const PRODUCT_NAME = "Scoupl";
+export const PRODUCT_NAME = "Collably";
 
 /** Tudor's mark: violet and coral circles, the overlap in cream. */
 export function LogoMark({ className = "h-6 w-9" }: { className?: string }) {
