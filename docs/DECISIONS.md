@@ -3,6 +3,21 @@
 Newest on top. One entry per decision. Format:
 
 ```
+## 2026-12-12 — Password login (Rareș's branch) + brute-force limit
+
+Rafael (questionnaire with 2a): password-only login, no demo buttons; 2 roles at sign-up. Passwords: scrypt with a per-password salt, timing-safe check, never logged or returned. Demo accounts (@demo.collably.test) open without a password; an account that has a password never opens without it.
+
+Added before merge (Security condition): a limit of 5 login tries per address + account and 30 per address in 15 minutes, plus 10 sign-ups per address per hour → 429 with a Romanian message; a successful login clears the account window. In memory (one process in the demo).
+Noted, accepted for the demo: /register answers 409 for an existing email (it reveals that the account exists).
+
+Vote 6/6:
+- Architect: yes. One small module, used by both routes.
+- Tester: yes. 4 tests.
+- Security: yes, now. Without the limit it was a veto.
+- Business: yes.
+- User: yes. A clear message with the minutes left.
+- Pitch: yes.
+
 ## 2026-12-12 — Profile links and tick answers (contract/profile.ts)
 
 Rafael: businesses add their online shop or page and their Instagram / TikTok / Facebook; creators add theirs. Both answer in ticks, short: what they do, who the audience is, what result they want / how they work. No long descriptions.
