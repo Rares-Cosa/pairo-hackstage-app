@@ -1,0 +1,126 @@
+/* Landing only (Tudor's Collably design, docs/PRODUCT.md → "Design"). Colours come from the theme tokens;
+   this file adds what the app screens do not need: the display size, grain, hero light, press spring, reveal. */
+
+.landing {
+  --landing-display: clamp(2.25rem, 5.2vw, 4rem);
+  /* Open Props --ease-spring-3: lands with a small overshoot (press, cards). */
+  --landing-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+  overflow-x: clip;
+}
+
+.landing-display {
+  font-size: var(--landing-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.landing-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+/* Film grain over the whole page, as in the approved landing. */
+.landing-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Two soft lights behind the hero: violet top right, coral bottom left. */
+.landing-spot {
+  background:
+    radial-gradient(700px circle at 75% 35%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 60%),
+    radial-gradient(500px circle at 15% 80%, color-mix(in oklab, var(--highlight) 11%, transparent), transparent 60%);
+}
+
+.landing-glass {
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.landing-glow {
+  box-shadow: 0 0 80px color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+.landing-mark-3d {
+  filter: drop-shadow(0 30px 60px color-mix(in oklab, var(--primary) 28%, transparent));
+}
+
+/* Press: the element sinks on press and springs back on release. Transform only. */
+.landing-press {
+  transition: transform 400ms var(--landing-spring), filter 150ms var(--ease-out);
+}
+.landing-press:hover {
+  filter: brightness(1.1);
+}
+.landing-press:active {
+  transform: scale(0.96);
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* Role cards: the 3D render lifts on hover. */
+.landing-role img {
+  transition: transform 400ms var(--landing-spring);
+}
+.landing-role:hover img,
+.landing-role:focus-visible img {
+  transform: translateY(-8px) scale(1.04);
+}
+
+/* Entrance: once, on load (hero) or when the block scrolls into view (CSS only, no JS on scroll). */
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.landing-rise {
+  animation: landing-rise 400ms var(--ease-out) both;
+}
+.landing-rise-2 {
+  animation: landing-rise 400ms var(--ease-out) 150ms both;
+}
+@supports (animation-timeline: view()) {
+  .landing-reveal {
+    animation: landing-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+.landing details summary::-webkit-details-marker {
+  display: none;
+}
+.landing details summary .landing-plus {
+  transition: transform 250ms var(--landing-spring);
+}
+.landing details[open] summary .landing-plus {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-rise,
+  .landing-rise-2,
+  .landing-reveal {
+    animation: none;
+  }
+  .landing-press:active,
+  .landing-role:hover img {
+    transform: none;
+  }
+}
