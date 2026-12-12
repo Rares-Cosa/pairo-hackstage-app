@@ -17,6 +17,27 @@ Do not use: any "Europe only" figure (no reliable one exists), any "% of small b
 | A large creator marketplace: **brand fee 10%** added to the price (5% on its top paid plan) ✓ (search result of its own pricing page; the page blocks automated reading); **~15% taken from the creator** ~ (third-party reviews only, e.g. https://www.elev8or.io/blog/collabstr-review) | 2026 | the platform's pricing page + third-party reviews (checked 12.12) |
 | Advertising in RO: €818 m, online +19% ✓ | 2025 | BRAT |
 
+## CPM and reach (for M1 estimates and M5) — research 12.12.2026, BNR rate 1 USD = 4.94 lei
+Reported by the research chat; source named, **link still to be added** — treat as ~ until the URL is in this table.
+
+| Per 1,000 impressions / views | Value | Source |
+|---|---|---|
+| Meta / Facebook ads, Romania | **~27 lei** ($5.38) | Lebesgue 2026 |
+| Meta ads, Romania (range) | 20–30 lei | DAFE Digital 2026 |
+| TikTok ads, Romania | 2.5–7.4 lei (weak source) | DAFE |
+| YouTube ads | ~17 lei (CPV 0.13 lei) | Mega Digital, 2024 data |
+| Google Display | ~12.5 lei (likely US) | Pixis |
+| **Creator, Instagram Reels** | **74–222 lei** (US/UK) | Modash |
+| Creator, TikTok | 35–123 lei (US/UK) | Modash |
+
+Reach rate per post (Socialinsider, 72.5 m posts): 1–5k followers **6.65%** · 10–50k **5.50%** · 50–100k **4.50%**; by format Reels 4.1%, carousel 4.5%. Average views of a Reel at 10–50k followers: **~2,460**.
+Paintings / decor reference: Meta "art & collectibles" CPA **~172 lei** (global); Google "furniture & decor" CPM 78.8 lei, CPC 4.8 lei (Pixis, likely US).
+
+**What it means (binding for M5 and the pitch):** at raw CPM a creator costs **3–8× more** than an ad. Never say "cheaper views".
+The collaboration card leads with **cost per sale** (discount code) → **cost per interaction** → **engagement (~3× brands)** → CPM last.
+The argument: the content stays the business's (usage rights) and can be boosted with ads at ~27 lei / 1,000. Creator figures are US/UK; RO is probably lower, but we have no RO micro-creator CPM.
+„O reclamă vă dă afișări. Un creator vă dă oameni care au încredere în el, plus clipul, pe care îl puteți promova apoi cu reclamă. Scoupl vă arată, pentru fiecare colaborare, cât v-a costat o vânzare, nu doar o afișare.”
+
 ## Pitch lines (Romanian, as spoken)
 1. „În România, influencer marketingul a ajuns la 121 de milioane de euro, iar 76% din postările sponsorizate vin deja de la creatori sub 50.000 de urmăritori.”
 2. „Avem peste 324.000 de conturi de creatori și un milion de IMM-uri (26 de milioane în UE). O postare micro costă 150–450 €, un preț pe care și-l permite orice afacere mică.”

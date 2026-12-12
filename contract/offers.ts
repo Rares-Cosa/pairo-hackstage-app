@@ -27,8 +27,15 @@ export const OFFER_STATUSES = [
 export const OfferStatus = z.enum(OFFER_STATUSES);
 export type OfferStatus = z.infer<typeof OfferStatus>;
 
-/** Who moves an offer: one of the two sides, or the system (auto-release). */
-export type Actor = Role | "system";
+/**
+ * Who moves an offer: one of the two sides, or the system (auto-release).
+ * "creator" is the delivering side: a videographer acts as "creator" here (`offerActor`).
+ */
+export type Actor = "creator" | "business" | "system";
+
+export function offerActor(role: Role): Actor {
+  return role === "business" ? "business" : "creator";
+}
 
 /** Who may move an offer from one status to the next. Anything not listed is rejected. */
 export const OFFER_TRANSITIONS: Record<OfferStatus, Partial<Record<OfferStatus, Actor[]>>> = {
@@ -79,6 +86,7 @@ export function commissionFor(amount: number, plan: Plan): number {
 }
 
 export const OfferInput = z.object({
+  /** The delivering side: a creator or a videographer profile id. */
   creatorId: z.string(),
   /** The brief this offer is for; shown attached to the offer. */
   briefId: z.string(),

@@ -1,0 +1,116 @@
+import { describe, expect, it } from "vitest";
+import { CREATOR_WEIGHTS, VIDEOGRAPHER_WEIGHTS, weightedScore } from "./scoring";
+import { isProposalAllowed, NEGOTIATION_MAX_ROUNDS, Thread } from "./negotiation";
+import { computeKpi, CpmBenchmark } from "./collabs";
+import { mergeAiSuggestion, StyleProfile } from "./style";
+import { CampaignIdea } from "./campaigns";
+import { VideographerProfile } from "./videographer";
+import { CreateProfileRequest } from "./api";
+import { offerActor, canTransition } from "./offers";
+import { Match } from "./domain";
+
+const sum = (w: Record<string, number>) => Object.values(w).reduce((a, b) => a + b, 0);
+
+describe("scoring", () => {
+  it("weights sum to 100 and engagement stays first for creators", () => {
+    expect(sum(CREATOR_WEIGHTS)).toBe(100);
+    expect(sum(VIDEOGRAPHER_WEIGHTS)).toBe(100);
+    const max = Math.max(...Object.values(CREATOR_WEIGHTS));
+    expect(CREATOR_WEIGHTS.engagement).toBe(max);
+    expect(CREATOR_WEIGHTS.niche).toBeGreaterThan(CREATOR_WEIGHTS.location);
+  });
+  it("leaves out criteria with no data instead of scoring them 0", () => {
+    const full = weightedScore({ engagement: 1, niche: 1, location: 1 }, CREATOR_WEIGHTS);
+    expect(full).toBe(100);
+    expect(weightedScore({}, CREATOR_WEIGHTS)).toBe(0);
+    expect(weightedScore({ engagement: 0.5, niche: 0.5 }, CREATOR_WEIGHTS)).toBe(50);
+    expect(weightedScore({ engagement: 2 }, CREATOR_WEIGHTS)).toBe(100);
+  });
+});
+
+describe("M4 negotiation limits", () => {
+  const limits = {
+    askingPrice: 600,
+    creator: { minPrice: 500, maxDiscount: 0.1, refusedNiches: [], available: true },
+    business: { maxPrice: 700 },
+  };
+  it("blocks the injected '10 lei' acceptance from the creator's agent", () => {
+    expect(isProposalAllowed("creator", 10, limits)).toBe(false);
+  });
+  it("lets the creator agent go down at most maxDiscount, never below minPrice", () => {
+    expect(isProposalAllowed("creator", 540, limits)).toBe(true);
+    expect(isProposalAllowed("creator", 539, limits)).toBe(false);
+    const lowAsk = { ...limits, askingPrice: 520 };
+    expect(isProposalAllowed("creator", 499, lowAsk)).toBe(false);
+  });
+  it("never lets the business agent go above its max", () => {
+    expect(isProposalAllowed("business", 700, limits)).toBe(true);
+    expect(isProposalAllowed("business", 701, limits)).toBe(false);
+    expect(isProposalAllowed("business", 12.5, limits)).toBe(false);
+  });
+  it("caps a thread at 3 messages", () => {
+    const msg = { fromRole: "business", subject: "Ofertă", body: "Bună ziua", intent: "offer", at: "2026-12-12T10:00:00Z", aiRunId: "r" } as const;
+    const thread = { id: "t", briefId: "b", businessId: "x", creatorId: "c", status: "running", offerId: null };
+    expect(NEGOTIATION_MAX_ROUNDS).toBe(3);
+    expect(Thread.safeParse({ ...thread, messages: [msg, msg, msg] }).success).toBe(true);
+    expect(Thread.safeParse({ ...thread, messages: [msg, msg, msg, msg] }).success).toBe(false);
+  });
+});
+
+describe("M5 KPI", () => {
+  const m = { at: "7d", views: 20000, reach: 15000, likes: 900, comments: 60, shares: 30, saves: 210, linkClicks: 120, codeSales: 12 } as const;
+  it("computes engagement, CPM, CPE and cost per sale", () => {
+    expect(computeKpi(600, m)).toEqual({ engagementRate: 0.08, cpm: 30, cpe: 0.5, costPerSale: 50 });
+  });
+  it("returns null instead of dividing by zero", () => {
+    const zero = { ...m, views: 0, reach: 0, likes: 0, comments: 0, shares: 0, saves: 0, codeSales: 0 };
+    expect(computeKpi(600, zero)).toEqual({ engagementRate: null, cpm: null, cpe: null, costPerSale: null });
+  });
+  it("refuses a benchmark without a source", () => {
+    expect(CpmBenchmark.safeParse({ platform: "instagram", cpmLei: 10, retrievedAt: "2026-12-12" }).success).toBe(false);
+  });
+});
+
+describe("M6 style", () => {
+  const base = StyleProfile.parse({
+    ownerType: "business",
+    ownerId: "b1",
+    temperature: "warm",
+    description: "Scris de mână",
+    fieldSources: { temperature: "ai", description: "manual" },
+  });
+  it("AI never overwrites a manual field, fills empty and ai fields", () => {
+    const next = mergeAiSuggestion(
+      base,
+      { description: "Text AI", temperature: "cool", saturation: "vivid" },
+      { temperature: 0.7, saturation: 0.9 },
+    );
+    expect(next.description).toBe("Scris de mână");
+    expect(next.fieldSources.description).toBe("manual");
+    expect(next.temperature).toBe("cool");
+    expect(next.saturation).toBe("vivid");
+    expect(next.confidence).toEqual({ temperature: 0.7, saturation: 0.9 });
+    expect(base.temperature).toBe("warm");
+  });
+  it("keeps confirmed fields too", () => {
+    const confirmed = { ...base, fieldSources: { temperature: "confirmed" as const } };
+    expect(mergeAiSuggestion(confirmed, { temperature: "cool" }, {}).temperature).toBe("warm");
+  });
+});
+
+describe("M1 and M2 shapes", () => {
+  it("campaign KPI estimates may be null until rates are sourced", () => {
+    const idea = { type: "unboxing-review", concept: "Unboxing", format: "reel-short-video", platform: "instagram", why: "Nișa", estimatedViews: null, estimatedEngagements: null, estimatedCpm: null, priceLei: 600 };
+    expect(CampaignIdea.safeParse(idea).success).toBe(true);
+  });
+  it("a videographer signs up through the same profile route and acts as the delivering side", () => {
+    const v = { role: "videographer", displayName: "Studio Test", location: { city: "Bacău", country: "ro" }, travelRadiusKm: 50, specialties: ["product"], equipment: "camera", prices: { perClip: 400, halfDay: 900, fullDay: 1600 }, deliveryDays: 5 };
+    expect(CreateProfileRequest.safeParse(v).success).toBe(true);
+    expect(VideographerProfile.omit({ id: true }).parse(v).portfolio).toEqual([]);
+    expect(offerActor("videographer")).toBe("creator");
+    expect(canTransition({ status: "sent", history: [] } as never, "accepted", offerActor("videographer"))).toBe(true);
+  });
+  it("matches default to creators", () => {
+    expect(Match.parse({ creatorId: "c", score: 80, reasons: ["x"], price: 500, overBudget: false }).partyRole).toBe("creator");
+  });
+});

@@ -1,0 +1,43 @@
+/**
+ * Match score weights and the one rule that combines them. `api` computes each part (0–1); this file adds them up.
+ * Only the `main/` chat edits this file. Vote: docs/DECISIONS.md (M2/M3/M6 weights).
+ */
+
+/** Creators: engagement stays first (binding), then niche, then location. Sums to 100. */
+export const CREATOR_WEIGHTS = {
+  engagement: 30,
+  niche: 20,
+  style: 15, // M6 StyleFit
+  location: 15,
+  audience: 10, // M3 audience ↔ persona
+  rating: 5,
+  platform: 5,
+} as const;
+
+/** Videographers: no engagement; they must reach the place. Sums to 100. */
+export const VIDEOGRAPHER_WEIGHTS = {
+  location: 30,
+  specialty: 25,
+  price: 15,
+  rating: 15,
+  adResults: 15, // CPM/CTR reported by businesses (M5)
+} as const;
+
+/**
+ * 0–100 from parts in 0–1. A criterion with no data (`undefined`, e.g. no style profile, no reviews yet)
+ * is left out and the rest is rescaled, so missing data neither rewards nor punishes.
+ */
+export function weightedScore<K extends string>(
+  parts: Partial<Record<K, number>>,
+  weights: Readonly<Record<K, number>>,
+): number {
+  let total = 0;
+  let used = 0;
+  for (const key of Object.keys(weights) as K[]) {
+    const part = parts[key];
+    if (part === undefined) continue;
+    total += weights[key] * Math.min(1, Math.max(0, part));
+    used += weights[key];
+  }
+  return used === 0 ? 0 : Math.round((total / used) * 100);
+}

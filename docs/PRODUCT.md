@@ -56,6 +56,10 @@ Small businesses can't find creators who fit them, and small creators can't find
 
 **Rafael's role (with Claude):** backend, AI, pitch, features, modules, logic, use cases.
 
+## New modules (Rafael, 12.12.2026)
+M1 campaign ideas · M2 videographer · M3 business insight · M4 AI ↔ AI negotiation · M5 collaboration KPI · M6 style match.
+Design, demo build order and cut order: [MODULES.md](MODULES.md). The core flow below comes first.
+
 ## The flow
 1. Log in without a password, choose a role (or use a demo account).
 2. Short click-based questionnaire:

@@ -33,7 +33,11 @@ export const REACHES = ["local", "national", "international"] as const;
 
 export const GOALS = ["awareness", "sales", "product-launch", "event-promotion", "content-production"] as const;
 
-export const ROLES = ["creator", "business"] as const;
+/** Account roles. A videographer sells content (filming), not audience: no followers, own score (contract/videographer.ts). */
+export const ROLES = ["creator", "business", "videographer"] as const;
+
+/** Age ranges used for a creator's dominant audience and for AI personas (M3). */
+export const AGE_RANGES = ["13-17", "18-24", "25-34", "35-44", "45-54", "55+"] as const;
 
 /**
  * Engagement choices in the questionnaire: (likes + comments) per 100 followers.
@@ -61,6 +65,7 @@ export const Reach = z.enum(REACHES);
 export const Goal = z.enum(GOALS);
 export const Role = z.enum(ROLES);
 export const Plan = z.enum(PLAN_IDS);
+export const AgeRange = z.enum(AGE_RANGES);
 
 // ── Building blocks ───────────────────────────────────────────────────────────
 
@@ -84,6 +89,14 @@ export const PlatformPresence = z.object({
   engagementRate: z.number().min(0).max(1),
 });
 
+/** Who follows a creator, as declared (demo). Matched against the business personas (M3). */
+export const Audience = z.object({
+  ageRange: AgeRange,
+  /** Share of women, 0–1. */
+  womenShare: z.number().min(0).max(1),
+  topCities: z.array(z.string().trim().min(1).max(80)).max(3),
+});
+
 export const DeliverablePrice = z.object({
   deliverable: Deliverable,
   priceFrom: Lei,
@@ -100,6 +113,8 @@ export const CreatorProfile = z.object({
   niches: z.array(Niche).min(1).max(3),
   deliverables: z.array(DeliverablePrice).min(1),
   bio: z.string().trim().max(280).default(""),
+  /** Optional: without it the audience ↔ persona criterion is left out of the score (contract/scoring.ts). */
+  audience: Audience.optional(),
 });
 
 export const BusinessProfile = z.object({
@@ -162,10 +177,13 @@ export const Brief = briefFields
 /** 2–3 short, concrete reasons a business understands in 5 seconds. */
 const Reasons = z.array(z.string()).min(1).max(3);
 
-/** A creator recommended for a brief. */
+/** A creator or a videographer recommended for a brief. */
 export const Match = z.object({
+  /** The recommended party's profile id (a creator or a videographer, see `partyRole`). */
   creatorId: z.string(),
-  /** 0–100, higher is a better fit. Order: engagement > niche > location; rating and platform weigh less. */
+  /** Shown as a label on the card ("Videograf"). Creators are the default. */
+  partyRole: z.enum(["creator", "videographer"]).default("creator"),
+  /** 0–100, higher is a better fit. Weights: contract/scoring.ts (engagement first, then niche, then location). */
   score: z.number().int().min(0).max(100),
   reasons: Reasons,
   /** The creator's starting price for the requested deliverable. */
@@ -221,6 +239,8 @@ export type Reach = z.infer<typeof Reach>;
 export type Goal = z.infer<typeof Goal>;
 export type Role = z.infer<typeof Role>;
 export type Plan = z.infer<typeof Plan>;
+export type AgeRange = z.infer<typeof AgeRange>;
+export type Audience = z.infer<typeof Audience>;
 export type Location = z.infer<typeof Location>;
 export type BudgetRange = z.infer<typeof BudgetRange>;
 export type PlatformPresence = z.infer<typeof PlatformPresence>;
@@ -234,6 +254,7 @@ export type BriefDraft = z.infer<typeof BriefDraft>;
 export type Suggestion = z.infer<typeof Suggestion>;
 export type Brief = z.infer<typeof Brief>;
 export type Match = z.infer<typeof Match>;
+export type MatchInput = z.input<typeof Match>;
 export type Opportunity = z.infer<typeof Opportunity>;
 export type Application = z.infer<typeof Application>;
 export type Pitch = z.infer<typeof Pitch>;

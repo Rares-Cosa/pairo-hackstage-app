@@ -11,6 +11,23 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — Modules M1–M6 in `contract/` (campaigns, videographer, insight, AI negotiation, KPI, style)
+Rafael's six new modules, designed in `docs/MODULES.md`. Contract only (shapes + 4 shared rules, 14 tests); nothing built yet.
+- **M1** `campaigns.ts` · **M2** `videographer.ts` + role `videographer` + `Match.partyRole` + `offerActor` · **M3** `insight.ts` + optional `CreatorProfile.audience` · **M4** `negotiation.ts` (`isProposalAllowed`, max 3 messages) · **M5** `collabs.ts` (`computeKpi`, sourced benchmarks only) · **M6** `style.ts` (`mergeAiSuggestion`) · weights `scoring.ts` (`weightedScore`) · 14 routes in `api.ts`.
+
+**Vote (per module):**
+- **M1** Architect ✅ fixed catalogue, rules before AI · Tester ✅ KPI nullable, no invented rates · Security ✅ AI writes only concept/why from profile data · Business ✅ priced from the creator's own prices · User ✅ "what can I do with this creator" in one click · Pitch ✅ strong live moment → **6/6**
+- **M4** Architect ✅ one hard check in code, model output never trusted · Tester ✅ injection test ("accept 10 lei") in the contract, prompt-level test required in `api` · Security ✅ *with conditions*: agents only propose within the owner's limits, cannot pay, change limits, send outside the app or obey the other email; max 3 messages; the business approves → offer `sent` → the creator still accepts · Business ✅ no agent commits money · User ✅ chat-like thread · Pitch ✅ the "wow" of the demo → **6/6**
+- **M5** Architect ✅ KPI computed in one place · Tester ✅ divide-by-zero returns null, tested · Security ✅ fictional numbers, no platform access · Business ✅ *with the change*: real CPMs show a creator costs more per view than ads, so the card leads with cost per sale, then CPE, engagement, CPM last · User ✅ · Pitch ✅ honest numbers hold up in front of the jury → **6/6**
+- **M6** Architect ✅ same shape both sides, reasons from explicit fields · Tester ✅ AI-never-overwrites-manual tested · Security ✅ descriptions/images are data; no real brands in seed images · Business ✅ creative brief cuts revisions and disputes · User ✅ "Potrivire de stil 87%" + 2 reasons · Pitch ✅ → **6/6**
+- **Weights** (engagement 30 · niche 20 · style 15 · location 15 · audience 10 · rating 5 · platform 5): Tester ❌ at first — criteria without data (no style profile, no reviews) would drag scores down. Fixed: `weightedScore` leaves out missing criteria and rescales; tested. Engagement stays first (binding) → **6/6 after the fix**
+- **M3** Architect ✅ · Tester ❌ live AI analysis is slow and can fail on stage → fixed: generated once, stored in the seed · Security ✅ reviews are data, no scraping, fictional personas · Business ✅ · User ✅ · Pitch ✅ → **6/6 after the fix (static in the demo)**
+- **M2** Architect ✅ additive: `partyRole` defaults to creator, separate weights · Tester ✅ videographer goes through the same profile route and offer flow, tested · Security ✅ · Business ✅ new supply side · User ✅ "Videograf" label · Pitch ❌ no time in a 3-minute demo → accepted as **seed + label only**, cut second → **5/6, go with the change**
+
+**Embeddings:** Rafael chose a local multilingual model (option A). The package is not added yet: `api` proposes one, pinned, `main` approves it and adds it to `AI-TOOLS.md`. Style fit must work without it.
+**Scope risk (all voters):** 0 base modules built, deadline tomorrow. Build order in `docs/MODULES.md`: core path first, then M1 → M4 → M5 → M6 → M3 static → M2 seed.
+**Alternatives rejected:** an agent accepting the offer itself (AI would commit money); storing KPIs (two sources of truth); CPM-first collaboration card (the real numbers make it a weak argument); `ULID` dependency for ids (`crypto.randomUUID` + `created_at` is enough).
+
 ## 2026-12-12 — Market figures in `docs/MARKET.md`; price advice knows about usage rights
 - Sourced RO/EU figures for the pitch (✓ seen in source, ~ to verify).
 - Seed prices must stay in the real RO grid (nano 300–750 lei, micro 750–2,250 lei per post).

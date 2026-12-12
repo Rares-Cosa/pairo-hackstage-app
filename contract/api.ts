@@ -20,6 +20,12 @@ import {
   Suggestion,
 } from "./domain";
 import { Offer, OfferInput, OfferStatus, Review, ReviewInput } from "./offers";
+import { VideographerProfile } from "./videographer";
+import { CampaignIdea } from "./campaigns";
+import { BusinessInsight } from "./insight";
+import { CreatorAgentRules, BusinessAgentRules, EmailSkill, Thread } from "./negotiation";
+import { CollabKpi, CollabMetrics, CpmBenchmark } from "./collabs";
+import { CreativeBrief, StyleFit, StyleProfile } from "./style";
 
 /** GET /api/health */
 export type HealthResponse = { ok: true; migrations: number };
@@ -49,9 +55,10 @@ export const ChangePlanRequest = z.object({ plan: Plan });
 export const CreateProfileRequest = z.discriminatedUnion("role", [
   CreatorProfile.omit({ id: true }),
   BusinessProfile.omit({ id: true }),
+  VideographerProfile.omit({ id: true }),
 ]);
 export const CreateProfileResponse = z.object({ id: z.string() });
-/** GET /api/creators/[id] → CreatorPublic (profile + rating) */
+/** GET /api/creators/[id] → CreatorPublic (profile + rating). GET /api/videographers/[id] → VideographerProfile. */
 
 // ── Briefs and applications ───────────────────────────────────────────────────
 
@@ -123,6 +130,50 @@ export const OfferStatusRequest = z.object({ to: OfferStatus });
 export const CreateReviewRequest = ReviewInput;
 export const ReviewList = z.object({ reviews: z.array(Review) });
 
+// ── New modules (docs/MODULES.md). Build order and what is static in the demo: docs/MODULES.md → "Build order". ──
+
+/** M1 POST /api/campaign-ideas — 3 ideas for one business × one creator/videographer (cached per pair). */
+export const CampaignIdeasRequest = z.object({ briefId: z.string(), creatorId: z.string() });
+export const CampaignIdeasResponse = z.object({ ideas: z.array(CampaignIdea).min(1).max(3) });
+
+/** M3 POST /api/businesses/[id]/insight — make (or return the stored) report. GET returns the stored one. */
+export const BusinessInsightResponse = z.object({ insight: BusinessInsight });
+
+/** M4 POST /api/negotiations — start the AI ↔ AI thread for a brief and a creator; runs ≤ 3 messages → Thread. */
+export const StartNegotiationRequest = z.object({ briefId: z.string(), creatorId: z.string() });
+/** M4 PUT /api/agent-rules — the logged-in user's own limits (creator or business). Agents can't call this. */
+export const AgentRulesRequest = z.union([CreatorAgentRules, BusinessAgentRules]);
+/** M4 PUT /api/email-skills/[niche] — the business adds its custom rules to a niche skill → EmailSkill. */
+export const EmailSkillRequest = EmailSkill.pick({ customRules: true });
+/**
+ * M4 POST /api/negotiations/[id]/approve — the business (a human) approves the agreed price:
+ * creates an Offer with status "sent"; the creator still accepts it in the normal offer flow. → { thread, offer }
+ */
+export const ApproveNegotiationResponse = z.object({ thread: Thread, offer: Offer });
+
+/** M5 POST /api/collabs/[offerId]/metrics — the creator enters numbers after delivery → CollabMetricsResponse. */
+export const CollabMetricsRequest = CollabMetrics;
+export const CollabMetricsResponse = z.object({
+  metrics: z.array(CollabMetrics),
+  /** From the latest checkpoint, via `computeKpi`. */
+  kpi: CollabKpi,
+  benchmarks: z.array(CpmBenchmark),
+});
+/** M5 GET /api/cpm-calculator?budget=&niche= — "Ce primiți pentru 1.000 lei"; estimates null until rates are sourced. */
+export const CpmCalculatorQuery = z.object({ budget: z.coerce.number().int().positive(), niche: z.string() });
+export const CpmCalculatorResponse = z.object({
+  creatorViews: z.number().int().nonnegative().nullable(),
+  paidAds: z.array(z.object({ benchmark: CpmBenchmark, impressions: z.number().int().nonnegative() })),
+});
+
+/** M6 PUT /api/style/[ownerType]/[id] — the owner edits by hand; edited fields become `manual` → StyleProfile. */
+export const UpdateStyleRequest = StyleProfile.omit({ ownerType: true, ownerId: true, fieldSources: true, confidence: true });
+/** M6 POST /api/style/[ownerType]/[id]/analyze — AI fills only empty or `ai` fields (`mergeAiSuggestion`) → StyleProfile. */
+/** M6 GET /api/style/fit?businessId=&creatorId= → StyleFit (also inside each Match card). */
+export const StyleFitResponse = z.object({ fit: StyleFit });
+/** M6 POST /api/offers/[id]/creative-brief → CreativeBrief. (Nice to have: POST /api/collabs/[id]/precheck.) */
+export const CreativeBriefResponse = z.object({ brief: CreativeBrief });
+
 export type ApiError = z.infer<typeof ApiError>;
 export type LoginRequest = z.infer<typeof LoginRequest>;
 export type Me = z.infer<typeof Me>;
@@ -150,3 +201,17 @@ export type OfferList = z.infer<typeof OfferList>;
 export type OfferStatusRequest = z.infer<typeof OfferStatusRequest>;
 export type CreateReviewRequest = z.input<typeof CreateReviewRequest>;
 export type ReviewList = z.infer<typeof ReviewList>;
+export type CampaignIdeasRequest = z.infer<typeof CampaignIdeasRequest>;
+export type CampaignIdeasResponse = z.infer<typeof CampaignIdeasResponse>;
+export type BusinessInsightResponse = z.infer<typeof BusinessInsightResponse>;
+export type StartNegotiationRequest = z.infer<typeof StartNegotiationRequest>;
+export type AgentRulesRequest = z.input<typeof AgentRulesRequest>;
+export type EmailSkillRequest = z.input<typeof EmailSkillRequest>;
+export type ApproveNegotiationResponse = z.infer<typeof ApproveNegotiationResponse>;
+export type CollabMetricsRequest = z.infer<typeof CollabMetricsRequest>;
+export type CollabMetricsResponse = z.infer<typeof CollabMetricsResponse>;
+export type CpmCalculatorQuery = z.infer<typeof CpmCalculatorQuery>;
+export type CpmCalculatorResponse = z.infer<typeof CpmCalculatorResponse>;
+export type UpdateStyleRequest = z.input<typeof UpdateStyleRequest>;
+export type StyleFitResponse = z.infer<typeof StyleFitResponse>;
+export type CreativeBriefResponse = z.infer<typeof CreativeBriefResponse>;

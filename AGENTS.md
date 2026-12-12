@@ -80,7 +80,8 @@ Six perspectives each vote yes/no with one concrete reason:
 ```
 AGENTS.md              ← this file (rules)
 CLAUDE.md              ← zones for parallel AI chats + imports this file
-contract/              ← domain.ts (shapes), offers.ts (offer state machine), api.ts (routes) (owner: main)
+contract/              ← domain.ts (shapes), offers.ts (offer state machine), scoring.ts (weights), api.ts (routes),
+                         one file per module M1–M6 (campaigns, videographer, insight, negotiation, collabs, style) (owner: main)
 src/
   app/                 ← Next.js routes: pages + layout (owner: ui)
     api/<route>/       ← route handlers, thin: validate → call src/api → return (owner: api)
@@ -88,7 +89,7 @@ src/
   api/                 ← server logic: db.ts, ai.ts, domain code (owner: api)
 db/migrations/         ← NNNN_name.sql, applied in order on startup (owner: api)
 demo/                  ← demo script, seed data marked as demo (owner: demo)
-docs/                  ← PRODUCT.md, DECISIONS.md, MARKET.md (sourced figures), AI-TOOLS.md (disclosure list)
+docs/                  ← PRODUCT.md, MODULES.md (M1–M6), DECISIONS.md, MARKET.md (sourced figures), AI-TOOLS.md (disclosure list)
 design-rules.json      ← design budget read by the audit scripts
 ```
 
