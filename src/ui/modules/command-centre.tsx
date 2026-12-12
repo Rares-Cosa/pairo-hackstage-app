@@ -11,7 +11,7 @@ import { Assistant, type QA } from "./assistant";
 import { businessFeed, businessKpis, businessToday, launchOptimum, partyName } from "./business-data";
 import { creatorData } from "./creator-data";
 import { OptimumCard } from "./optimum-card";
-import { votesPass } from "./votes";
+import { canApprove, checksSummary } from "@/engine/checks";
 import { DemoNote, KpiTile, SectionTitle, VoiceCard } from "./parts";
 import type { AgentNote, Kpi, TodayAction } from "./types";
 
@@ -24,7 +24,7 @@ function Today({ actions }: { actions: TodayAction[] }) {
           <li key={a.id} className="flex flex-col gap-2 border-b border-border pb-4 last:border-0 last:pb-0">
             <span className="text-lg font-semibold">{a.title}</span>
             <span className="text-base text-muted-foreground">{a.why}</span>
-            {a.votes && <span className="self-start"><StateBadge tone={votesPass(a.votes) ? "success" : "danger"}>{`${a.votes.filter((v) => v.ok).length}/${a.votes.length} verificări ok`}</StateBadge></span>}
+            {a.votes && <span className="self-start"><StateBadge tone={canApprove(a.votes) ? "success" : "danger"}>{checksSummary(a.votes)}</StateBadge></span>}
             <Link href={a.href} className="self-start text-base font-medium text-primary underline-offset-4 hover:underline">{a.cta}</Link>
           </li>
         ))}
@@ -70,7 +70,6 @@ export function BusinessCentre() {
   const kpis = useMemo(() => businessKpis(), []);
   const today = useMemo(() => businessToday(optimum), [optimum]);
   const feed = useMemo(() => businessFeed(optimum), [optimum]);
-  const votes = today.find((t) => t.votes)?.votes ?? [];
   const last = FINISHED_METRICS[FINISHED_METRICS.length - 1];
   const qa: QA[] = [
     { question: "Cât am cheltuit?", keywords: ["cheltuit", "buget", "bani"], answer: `${kpis[0]?.value ?? "–"} cheltuiți, comisionul inclus; ${kpis[0]?.detail.split("· ")[1] ?? ""}.` },
@@ -84,7 +83,7 @@ export function BusinessCentre() {
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="flex flex-col gap-8 lg:col-span-2">
           <Today actions={today} />
-          <OptimumCard optimum={optimum} votes={votes} />
+          <OptimumCard optimum={optimum} />
         </div>
         <div className="flex flex-col gap-8">
           <Assistant items={qa} />

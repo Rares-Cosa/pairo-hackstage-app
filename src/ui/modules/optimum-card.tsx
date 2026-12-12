@@ -10,15 +10,14 @@ import { formatLei, formatNumber } from "../format";
 import { LAUNCH_BRIEF, partyName, type Optimum } from "./business-data";
 import { SectionTitle } from "./parts";
 import type { AgentVote } from "./types";
-import { votesPass } from "./votes";
+import { canApprove, checksSummary } from "@/engine/checks";
 
 const VALIDATOR_LABEL: Record<AgentVote["validator"], string> = { budget: "Buget", value: "Preț minim", risk: "Disponibilitate" };
 
 export function VoteList({ votes }: { votes: AgentVote[] }) {
-  const passed = votes.filter((v) => v.ok).length;
   return (
     <div className="flex flex-col gap-2">
-      <StateBadge tone={votesPass(votes) ? "success" : "danger"}>{`${passed}/${votes.length} verificări ok`}</StateBadge>
+      <StateBadge tone={canApprove(votes) ? "success" : "danger"}>{checksSummary(votes)}</StateBadge>
       <ul className="flex flex-col gap-1 text-sm">
         {votes.map((v) => (
           <li key={v.validator} className="flex gap-2">
@@ -31,18 +30,24 @@ export function VoteList({ votes }: { votes: AgentVote[] }) {
   );
 }
 
-export function OptimumCard({ optimum, votes }: { optimum: Optimum; votes: AgentVote[] }) {
+export function OptimumCard({ optimum }: { optimum: Optimum }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { pick } = optimum;
+  const { pick, votes } = optimum;
 
   const create = async () => {
     if (!pick || !LAUNCH_BRIEF) return;
     setBusy(true);
     setError(null);
     try {
-      const response = await api.createCampaign({ briefId: LAUNCH_BRIEF.id, name: "Lansarea colecției de iarnă", budgetLei: optimum.budgetLei, creatorIds: pick.ids });
+      const response = await api.createCampaign({
+        briefId: LAUNCH_BRIEF.id,
+        name: "Lansarea colecției de iarnă",
+        budgetLei: optimum.budgetLei,
+        creatorIds: pick.ids,
+        allocations: optimum.parties.map((p) => ({ creatorId: p.id, deliverable: p.deliverable, amountLei: p.amountLei, source: "ai" as const })),
+      });
       router.push(`/campanie/${response.campaign.id}`);
     } catch (e) {
       setError(errorMessage(e));
@@ -59,7 +64,7 @@ export function OptimumCard({ optimum, votes }: { optimum: Optimum; votes: Agent
       ) : (
         <>
           <p className="text-base text-muted-foreground">
-            Din toate combinațiile de 2–5 profiluri, aceasta aduce cele mai multe vizualizări estimate în {formatLei(optimum.budgetLei)}, cu comisionul inclus.
+            Din toate combinațiile de 2–5 profiluri, aceasta aduce cele mai multe vizualizări estimate în {formatLei(optimum.budgetLei)}, cu comisionul inclus. Publicul comun (același oraș, aceeași vârstă) se scade o singură dată.
           </p>
           <ul className="flex flex-col divide-y divide-border">
             {optimum.parties.map((p) => (
@@ -74,7 +79,7 @@ export function OptimumCard({ optimum, votes }: { optimum: Optimum; votes: Agent
           </ul>
           <div className="flex flex-wrap gap-6 text-sm">
             <span>Total cu comisionul: <span className="font-mono tabular-nums">{formatLei(optimum.totalLei)}</span></span>
-            <span>Vizualizări estimate: <span className="font-mono tabular-nums">~{formatNumber(pick.value)}</span></span>
+            <span>Vizualizări estimate: <span className="font-mono tabular-nums">{optimum.views ? `${formatNumber(optimum.views.low)}–${formatNumber(optimum.views.high)}` : `~${formatNumber(pick.value)}`}</span></span>
           </div>
           <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
             {optimum.steps.map((s) => (
@@ -86,7 +91,7 @@ export function OptimumCard({ optimum, votes }: { optimum: Optimum; votes: Agent
           <VoteList votes={votes} />
           {error && <ErrorState message={error} />}
           <div className="flex flex-wrap gap-2">
-            <Button onClick={create} busy={busy} busyLabel="Se creează…" disabled={!votesPass(votes)}>Creați campania</Button>
+            <Button onClick={create} busy={busy} busyLabel="Se creează…" disabled={!canApprove(votes)}>Creați campania</Button>
             <Button variant="secondary" onClick={() => router.push(`/potriviri/${LAUNCH_BRIEF?.id ?? ""}`)}>Alegeți voi echipa</Button>
           </div>
           <p className="text-sm text-muted-foreground">Agenții negociază după ce creați campania; plata pleacă doar după aprobarea voastră. Profiluri: {pick.ids.map(partyName).join(", ")}.</p>
