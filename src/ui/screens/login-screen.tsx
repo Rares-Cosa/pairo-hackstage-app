@@ -8,6 +8,7 @@ import { Icon } from "../icons";
 import { Button } from "../components/button";
 import { ErrorState } from "../components/states";
 import { BrandMark } from "../components/brand-mark";
+import { demoRoleFor, isDemoEmail } from "../demo-accounts";
 import { RolePicker } from "../onboarding/role-picker";
 
 type Mode = "signin" | "signup";
@@ -53,10 +54,12 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
     const address = email.trim();
     const problems: FieldErrors = {
       email: /^\S+@\S+\.\S+$/.test(address) ? undefined : "Introduceți o adresă de email, de exemplu nume@firma.ro.",
-      password: passwordProblem(mode, password),
+      // Demo addresses open without a password, exactly as on the api (signin only; sign-up refuses them).
+      password: mode === "signin" && isDemoEmail(address) ? undefined : passwordProblem(mode, password),
     };
     setFieldErrors(problems);
     if (problems.email || problems.password) return;
+    if (mode === "signin" && isDemoEmail(address)) return void enter("form", () => api.login(address.toLowerCase(), demoRoleFor(address)));
     void enter("form", () => (mode === "signup" ? api.register(address, password, role) : api.signIn(address, password)));
   };
 
