@@ -1,6 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { demoRoleFor, isDemoEmail } from "./demo-accounts";
+import { DEMO_ACCOUNTS as SEED_ACCOUNTS } from "../../demo/seed";
+import { DEMO_ACCOUNTS, demoRoleFor, isDemoEmail } from "./demo-accounts";
 import { login, signIn } from "./mock-server";
+
+describe("demo accounts have one source: the seed", () => {
+  it("every UI account is a seeded account with the same email, role and profile", () => {
+    expect(DEMO_ACCOUNTS).toHaveLength(SEED_ACCOUNTS.length);
+    for (const ui of DEMO_ACCOUNTS) {
+      const seeded = SEED_ACCOUNTS.find((a) => a.email === ui.email);
+      expect(seeded, ui.email).toMatchObject({ email: ui.email, role: ui.role, profileId: ui.profileId });
+      expect(isDemoEmail(ui.email)).toBe(true);
+    }
+  });
+});
 
 describe("mock login behaves like the api", () => {
   it("demo addresses open without a password, with the seeded role and profile", () => {
