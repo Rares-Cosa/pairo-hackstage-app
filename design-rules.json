@@ -1,0 +1,369 @@
+{
+ "_info": "Regulile măsurabile ale aplicației (skill design-app). Sursa unică pentru audit_static.py, audit_runtime.mjs și contrast.py. Câmp lipsă sau null = regula nu se verifică. Cifrele vin din cercetarea din 01.12.2026 (references/cercetare-2026-12.md). Orice schimbare: cu acordul lui Rafael, notată în jurnalul proiectului.",
+ "profil": "admin",
+ "descriere": "Aplicație de birou / ERP dens, cu mouse (PinoHub, Eleazar): tabele, formulare, dashboard cu KPI. Pe telefon aceeași aplicație trece pe regulile tactile (ținte 44 px, câmpuri 16 px).",
+ "versiune": "2026-12-01b",
+ "fonturi": {
+  "familii": [
+   "Geist",
+   "Geist Mono"
+  ],
+  "max_familii": 2,
+  "greutati": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "max_greutati": 4,
+  "_greutati": "400 text · 500 etichete, butoane, antete de tabel · 600 titluri · 700 DOAR cifre KPI. Nimic sub 400.",
+  "italic": false
+ },
+ "text": {
+  "marimi_px": [
+   12,
+   14,
+   16,
+   20,
+   24,
+   32
+  ],
+  "_marimi": "12/16 caption (metadate, badge, antet de coloană) · 14/20 corp dens (tabele, formulare, meniuri) · 16/24 corp de citit + câmpuri pe telefon · 20/28 titlu de card/secțiune · 24/32 titlul paginii · 32/40 cifra KPI",
+  "max_marimi": 6,
+  "max_marimi_pe_ecran": 5,
+  "min_px": 12,
+  "inaltime_rand": {
+   "min": 1.0,
+   "max": 1.6
+  },
+  "rand_max_ch": 80,
+  "majuscule_rarite": "evita"
+ },
+ "culori": {
+  "_arhitectura": "6 familii primitive: 1 neutră + 1 accent + 4 stări (danger, warning, success, info), 11–12 trepte în OKLCH; componentele folosesc doar tokeni semantici (30–40). Accentul nu e niciodată stare; warning = chihlimbar/galben.",
+  "max_nuante": 1,
+  "max_valori_tema": 40,
+  "directe_in_componente": "interzis",
+  "paleta_tailwind": "interzis",
+  "alb_negru": "permis",
+  "gradiente": "interzis",
+  "niveluri_opacitate": [
+   5,
+   10,
+   15,
+   20,
+   30,
+   50,
+   60,
+   70,
+   80,
+   90
+  ]
+ },
+ "contrast": {
+  "text": 4.5,
+  "text_mare": 3,
+  "ui": 3,
+  "perechi": [
+   {
+    "fg": "--muted-foreground",
+    "bg": "--muted",
+    "kind": "text",
+    "label": "text secundar pe zona estompată (shadcn implicit pică: 4,35:1)"
+   },
+   {
+    "fg": "--input",
+    "bg": "--background",
+    "kind": "ui",
+    "label": "conturul câmpului (singurul lui indiciu)"
+   },
+   {
+    "fg": "--ring",
+    "bg": "--background",
+    "kind": "ui",
+    "label": "inelul de focus"
+   }
+  ]
+ },
+ "spatiere": {
+  "scala_px": [
+   0,
+   1,
+   2,
+   4,
+   8,
+   12,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "_scala": "scală închisă pe 4 px: 0/4/8/12/16/24/32/48/64 (1 și 2 px doar borduri); iconiță–text 4–8, în componentă 8–16, între componente 16–24, între secțiuni 32–64; spațiul copilului ≤ spațiul părintelui",
+  "max_valori": 11
+ },
+ "raze": {
+  "valori_px": [
+   12,
+   24,
+   9999
+  ],
+  "_raze": "24 containere și carduri · 12 controale și elementele din interior · complet (pastile, avatare). Regula concentrică: raza copilului = raza părintelui − padding.",
+  "max_valori": 3
+ },
+ "umbre": {
+  "max": 2,
+  "_umbre": "raised (ce plutește sau se mută: header lipit, card tras) + overlay (meniu, popover, dialog, toast); cardurile statice au bordură de 1 px și NICIO umbră; focusul NU e umbră (outline)"
+ },
+ "borduri": {
+  "grosimi_px": [
+   1,
+   2
+  ],
+  "_borduri": "0/1 px; 2 px doar focus, selecție, eroare. Focus = outline 2 px solid, offset 2 px, contrast ≥ 3:1 (inelul shadcn implicit, 3 px la 50%, are ~1,5:1 și se înlocuiește)"
+ },
+ "iconite": {
+  "biblioteci": [
+   "lucide-react"
+  ],
+  "max_biblioteci": 1,
+  "marimi_px": [
+   16,
+   20,
+   24
+  ],
+  "grosimi_linie": [
+   2
+  ]
+ },
+ "miscare": {
+  "durate_ms": [
+   150,
+   250,
+   400
+  ],
+  "_durate": "150 hover/apăsare/toggle/fade · 250 meniu, popover, toast, dialog · 400 pagină, foaie, expandări mari; nimic peste 500 ms",
+  "max_durate": 3,
+  "max_curbe": 2,
+  "_curbe": "2 curbe: lină cubic-bezier(0.2, 0, 0, 1) pentru apariții și mutări + ieșire cubic-bezier(0.3, 0, 1, 1); linear doar la progres/spinner. În designul aprobat FABRICA rămân curbele lui (arc .32,1.42,.58,1 doar pe elemente mici care aterizează + lină .22,.8,.24,1). Fără transition-all, fără animații de layout (width/height/top/margin).",
+  "bucle_infinite": "interzis",
+  "animatii_interzise": [
+   "animate-bounce",
+   "animate-ping",
+   "animate-pulse"
+  ]
+ },
+ "tinte": {
+  "min_px": 24,
+  "tactil_min_px": 44,
+  "_tinte": "mouse ≥ 24 px (controale 32/36/40, rânduri de tabel 40, compact 32); tactil ≥ 44 px; între ținte tactile ≥ 12 px; acțiunea distructivă la ≥ 24 px de cele frecvente"
+ },
+ "z_index": {
+  "valori": [
+   0,
+   1,
+   10,
+   20,
+   50,
+   100
+  ],
+  "_straturi": "0 bază · 1 în interiorul unei componente · 10 lipit (header de tabel, coloane fixe) · 20 navigare (bara laterală, bara de sus) · 50 suprapuneri (meniu, popover, dialog; ordinea o dă portalul) · 100 notificări"
+ },
+ "breakpoints_px": [
+  640,
+  768,
+  1024,
+  1280,
+  1536
+ ],
+ "imagini": {
+  "rapoarte": [
+   "1:1",
+   "4:3",
+   "16:9"
+  ]
+ },
+ "efecte": {
+  "blur": "permis",
+  "_blur": "doar pe stratul de navigare (bară de sus, bară laterală, foi, dialoguri), niciodată pe conținut; fallback opac la mod ușor / prefers-reduced-transparency"
+ },
+ "emoji": "evita",
+ "inline": "interzis",
+ "exceptii": {
+  "fisiere": [
+   "src/components/ui/chart.tsx"
+  ],
+  "selectori": [
+   ".recharts-wrapper",
+   "[data-chart]",
+   "[data-audit-ignore]"
+  ],
+  "_exceptii": "graficele au paleta lor (chart-1…6, ≤ 6 serii, fiecare ≥ 3:1 față de fundal); orice excepție nouă se scrie aici, cu motivul"
+ },
+ "_breakpoints": "în codul nostru doar md 768 / lg 1024 / xl 1280 (sm și 2xl rămân doar pentru componentele shadcn); componentele răspund la container queries; la 320 px fără derulare orizontală",
+ "tabele": {
+  "inaltimi_rand_px": [
+   32,
+   40,
+   48
+  ],
+  "_tabele": "40 implicit, 32 compact, 48 tactil; text 14 px; cifrele comparabile la dreapta, cu tabular-nums și aceleași zecimale; datele și textul la stânga; antetul aliniat ca datele; zebra SAU linii de 1 px, niciodată amândouă; bara de unelte ≤ 5 acțiuni",
+  "randuri_px": [
+   32,
+   40,
+   48
+  ],
+  "coloane_vizibile_max": 8,
+  "zecimale_egale": true,
+  "unitate_in_antet": true,
+  "kpi_max": 8,
+  "kpi_pe_rand_max": 4,
+  "negativ": "cu semn; roșul doar în plus",
+  "minus": null,
+  "_minus": "decide Rafael: „-” (CLDR) sau „−” (tipografic)",
+  "text_taiat": "doar cu tooltip/title",
+  "kpi": "[data-kpi] + [data-kpi-delta] cu semn, săgeată și data-bine=\"sus|jos\"",
+  "_sursa": "references/cercetare-tabele-tipar-2026-12.md"
+ },
+ "grafice": {
+  "max_serii": 4,
+  "max_culori_paleta": 6,
+  "max_linii_grila": 10,
+  "interzise": [
+   "pie (peste 2 părți)",
+   "donut",
+   "gauge",
+   "3D"
+  ],
+  "_grafice": "peste 4 serii → grafice mici repetate sau o serie în accent și restul gri; etichete direct pe grafic; culorile de stare nu sunt serii; fiecare culoare ≥ 3:1 față de fond. Pentru grafice: skill-ul dataviz (paletă + validator)."
+ },
+ "dashboard": {
+  "max_kpi_ecran": 8,
+  "max_kpi_rand": 4,
+  "_dashboard": "KPI-urile se văd fără derulare la 1440×900 și 1280×800; fiecare KPI = valoare + unitate + comparație (față de perioada trecută sau ținta); un singur ecran (Stephen Few)"
+ },
+ "performanta": {
+  "lcp_ms": 2500,
+  "inp_ms": 200,
+  "cls": 0.05,
+  "cls_fonturi": 0,
+  "tbt_ms": 150,
+  "app_gata_ms": 2000,
+  "css_kb_comprimat": 40,
+  "fonturi_max_fisiere": 4,
+  "fonturi_max_kb": 120,
+  "fonturi_preload_max": 1,
+  "fonturi_format": [
+   "woff2"
+  ],
+  "imagini_prima_incarcare_kb": 150,
+  "dom_max_elemente": 1400,
+  "long_tasks_in_repaus": 2,
+  "animatii_continue_max": 1,
+  "animatii_permise": [
+   "transform",
+   "opacity"
+  ],
+  "lighthouse": {
+   "performanta_desktop": 90,
+   "accesibilitate": 95
+  },
+  "imagini": {
+   "densitate_min": 0.75,
+   "densitate_max": 2.0,
+   "bpp_max": {
+    "avif": 0.75,
+    "webp": 1.0,
+    "jpeg": 1.5
+   },
+   "bpp_plafon": 1.33
+  },
+  "_sursa": "references/cercetare-performanta-2026-12.md"
+ },
+ "interactiune": {
+  "hover_delta_l_min": 0.03,
+  "apasat_delta_l_min": 0.06,
+  "strat_stare": {
+   "hover": 0.08,
+   "apasat": 0.12
+  },
+  "focus": {
+   "grosime_px": 2,
+   "offset_px": 2,
+   "contrast": 3,
+   "pe_sticla": "inel dublu (C40): două culori cu ≥ 9:1 între ele",
+   "tailwind_v4": "focus-visible:outline-hidden (NU outline-none: dispare în Contrast mare)"
+  },
+  "dezactivat_contrast": [
+   2.0,
+   4.5
+  ],
+  "placeholder_contrast": 4.5,
+  "selectat": "≥ 3:1 sau semn necromatic (bară 2–3 px, greutate 600, bifă)",
+  "_sursa": "references/cercetare-interactiune-2026-12.md"
+ },
+ "formulare": {
+  "inaltime_camp_px": 36,
+  "inaltime_compact_px": 32,
+  "eticheta": "deasupra, 1–3 cuvinte, fără „:”",
+  "eticheta_max_cuvinte": 3,
+  "marcaj": "* la obligatorii + legenda „* obligatoriu” o dată",
+  "validare": "onTouched (prima dată la ieșirea din câmp, apoi la fiecare tastă) — decide Rafael",
+  "buton_dezactivat": "doar după trimitere sau lipsă de drepturi, cu motivul scris",
+  "reset": "interzis",
+  "latimi_ch": {
+   "cod_postal": 10,
+   "telefon": 16,
+   "cnp": 16,
+   "cui": 14,
+   "iban": 32,
+   "data": 12,
+   "cantitate": 12
+  },
+  "_sursa": "references/cercetare-interactiune-2026-12.md"
+ },
+ "feedback": {
+  "toast_ms": 5000,
+  "toast_actiune_ms": 10000,
+  "toast_eroare": "persistent (duration: Infinity) sau mesaj în pagină",
+  "toast_max_vizibile": 3,
+  "toast_pozitie": "bottom-right desktop, jos-centru telefon — decide Rafael (PinoHub are acum top-right)",
+  "toast_max_randuri": 2,
+  "sonner": "<Toaster duration={5000} />",
+  "asteptare": {
+   "sub_1s": "nimic",
+   "1_10s": "skeleton (pagină/tabel) sau spinner local + text de la 2 s",
+   "peste_10s": "progres determinat + „Anulează”"
+  },
+  "spinner_max_ecran": 1,
+  "confirmare": "dialog doar la ireversibile (verb + obiect, niciodată Da/Nu/OK); restul imediat cu „Anulează” 10 s",
+  "_sursa": "references/cercetare-interactiune-2026-12.md"
+ },
+ "texte": {
+  "buton_max_cuvinte": 3,
+  "buton_max_caractere": 24,
+  "persoana": null,
+  "_persoana": "decide Rafael: „Salvează” (singular) sau „Salvați” (plural) — o singură formă pe aplicație; propunere: interne singular, site plural",
+  "ghilimele": "„…” (în interior «…»)",
+  "interval": null,
+  "_interval": "decide Rafael: 08:30-16:30 (cratimă, Ghidul UE) sau 08:30–16:30 (linie); fără spații în ambele",
+  "title_case": "interzis",
+  "lang": "ro",
+  "_sursa": "references/cercetare-interactiune-2026-12.md · references/cercetare-tabele-tipar-2026-12.md"
+ },
+ "navigare": {
+  "sidebar_max_niveluri": 2,
+  "sidebar_max_intrari": 7,
+  "taburi_max": 6,
+  "tab_eticheta_max_cuvinte": 2,
+  "breadcrumbs_min_niveluri": 3,
+  "tabel_pagina": 50,
+  "tabel_pagini": [
+   25,
+   50,
+   100
+  ],
+  "scroll_infinit": "interzis",
+  "_sursa": "references/cercetare-interactiune-2026-12.md"
+ }
+}

@@ -1,13 +1,19 @@
+@AGENTS.md
+
 # Brand Partnership Hackaton — reguli pentru chaturile paralele
+
+Regulile de cod, stil și vot sunt în `AGENTS.md` (în engleză, pentru toată echipa). Aici: cine unde scrie.
 
 Proiectul are 4 foldere, fiecare cu branch-ul lui (git worktree):
 
 | Folder   | Branch | Chat          | Zona lui (scrie doar aici) | Port |
 |----------|--------|---------------|----------------------------|------|
-| `main/`  | main   | integrator    | `contract/`, unirea branch-urilor | — |
-| `ui/`    | ui     | interfață     | `src/ui/`                  | 3000 |
-| `api/`   | api    | API + date    | `src/api/`                 | 3001 |
-| `demo/`  | demo   | demo + pitch  | `demo/`                    | 3002 |
+| `main/`  | main   | integrator    | `contract/`, `AGENTS.md`, `CLAUDE.md`, configurări (`package.json`, `tsconfig.json`…), `docs/DECISIONS.md`, unirea branch-urilor | — |
+| `ui/`    | ui     | interfață     | `src/ui/`, `src/app/` (pagini, layout) — fără `src/app/api/` | 3000 |
+| `api/`   | api    | API + date    | `src/api/`, `src/app/api/`, `db/migrations/` | 3001 |
+| `demo/`  | demo   | demo + pitch  | `demo/`, `docs/PRODUCT.md`  | 3002 |
+
+Pornire în worktree: `npm install`, apoi `npx next dev -p <portul tău>`. O dependență nouă se cere chatului `main/`.
 
 ## Înainte de orice
 0. Deschide `~/brand-partnership-hackaton/CHATURI.md`. Ia un folder trecut „liber”, scrie-te
