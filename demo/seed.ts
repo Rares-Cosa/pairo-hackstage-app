@@ -22,7 +22,9 @@ import {
 import { VideographerProfile } from "../contract/videographer";
 import { BusinessAgentRules, CreatorAgentRules } from "../contract/negotiation";
 import { LoginRequest } from "../contract/api";
-import { ARTISTS } from "./seed-launch";
+import type { SeedData } from "../src/api/seed";
+import { ARTISTS, EVENTS } from "./seed-launch";
+import { OFFERS, REVIEWS, DEMO_COLLAB_METRICS } from "./seed-collab";
 
 export { EMAIL_SKILLS, SHARED_EMAIL_RULES } from "./seed-skills";
 export { STYLE_PROFILES } from "./seed-style";
@@ -208,3 +210,30 @@ export const DEMO_ACCOUNTS = [
   { ...LoginRequest.parse({ email: "bianca.toma@demo.scoupl.test", role: "creator" }), profileId: "cr-02", label: "Bianca Toma (creator, Bacău)" },
   { ...LoginRequest.parse({ email: "vlad.mocanu@demo.scoupl.test", role: "creator" }), profileId: "cr-01", label: "Vlad Mocanu (creator, Bacău)" },
 ];
+
+// ── What `POST /api/demo/reset` loads (src/api/seed.ts → loadSeed) ────────────
+
+const emailOf = new Map(DEMO_ACCOUNTS.map((a) => [a.profileId, a.email]));
+const withEmail = <T extends { id: string }>(profile: T) => ({ ...profile, email: emailOf.get(profile.id) });
+const offerById = new Map(OFFERS.map((o) => [o.id, o]));
+
+/**
+ * The seed in the loader's shape. Not loaded yet (no loader slot): ratings (the api computes them from reviews),
+ * style profiles, insight + shop reviews, agent rules, email skills, the campaign and the pre-post check.
+ */
+export const DEMO_SEED: SeedData = {
+  creators: CREATORS.map(withEmail),
+  artists: ARTISTS.map(withEmail),
+  videographers: VIDEOGRAPHERS.map(withEmail),
+  businesses: BUSINESSES.map((b) => ({ ...withEmail(b), ...(b.id === "bz-01" ? { website: "https://pasul-sneakers.example" } : {}) })),
+  events: EVENTS.map(withEmail),
+  briefs: BRIEFS,
+  offers: OFFERS,
+  reviews: REVIEWS.map((r) => ({
+    offerId: r.offerId,
+    from: offerById.get(r.offerId)?.businessId === r.fromUserId ? ("business" as const) : ("creator" as const),
+    rating: r.rating,
+    text: r.text,
+  })),
+  metrics: DEMO_COLLAB_METRICS.map((m) => ({ ...m, offerId: DEMO_COLLAB_OFFER_ID })),
+};
