@@ -22,7 +22,7 @@ const email = { email: z.email().optional() };
 
 /**
  * What the loader accepts: contract shapes with the seed's fixed ids. Fictional data only (hackathon rule).
- * A missing email becomes `<profile id>@demo.scoupl.test` (the reserved `.test` domain never reaches anyone).
+ * A missing email becomes `<profile id>@demo.collably.test` (the reserved `.test` domain never reaches anyone).
  */
 export const SeedData = z.object({
   creators: z.array(CreatorProfile.extend(email)).default([]),
@@ -47,7 +47,7 @@ export const seedUserId = (profileId: string) => `user-${profileId}`;
 function insertSeedProfile(db: DatabaseSync, profile: NewProfile & { email?: string; website?: string }): void {
   const now = nowIso();
   db.prepare("INSERT INTO users (id, email, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)").run(
-    seedUserId(profile.id), profile.email ?? `${profile.id}@demo.scoupl.test`, profile.role, now, now,
+    seedUserId(profile.id), profile.email ?? `${profile.id}@demo.collably.test`, profile.role, now, now,
   );
   insertProfile(db, seedUserId(profile.id), profile, profile.website);
 }
