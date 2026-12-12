@@ -11,6 +11,12 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — Businesses can type their industry (branch `rares`, waiting for Rafa's OK)
+**Why:** Rareș: at "Ce vinde firma ta?" a business must be able to write its own industry, not only pick from the list. The typed text is display only; the listed `industry` stays required because matching uses it.
+Contract: `BusinessProfile.industryText` (trimmed, max 80, default ""). Migration `0009_business_industry_text.sql` (`businesses.industry_text`, default ''). Onboarding: a text field under the industry chips; with text but no chip it asks for the closest listed one.
+**Vote:** Architect ✅ one optional field, no change to matching · Tester ✅ contract, onboarding and save/read tests · Security ✅ plain text, length-capped by the contract and the DB, rendered as text · Business ✅ · User ✅ nobody is stuck when their field is missing from the list · Pitch ✅ → **6/6**
+**Alternatives rejected:** free text instead of the list (matching needs a listed niche); an "Altceva" niche (changes matching and the creators' list too).
+
 ## 2026-12-12 — Sign-up with email + password, only influencer and business (branch `rares`, waiting for Rafa's OK)
 **Why:** Rareș wants real accounts at `/intra`: "Cont nou" offers only Influencer (`creator`) and Business, each followed by its existing onboarding questions (6 and 5). Changes the "login without a password" decision in `docs/PRODUCT.md` for new accounts; Rafa decides in the PR.
 Contract: `SIGNUP_ROLES`, `SignupRole`, `Password` (8–128), `RegisterRequest` + `POST /api/auth/register`, `LoginRequest` = password login **or** demo login. Migration `0008_user_passwords.sql` (`users.password_hash`, nullable; 0008 because Rafa's branch holds 0007). Demo buttons and the other roles in the seed stay as they are.

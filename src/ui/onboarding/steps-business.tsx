@@ -11,7 +11,7 @@ import { toggle, type StepScreens } from "./steps-shared";
 export const BUSINESS_SCREENS: StepScreens = {
   company: {
     title: () => "Ce vinde firma ta?",
-    line: () => "Numele firmei și domeniul.",
+    line: () => "Numele firmei și domeniul. Dacă nu-l găsești exact, îl scrii tu.",
     Body: ({ a, set, tone }) => (
       <div>
         <Field id="company" label="Numele firmei">
@@ -24,6 +24,9 @@ export const BUSINESS_SCREENS: StepScreens = {
             </Chip>
           ))}
         </Group>
+        <Field id="industry-text" label="Nu e exact în listă? Scrie domeniul tău">
+          <TextInput id="industry-text" value={a.industryText} onChange={(industryText) => set({ industryText })} placeholder="ex. Cafenea de specialitate" maxLength={80} />
+        </Field>
       </div>
     ),
   },

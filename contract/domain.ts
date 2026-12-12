@@ -134,6 +134,8 @@ export const BusinessProfile = z.object({
   role: z.literal("business"),
   name: z.string().trim().min(1).max(80),
   industry: Niche,
+  /** The industry in the business's own words, when no listed niche fits exactly. Shown only; `industry` drives matching. */
+  industryText: z.string().trim().max(80).default(""),
   reach: Reach,
   location: Location,
   /** At most 2 (onboarding decision, 12.12). */
