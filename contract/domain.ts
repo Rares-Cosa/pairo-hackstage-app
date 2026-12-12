@@ -56,17 +56,6 @@ export const PARTY_ROLES = ["creator", "artist", "videographer", "event"] as con
 /** Age ranges used for a creator's dominant audience and for AI personas (M3). */
 export const AGE_RANGES = ["13-17", "18-24", "25-34", "35-44", "45-54", "55+"] as const;
 
-/**
- * Engagement choices in the questionnaire: (likes + comments) per 100 followers.
- * Required at sign-up (Rafael, round 2); `rate` is what gets stored.
- */
-export const ENGAGEMENT_BANDS = [
-  { id: "under-1", rate: 0.005 },
-  { id: "1-3", rate: 0.02 },
-  { id: "3-6", rate: 0.045 },
-  { id: "over-6", rate: 0.08 },
-] as const;
-
 /** Business subscription plans. The pricing page is the first thing cut if time runs out. */
 export const PLANS = {
   free: { priceLei: 0, briefsPerMonth: 3, commissionRate: 0.1 },
@@ -104,7 +93,7 @@ export const PlatformPresence = z.object({
   platform: Platform,
   /** Declared by the creator, not verified (demo). */
   followers: z.number().int().nonnegative(),
-  /** (likes + comments) / followers, 0–1. Required: the strongest matching signal. */
+  /** (likes + comments) / followers, 0–1 (`engagementRateFrom`). Required: the strongest matching signal. */
   engagementRate: z.number().min(0).max(1),
 });
 
@@ -113,7 +102,8 @@ export const Audience = z.object({
   ageRange: AgeRange,
   /** Share of women, 0–1. */
   womenShare: z.number().min(0).max(1),
-  topCities: z.array(z.string().trim().min(1).max(80)).max(3),
+  /** Optional screen in onboarding; empty → only the creator's own city counts for location. */
+  topCities: z.array(z.string().trim().min(1).max(80)).max(3).default([]),
 });
 
 export const DeliverablePrice = z.object({
@@ -143,7 +133,8 @@ export const BusinessProfile = z.object({
   industry: Niche,
   reach: Reach,
   location: Location,
-  goals: z.array(Goal).min(1),
+  /** At most 2 (onboarding decision, 12.12). */
+  goals: z.array(Goal).min(1).max(2),
   budget: BudgetRange,
   plan: Plan.default("free"),
 });
@@ -207,13 +198,25 @@ export const Match = z.object({
   partyRole: PartyRole.default("creator"),
   /** Which of the brief's deliverables this party matched on. */
   deliverable: Deliverable,
-  /** 0–100, higher is a better fit. Weights: contract/scoring.ts (engagement first, then niche, then location). */
+  /**
+   * 0–100, higher is a better fit. Weights: contract/scoring.ts (engagement first, then niche, then location).
+   * Location also counts for a creator in another city when the brief's city is in their `audience.topCities`
+   * (a local brief then matches them too).
+   */
   score: z.number().int().min(0).max(100),
   reasons: Reasons,
   /** The party's starting price for that deliverable. */
   price: Lei,
   /** Shown with a "peste buget" mark, never hidden. */
   overBudget: z.boolean(),
+  // Shown on the card without a click (Rafael, round 13–16): score + 2 reasons, price, style % + palette, views + engagement.
+  /** The party's best engagement rate, 0–1; null for roles without one (videographer, event). */
+  engagementRate: z.number().min(0).max(1).nullable().default(null),
+  /** followers × reach rate (docs/MARKET.md); also the tie-break (`compareMatches`). Null when unknown. */
+  estimatedViews: z.number().int().nonnegative().nullable().default(null),
+  /** M6 style fit, 0–100, and the party's palette; null without a style profile. */
+  styleScore: z.number().int().min(0).max(100).nullable().default(null),
+  palette: z.array(z.string().regex(/^#[0-9a-fA-F]{6}$/)).max(5).default([]),
 });
 
 /** Reverse matching: a business or an open brief recommended to a creator. */

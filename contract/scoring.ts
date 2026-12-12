@@ -42,6 +42,14 @@ export const EVENT_WEIGHTS = {
   rating: 10,
 } as const;
 
+/** Result order: score (high first), then price (low first), then estimated views (high first). */
+export function compareMatches(
+  a: { score: number; price: number; estimatedViews: number | null },
+  b: { score: number; price: number; estimatedViews: number | null },
+): number {
+  return b.score - a.score || a.price - b.price || (b.estimatedViews ?? 0) - (a.estimatedViews ?? 0);
+}
+
 /**
  * 0–100 from parts in 0–1. A criterion with no data (`undefined`, e.g. no style profile, no reviews yet)
  * is left out and the rest is rescaled, so missing data neither rewards nor punishes.

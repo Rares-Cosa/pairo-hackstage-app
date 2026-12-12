@@ -27,7 +27,8 @@ import { CampaignIdea } from "./campaigns";
 import { BusinessInsight } from "./insight";
 import { CreatorAgentRules, BusinessAgentRules, EmailSkill, Thread } from "./negotiation";
 import { CollabKpi, CollabMetrics, CpmBenchmark } from "./collabs";
-import { CreativeBrief, StyleFit, StyleProfile } from "./style";
+import { CreativeBrief, PrecheckRequest as PrecheckRequestSchema, PrecheckResult, StyleFit, StyleProfile } from "./style";
+import { Notification } from "./notifications";
 
 /** GET /api/health */
 export type HealthResponse = { ok: true; migrations: number };
@@ -151,6 +152,8 @@ export const CampaignResponse = z.object({
   /** Set when the split exceeds the budget: the suggested fix, e.g. "480 lei pentru al treilea creator". */
   overBudgetHint: z.string().nullable(),
 });
+/** POST /api/campaigns/[id]/replacements — the business approves the AI's replacement for a party who declined. */
+export const ApproveReplacementRequest = z.object({ declinedId: z.string() });
 /** POST /api/campaigns/[id]/negotiate — one AI ↔ AI thread per allocation, in parallel → CampaignResponse. */
 /** POST /api/campaigns/[id]/approve — the business approves all agreed prices at once → one Offer per party → CampaignResponse. */
 
@@ -198,11 +201,24 @@ export const CpmCalculatorResponse = z.object({
 
 /** M6 PUT /api/style/[ownerType]/[id] — the owner edits by hand; edited fields become `manual` → StyleProfile. */
 export const UpdateStyleRequest = StyleProfile.omit({ ownerType: true, ownerId: true, fieldSources: true, confidence: true });
-/** M6 POST /api/style/[ownerType]/[id]/analyze — AI fills only empty or `ai` fields (`mergeAiSuggestion`) → StyleProfile. */
+/**
+ * M6 POST /api/style/[ownerType]/[id]/analyze — AI fills only empty or `ai` fields (`mergeAiSuggestion`) → StyleProfile.
+ * Called automatically at the end of onboarding (Rafael, 12.12), from the answers (niche, platforms, deliverables,
+ * audience), so no new profile has 0 on style. `profileUrl` is stored as text only: in the demo it is NEVER fetched
+ * (fictional data rule; no server-side requests to user-given URLs).
+ */
+export const AnalyzeStyleRequest = z.object({ profileUrl: z.url().optional() });
 /** M6 GET /api/style/fit?businessId=&creatorId= → StyleFit (also inside each Match card). */
 export const StyleFitResponse = z.object({ fit: StyleFit });
-/** M6 POST /api/offers/[id]/creative-brief → CreativeBrief. (Nice to have: POST /api/collabs/[id]/precheck.) */
+/** M6 POST /api/offers/[id]/creative-brief → CreativeBrief. */
 export const CreativeBriefResponse = z.object({ brief: CreativeBrief });
+/** M6 POST /api/offers/[id]/precheck — caption + cover → checks against the brand's mustSay/neverSay/ad mark/tone/colours. */
+export const PrecheckRequest = PrecheckRequestSchema;
+export const PrecheckResponse = z.object({ result: PrecheckResult });
+
+/** GET /api/notifications — the bell (in-app only; nothing is emailed). POST /api/notifications/read marks them read. */
+export const NotificationList = z.object({ notifications: z.array(Notification), unread: z.number().int().nonnegative() });
+export const MarkReadRequest = z.object({ ids: z.array(z.string()).min(1).max(100) });
 
 export type ApiError = z.infer<typeof ApiError>;
 export type LoginRequest = z.infer<typeof LoginRequest>;
@@ -247,3 +263,8 @@ export type StyleFitResponse = z.infer<typeof StyleFitResponse>;
 export type CreativeBriefResponse = z.infer<typeof CreativeBriefResponse>;
 export type CreateCampaignRequest = z.input<typeof CreateCampaignRequest>;
 export type CampaignResponse = z.infer<typeof CampaignResponse>;
+export type ApproveReplacementRequest = z.infer<typeof ApproveReplacementRequest>;
+export type PrecheckResponse = z.infer<typeof PrecheckResponse>;
+export type NotificationList = z.infer<typeof NotificationList>;
+export type MarkReadRequest = z.infer<typeof MarkReadRequest>;
+export type AnalyzeStyleRequest = z.infer<typeof AnalyzeStyleRequest>;
