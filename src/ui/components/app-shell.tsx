@@ -53,11 +53,12 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
   return (
     <>
       <header className="sticky top-0 z-20 border-b border-border bg-background">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 md:px-8">
+        <div className="mx-auto flex min-h-16 w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 md:flex-nowrap md:px-8">
           <Link href={nav[0]?.href ?? "/"} aria-label="Collably, acasă">
             <BrandMark />
           </Link>
-          <nav aria-label="Meniu" className="flex flex-1 items-center gap-1 overflow-x-auto">
+          {/* Phone: the menu drops to its own full-width row and wraps, so no link is cut off. */}
+          <nav aria-label="Meniu" className="order-last flex w-full flex-wrap items-center gap-1 md:order-none md:w-auto md:min-w-0 md:flex-1 md:flex-nowrap">
             {nav.map((item) => {
               const active = pathname.startsWith(item.href);
               return (
@@ -72,7 +73,8 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
               );
             })}
           </nav>
-          <span className="hidden text-sm text-muted-foreground lg:inline">{me.email}</span>
+          <span className="ml-auto hidden text-sm text-muted-foreground lg:inline">{me.email}</span>
+          <span className="ml-auto md:hidden" aria-hidden="true" />
           <Bell />
           <button type="button" onClick={logout} aria-label="Ieșiți din cont" className="inline-flex size-11 items-center justify-center rounded-full hover:bg-muted">
             <Icon name="log-out" size={20} />
@@ -83,7 +85,7 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
       {USE_MOCK && (
         <footer className="mx-auto w-full max-w-6xl px-4 pb-8 text-sm text-muted-foreground md:px-8">
           Date fictive (mod demo).{" "}
-          <button type="button" className="underline" onClick={() => void api.resetDemo().then(() => router.push("/afacere"))}>
+          <button type="button" className="underline" onClick={() => void api.resetDemo().then(() => router.push("/centru"))}>
             Reîncepeți demo-ul
           </button>
         </footer>
