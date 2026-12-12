@@ -6,60 +6,22 @@
 import { PLANS, type Deliverable, type Plan } from "@contract/domain";
 import { commissionFor } from "@contract/offers";
 import { creatorTier } from "@contract/onboarding";
-import {
-  BUSINESSES,
-  CREATORS,
-  CREATOR_RATINGS,
-  priceRange,
-} from "../../../demo/seed";
+import { BUSINESSES, CREATORS, CREATOR_RATINGS, priceRange } from "../../../demo/seed";
 import { AVERAGE_BASKET, PAST_COLLABS } from "../../../demo/seed-swipe";
-import {
-  formatLei,
-  formatLeiPrecise,
-  formatNumber,
-  formatPercent,
-} from "../format";
+import { formatLei, formatLeiPrecise, formatNumber, formatPercent } from "../format";
 import { DELIVERABLE_LABEL } from "../labels";
-import {
-  collabResult,
-  OPEN_BRIEFS,
-  totals,
-  trackRecord,
-  type CollabResult,
-  type Results,
-} from "../swipe/logic";
+import { collabResult, OPEN_BRIEFS, totals, trackRecord, type CollabResult, type Results } from "../swipe/logic";
 import type { KpiId } from "./kpi-dictionary";
 
-export type PriceRow = {
-  deliverable: Deliverable;
-  label: string;
-  priceLei: number;
-  commissionLei: number;
-  totalLei: number;
-  market: { min: number; max: number } | null;
-};
+export type PriceRow = { deliverable: Deliverable; label: string; priceLei: number; commissionLei: number; totalLei: number; market: { min: number; max: number } | null };
 
 /** The creator's own price, Collably's commission on top (paid by the business) and what the business pays in total. */
-export function priceRows(
-  deliverables: { deliverable: Deliverable; priceFrom: number }[],
-  followers: number,
-  plan: Plan,
-): PriceRow[] {
+export function priceRows(deliverables: { deliverable: Deliverable; priceFrom: number }[], followers: number, plan: Plan): PriceRow[] {
   const tier = creatorTier(followers);
   return deliverables.map(({ deliverable, priceFrom }) => {
     const commissionLei = commissionFor(priceFrom, plan);
-    const market =
-      tier === "nano" || tier === "micro"
-        ? priceRange(tier, deliverable)
-        : null;
-    return {
-      deliverable,
-      label: DELIVERABLE_LABEL[deliverable],
-      priceLei: priceFrom,
-      commissionLei,
-      totalLei: priceFrom + commissionLei,
-      market,
-    };
+    const market = tier === "nano" || tier === "micro" ? priceRange(tier, deliverable) : null;
+    return { deliverable, label: DELIVERABLE_LABEL[deliverable], priceLei: priceFrom, commissionLei, totalLei: priceFrom + commissionLei, market };
   });
 }
 
@@ -69,39 +31,18 @@ export type ProfileKpi = { id: KpiId; value: string | null; working: string };
 export function resultKpis(r: Results): ProfileKpi[] {
   const none = r.collabs === 0;
   return [
-    {
-      id: "roas",
-      value: none || r.roas == null ? null : `${formatDecimal(r.roas)} lei`,
-      working: `${formatLei(r.revenueLei)} aduși ÷ ${formatLei(r.costLei)} plătiți`,
-    },
-    {
-      id: "costPerSale",
-      value: r.costPerSale == null ? null : formatLeiPrecise(r.costPerSale),
-      working: `${formatLei(r.costLei)} ÷ ${formatNumber(r.sales)} vânzări`,
-    },
-    {
-      id: "cpm",
-      value: r.cpm == null ? null : formatLeiPrecise(r.cpm),
-      working: `${formatLei(r.costLei)} × 1.000 ÷ ${formatNumber(r.views)} vizualizări`,
-    },
+    { id: "roas", value: none || r.roas == null ? null : `${formatDecimal(r.roas)} lei`, working: `${formatLei(r.revenueLei)} aduși ÷ ${formatLei(r.costLei)} plătiți` },
+    { id: "costPerSale", value: r.costPerSale == null ? null : formatLeiPrecise(r.costPerSale), working: `${formatLei(r.costLei)} ÷ ${formatNumber(r.sales)} vânzări` },
+    { id: "cpm", value: r.cpm == null ? null : formatLeiPrecise(r.cpm), working: `${formatLei(r.costLei)} × 1.000 ÷ ${formatNumber(r.views)} vizualizări` },
   ];
 }
 
-export const formatDecimal = (v: number) =>
-  new Intl.NumberFormat("ro-RO", {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  }).format(v);
+export const formatDecimal = (v: number) => new Intl.NumberFormat("ro-RO", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v);
 
 /** Engagement across platforms, weighted by followers (declared on the profile). */
-function engagementKpi(
-  platforms: { platform: string; followers: number; engagementRate: number }[],
-): ProfileKpi {
+function engagementKpi(platforms: { platform: string; followers: number; engagementRate: number }[]): ProfileKpi {
   const followers = platforms.reduce((t, p) => t + p.followers, 0);
-  const interactions = platforms.reduce(
-    (t, p) => t + p.followers * p.engagementRate,
-    0,
-  );
+  const interactions = platforms.reduce((t, p) => t + p.followers * p.engagementRate, 0);
   return {
     id: "engagement",
     value: followers > 0 ? formatPercent(interactions / followers) : null,
@@ -129,19 +70,12 @@ export function creatorProfile(id: string, plan: Plan) {
 
 export type CreatorProfileView = NonNullable<ReturnType<typeof creatorProfile>>;
 
-export const PLAN_TERMS = (plan: Plan) => ({
-  ...PLANS[plan],
-  name: plan === "pro" ? "Pro" : "Free",
-});
+export const PLAN_TERMS = (plan: Plan) => ({ ...PLANS[plan], name: plan === "pro" ? "Pro" : "Free" });
 
 export function businessProfile(id: string) {
   const business = BUSINESSES.find((b) => b.id === id);
   if (!business) return null;
-  const collabs: CollabResult[] = PAST_COLLABS.filter(
-    (c) => c.businessName === business.name,
-  )
-    .map(collabResult)
-    .sort((a, b) => b.date.localeCompare(a.date));
+  const collabs: CollabResult[] = PAST_COLLABS.filter((c) => c.businessName === business.name).map(collabResult).sort((a, b) => b.date.localeCompare(a.date));
   return {
     business,
     basketLei: AVERAGE_BASKET[business.name] ?? null,
@@ -152,13 +86,9 @@ export function businessProfile(id: string) {
   };
 }
 
-export type BusinessProfileView = NonNullable<
-  ReturnType<typeof businessProfile>
->;
+export type BusinessProfileView = NonNullable<ReturnType<typeof businessProfile>>;
 
-export const profileHref = (role: "creator" | "business", id: string) =>
-  role === "business" ? `/profil/afacere/${id}` : `/profil/creator/${id}`;
+export const profileHref = (role: "creator" | "business", id: string) => (role === "business" ? `/profil/afacere/${id}` : `/profil/creator/${id}`);
 
 /** Seed ids say the side: bz-… = a business, anything else = a creator. */
-export const profileHrefFor = (id: string) =>
-  profileHref(id.startsWith("bz-") ? "business" : "creator", id);
+export const profileHrefFor = (id: string) => profileHref(id.startsWith("bz-") ? "business" : "creator", id);

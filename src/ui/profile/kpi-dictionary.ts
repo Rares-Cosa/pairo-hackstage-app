@@ -14,14 +14,7 @@ export const ENGAGEMENT_BRANDS = 0.0057;
 /** Creator CPM on Instagram Reels, US/UK (Modash). */
 export const REELS_CPM = { low: 74, high: 222 };
 
-export const KPI_IDS = [
-  "roas",
-  "costPerSale",
-  "costPerClick",
-  "cpe",
-  "cpm",
-  "engagement",
-] as const;
+export const KPI_IDS = ["roas", "costPerSale", "costPerClick", "cpe", "cpm", "engagement"] as const;
 export type KpiId = (typeof KPI_IDS)[number];
 
 export type KpiDefinition = {
@@ -37,10 +30,8 @@ export type KpiDefinition = {
 export const KPI_DICTIONARY: Record<KpiId, KpiDefinition> = {
   roas: {
     label: "Bani aduși la 1 leu",
-    meaning:
-      "Câți lei au intrat în casa firmei pentru fiecare leu dat creatorului.",
-    formula:
-      "vânzări cu codul × coșul mediu al firmei ÷ banii dați creatorului",
+    meaning: "Câți lei au intrat în casa firmei pentru fiecare leu dat creatorului.",
+    formula: "vânzări cu codul × coșul mediu al firmei ÷ banii dați creatorului",
     better: "more",
     reference: null,
   },
@@ -53,25 +44,21 @@ export const KPI_DICTIONARY: Record<KpiId, KpiDefinition> = {
   },
   costPerClick: {
     label: "Cost pe click",
-    meaning:
-      "Cât a costat un click pe linkul colaborării (spre site sau rezervare).",
+    meaning: "Cât a costat un click pe linkul colaborării (spre site sau rezervare).",
     formula: "banii dați creatorului ÷ clicuri pe link",
     better: "less",
     reference: null,
   },
   cpe: {
     label: "Cost pe interacțiune",
-    meaning:
-      "Cât a costat o apreciere, un comentariu, o distribuire sau o salvare.",
-    formula:
-      "banii dați creatorului ÷ (aprecieri + comentarii + distribuiri + salvări)",
+    meaning: "Cât a costat o apreciere, un comentariu, o distribuire sau o salvare.",
+    formula: "banii dați creatorului ÷ (aprecieri + comentarii + distribuiri + salvări)",
     better: "less",
     reference: null,
   },
   cpm: {
     label: "Cost la 1.000 de vizualizări",
-    meaning:
-      "Cât au costat 1.000 de vizualizări. Ultimul criteriu: o vizualizare nu e o vânzare.",
+    meaning: "Cât au costat 1.000 de vizualizări. Ultimul criteriu: o vizualizare nu e o vânzare.",
     formula: "banii dați creatorului × 1.000 ÷ vizualizări",
     better: "less",
     reference: `Reclame Meta România ~${META_RO_CPM_LEI} lei · creatori Reels SUA/UK ${REELS_CPM.low}–${REELS_CPM.high} lei`,
