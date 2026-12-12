@@ -35,16 +35,16 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
   const router = useRouter();
   const { state } = useAsync("me", api.me);
 
-  if (state.status === "loading") return <Page><Loading label="Se deschide contul…" /></Page>;
+  if (state.status === "loading") return <Centered><Loading label="Se deschide contul…" /></Centered>;
   if (state.status === "error") {
     return (
-      <Page>
-        <div className="flex flex-col items-start gap-4 py-16">
+      <Centered>
+        <div className="flex max-w-md flex-col items-center gap-4 text-center">
           <h1 className="text-xl font-semibold">Intrați în cont</h1>
           <p className="text-base text-muted-foreground">{state.error}</p>
           <ButtonLink href="/intra">Mergeți la autentificare</ButtonLink>
         </div>
-      </Page>
+      </Centered>
     );
   }
 
@@ -102,4 +102,9 @@ export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
 
 export function Page({ children }: { children: ReactNode }) {
   return <main className="mx-auto w-full max-w-6xl px-4 py-8 md:px-8">{children}</main>;
+}
+
+/** Before the header exists (session still loading, or nobody signed in): the message sits in the middle of the screen. */
+function Centered({ children }: { children: ReactNode }) {
+  return <main className="flex min-h-dvh items-center justify-center px-4 py-8">{children}</main>;
 }
