@@ -70,8 +70,11 @@
 .landing-press {
   transition: transform 400ms var(--landing-spring), filter 150ms var(--ease-out);
 }
-.landing-press:hover {
+.landing-press:hover,
+.landing-press:focus-visible {
   filter: brightness(1.1);
+  /* Hover pop: the button lifts and grows a little, landing with the spring's small overshoot. */
+  transform: translateY(-2px) scale(1.05);
 }
 .landing-press:active {
   transform: scale(0.96);
@@ -233,6 +236,8 @@
     display: none;
   }
   .landing-press:active,
+  .landing-press:hover,
+  .landing-press:focus-visible,
   .landing-role:hover img {
     transform: none;
   }
