@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Niche } from "@contract/domain";
-import { Avatar, EmptyState, Panel } from "../components/states";
+import { EmptyState, Panel } from "../components/states";
 import { Button } from "../components/button";
 import { Icon } from "../icons";
 import { NICHE_LABEL } from "../labels";
 import { filterOptions, filterRows, type DirectoryFilter, type DirectoryRow } from "./directory-data";
+import { Face } from "./home-widgets";
 import { SectionTitle } from "./parts";
 
 const PAGE = 12;
@@ -56,7 +57,7 @@ export function Directory({ title, rows, noun, more }: { title: string; rows: Di
         <ul className="grid gap-x-8 md:grid-cols-2">
           {visible.slice(0, shown).map((r) => (
             <li key={r.id} className="flex items-start gap-4 border-b border-border py-4">
-              <Avatar name={r.name} />
+              <Face id={r.id} name={r.name} />
               <div className="flex min-w-0 flex-col gap-1">
                 <span className="font-semibold">{r.name}</span>
                 <span className="flex items-center gap-1 text-sm text-muted-foreground">
