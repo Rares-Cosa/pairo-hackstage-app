@@ -66,20 +66,17 @@
   filter: drop-shadow(0 30px 60px color-mix(in oklab, var(--primary) 28%, transparent));
 }
 
-/* Press: the element sinks on press and springs back on release. Transform only. */
+/* Buttons: a clean scale-up on hover or keyboard focus (no lift, no overshoot), and a small sink on press. Transform only. */
 .landing-press {
-  transition: transform 400ms var(--landing-spring), filter 150ms var(--ease-out);
+  transition: transform 250ms var(--ease-out);
 }
 .landing-press:hover,
 .landing-press:focus-visible {
-  filter: brightness(1.1);
-  /* Hover pop: the button lifts and grows a little, landing with the spring's small overshoot. */
-  transform: translateY(-2px) scale(1.05);
+  transform: scale(1.04);
 }
 .landing-press:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
   transition-duration: 150ms;
-  transition-timing-function: var(--ease-out);
 }
 
 /* Role cards: the 3D render lifts on hover. */
