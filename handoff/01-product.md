@@ -12,7 +12,7 @@ Small businesses can't find creators who fit them; small creators can't find bus
 creator · artist (DJ, band, musician) · videographer · business · event (club, festival, launch). Each has its own questionnaire and score. The artist has no dashboard of their own (results + offer only); an event is a business's brief.
 
 ## The demo story (≤ 3 min, live only, laptop + projector, desktop first)
-Rafael talks, Rareș clicks. Problem 30 s → live demo 2 min → money → market.
+The team talks, Rareș clicks. Problem 30 s → live demo 2 min → money → market.
 Scenario: a fictional sneaker shop in Bacău ("Pasul Sneakers") launches a product with 3 reels + a DJ.
 1. Log in without a password as the demo business.
 2. Type a brief in free text → "citesc brief-ul…" (2–3 s) → AI extracts niche, deliverables, budget, city, platforms; missing fields become editable chips.

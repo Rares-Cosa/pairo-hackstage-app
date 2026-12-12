@@ -1,5 +1,5 @@
 "use client";
-/** Creator screens (Rafael, 12.12): city · platforms (+ handle) · interactions · niches · audience (optional) · deliverables · how you work (optional). */
+/** Creator screens (the team, 12.12): city · platforms (+ handle) · interactions · niches · audience (optional) · deliverables · how you work (optional). */
 import { useEffect, useId, useRef, useState } from "react";
 import { AGE_RANGES, NICHES, type Deliverable } from "@contract/domain";
 import { COLLAB_TERMS } from "@contract/profile";

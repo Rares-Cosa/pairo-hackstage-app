@@ -1,6 +1,6 @@
 "use client";
 /**
- * Business screens (Rafael, 12.12): company (+ one sentence, how you sell) · where customers find you (site / profiles,
+ * Business screens (the team, 12.12): company (+ one sentence, how you sell) · where customers find you (site / profiles,
  * at least one) · reach (+ city, always) · goals (max 2) · how you measure the result · budget · typical customer.
  * Links are only stored and shown, never opened or fetched.
  */
@@ -14,7 +14,7 @@ import { AgeGender } from "./steps-creator";
 import { HandleRow } from "./steps-platforms";
 import { toggle, type StepScreens } from "./steps-shared";
 
-/** Up to 3 profiles next to the site (contract allows 4 socials; Rafael: site + up to 3). */
+/** Up to 3 profiles next to the site (contract allows 4 socials; the team: site + up to 3). */
 const SOCIAL_PLATFORMS: Platform[] = ["instagram", "tiktok", "facebook"];
 
 export const BUSINESS_SCREENS: StepScreens = {

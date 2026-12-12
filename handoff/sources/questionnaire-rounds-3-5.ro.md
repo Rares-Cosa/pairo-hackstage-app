@@ -1,8 +1,8 @@
-# Collably: răspunsurile lui Rafael, rundele 3–5 (12.12.2026, ~11:40–12:00, chatul a9)
+# Collably: răspunsurile echipei, rundele 3–5 (12.12.2026, ~11:40–12:00, chatul a9)
 
-Continuă `hackaton-scoupl-chestionar-2026-12-12.md` (rundele 1–2). Răspunsurile sunt **decizii ale lui Rafael** (obligatorii). Toate variantele marcate „recomandat” au fost alese.
+Continuă `hackaton-scoupl-chestionar-2026-12-12.md` (rundele 1–2). Răspunsurile sunt **decizii ale echipei** (obligatorii). Toate variantele marcate „recomandat” au fost alese.
 
-> **⚠ ÎNLOCUIT PARȚIAL (~12:30, „Runda 3b” din `hackaton-scoupl-chestionar-2026-12-12.md`):** Rafael a ales ulterior: **toate modulele merg PE BUNE în demo** (campanii, email AI ↔ AI, KPI, stil; fără ecrane statice) și **scorul are 7 criterii: engagement 30 · nișă 20 · stil 15 · locație 15 · persona 10 · recenzii 5 · platformă 5** (50/30/20 e anulat). Emailul AI ↔ AI: agenții negociază singuri, maxim 3 mesaje, omul aprobă. Analiza afacerii (M3): **pregătită în seed** (runda 12). Campania: câte un fir de negociere AI pentru fiecare creator/DJ, în paralel, aprobate odată. Demo-ul îl prezintă doi oameni. Restul de mai jos rămâne valabil.
+> **⚠ ÎNLOCUIT PARȚIAL (~12:30, „Runda 3b” din `hackaton-scoupl-chestionar-2026-12-12.md`):** echipa a ales ulterior: **toate modulele merg PE BUNE în demo** (campanii, email AI ↔ AI, KPI, stil; fără ecrane statice) și **scorul are 7 criterii: engagement 30 · nișă 20 · stil 15 · locație 15 · persona 10 · recenzii 5 · platformă 5** (50/30/20 e anulat). Emailul AI ↔ AI: agenții negociază singuri, maxim 3 mesaje, omul aprobă. Analiza afacerii (M3): **pregătită în seed** (runda 12). Campania: câte un fir de negociere AI pentru fiecare creator/DJ, în paralel, aprobate odată. Demo-ul îl prezintă doi oameni. Restul de mai jos rămâne valabil.
 
 ## Decizii date direct în chat
 - **Numele aplicației: Collably** (nu Scoupl).

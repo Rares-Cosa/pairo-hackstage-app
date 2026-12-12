@@ -1,6 +1,6 @@
 # 06 — Design
 
-**Rafael: "Tot ce construim, construim pe acest design"** — everything is built on **Tudor's Collably design** (adopted 6/6; it replaced an earlier light theme with an electric-blue accent).
+**The team: "Tot ce construim, construim pe acest design"** — everything is built on **Tudor's Collably design** (adopted 6/6; it replaced an earlier light theme with an electric-blue accent).
 
 ## The look
 - Colours: background ink `#07060B` · panel `#0E0D14` · line `#1E1C26` · accent violet `#7C5CFF` · second accent coral `#FF6B4A` · text cream `#F4F1EA` · subtle grain texture.

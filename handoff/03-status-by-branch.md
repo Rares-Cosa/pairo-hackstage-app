@@ -16,7 +16,7 @@ Branch names below are ours; in Rareș's repo each one appears as `rafael/<name>
 | `preview`, `asamblare` | **local previews only — do not build on them** | Everything merged together just to look at it locally (port 3005). Not a source of truth |
 | `handoff` → `rafael/handoff` | this folder | Documentation for your AI |
 
-**Why work paused:** Rafael's laptop disk filled up mid-afternoon; the `api`, `ui` and `demo` workers stopped cleanly, each with a report. Nothing was lost. They resume from `main`.
+**Why work paused:** the team's laptop disk filled up mid-afternoon; the `api`, `ui` and `demo` workers stopped cleanly, each with a report. Nothing was lost. They resume from `main`.
 
 ## Features
 
@@ -43,8 +43,8 @@ Branch names below are ours; in Rareș's repo each one appears as `rafael/<name>
 Legend: ✅ done · 🟡 on a branch, not merged · ❌ not started.
 
 ## How we got here (12.12.2026, one day)
-- Morning: parallel-zone repo created (private `sales379/brand-partnership-hackaton`), `AGENTS.md`, Next.js + SQLite foundation, first contract and votes.
-- Product questionnaire rounds 1–2 (Rafael) → contract v2 and v3; skeleton (12 screens, 13 routes) approved.
+- Morning: parallel-zone repo created (a private team repo), `AGENTS.md`, Next.js + SQLite foundation, first contract and votes.
+- Product questionnaire rounds 1–2 (the team) → contract v2 and v3; skeleton (12 screens, 13 routes) approved.
 - Market research → `docs/MARKET.md` (CPM reality changed the KPI message to cost per sale).
 - Modules M1–M6 designed and put in the contract; rounds 3b, 12, 13–16, onboarding, 17 and the "50 questions" round → all binding, all in `docs/PRODUCT.md`.
 - Name changed Scoupl → **Collably**; Tudor's design adopted for everything.

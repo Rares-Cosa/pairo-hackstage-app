@@ -1,5 +1,5 @@
 /**
- * Profile links and the short, click-based answers both sides give (Rafael, 12.12): the business adds its shop or page
+ * Profile links and the short, click-based answers both sides give (the team, 12.12): the business adds its shop or page
  * and its social profiles, says in ticks what it does, who buys and what result it wants; the creator adds a handle on
  * every platform and says in ticks how they work. No long descriptions: one sentence at most.
  *

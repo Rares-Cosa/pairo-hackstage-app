@@ -1,4 +1,4 @@
-/* Chat dock motion — the approved FABRICA curves: one that lands (slight overshoot), one for appearances.
+/* Chat dock motion — the approved motion curves: one that lands (slight overshoot), one for appearances.
    Brand colours only: violet (--primary) and coral (--highlight). transform/opacity only; off with reduced motion. */
 .panel {
   position: fixed;

@@ -1,10 +1,10 @@
 # Collably: modulele, funcțiile și cazurile de folosire (v3.0, 12.12.2026, după rundele 3b, 12, 13–16 și onboarding)
 
-> **Runda 3b (Rafael, ~12:30):** toate modulele din demo merg PE BUNE (fără ecrane statice la stil, email, KPI); scorul are 7 criterii (30/20/15/15/10/5/5). Runda 12: analiza afacerii (L) e **pregătită în seed**; **5 roluri separate**; campania = fire de negociere AI în paralel, aprobate odată; demo-ul îl prezintă **doi oameni**.
+> **Runda 3b (echipa, ~12:30):** toate modulele din demo merg PE BUNE (fără ecrane statice la stil, email, KPI); scorul are 7 criterii (30/20/15/15/10/5/5). Runda 12: analiza afacerii (L) e **pregătită în seed**; **5 roluri separate**; campania = fire de negociere AI în paralel, aprobate odată; demo-ul îl prezintă **doi oameni**.
 
 **Ce e:** platforma care leagă firmele mici, evenimentele, creatorii și artiștii locali pentru colaborări plătite. AI-ul găsește cine se potrivește, propune campania, iar banii stau blocați până la livrare. HackStage.ai 2026, tema „Entertainment 2.0”, secțiunea Brand Partnerships.
 
-**Surse (toate deciziile lui Rafael sunt obligatorii):** chestionarul, rundele 1–2 (`hackaton-scoupl-chestionar-2026-12-12.md`) și rundele 3–5 (`hackaton-collably-chestionar-runda3-2026-12-12.md`) · modulele noi ale chatului 2a (`hackaton-scoupl-module-noi-2026-12-12.md`) · contractul v3 + `docs/MARKET.md` din repo · ClickUp „Features & Ideas” · pagina lui Tudor (`landing-page`) și scheletul lui Rareș (`feat/initial-skeleton`).
+**Surse (toate deciziile echipei sunt obligatorii):** chestionarul, rundele 1–2 (`hackaton-scoupl-chestionar-2026-12-12.md`) și rundele 3–5 (`hackaton-collably-chestionar-runda3-2026-12-12.md`) · modulele noi ale chatului 2a (`hackaton-scoupl-module-noi-2026-12-12.md`) · contractul v3 + `docs/MARKET.md` din repo · ClickUp „Features & Ideas” · pagina lui Tudor (`landing-page`) și scheletul lui Rareș (`feat/initial-skeleton`).
 **Înlocuiește** `hackaton-scoupl-module-2026-12-12.md` (v1).
 
 **Cum se citește starea fiecărei funcții:**
@@ -25,7 +25,7 @@
 | **Videograf** | producție video (rol din M2, 2a) | proiecte de filmare | filmare, montaj (scor fără engagement) |
 | **Collably** (platforma) | — | comision + abonament | potrivire, încredere (bani blocați), AI |
 
-Un **cont** are un singur rol. **Cele 5 roluri sunt separate** (creator, artist, videograf, firmă, eveniment): fiecare are profilul, chestionarul și scorul lui (decizia lui Rafael, runda 12).
+Un **cont** are un singur rol. **Cele 5 roluri sunt separate** (creator, artist, videograf, firmă, eveniment): fiecare are profilul, chestionarul și scorul lui (decizia echipei, runda 12).
 
 ## 2. Perechile (cine caută pe cine) — toate 4 decise
 1. **Firmă → creator / artist** (fluxul de bază).
@@ -59,7 +59,7 @@ Toate patru folosesc **același motor**: brief → potrivire → ofertă → pla
 | **P** | Model de business: planuri, comision, pagina de prețuri | 🟢 comisionul · 🟡 prețurile | ui |
 | **Q** | Prima pagină + demo + pitch | 🟢 | ui + demo |
 
-⭐ = cele 3 „vedete” alese de Rafael pentru demo.
+⭐ = cele 3 „vedete” alese de echipa pentru demo.
 
 ---
 
@@ -87,7 +87,7 @@ Toate patru folosesc **același motor**: brief → potrivire → ofertă → pla
 | B6 | Bară de progres, Înapoi/Înainte, o întrebare pe ecran, doar clickuri, sub 60 s | 🟢 |
 | B6b | **La final, categoria calculată:** nano <10k · micro 10–100k · mid 100–500k · macro 500k+; comunitate <1% · 1–3% activă · 3–6% foarte activă · >6% excepțională; + nișa principală + oraș | 🟢 |
 | B6c | **Scoase din onboarding:** bio, nume afișat (vine din email), stilul (M), portofoliul | — |
-| B6d | **Stilul utilizatorilor noi (Rafael, 12.12): „Analizează automat” îl completează** la finalul onboarding-ului, din răspunsuri (nișă, platforme, livrabile, public) + link-ul profilului dacă există (**în demo link-ul doar se salvează, nu se descarcă**: date fictive, fără cereri spre URL-uri date de utilizator; în contract: `AnalyzeStyleRequest`, `mergeAiSuggestion`, main 4c7a9fd); câmpurile sunt marcate `ai`, cu grad de încredere, editabile oricând; AI-ul nu suprascrie ce a scris omul. Așa niciun profil nu pornește cu 0 la criteriul de stil (15%). | 🟢 |
+| B6d | **Stilul utilizatorilor noi (echipa, 12.12): „Analizează automat” îl completează** la finalul onboarding-ului, din răspunsuri (nișă, platforme, livrabile, public) + link-ul profilului dacă există (**în demo link-ul doar se salvează, nu se descarcă**: date fictive, fără cereri spre URL-uri date de utilizator; în contract: `AnalyzeStyleRequest`, `mergeAiSuggestion`, main 4c7a9fd); câmpurile sunt marcate `ai`, cu grad de încredere, editabile oricând; AI-ul nu suprascrie ce a scris omul. Așa niciun profil nu pornește cu 0 la criteriul de stil (15%). | 🟢 |
 | B7 | Sfatul de preț chiar la pasul cu prețul (din E3) | 🟢 |
 | B8 | Pagina publică a profilului, cu nota din recenzii | 🟢 |
 | B9 | Verificarea urmăritorilor (prin API-urile rețelelor) | ⚪ |
@@ -229,7 +229,7 @@ AI-ul firmei și AI-ul creatorului **negociază singuri** (skill-uri pe cele 13 
 
 ---
 
-## 4b. Partea a doua: „centrul de comandă” (Rafael, 12.12, proiectat de 2a ca M7–M12)
+## 4b. Partea a doua: „centrul de comandă” (echipa, 12.12, proiectat de 2a ca M7–M12)
 Detaliile sunt în `hackaton-scoupl-module-noi-2026-12-12.md`, „Partea a doua”.
 
 | # | Modul (2a) | Ce face | Până mâine |
@@ -246,7 +246,7 @@ Detaliile sunt în `hackaton-scoupl-module-noi-2026-12-12.md`, „Partea a doua�
 
 ---
 
-## 5. Scenariul demo (≤ 3 min, live, laptop + proiector, **Rafael vorbește, Rareș dă clic**, runda 17)
+## 5. Scenariul demo (≤ 3 min, live, laptop + proiector, **Echipa vorbește, Rareș dă clic**, runda 17)
 
 **Prima frază:** „76% din postările sponsorizate vin de la creatori sub 50.000 de urmăritori. Dar nimeni nu-i găsește.”
 **Încheierea:** pilot în Bacău: 100 de creatori și 20 de firme în 30 de zile.
@@ -275,10 +275,10 @@ Detaliile sunt în `hackaton-scoupl-module-noi-2026-12-12.md`, „Partea a doua�
 
 ## 6b. Livrare, repo, design (rundele 13–16)
 - **Navigare:** bară laterală. **Date demo:** 30 creatori / 10 firme / 4 artiști / 4 videografi / 2 evenimente.
-- **Unire:** `main/` aduce branch-urile lui Rareș și Tudor la fiecare unire, dacă trec verificarea (fără să mai aștepte cererea lui Rafael).
-- **Repo:** Rareș și Tudor lucrează în repo-ul lui Rareș pe branch-urile lor (`rares/*`, `tudor/*`); `main/` le unește; `sales379` rămâne doar al lui Rafael (oglindit ca `rafael/*`).
+- **Unire:** `main/` aduce branch-urile lui Rareș și Tudor la fiecare unire, dacă trec verificarea (fără să mai aștepte cererea echipei).
+- **Repo:** Rareș și Tudor lucrează în repo-ul lui Rareș pe branch-urile lor (`rares/*`, `tudor/*`); `main/` le unește.
 - **Demo:** rulează local pe laptop; **codul se îngheață cu 3 ore înainte**, apoi tag-ul `demo-final`.
-- **Design (Rafael, 12.12, după runda 16, ÎNLOCUIEȘTE tema luminoasă):** **designul lui Tudor din landing-ul Collably**: fundal ink #07060B, panel #0E0D14, linii #1E1C26, violet #7C5CFF + coral #FF6B4A, cream #F4F1EA, grain; Outfit + JetBrains Mono (servite local); animații la apăsare, asset-uri 3D din Blender, accent pe UX. Prototip: `~/brand-partnership-hackaton/_landing-local/` (index.html, app.html, img/). Avatare cu inițiale.
+- **Design (echipa, 12.12, după runda 16, ÎNLOCUIEȘTE tema luminoasă):** **designul lui Tudor din landing-ul Collably**: fundal ink #07060B, panel #0E0D14, linii #1E1C26, violet #7C5CFF + coral #FF6B4A, cream #F4F1EA, grain; Outfit + JetBrains Mono (servite local); animații la apăsare, asset-uri 3D din Blender, accent pe UX. Prototip: `~/brand-partnership-hackaton/_landing-local/` (index.html, app.html, img/). Avatare cu inițiale.
 
 ## 7. Ce se schimbă în contract (le face chatul `main/`)
 Lista e în `hackaton-collably-chestionar-runda3-2026-12-12.md`, secțiunea „Ce schimbă în contract”: rolurile `artist`/`event`, cele 4 livrabile noi, `Campaign` + alocări, `promoCode`/`trackingLink`/`OfferResults`, sponsorizarea, scorul 50/30/20, Pro 7%. Plus din acest document: disponibilitatea artistului la dată (D2), raza de deplasare (B3).
