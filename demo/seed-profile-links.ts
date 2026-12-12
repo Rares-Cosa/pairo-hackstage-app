@@ -16,7 +16,7 @@ type BusinessExtras = {
 };
 
 export const BUSINESS_EXTRAS: Record<string, BusinessExtras> = {
-  "bz-01": { bio: "Magazin de sneakers și streetwear în centrul Botoșaniului, cu livrare în toată țara.", offerings: ["physical-store", "online-shop"], successMetric: "code-sales", customer: { ageRange: "18-24", womenShare: 0.45 }, website: "https://pasul-sneakers.example", socials: [{ platform: "instagram", handle: "pasul.sneakers_demo" }, { platform: "tiktok", handle: "pasul.sneakers_demo" }] },
+  "bz-01": { bio: "Magazin de sneakers și streetwear în centrul Botoșanilor, cu livrare în toată țara.", offerings: ["physical-store", "online-shop"], successMetric: "code-sales", customer: { ageRange: "18-24", womenShare: 0.45 }, website: "https://pasul-sneakers.example", socials: [{ platform: "instagram", handle: "pasul.sneakers_demo" }, { platform: "tiktok", handle: "pasul.sneakers_demo" }] },
   "bz-02": { bio: "Cafenea de specialitate în Centrul Vechi, cu deserturi făcute în casă.", offerings: ["venue"], successMetric: "visits", customer: { ageRange: "25-34", womenShare: 0.6 }, socials: [{ platform: "instagram", handle: "cafeneaua.bistrita_demo" }, { platform: "facebook", handle: "cafeneaua.bistrita_demo" }] },
   "bz-03": { bio: "Creme și seruri pentru ten sensibil, vândute online.", offerings: ["online-shop"], successMetric: "code-sales", customer: { ageRange: "25-34", womenShare: 0.85 }, website: "https://lumina-skin.example", socials: [{ platform: "instagram", handle: "lumina.skin_demo" }] },
   "bz-04": { bio: "Studio de fitness cu antrenamente în grupuri mici.", offerings: ["services", "venue"], successMetric: "visits", customer: { ageRange: "25-34", womenShare: 0.55 }, socials: [{ platform: "instagram", handle: "atlas.fit_demo" }] },

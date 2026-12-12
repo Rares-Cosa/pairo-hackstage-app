@@ -27,7 +27,7 @@ export const BUSINESS_SCREENS: StepScreens = {
           <TextInput id="company" value={a.companyName} onChange={(companyName) => set({ companyName })} placeholder="ex. Sneakers Corner" autoComplete="organization" />
         </Field>
         <Field id="bio" label="Ce faci, într-o frază (opțional)">
-          <TextInput id="bio" value={a.bio} onChange={(bio) => set({ bio: bio.slice(0, 120) })} placeholder="ex. Sneakers și streetwear în centrul Botoșaniului" />
+          <TextInput id="bio" value={a.bio} onChange={(bio) => set({ bio: bio.slice(0, 120) })} placeholder="ex. Sneakers și streetwear în centrul Botoșanilor" />
         </Field>
         <Group label="Cum vinzi? (până la 3)">
           {BUSINESS_OFFERINGS.map((o) => (

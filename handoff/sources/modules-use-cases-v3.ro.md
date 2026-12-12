@@ -59,7 +59,7 @@ Toate patru folosesc **același motor**: brief → potrivire → ofertă → pla
 | **P** | Model de business: planuri, comision, pagina de prețuri | 🟢 comisionul · 🟡 prețurile | ui |
 | **Q** | Prima pagină + demo + pitch | 🟢 | ui + demo |
 
-⭐ = cele 3 „vedete” alese de echipa pentru demo.
+⭐ = cele 3 „vedete” alese de echipă pentru demo.
 
 ---
 

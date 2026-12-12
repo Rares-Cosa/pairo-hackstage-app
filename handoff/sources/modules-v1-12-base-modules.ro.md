@@ -118,7 +118,7 @@ Transversal (în toate modulele): interfață în **română**, prețuri în **l
 - P0 **Comision pe colaborare**, afișat în M9.
 - P0 **Abonament pentru firme** (contract v3): **Gratuit** 0 lei, 3 briefuri/lună, comision 10% · **Pro** 99 lei/lună, briefuri nelimitate, comision 7% (7% e provizoriu). Pagina „Prețuri” doar afișează, plățile nu funcționează.
 - P2 abonamente reale, facturare.
-**Decis în contract v3 (main/, 12.12):** comisionul îl plătește firma peste preț; Gratuit 10%, Pro 99 lei + 7%. **Rămâne de fixat de echipa:** cei 7% de la Pro.
+**Decis în contract v3 (main/, 12.12):** comisionul îl plătește firma peste preț; Gratuit 10%, Pro 99 lei + 7%. **Rămâne de fixat de echipă:** cei 7% de la Pro.
 
 ## M12 — Prima pagină, demo și pitch (P0)
 - P0 **Prima pagină:** în 5 secunde: „Firmele mici găsesc creatori, creatorii mici găsesc firme”, cu două butoane (firmă / creator). Fără cifre sau testimoniale inventate.

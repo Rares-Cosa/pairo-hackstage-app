@@ -357,7 +357,7 @@ Fiecare modul își **deține** tabelele și le scrie doar el. Celelalte module 
 
 ## Decizii și pași noi (12.12, după-amiază)
 
-### Vectorii: varianta A, decisă de echipa
+### Vectorii: varianta A, decisă de echipă
 Folosim un **model de embedding local, multilingv**, rulat în Node: fără cheie, fără cost, nimic trimis în afară.
 - Pachetul și modelul concret le alege chatul `api/` / `main/`. Candidat: `@huggingface/transformers` cu un model mic multilingv, de verificat că merge pe română și pe Node 26.
 - Dependența nouă trece prin `main/` și se trece în `AI-TOOLS.md`.
