@@ -98,7 +98,7 @@ export function BusinessCentre() {
           <Link href="/centru/calculator" className="text-base text-primary underline-offset-4 hover:underline">Ce primiți pentru {formatLei(1000)}: creator sau reclamă</Link>
         </div>
       </div>
-      <Directory title="Toți creatorii" rows={creators} noun="creatori" />
+      <Directory title="Toți creatorii" rows={creators} noun="creatori" more={{ href: "/creatori", label: "Vedeți-i cu poze și rezultate" }} />
       <DemoNote />
     </div>
   );

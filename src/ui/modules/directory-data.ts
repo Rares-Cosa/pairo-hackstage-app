@@ -8,6 +8,7 @@ import { formatLei, formatNumber, formatPercent } from "../format";
 import { GOAL_LABEL, NICHE_LABEL, PLATFORM_LABEL, REACH_LABEL } from "../labels";
 import { CREATORS } from "../mock";
 import { fold } from "../onboarding/cities";
+import { creatorRows as swipeCreatorRows } from "../swipe/logic";
 
 export type DirectoryRow = {
   id: string;
@@ -22,16 +23,19 @@ export type DirectoryRow = {
   haystack: string;
 };
 
+/** Same creators and order as /creatori (a9's `creatorRows`: proven first, then return per leu), as compact rows. */
 export function creatorRows(): DirectoryRow[] {
-  return CREATORS.map((c) => {
+  return swipeCreatorRows("roas", undefined, true).flatMap((row) => {
+    const c = CREATORS.find((x) => x.id === row.id);
+    if (!c) return [];
     const best = [...c.platforms].sort((a, b) => b.engagementRate - a.engagementRate)[0];
     const reel = c.deliverables.find((d) => d.deliverable === "reel-short-video") ?? c.deliverables[0];
     const facts = [
       best ? `${PLATFORM_LABEL[best.platform]}: ${formatNumber(best.followers)} urmăritori, engagement ${formatPercent(best.engagementRate)}` : "Fără platforme",
       reel ? `De la ${formatLei(reel.priceFrom)}` : "Preț la cerere",
     ];
-    return { id: c.id, name: c.displayName, city: c.location.city, niches: c.niches, facts, sortKey: best?.engagementRate ?? 0, haystack: fold([c.displayName, c.location.city, ...c.niches.map((n) => NICHE_LABEL[n])].join(" ")) };
-  }).sort((a, b) => b.sortKey - a.sortKey);
+    return [{ id: c.id, name: c.displayName, city: c.location.city, niches: c.niches, facts, sortKey: best?.engagementRate ?? 0, haystack: fold([c.displayName, c.location.city, ...c.niches.map((n) => NICHE_LABEL[n])].join(" ")) }];
+  });
 }
 
 export function businessRows(): DirectoryRow[] {

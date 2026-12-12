@@ -1,5 +1,6 @@
 "use client";
 /** The full list under the dashboard: search, niche and city filters, 12 rows at a time. */
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Niche } from "@contract/domain";
 import { Avatar, EmptyState, Panel } from "../components/states";
@@ -12,7 +13,7 @@ import { SectionTitle } from "./parts";
 const PAGE = 12;
 const FIELD = "h-11 rounded-full border border-input bg-card px-4 text-base";
 
-export function Directory({ title, rows, noun }: { title: string; rows: DirectoryRow[]; noun: string }) {
+export function Directory({ title, rows, noun, more }: { title: string; rows: DirectoryRow[]; noun: string; more?: { href: string; label: string } }) {
   const [filter, setFilter] = useState<DirectoryFilter>({ text: "", niche: "", city: "" });
   const [shown, setShown] = useState(PAGE);
   const options = useMemo(() => filterOptions(rows), [rows]);
@@ -24,7 +25,10 @@ export function Directory({ title, rows, noun }: { title: string; rows: Director
 
   return (
     <Panel className="flex flex-col gap-4">
-      <SectionTitle>{title}</SectionTitle>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <SectionTitle>{title}</SectionTitle>
+        {more && <Link href={more.href} className="text-base font-medium text-primary underline-offset-4 hover:underline">{more.label}</Link>}
+      </div>
       <div className="flex flex-col gap-2 md:flex-row">
         <label className="flex flex-1 flex-col gap-1">
           <span className="text-sm font-medium">Căutați</span>

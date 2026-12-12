@@ -13,7 +13,8 @@ import { formatLei, formatLeiPrecise, formatNumber } from "../format";
 import { DELIVERABLE_LABEL, NICHE_LABEL } from "../labels";
 import { businessById, creatorName, opportunitiesFor, recommendedCreators, sellerFor, type SellerRole } from "../swipe/logic";
 import { RoasBadge } from "../swipe/parts";
-import { requestsForBusiness, requestsForSeller, swipe, useSwipe, type SwipeRequest } from "../swipe/store";
+import { openChat } from "../swipe/chat";
+import { chatKey, requestsForBusiness, requestsForSeller, swipe, useSwipe, type SwipeRequest } from "../swipe/store";
 import { SectionTitle } from "./parts";
 
 const STATUS: Record<SwipeRequest["status"], { tone: "info" | "success" | "neutral"; label: string }> = {
@@ -56,6 +57,7 @@ export function BusinessRequests({ businessId }: { businessId: string }) {
               </div>
               {r.status === "pending" ? (
                 <div className="flex gap-2">
+                  <Button variant="ghost" onClick={() => openChat(chatKey(businessId, r.creatorId))}>Mesaj</Button>
                   <Button variant="secondary" onClick={() => swipe.decide(r.id, businessId, "declined")}>Refuzați</Button>
                   <Button onClick={() => swipe.decide(r.id, businessId, "accepted")}>Acceptați</Button>
                 </div>
@@ -127,6 +129,7 @@ export function CreatorRequests({ me }: { me: Me }) {
                 <span className="text-sm text-muted-foreground">{DELIVERABLE_LABEL[r.deliverable]} · <span className="font-mono tabular-nums">{formatLei(r.priceLei)}</span></span>
               </div>
               <StateBadge tone={STATUS[r.status].tone}>{r.status === "pending" ? "Trimisă" : STATUS[r.status].label}</StateBadge>
+              <Button variant="ghost" onClick={() => openChat(chatKey(r.businessId, seller.id))}>Mesaj</Button>
             </li>
           ))}
         </ul>

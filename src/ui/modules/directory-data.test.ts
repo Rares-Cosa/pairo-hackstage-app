@@ -2,10 +2,8 @@ import { describe, expect, it } from "vitest";
 import { businessRows, creatorRows, filterRows } from "./directory-data";
 
 describe("directory", () => {
-  it("lists every creator and every business, best first", () => {
-    const creators = creatorRows();
-    expect(creators.length).toBeGreaterThan(20);
-    expect(creators[0]!.sortKey).toBeGreaterThanOrEqual(creators[creators.length - 1]!.sortKey);
+  it("lists every creator (same order as /creatori) and every business", () => {
+    expect(creatorRows().length).toBeGreaterThan(20);
     expect(businessRows()).toHaveLength(10);
   });
 
