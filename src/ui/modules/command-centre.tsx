@@ -13,6 +13,8 @@ import { creatorData } from "./creator-data";
 import { OptimumCard } from "./optimum-card";
 import { businessResults, creatorResults } from "./results-data";
 import { ResultsWidget } from "./results-widget";
+import { businessRows, creatorRows } from "./directory-data";
+import { Directory } from "./directory";
 import { canApprove, checksSummary } from "@/engine/checks";
 import { DemoNote, SectionTitle, VoiceCard } from "./parts";
 import type { AgentNote, TodayAction } from "./types";
@@ -66,6 +68,7 @@ function Header({ hello, title, action }: { hello: string; title: string; action
 export function BusinessCentre() {
   const optimum = useMemo(() => launchOptimum(), []);
   const results = useMemo(() => businessResults(), []);
+  const creators = useMemo(() => creatorRows(), []);
   const today = useMemo(() => businessToday(optimum), [optimum]);
   const feed = useMemo(() => businessFeed(optimum), [optimum]);
   const last = FINISHED_METRICS[FINISHED_METRICS.length - 1];
@@ -90,6 +93,7 @@ export function BusinessCentre() {
           <Link href="/centru/calculator" className="text-base text-primary underline-offset-4 hover:underline">Ce primiți pentru {formatLei(1000)}: creator sau reclamă</Link>
         </div>
       </div>
+      <Directory title="Toți creatorii" rows={creators} noun="creatori" />
       <DemoNote />
     </div>
   );
@@ -97,6 +101,7 @@ export function BusinessCentre() {
 
 export function CreatorCentre({ me }: { me: Me }) {
   const data = useMemo(() => creatorData(me.profileId), [me.profileId]);
+  const businesses = useMemo(() => businessRows(), []);
   const results = useMemo(() => creatorResults(data.creator?.id ?? ""), [data.creator?.id]);
   return (
     <div className="flex flex-col gap-8">
@@ -111,6 +116,7 @@ export function CreatorCentre({ me }: { me: Me }) {
           <VoiceCard />
         </div>
       </div>
+      <Directory title="Toate firmele" rows={businesses} noun="firme" />
       <DemoNote />
     </div>
   );
