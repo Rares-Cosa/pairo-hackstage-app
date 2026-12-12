@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collably — intră în cont</title>
+<link rel="icon" href="brand/collably-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Designul lui Tudor (landing Collably): ink / panel / line, violet + coral, Outfit + JetBrains Mono, grain. */
+:root {
+  --ink: #07060B; --panel: #0E0D14; --panel-2: #13121B; --line: #1E1C26;
+  --violet: #7C5CFF; --coral: #FF6B4A; --cream: #F4F1EA;
+  --t-1: rgb(244 241 234 / .92); --t-2: rgb(244 241 234 / .64); --t-3: rgb(244 241 234 / .4);
+  --r-card: 24px; --r-ctl: 16px; --r-full: 9999px;
+  /* Curbe: Open Props (biblioteca-design/7-externe/open-props@1.7.23) */
+  --ease-out: cubic-bezier(0, 0, 0, 1);
+  --ease-press: cubic-bezier(.3, 0, .5, 1);
+  --spring: linear(0,0.009,0.035 2.1%,0.141 4.4%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1);
+  --spring-soft: linear(0,0.007,0.029 2.2%,0.118 4.7%,0.625 14.4%,0.826 19%,0.902,0.962,1.008 26.1%,1.041 28.7%,1.064 32.1%,1.07 36%,1.061 40.5%,1.015 53.4%,0.999 61.6%,0.995 71.2%,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--ink); color: var(--cream); font-family: "Outfit", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.spot { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(700px circle at 80% 20%, rgba(124,92,255,.14), transparent 60%), radial-gradient(520px circle at 10% 90%, rgba(255,107,74,.10), transparent 60%); }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.label { font-family: "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; color: var(--t-3); }
+.headline { font-weight: 700; letter-spacing: -.035em; line-height: 1.08; }
+
+/* ── Apăsarea: se strânge repede, revine pe arc (simte-se ca un buton fizic) ───────────── */
+.press { position: relative; overflow: hidden; isolation: isolate; -webkit-tap-highlight-color: transparent;
+  transition: transform .5s var(--spring), background-color .2s var(--ease-out), border-color .2s var(--ease-out), opacity .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+.press:active { transform: scale(.96); transition: transform .12s var(--ease-press); }
+.ripple { position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; transform: scale(0); background: currentColor; opacity: .22; }
+
+/* Butoane */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: var(--r-full);
+  font-weight: 700; font-size: 16px; white-space: nowrap; }
+.btn-violet { background: var(--violet); color: #fff; }
+.btn-violet:hover { background: #8A6DFF; box-shadow: 0 10px 40px -10px rgba(124,92,255,.7); }
+.btn-coral { background: var(--coral); color: #fff; }
+.btn-coral:hover { background: #FF7C5E; box-shadow: 0 10px 40px -10px rgba(255,107,74,.7); }
+.btn-ghost { border: 1px solid rgb(244 241 234 / .22); color: var(--cream); }
+.btn-ghost:hover { border-color: rgb(244 241 234 / .5); }
+.btn[disabled] { opacity: .35; pointer-events: none; }
+.btn-block { width: 100%; }
+.link { color: var(--t-2); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.link:hover { color: var(--cream); }
+
+/* Starea butonului: text → puncte → bifă */
+.btn .state { display: inline-flex; align-items: center; gap: 10px; transition: opacity .2s, transform .35s var(--spring); }
+.btn.loading .txt, .btn.done .txt { opacity: 0; transform: translateY(-12px); position: absolute; }
+.btn .dots, .btn .tick { position: absolute; opacity: 0; transform: translateY(12px); }
+.btn.loading .dots { opacity: 1; transform: none; }
+.btn.done .tick { opacity: 1; transform: none; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; margin: 0 3px; animation: dot 1s infinite var(--ease-out); }
+.dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 100% { transform: translateY(0); opacity: .5 } 40% { transform: translateY(-6px); opacity: 1 } }
+.tick path { stroke-dasharray: 30; stroke-dashoffset: 30; }
+.btn.done .tick path { animation: draw .45s .05s var(--ease-out) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.shell { position: relative; z-index: 1; min-height: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+.side { position: sticky; top: 0; height: 100vh; padding: 40px 56px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--line); overflow: hidden; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; letter-spacing: -.03em; text-decoration: none; }
+.side h1 { font-size: clamp(34px, min(4vw, 6vh), 60px); margin-top: 16px; }
+.side h1 span { color: var(--violet); }
+.side p.lead { color: var(--t-2); font-size: 18px; margin-top: 20px; max-width: 30ch; line-height: 1.45; }
+.mark3d { width: auto; max-width: 70%; height: auto; max-height: 30vh; margin: 8px 0 8px -8px; filter: drop-shadow(0 30px 60px rgba(124,92,255,.28)); animation: floaty 7s ease-in-out infinite; }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-2deg) } 50% { transform: translateY(-10px) rotate(1deg) } }
+.side .proof { display: flex; gap: 24px; flex-wrap: wrap; }
+.side .proof b { display: block; font-size: 28px; letter-spacing: -.03em; }
+.side .proof span { font-size: 13px; color: var(--t-2); }
+.main { padding: 40px 56px; display: flex; flex-direction: column; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; }
+.stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 0; }
+.screen { width: 100%; max-width: 520px; view-transition-name: screen; }
+.screen h2 { font-size: clamp(30px, 3vw, 42px); }
+.screen .sub { color: var(--t-2); margin-top: 10px; font-size: 16px; line-height: 1.5; }
+
+/* Roluri */
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+.role { text-align: left; padding: 16px 14px 18px; border-radius: var(--r-card); border: 1px solid var(--line); background: var(--panel); color: var(--cream); display: flex; flex-direction: column; gap: 4px; }
+.role img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; margin-bottom: 4px; transform-origin: 50% 80%; }
+.role .t { display: flex; flex-direction: column; gap: 2px; }
+.role b { font-size: 18px; letter-spacing: -.02em; }
+.role small { font-size: 12px; color: var(--t-2); line-height: 1.35; }
+.role:hover { border-color: rgb(244 241 234 / .22); background: var(--panel-2); }
+.roles.has-pick .role:not(.on) { opacity: .5; transform: scale(.98); }
+.role.on { border-color: var(--rc, var(--violet)); background: color-mix(in oklab, var(--rc, var(--violet)) 12%, var(--panel)); box-shadow: 0 0 0 1px var(--rc, var(--violet)), 0 20px 60px -20px var(--rc, var(--violet)); }
+.role[data-role="creator"] { --rc: var(--coral); }
+.role[data-role="business"] { --rc: var(--violet); }
+.role[data-role="videographer"] { --rc: #B7A6FF; }
+
+.field { margin-top: 20px; }
+.field label { display: block; font-size: 14px; color: var(--t-2); margin-bottom: 8px; }
+.input { width: 100%; height: 56px; border-radius: var(--r-ctl); border: 1px solid var(--line); background: var(--panel); color: var(--cream);
+  padding: 0 18px; font: inherit; font-size: 16px; transition: border-color .2s, box-shadow .3s; }
+.input::placeholder { color: var(--t-3); }
+.input:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(124,92,255,.18); }
+.or { display: flex; align-items: center; gap: 12px; color: var(--t-3); font-size: 13px; margin: 18px 0; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.note { font-size: 13px; color: var(--t-3); margin-top: 14px; line-height: 1.5; }
+.shake { animation: shake .4s var(--ease-out); }
+@keyframes shake { 20% { transform: translateX(-8px) } 40% { transform: translateX(7px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(2px) } }
+
+/* Onboarding */
+.progress { flex: 1; max-width: 320px; height: 6px; border-radius: var(--r-full); background: var(--line); overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--coral), var(--violet)); transition: width .7s var(--spring-soft); }
+.count { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--t-3); min-width: 64px; text-align: right; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.chip { height: 48px; padding: 0 18px; border-radius: var(--r-full); border: 1px solid var(--line); background: var(--panel); color: var(--cream);
+  font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.chip:hover { border-color: rgb(244 241 234 / .25); }
+.chip .ck { width: 0; overflow: hidden; transition: width .35s var(--spring); display: inline-flex; }
+.chip.on { background: var(--violet); border-color: var(--violet); color: #fff; }
+.chip.on .ck { width: 16px; }
+.chip.coral.on { background: var(--coral); border-color: var(--coral); }
+.group { margin-top: 22px; }
+.group > .label { display: block; margin-bottom: 2px; }
+.group .chips { margin-top: 10px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.row:first-of-type { border-top: 0; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--r-full); background: var(--panel); }
+.stepper button { width: 44px; height: 44px; border-radius: 50%; font-size: 20px; color: var(--t-2); }
+.stepper button:hover { color: var(--cream); }
+.stepper output { min-width: 96px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+.live { margin-top: 20px; padding: 18px 20px; border-radius: var(--r-card); border: 1px solid var(--line); background: var(--panel); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.live b { font-size: 34px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.badge { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--r-full); font-size: 12px; font-weight: 600; background: rgba(124,92,255,.16); color: #B7A6FF; }
+.badge.coral { background: rgba(255,107,74,.16); color: #FF9A82; }
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 32px; }
+.hint { font-size: 13px; color: var(--t-3); margin-top: 10px; min-height: 18px; }
+
+/* Final */
+.result { margin-top: 24px; border-radius: var(--r-card); border: 1px solid var(--line); background: var(--panel); padding: 22px; }
+.result .big { font-size: 26px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.kv span:first-child { color: var(--t-2); }
+.style-box { margin-top: 14px; border-radius: var(--r-card); border: 1px solid var(--line); background: var(--panel); padding: 20px; position: relative; overflow: hidden; }
+.scan { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(124,92,255,.22) 50%, transparent 70%); transform: translateX(-100%); }
+.scanning .scan { animation: scan 1.1s var(--ease-out) 2; }
+@keyframes scan { to { transform: translateX(100%); } }
+.sw { display: flex; gap: 8px; margin-top: 8px; }
+.sw i { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgb(255 255 255 / .1); }
+.ai-tag { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #B7A6FF; border: 1px solid rgba(124,92,255,.4); border-radius: var(--r-full); padding: 2px 8px; }
+.fade-in { opacity: 0; transform: translateY(10px); }
+
+/* Tranziția între ecrane (View Transitions API, nativ) */
+::view-transition-old(screen) { animation: out .28s var(--ease-press) both; }
+::view-transition-new(screen) { animation: in .5s var(--ease-out) both; }
+html.back::view-transition-old(screen) { animation-name: out-back; }
+html.back::view-transition-new(screen) { animation-name: in-back; }
+@keyframes out { to { opacity: 0; transform: translateX(-40px) scale(.98); filter: blur(4px); } }
+@keyframes in { from { opacity: 0; transform: translateX(48px) scale(.98); filter: blur(4px); } }
+@keyframes out-back { to { opacity: 0; transform: translateX(40px); filter: blur(4px); } }
+@keyframes in-back { from { opacity: 0; transform: translateX(-48px); filter: blur(4px); } }
+
+/* Mod ușor + reduced motion: fără mișcare, fără blur */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-old(screen), ::view-transition-new(screen) { animation: none !important; }
+}
+html.lite *, html.lite *::before, html.lite *::after { animation: none !important; transition: none !important; }
+
+/* Telefon */
+@media (max-width: 960px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .main { padding: 20px; }
+  .roles { grid-template-columns: 1fr; }
+  .role { flex-direction: row; align-items: center; gap: 14px; }
+  .role img { width: 72px; margin: 0; }
+  .actions .btn { flex: 1; }
+}
+</style>
+</head>
+<body>
+<div class="spot"></div>
+<div class="shell">
+  <aside class="side">
+    <a class="logo" href="index.html" aria-label="Collably, înapoi la prima pagină">
+      <svg width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg>collably
+    </a>
+    <div>
+      <img class="mark3d" src="img/collably-mark-3d.png" alt="" width="1023" height="738">
+      <h1 class="headline">Creatorul potrivit.<br>Brandul potrivit.<br><span>În câteva secunde.</span></h1>
+      <p class="lead">Fără parolă. Alegi cine ești, răspunzi din câteva clicuri și primești primele potriviri.</p>
+    </div>
+    <div class="proof">
+      <div><b>&lt; 60 s</b><span>până la profil</span></div>
+      <div><b>0</b><span>parole de ținut minte</span></div>
+      <div><b>10%</b><span>comision, plătit de brand</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="link" id="back" hidden>← Înapoi</button>
+      <div class="progress" id="progress" hidden aria-hidden="true"><i></i></div>
+      <span class="count" id="count" hidden></span>
+      <span style="flex:1" id="spacer"></span>
+      <button class="link" id="lite" aria-pressed="false" title="Fără animații, pentru calculatoare mai lente">Mod ușor</button>
+    </div>
+    <div class="stage"><section class="screen" id="screen" aria-live="polite"></section></div>
+    <p class="label" style="text-align:center">Demo · profiluri fictive · plata e simulată</p>
+  </main>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════════════
+   Collably — login fără parolă + onboarding (prototip static, fără server).
+   Întrebările: documente/2026-12-12 Collably onboarding - intrebari.md (deciziile 1–6).
+   ════════════════════════════════════════════════════════════════════════ */
+const $ = (s, r = document) => r.querySelector(s);
+const screen = $("#screen");
+const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("lite");
+const sleep = ms => new Promise(r => setTimeout(r, reduce() ? 0 : ms));
+
+/* Unda de la apăsare: pornește din punctul atins (toate elementele .press) */
+document.addEventListener("pointerdown", e => {
+  const el = e.target.closest(".press"); if (!el || reduce()) return;
+  const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+  const s = document.createElement("span"); s.className = "ripple";
+  s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  el.appendChild(s);
+  s.animate([{ transform: "scale(0)", opacity: .28 }, { transform: "scale(1)", opacity: 0 }], { duration: 650, easing: "cubic-bezier(0,0,0,1)" }).onfinish = () => s.remove();
+});
+
+/* Mod ușor, ținut minte */
+const liteBtn = $("#lite");
+function setLite(on) { document.documentElement.classList.toggle("lite", on); liteBtn.setAttribute("aria-pressed", on); liteBtn.textContent = on ? "Mod ușor: pornit" : "Mod ușor"; try { localStorage.setItem("collably-lite", on ? "1" : "0"); } catch (_) {} }
+liteBtn.onclick = () => setLite(!document.documentElement.classList.contains("lite"));
+try { if (localStorage.getItem("collably-lite") === "1") setLite(true); } catch (_) {}
+
+/* Schimbarea ecranului: View Transitions când există, altfel direct */
+function go(render, back = false) {
+  document.documentElement.classList.toggle("back", back);
+  const run = () => { render(); const f = screen.querySelector("[autofocus], .chip, .role, .input, .btn"); if (f && matchMedia("(pointer:fine)").matches) f.focus({ preventScroll: true }); };
+  if (document.startViewTransition && !reduce()) document.startViewTransition(run); else run();
+}
+
+/* ── Date ─────────────────────────────────────────────────────────────── */
+const NICHES = { "fashion": "Modă", "sneakers-streetwear": "Sneakers & streetwear", "beauty": "Beauty", "fitness": "Fitness", "food-drinks": "Food & drinks",
+  "travel": "Travel", "tech": "Tech", "gaming": "Gaming", "music": "Muzică", "art-design": "Artă & design", "home-living": "Casă", "parenting": "Parenting", "local-life": "Viață locală" };
+const CITIES = ["București", "Cluj-Napoca", "Iași", "Timișoara", "Constanța", "Brașov", "Bacău", "Oradea", "Sibiu", "Craiova"];
+const PLATFORMS = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
+const FOLLOWERS = [["<5k", 3000], ["5–15k", 10000], ["15–50k", 30000], ["50–150k", 90000], ["150k+", 250000]];
+const AGES = ["13-17", "18-24", "25-34", "35-44", "45-54", "55+"];
+const GENDER = { women: "Mai mult femei", men: "Mai mult bărbați", mixed: "Mixt" };
+const DELIV = { "post": ["Postare", 1], "story": ["Story", .5], "reel-short-video": ["Reel / clip scurt", 1.25], "long-video": ["Video lung", 2], "ugc": ["UGC pentru reclame", .9] };
+const GOALS = { "awareness": "Să ne cunoască lumea", "sales": "Vânzări", "product-launch": "Lansare de produs", "event-promotion": "Promovare eveniment", "content-production": "Conținut pentru reclame" };
+const BUDGETS = [["sub 300 lei", 0, 300], ["300–750 lei", 300, 750], ["750–2.250 lei", 750, 2250], ["2.250–5.000 lei", 2250, 5000], ["peste 5.000 lei", 5000, 10000]];
+const SPECIALTIES = { product: "Produs", event: "Eveniment", "brand-film": "Film de brand", "ad-clips": "Clipuri de reclamă" };
+const EQUIP = { phone: "Telefon", camera: "Cameră", "pro-drone": "Pro + dronă" };
+const ROLE_INFO = {
+  creator: { name: "Creator", img: "img/rol-creator.png", desc: "Influencer, UGC, conținut", demo: "ioana.cooks@demo.collably.ro" },
+  business: { name: "Brand", img: "img/rol-brand.png", desc: "Firmă care caută creatori", demo: "cafenea.aroma@demo.collably.ro" },
+  videographer: { name: "Videograf", img: "img/rol-videograf.png", desc: "Filmezi pentru branduri", demo: "andrei.film@demo.collably.ro" },
+};
+const lei = n => n.toLocaleString("ro-RO") + " lei";
+
+/* Prețul precompletat (prototip): grila MARKET.md — nano 300–750, micro 750–2.250 lei pe postare;
+   × bandă de engagement × tipul livrabilului; rotunjit la 50 lei. */
+function basePost(f) {
+  if (f < 10000) return 300 + (f / 10000) * 450;
+  if (f < 100000) return 750 + ((f - 10000) / 90000) * 1500;
+  if (f < 500000) return 2250 + ((f - 100000) / 400000) * 2750;
+  return 5000;
+}
+const engBand = r => r < .01 ? ["sub 1%", .85, "Comunitate mică"] : r < .03 ? ["1–3%", 1, "Comunitate activă"] : r < .06 ? ["3–6%", 1.15, "Comunitate foarte activă"] : ["peste 6%", 1.3, "Comunitate excepțională"];
+const sizeCat = f => f < 10000 ? "Nano-creator" : f < 100000 ? "Micro-creator" : f < 500000 ? "Mid-creator" : "Macro-creator";
+const priceFor = (d, f, r) => Math.max(100, Math.round(basePost(f) * engBand(r)[1] * DELIV[d][1] / 50) * 50);
+
+/* ── Starea ───────────────────────────────────────────────────────────── */
+const S = { role: null, email: "", a: {}, step: 0 };
+const params = new URLSearchParams(location.search);
+if (ROLE_INFO[params.get("rol")]) S.role = params.get("rol");
+if (params.get("rol") === "brand") S.role = "business";
+
+/* ── 1. Login ─────────────────────────────────────────────────────────── */
+function chrome(onboarding) {
+  $("#back").hidden = !onboarding; $("#progress").hidden = !onboarding; $("#count").hidden = !onboarding; $("#spacer").hidden = onboarding;
+}
+function renderLogin() {
+  chrome(false);
+  screen.innerHTML = `
+    <p class="label">Intră în Collably</p>
+    <h2 class="headline" style="margin-top:10px">Cine ești?</h2>
+    <p class="sub">Alege rolul. Contul e fără parolă: primești un link pe email sau intri direct cu un cont demo.</p>
+    <div class="roles" role="radiogroup" aria-label="Rolul tău">
+      ${Object.entries(ROLE_INFO).map(([k, v]) => `
+        <button class="role press" role="radio" aria-checked="false" data-role="${k}">
+          <img src="${v.img}" alt="" width="480" height="480" draggable="false">
+          <span class="t"><b>${v.name}</b><small>${v.desc}</small></span>
+        </button>`).join("")}
+    </div>
+    <div class="field">
+      <label for="email">Emailul tău</label>
+      <input class="input" id="email" type="email" inputmode="email" autocomplete="email" placeholder="nume@firma.ro" value="${S.email}">
+    </div>
+    <p class="hint" id="hint"></p>
+    <button class="btn btn-violet btn-block press" id="magic" style="margin-top:6px">
+      <span class="state txt">Trimite-mi linkul de intrare</span>
+      <span class="state dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <svg class="state tick" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="or">sau</div>
+    <button class="btn btn-ghost btn-block press" id="demo">Intră cu un cont demo</button>
+    <p class="note">Fără parolă: nu ai ce să uiți. În demo, linkul nu pleacă pe email, intri direct.</p>`;
+  const roles = screen.querySelector(".roles");
+  roles.querySelectorAll(".role").forEach(b => b.onclick = () => pickRole(b.dataset.role, true));
+  if (S.role) pickRole(S.role, false);
+  $("#email").oninput = e => { S.email = e.target.value; $("#hint").textContent = ""; };
+  $("#email").onkeydown = e => { if (e.key === "Enter") $("#magic").click(); };
+  $("#magic").onclick = () => enter("magic");
+  $("#demo").onclick = () => enter("demo");
+}
+function pickRole(role, animate) {
+  S.role = role;
+  const roles = screen.querySelector(".roles"); roles.classList.add("has-pick");
+  roles.querySelectorAll(".role").forEach(b => { const on = b.dataset.role === role; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+  const em = $("#email"); if (em && !S.email) em.placeholder = ROLE_INFO[role].demo;
+  $("#magic").className = `btn btn-block press ${role === "creator" ? "btn-coral" : "btn-violet"}`;
+  if (animate && !reduce()) {
+    const img = roles.querySelector(`.role[data-role="${role}"] img`);
+    img.animate([{ transform: "translateY(0) rotate(0) scale(1)" }, { transform: "translateY(-14px) rotate(-7deg) scale(1.1)", offset: .35 }, { transform: "translateY(0) rotate(0) scale(1)" }],
+      { duration: 900, easing: "linear(0,0.009,0.035 2.1%,0.141 4.4%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1)" });
+  }
+}
+async function enter(how) {
+  const hint = $("#hint");
+  if (!S.role) { hint.textContent = "Alege întâi rolul: creator, brand sau videograf."; shake(screen.querySelector(".roles")); return; }
+  if (how === "magic" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email)) { hint.textContent = "Scrie un email valid, ca nume@firma.ro."; shake($("#email")); $("#email").focus(); return; }
+  if (how === "demo") S.email = ROLE_INFO[S.role].demo;
+  const b = how === "magic" ? $("#magic") : $("#demo");
+  if (how === "magic") { b.classList.add("loading"); await sleep(900); b.classList.remove("loading"); b.classList.add("done"); hint.textContent = "Link trimis. În demo, intri direct."; await sleep(700); }
+  S.step = 0; S.a = {}; go(renderStep);
+}
+function shake(el) { if (!el || reduce()) return; el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+
+/* ── 2. Onboarding: un ecran = o întrebare, doar clicuri ──────────────── */
+const chip = (val, label, on, cls = "") => `<button class="chip press ${cls} ${on ? "on" : ""}" data-v="${val}" aria-pressed="${on}"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${label}</button>`;
+const followersOf = () => Math.max(0, ...Object.values(S.a.followers || {}).map(i => FOLLOWERS[i][1]));
+
+const FLOWS = {
+  creator: [
+    { q: "Din ce oraș creezi?", sub: "Briefurile locale caută creatori din același oraș.", key: "city", type: "one", opts: () => CITIES.map(c => [c, c]), auto: true },
+    { q: "Unde ai cea mai mare comunitate?", sub: "Alege platformele și câți urmăritori ai pe fiecare.", key: "followers", type: "platforms" },
+    { q: "Câte aprecieri și comentarii strânge o postare obișnuită?", sub: "Calculăm noi engagement-ul. Cel mai important criteriu din potrivire.", key: "interactions", type: "engagement" },
+    { q: "Despre ce creezi?", sub: "Până la 3 nișe.", key: "niches", type: "many", max: 3, opts: () => Object.entries(NICHES) },
+    { q: "Cine te urmărește?", sub: "Opțional. Te potrivim și cu brandurile din orașele publicului tău.", key: "audience", type: "audience", optional: true },
+    { q: "Ce poți livra și de la cât?", sub: "Prețul vine precompletat din grila pieței. Îl poți ajusta.", key: "deliverables", type: "deliverables" },
+  ],
+  business: [
+    { q: "Ce vindeți?", sub: "Numele firmei și domeniul.", key: "industry", type: "business" },
+    { q: "Unde sunt clienții voștri?", sub: "Un brief local caută creatori din orașul vostru.", key: "reach", type: "reach" },
+    { q: "Ce vreți să obțineți?", sub: "Maximum 2 obiective. Ne ajută să alegem ce contează.", key: "goals", type: "many", max: 2, opts: () => Object.entries(GOALS), cls: "coral" },
+    { q: "Cât investiți într-o colaborare?", sub: "Benzile urmează prețurile reale din România.", key: "budget", type: "one", opts: () => BUDGETS.map((b, i) => [i, b[0]]), auto: true },
+    { q: "Cine e clientul vostru tipic?", sub: "Opțional. Îl potrivim cu publicul creatorilor.", key: "persona", type: "persona", optional: true },
+  ],
+  videographer: [
+    { q: "De unde filmezi și cât te deplasezi?", sub: "Orașul brief-ului trebuie să fie în raza ta.", key: "city", type: "videoCity" },
+    { q: "Ce filmezi?", sub: "Alege tot ce faci.", key: "specialties", type: "many", max: 4, opts: () => Object.entries(SPECIALTIES) },
+    { q: "Cu ce filmezi?", sub: "Echipamentul principal.", key: "equipment", type: "one", opts: () => Object.entries(EQUIP), auto: true },
+    { q: "Cât ceri?", sub: "Pentru un clip, o jumătate de zi și o zi întreagă.", key: "prices", type: "videoPrices" },
+    { q: "În câte zile livrezi?", sub: "De la filmare la materialul final.", key: "days", type: "one", opts: () => [[2, "2 zile"], [3, "3 zile"], [5, "5 zile"], [7, "7 zile"], [14, "14 zile"]], auto: true },
+  ],
+};
+
+function renderStep() {
+  const flow = FLOWS[S.role], st = flow[S.step];
+  chrome(true);
+  $("#progress i").style.width = `${(S.step / flow.length) * 100}%`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { $("#progress i").style.width = `${((S.step + 1) / flow.length) * 100}%`; }));
+  $("#count").textContent = `${S.step + 1} din ${flow.length}`;
+  $("#back").onclick = () => S.step > 0 ? (S.step--, go(renderStep, true)) : go(renderLogin, true);
+  screen.innerHTML = `<p class="label">${ROLE_INFO[S.role].name} · întrebarea ${S.step + 1}</p>
+    <h2 class="headline" style="margin-top:10px">${st.q}</h2><p class="sub">${st.sub}</p>
+    <div id="body"></div><p class="hint" id="hint"></p>
+    <div class="actions">
+      ${st.optional ? `<button class="btn btn-ghost press" id="skip">Sari peste</button>` : "<span></span>"}
+      <button class="btn ${S.role === "creator" ? "btn-coral" : "btn-violet"} press" id="next">${S.step === flow.length - 1 ? "Gata" : "Continuă"} →</button>
+    </div>`;
+  BODY[st.type](st, $("#body"));
+  $("#next").onclick = () => next(st);
+  if (st.optional) $("#skip").onclick = () => { delete S.a[st.key]; advance(); };
+  validate(st);
+}
+function validate(st) {
+  const ok = VALID[st.type] ? VALID[st.type](st) : true;
+  $("#next").disabled = !ok; return ok;
+}
+function next(st) { if (validate(st)) advance(); else shake($("#body")); }
+function advance() { const flow = FLOWS[S.role]; if (S.step < flow.length - 1) { S.step++; go(renderStep); } else go(renderFinal); }
+
+const VALID = {
+  one: st => S.a[st.key] !== undefined,
+  many: st => (S.a[st.key] || []).length > 0,
+  platforms: () => Object.keys(S.a.followers || {}).length > 0,
+  engagement: () => (S.a.interactions || 0) > 0,
+  audience: () => true, persona: () => true,
+  deliverables: () => Object.keys(S.a.deliverables || {}).length > 0,
+  business: () => (S.a.bizName || "").trim().length > 1 && !!S.a.industry,
+  reach: () => S.a.reach && (S.a.reach !== "local" || S.a.bizCity),
+  videoCity: () => !!S.a.city,
+  videoPrices: () => true,
+};
+
+function bindChips(root, onPick) { root.querySelectorAll(".chip").forEach(c => c.onclick = () => onPick(c.dataset.v, c)); }
+function popOn(el) { if (!reduce()) el.animate([{ transform: "scale(1)" }, { transform: "scale(1.08)", offset: .4 }, { transform: "scale(1)" }], { duration: 450, easing: "cubic-bezier(.3,1.6,.5,1)" }); }
+function stepper(id, value, step, min, fmt) {
+  return `<span class="stepper"><button class="press" data-s="${id}" data-d="-1" aria-label="mai puțin">−</button><output id="${id}">${fmt(value)}</output><button class="press" data-s="${id}" data-d="1" aria-label="mai mult">+</button></span>`;
+}
+
+const BODY = {
+  one(st, el) {
+    el.innerHTML = `<div class="chips">${st.opts().map(([v, l]) => chip(v, l, String(S.a[st.key]) === String(v))).join("")}</div>`;
+    bindChips(el, async (v, c) => {
+      el.querySelectorAll(".chip").forEach(x => { x.classList.toggle("on", x === c); x.setAttribute("aria-pressed", x === c); });
+      S.a[st.key] = isNaN(+v) || st.key === "city" ? v : +v; popOn(c); validate(st);
+      if (st.auto) { await sleep(320); advance(); }
+    });
+  },
+  many(st, el) {
+    const sel = S.a[st.key] = S.a[st.key] || [];
+    el.innerHTML = `<div class="chips">${st.opts().map(([v, l]) => chip(v, l, sel.includes(v), st.cls || "")).join("")}</div>`;
+    bindChips(el, (v, c) => {
+      const i = sel.indexOf(v);
+      if (i >= 0) sel.splice(i, 1);
+      else if (sel.length >= st.max) { $("#hint").textContent = `Maximum ${st.max}. Scoate una ca să alegi alta.`; shake(c); return; }
+      else sel.push(v);
+      c.classList.toggle("on", i < 0); c.setAttribute("aria-pressed", i < 0); if (i < 0) popOn(c);
+      $("#hint").textContent = sel.length ? `${sel.length} din ${st.max} alese` : ""; validate(st);
+    });
+  },
+  platforms(st, el) {
+    const f = S.a.followers = S.a.followers || {};
+    el.innerHTML = Object.entries(PLATFORMS).map(([p, name]) => `
+      <div class="group" data-p="${p}"><span class="label">${name}</span>
+        <div class="chips">${FOLLOWERS.map(([l], i) => chip(i, l, f[p] === i)).join("")}${chip("x", "Nu folosesc", f[p] === undefined && S.a._touched?.[p])}</div></div>`).join("");
+    el.querySelectorAll(".group").forEach(g => bindChips(g, (v, c) => {
+      const p = g.dataset.p; S.a._touched = { ...(S.a._touched || {}), [p]: true };
+      if (v === "x") delete f[p]; else f[p] = +v;
+      g.querySelectorAll(".chip").forEach(x => { const on = x === c; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+      popOn(c); validate(st);
+    }));
+  },
+  engagement(st, el) {
+    const fol = followersOf() || 10000;
+    if (!S.a.interactions) S.a.interactions = Math.round(fol * .035 / 10) * 10;
+    const stepv = fol < 15000 ? 10 : fol < 100000 ? 50 : 250;
+    el.innerHTML = `<div class="row" style="margin-top:22px"><span>Aprecieri + comentarii la o postare obișnuită</span>${stepper("inter", S.a.interactions, stepv, 0, n => n.toLocaleString("ro-RO"))}</div>
+      <div class="live"><div><span class="label">Engagement calculat</span><br><b id="rate">0%</b></div><span class="badge" id="band"></span></div>
+      <p class="note">Rata = aprecieri și comentarii ÷ ${fol.toLocaleString("ro-RO")} urmăritori. Se salvează rata, banda e doar pentru afișare.</p>`;
+    let shown = 0;
+    const paint = () => {
+      const r = S.a.interactions / fol, [bandTxt, , name] = engBand(r);
+      $("#inter").textContent = S.a.interactions.toLocaleString("ro-RO");
+      const to = r * 100, from = shown, t0 = performance.now(), dur = reduce() ? 0 : 450;
+      const tick = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e;
+        $("#rate").textContent = v.toLocaleString("ro-RO", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + "%"; if (k < 1) requestAnimationFrame(tick); else shown = to; };
+      requestAnimationFrame(tick);
+      $("#band").textContent = `${name} · ${bandTxt}`; $("#band").className = "badge " + (r >= .03 ? "coral" : ""); validate(st);
+    };
+    el.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { S.a.interactions = Math.max(0, S.a.interactions + (+b.dataset.d) * stepv); paint(); popOn($("#rate")); });
+    paint();
+  },
+  audience(st, el) {
+    const a = S.a.audience = S.a.audience || { cities: S.a.city ? [S.a.city] : [] };
+    el.innerHTML = `<div class="group"><span class="label">Vârsta majorității</span><div class="chips" data-k="age">${AGES.map(v => chip(v, v + " ani", a.age === v)).join("")}</div></div>
+      <div class="group"><span class="label">Mai mult</span><div class="chips" data-k="gender">${Object.entries(GENDER).map(([v, l]) => chip(v, l, a.gender === v)).join("")}</div></div>
+      <div class="group"><span class="label">Orașele publicului tău (până la 3)</span><div class="chips" data-k="cities">${CITIES.map(c => chip(c, c, a.cities.includes(c))).join("")}</div></div>`;
+    el.querySelectorAll(".chips").forEach(g => bindChips(g, (v, c) => {
+      const k = g.dataset.k;
+      if (k === "cities") { const i = a.cities.indexOf(v); if (i >= 0) a.cities.splice(i, 1); else if (a.cities.length >= 3) { $("#hint").textContent = "Maximum 3 orașe."; shake(c); return; } else a.cities.push(v); c.classList.toggle("on", i < 0); }
+      else { a[k] = v; g.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); }
+      popOn(c);
+    }));
+  },
+  deliverables(st, el) {
+    const fol = followersOf() || 10000, r = (S.a.interactions || fol * .03) / fol, d = S.a.deliverables = S.a.deliverables || {};
+    el.innerHTML = `<div class="chips">${Object.entries(DELIV).map(([k, [l]]) => chip(k, l, d[k] !== undefined)).join("")}</div><div id="prices" style="margin-top:14px"></div>`;
+    const draw = () => {
+      $("#prices").innerHTML = Object.keys(d).map(k => `<div class="row"><span>${DELIV[k][0]} <span class="badge" style="margin-left:6px">sugerat ${lei(priceFor(k, fol, r))}</span></span>${stepper("p-" + k, d[k], 50, 50, lei)}</div>`).join("");
+      $("#prices").querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const k = b.dataset.s.slice(2); d[k] = Math.max(50, d[k] + (+b.dataset.d) * 50); $("#" + b.dataset.s).textContent = lei(d[k]); });
+      validate(st);
+    };
+    bindChips(el, (k, c) => { if (d[k] !== undefined) delete d[k]; else d[k] = priceFor(k, fol, r); c.classList.toggle("on", d[k] !== undefined); popOn(c); draw(); });
+    draw();
+  },
+  business(st, el) {
+    el.innerHTML = `<div class="field"><label for="biz">Numele firmei</label><input class="input" id="biz" placeholder="Cafeneaua Aroma" value="${S.a.bizName || ""}" autofocus></div>
+      <div class="group"><span class="label">Domeniul</span><div class="chips">${Object.entries(NICHES).map(([v, l]) => chip(v, l, S.a.industry === v)).join("")}</div></div>`;
+    $("#biz").oninput = e => { S.a.bizName = e.target.value; validate(st); };
+    bindChips(el, (v, c) => { S.a.industry = v; el.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); popOn(c); validate(st); });
+  },
+  reach(st, el) {
+    const opts = { local: "Local", national: "Național", international: "Internațional" };
+    el.innerHTML = `<div class="chips" id="rc">${Object.entries(opts).map(([v, l]) => chip(v, l, S.a.reach === v)).join("")}</div><div id="bc"></div>`;
+    const drawCity = () => {
+      $("#bc").innerHTML = S.a.reach === "local" ? `<div class="group"><span class="label">Orașul</span><div class="chips">${CITIES.map(c => chip(c, c, S.a.bizCity === c)).join("")}</div></div>` : "";
+      if (S.a.reach === "local") bindChips($("#bc"), (v, c) => { S.a.bizCity = v; $("#bc").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); popOn(c); validate(st); });
+      validate(st);
+    };
+    bindChips($("#rc"), (v, c) => { S.a.reach = v; $("#rc").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); popOn(c); drawCity(); });
+    drawCity();
+  },
+  persona(st, el) {
+    const p = S.a.persona = S.a.persona || {};
+    el.innerHTML = `<div class="group"><span class="label">Vârsta</span><div class="chips" data-k="age">${AGES.map(v => chip(v, v + " ani", p.age === v)).join("")}</div></div>
+      <div class="group"><span class="label">Mai mult</span><div class="chips" data-k="gender">${Object.entries(GENDER).map(([v, l]) => chip(v, l, p.gender === v)).join("")}</div></div>`;
+    el.querySelectorAll(".chips").forEach(g => bindChips(g, (v, c) => { p[g.dataset.k] = v; g.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); popOn(c); }));
+  },
+  videoCity(st, el) {
+    if (S.a.km === undefined) S.a.km = 50;
+    el.innerHTML = `<div class="chips" id="vc">${CITIES.map(c => chip(c, c, S.a.city === c)).join("")}</div>
+      <div class="row" style="margin-top:18px"><span>Cât te deplasezi</span>${stepper("km", S.a.km, 10, 0, n => n + " km")}</div>`;
+    bindChips($("#vc"), (v, c) => { S.a.city = v; $("#vc").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); popOn(c); validate(st); });
+    el.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { S.a.km = Math.max(0, Math.min(500, S.a.km + (+b.dataset.d) * 10)); $("#km").textContent = S.a.km + " km"; });
+  },
+  videoPrices(st, el) {
+    const p = S.a.prices = S.a.prices || { clip: 600, half: 1200, day: 2000 };
+    const names = { clip: "Un clip", half: "O jumătate de zi", day: "O zi întreagă" };
+    el.innerHTML = Object.keys(names).map(k => `<div class="row"><span>${names[k]}</span>${stepper("v-" + k, p[k], 50, 50, lei)}</div>`).join("");
+    el.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const k = b.dataset.s.slice(2); p[k] = Math.max(50, p[k] + (+b.dataset.d) * 50); $("#" + b.dataset.s).textContent = lei(p[k]); });
+  },
+};
+
+/* ── 3. Final: categoria calculată + „Analizează automat” (stilul M6, decizia 6) ── */
+function renderFinal() {
+  chrome(true); $("#progress i").style.width = "100%"; $("#count").textContent = "Gata";
+  $("#back").onclick = () => go(renderStep, true);
+  const A = S.a; let title, rows;
+  if (S.role === "creator") {
+    const fol = followersOf(), r = A.interactions / fol, band = engBand(r);
+    title = `${sizeCat(fol)} · ${NICHES[A.niches[0]]} · ${A.city} · ${band[2]}`;
+    rows = [["Urmăritori (cea mai mare platformă)", fol.toLocaleString("ro-RO")], ["Engagement", (r * 100).toLocaleString("ro-RO", { maximumFractionDigits: 1 }) + "%"],
+      ["Nișe", A.niches.map(n => NICHES[n]).join(", ")], ["Publicul", A.audience?.age ? `${A.audience.age} ani · ${GENDER[A.audience.gender] || "—"} · ${A.audience.cities.join(", ")}` : "sărit"],
+      ["De la", lei(Math.min(...Object.values(A.deliverables)))]];
+  } else if (S.role === "business") {
+    title = `${A.bizName} · ${NICHES[A.industry]} · ${A.reach === "local" ? A.bizCity : A.reach === "national" ? "Național" : "Internațional"}`;
+    rows = [["Obiective", A.goals.map(g => GOALS[g]).join(", ")], ["Buget pe colaborare", BUDGETS[A.budget][0]], ["Client tipic", A.persona?.age ? `${A.persona.age} ani · ${GENDER[A.persona.gender] || "—"}` : "sărit"]];
+  } else {
+    title = `Videograf · ${A.city} + ${A.km} km · ${EQUIP[A.equipment]}`;
+    rows = [["Filmează", A.specialties.map(s => SPECIALTIES[s]).join(", ")], ["Prețuri", `clip ${lei(A.prices.clip)} · ½ zi ${lei(A.prices.half)} · zi ${lei(A.prices.day)}`], ["Livrează în", A.days + " zile"]];
+  }
+  screen.innerHTML = `<p class="label">Profilul tău</p><h2 class="headline" style="margin-top:10px">Ești gata.</h2>
+    <div class="result fade-in"><span class="label">Categoria ta</span><p class="big" style="margin-top:8px">${title}</p>
+      <div style="margin-top:12px">${rows.map(([k, v]) => `<div class="kv fade-in"><span>${k}</span><span>${v}</span></div>`).join("")}</div></div>
+    ${S.role !== "videographer" || true ? `
+    <div class="style-box fade-in" id="sb"><div class="scan"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="label">Stilul tău · 15% din potrivire</span><span class="ai-tag">AI</span></div>
+      <p class="sub" id="st-txt" style="margin-top:8px">Îl completăm automat din răspunsurile tale. Îl poți schimba oricând.</p>
+      <div id="st-res"></div>
+      <button class="btn btn-ghost btn-block press" id="analyze" style="margin-top:14px">Analizează automat</button>
+    </div>` : ""}
+    <div class="actions"><span></span><button class="btn ${S.role === "creator" ? "btn-coral" : "btn-violet"} press" id="finish">Vezi primele potriviri →</button></div>`;
+  screen.querySelectorAll(".fade-in").forEach((e, i) => e.animate ? e.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: reduce() ? 0 : 500, delay: reduce() ? 0 : 120 + i * 70, easing: "cubic-bezier(0,0,0,1)", fill: "forwards" }) : (e.style.opacity = 1));
+  $("#analyze").onclick = analyze;
+  $("#finish").onclick = () => { $("#finish").textContent = "Potrivirile vin în pasul următor al aplicației"; };
+  setTimeout(analyze, reduce() ? 0 : 900);   // decizia 6: pornește singur la final
+}
+async function analyze() {
+  const box = $("#sb"), btn = $("#analyze"); if (box.dataset.done) return; box.dataset.done = 1;
+  btn.disabled = true; btn.textContent = "Analizez răspunsurile…"; box.classList.add("scanning");
+  await sleep(1300); box.classList.remove("scanning");
+  const A = S.a, n = A.niches?.[0] || A.industry || "local-life";
+  const PAL = { "food-drinks": ["#C8553D", "#F2D0A4", "#2D2A32"], "beauty": ["#E8B4BC", "#F7E1D7", "#4A3B47"], "fitness": ["#FF6B4A", "#1E1C26", "#F4F1EA"], "gaming": ["#7C5CFF", "#0E0D14", "#3DF5C5"],
+    "music": ["#7C5CFF", "#FF6B4A", "#07060B"], "fashion": ["#111111", "#E9E4DC", "#B08D57"], "sneakers-streetwear": ["#FF6B4A", "#111111", "#F4F1EA"] }[n] || ["#7C5CFF", "#FF6B4A", "#F4F1EA"];
+  const tone = ["food-drinks", "parenting", "home-living", "local-life"].includes(n) ? "cald, prietenos" : ["gaming", "music", "sneakers-streetwear", "fitness"].includes(n) ? "energic, direct" : "elegant, calm";
+  const fmt = S.role === "videographer" ? "clipuri de produs, ritm alert" : A.deliverables?.["reel-short-video"] !== undefined ? "clipuri scurte verticale, cu fața în cadru" : "postări foto și story-uri";
+  $("#st-txt").textContent = "Completat automat. Fiecare câmp e marcat AI și îl poți schimba.";
+  $("#st-res").innerHTML = `<div class="kv fade-in"><span>Paletă</span><span class="sw">${PAL.map(c => `<i style="background:${c}"></i>`).join("")}</span></div>
+    <div class="kv fade-in"><span>Ton</span><span>${tone} <span class="ai-tag">AI · 78%</span></span></div>
+    <div class="kv fade-in"><span>Conținut</span><span>${fmt} <span class="ai-tag">AI · 72%</span></span></div>`;
+  $("#st-res").querySelectorAll(".fade-in").forEach((e, i) => e.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: reduce() ? 0 : 450, delay: reduce() ? 0 : i * 120, easing: "cubic-bezier(0,0,0,1)", fill: "forwards" }));
+  btn.textContent = "Editează stilul"; btn.disabled = false; btn.onclick = () => { btn.textContent = "Editarea vine în profil"; };
+}
+
+/* Tastatură: Esc = înapoi */
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#back").hidden) $("#back").click(); });
+renderLogin();
+</script>
+</body>
+</html>

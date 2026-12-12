@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collably — Creatorul potrivit. Brandul potrivit.</title>
+  <meta name="description" content="Creatori, artiști și branduri răspund la câteva click-uri. AI-ul găsește colaborările potrivite, explică de ce se potrivesc și scrie propunerea." />
+  <link rel="icon" href="brand/collably-mark.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            ink: '#07060B',
+            panel: '#0E0D14',
+            line: '#1E1C26',
+            violet: '#7C5CFF',
+            coral: '#FF6B4A',
+            cream: '#F4F1EA'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #07060B; color: #F4F1EA; overflow-x: hidden; }
+    /* Grain */
+    .grain::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .label { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .18em; font-size: 11px; }
+    .headline { font-family: 'Outfit', sans-serif; font-weight: 700; line-height: 1.05; letter-spacing: -.035em; }
+    /* Marquee */
+    .marquee { display: flex; width: max-content; animation: scroll 30s linear infinite; }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+    /* Hero light */
+    .spot { background: radial-gradient(700px circle at 75% 35%, rgba(124,92,255,.14), transparent 60%), radial-gradient(500px circle at 15% 80%, rgba(255,107,74,.10), transparent 60%); }
+    .typing::after { content: '▍'; animation: blink 1s steps(1) infinite; color: #7C5CFF; }
+    @keyframes blink { 50% { opacity: 0 } }
+    .float { animation: float 6s ease-in-out infinite; }
+    .float-2 { animation: float 6s ease-in-out 2s infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .plus { transform: rotate(45deg); }
+    @media (prefers-reduced-motion: reduce) { .marquee, .float, .float-2 { animation: none; } }
+  </style>
+</head>
+<body class="grain text-white font-sans antialiased">
+
+  <!-- NAV -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4">
+    <nav class="max-w-6xl mx-auto h-14 px-5 flex items-center justify-between rounded-full border border-white/10 bg-black/60 backdrop-blur-md">
+      <a href="#" class="flex items-center gap-2.5 headline text-xl"><svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg>collably</a>
+      <div class="hidden md:flex items-center gap-7 text-sm text-white/70">
+        <a href="#cum" class="hover:text-white">Cum funcționează</a>
+        <a href="#module" class="hover:text-white">Module</a>
+        <a href="#creatori" class="hover:text-white">Creatori</a>
+        <a href="#branduri" class="hover:text-white">Branduri</a>
+        <a href="#plata" class="hover:text-white">Plata</a>
+        <a href="#preturi" class="hover:text-white">Prețuri</a>
+        <a href="#intrebari" class="hover:text-white">Întrebări</a>
+      </div>
+      <a href="app.html" class="text-sm font-bold bg-violet text-white px-5 py-2 rounded-full hover:brightness-110 transition">Începe gratuit</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative spot overflow-hidden pt-36 pb-20 md:pt-44 md:pb-28">
+    <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1.15fr_1fr] gap-14 items-center">
+      <div>
+        <div class="label text-white/60 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet animate-pulse"></span>AI matchmaking</span>
+          <svg class="inline-block align-middle" width="15" height="10" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg><span>Creatori × Branduri</span>
+          <svg class="inline-block align-middle" width="15" height="10" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg><span>România</span>
+        </div>
+        <h1 style="line-height:1.16" class="headline text-[34px] sm:text-[54px] lg:text-[58px] xl:text-[64px] mt-6 whitespace-nowrap">
+          <span class="block">Creatorul potrivit.</span>
+          <span class="block">Brandul potrivit.</span>
+          <span class="block text-violet">În câteva secunde.</span>
+        </h1>
+        <p class="text-lg text-white/70 mt-7 max-w-xl">
+          Scrii brief-ul cu cuvintele tale. AI-ul găsește pe loc creatorii care chiar se potrivesc, îți spune <em>de ce</em>, cât costă în lei și scrie oferta în locul tău.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-9">
+          <a href="app.html?rol=creator" class="bg-coral hover:brightness-110 px-7 py-4 rounded-full font-bold transition">Sunt creator / artist</a>
+          <a href="app.html?rol=brand" class="bg-violet text-white hover:brightness-110 px-7 py-4 rounded-full font-bold transition">Sunt brand</a>
+        </div>
+        <p class="label text-white/40 mt-5">Fără mesaje la rece · Fără tabele · Prima potrivire în sub o secundă</p>
+      </div>
+
+      <!-- Match mockup -->
+      <div class="relative h-[600px] sm:h-[520px] max-w-md mx-auto w-full">
+        <!-- Creator card -->
+        <div class="float absolute left-0 top-0 w-44 sm:w-56 h-64 rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-coral via-rose-600 to-rose-950">
+          <div class="absolute inset-0 flex items-center justify-center headline text-[96px] text-white/15">MM</div>
+          <div class="absolute top-4 left-4 label bg-black/50 rounded-full px-2.5 py-1 text-[10px]">Creator</div>
+          <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80">
+            <p class="headline text-xl">Maya Moves</p>
+            <p class="label text-white/70 text-[10px] mt-1">Dance · TikTok 240K</p>
+          </div>
+        </div>
+        <!-- Brand card -->
+        <div class="float-2 absolute right-0 top-8 w-44 sm:w-56 h-64 rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-violet via-indigo-600 to-indigo-950">
+          <div class="absolute inset-0 flex items-center justify-center headline text-[96px] text-white/15">VE</div>
+          <div class="absolute top-4 left-4 label bg-black/50 rounded-full px-2.5 py-1 text-[10px]">Brand</div>
+          <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80">
+            <p class="headline text-xl">Volt Energy</p>
+            <p class="label text-white/70 text-[10px] mt-1">Băuturi · 5.000 lei</p>
+          </div>
+        </div>
+        <!-- AI match -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[92%] rounded-3xl border border-violet/40 bg-black/85 backdrop-blur p-5 shadow-[0_0_80px_rgba(124,92,255,.18)]">
+          <div class="flex items-end justify-between">
+            <p class="label text-white/60">Potrivire AI · stil 87%</p>
+            <p class="headline text-5xl text-violet">94%</p>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-white/85">
+            <li><span class="text-violet">✓</span> 78% din audiența ei are 16–24 de ani, publicul Volt</li>
+                        <li><span class="text-violet">✓</span> Engagement 7,2%, de 2× peste media nișei</li>
+            <li><span class="text-violet">✓</span> În buget: 3.800 lei pentru 3 clipuri</li>
+          </ul>
+          <div class="mt-4 rounded-2xl bg-white/5 p-3 text-xs text-white/75">
+            <p class="label text-coral text-[10px] mb-1">Propunere generată</p>
+            <p class="typing">„Salut, echipa Volt! Vă propun un challenge de dans în 3 părți pe TikTok, pentru noua aromă…”</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="max-w-6xl mx-auto px-6 mt-10 label text-white/30 text-[10px]">Exemplu demo · Profiluri fictive</p>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="border-y border-line bg-panel overflow-hidden py-5">
+    <div class="marquee headline text-2xl md:text-4xl text-white/90 gap-8">
+      <span class="flex items-center gap-8 pr-8">Muzică <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Dance <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Gaming <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Lifestyle <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Beauty <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Food <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> TikTok <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Instagram <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> YouTube <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Festivaluri <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg></span>
+      <span class="flex items-center gap-8 pr-8" aria-hidden="true">Muzică <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Dance <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Gaming <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Lifestyle <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Beauty <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Food <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> TikTok <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Instagram <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> YouTube <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg> Festivaluri <svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg></span>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="max-w-6xl mx-auto px-6 py-24">
+    <p class="label text-violet">Problema</p>
+    <h2 class="headline text-4xl md:text-6xl mt-3 max-w-4xl">Colaborările bune se pierd în DM‑uri.</h2>
+    <div class="grid md:grid-cols-3 gap-px bg-line mt-12 rounded-3xl overflow-hidden border border-line">
+      <div class="bg-ink p-8">
+        <p class="headline text-5xl">Ore</p>
+        <p class="text-white/60 mt-3">pierdute de branduri căutând manual creatori pe Instagram și TikTok.</p>
+      </div>
+      <div class="bg-ink p-8">
+        <p class="headline text-5xl">Zeci</p>
+        <p class="text-white/60 mt-3">de mesaje trimise de creatori și artiști la care nu răspunde nimeni.</p>
+      </div>
+      <div class="bg-ink p-8">
+        <p class="headline text-5xl text-violet">Zero</p>
+        <p class="text-white/60 mt-3">claritate despre cine se potrivește cu cine și cât ar trebui să coste.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUM FUNCȚIONEAZĂ -->
+  <section id="cum" class="max-w-6xl mx-auto px-6 pb-24">
+    <p class="label text-violet">Cum funcționează</p>
+    <h2 class="headline text-4xl md:text-6xl mt-3">Patru pași. Zero ghicit.</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+      <div class="rounded-3xl border border-line bg-panel p-7 flex flex-col">
+        <p class="label text-white/40">Pasul 01</p>
+        <h3 class="headline text-2xl mt-3">Scrii brief-ul</h3>
+        <p class="text-white/60 mt-3">Liber, cu cuvintele tale. AI-ul extrage nișa, livrabilul, bugetul, orașul și platformele.</p>
+        <div class="mt-auto pt-6 rounded-2xl bg-black/60 px-4 py-3 text-xs text-white/70">„Cafenea nouă în Cluj, 2 clipuri TikTok, 1.500 lei”</div>
+      </div>
+      <div class="rounded-3xl border border-line bg-panel p-7 flex flex-col">
+        <p class="label text-white/40">Pasul 02</p>
+        <h3 class="headline text-2xl mt-3">Matchuri instant</h3>
+        <p class="text-white/60 mt-3">Engagement, apoi nișă, apoi locație. Cei peste buget apar marcați, nu ascunși.</p>
+        <div class="flex flex-wrap gap-2 mt-auto pt-6">
+          <span class="label text-[10px] rounded-full px-3 py-1.5 bg-violet text-white">Food</span>
+          <span class="label text-[10px] rounded-full px-3 py-1.5 bg-violet text-white">Cluj</span>
+          <span class="label text-[10px] rounded-full px-3 py-1.5 border border-coral/60 text-coral">Peste buget</span>
+        </div>
+      </div>
+      <div class="rounded-3xl border border-line bg-panel p-7 flex flex-col">
+        <p class="label text-white/40">Pasul 03</p>
+        <h3 class="headline text-2xl mt-3">Oferta, gata scrisă</h3>
+        <p class="text-white/60 mt-3">Livrabil, preț în lei, termen și drepturi de folosire. AI-ul o scrie, tu o aprobi.</p>
+        <div class="mt-auto pt-6 flex items-center justify-between rounded-2xl bg-black/60 px-4 py-3">
+          <span class="text-sm">Potrivire #1</span><span class="headline text-2xl text-white">94%</span>
+        </div>
+      </div>
+      <div class="rounded-3xl border border-line bg-panel p-7 flex flex-col">
+        <p class="label text-white/40">Pasul 04</p>
+        <h3 class="headline text-2xl mt-3">Plată protejată</h3>
+        <p class="text-white/60 mt-3">Banii stau blocați până la livrare, apoi se eliberează. Comisionul e la vedere.</p>
+        <div class="mt-auto pt-6 label text-[10px] text-white/60">Plătit → Blocat → Livrat → <span class="text-coral">Eliberat</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINE-UP -->
+  <section class="border-t border-line py-24">
+    <div class="max-w-6xl mx-auto px-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="label text-violet">Potrivirile săptămânii</p>
+        <h2 class="headline text-4xl md:text-6xl mt-3">Line-up-ul tău de colaborări</h2>
+      </div>
+      <p class="label text-white/40 text-[10px]">Profiluri demo · Fictive</p>
+    </div>
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+      <div class="group relative aspect-[3/4] rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-coral to-rose-950">
+        <div class="absolute inset-0 flex items-center justify-center headline text-[80px] text-white/10 group-hover:scale-110 transition">AR</div>
+        <span class="absolute top-4 right-4 headline text-2xl text-white">96%</span>
+        <div class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-black/85">
+          <p class="headline text-xl md:text-2xl">Andra Rise</p>
+          <p class="label text-white/70 text-[10px] mt-1">Artist pop · IG 120K</p>
+        </div>
+      </div>
+      <div class="group relative aspect-[3/4] rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-orange-500 to-red-900">
+        <div class="absolute inset-0 flex items-center justify-center headline text-[80px] text-white/10 group-hover:scale-110 transition">DK</div>
+        <span class="absolute top-4 right-4 headline text-2xl text-white">91%</span>
+        <div class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-black/85">
+          <p class="headline text-xl md:text-2xl">DJ Kosmo</p>
+          <p class="label text-white/70 text-[10px] mt-1">DJ · TikTok 310K</p>
+        </div>
+      </div>
+      <div class="group relative aspect-[3/4] rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-cyan-400 to-blue-900">
+        <div class="absolute inset-0 flex items-center justify-center headline text-[80px] text-white/10 group-hover:scale-110 transition">PG</div>
+        <span class="absolute top-4 right-4 headline text-2xl text-white">88%</span>
+        <div class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-black/85">
+          <p class="headline text-xl md:text-2xl">Pixel Gabi</p>
+          <p class="label text-white/70 text-[10px] mt-1">Gaming · YouTube 85K</p>
+        </div>
+      </div>
+      <div class="group relative aspect-[3/4] rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-violet to-indigo-950">
+        <div class="absolute inset-0 flex items-center justify-center headline text-[80px] text-white/10 group-hover:scale-110 transition">IC</div>
+        <span class="absolute top-4 right-4 headline text-2xl text-white">86%</span>
+        <div class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-black/85">
+          <p class="headline text-xl md:text-2xl">Ioana Cooks</p>
+          <p class="label text-white/70 text-[10px] mt-1">Food · IG 48K</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE (Rafael M1–M6) -->
+  <section id="module" class="relative overflow-hidden border-t border-line py-24">
+    <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1.2fr_1fr] gap-10 items-center">
+      <div>
+        <p class="label text-violet">Modulele</p>
+        <h2 class="headline text-4xl md:text-6xl mt-3">Mai mult decât o listă de creatori.</h2>
+        <p class="text-lg text-white/70 mt-6 max-w-xl">Șase module construite în jurul potrivirii. AI-ul propune, omul decide. Niciun agent nu mută bani.</p>
+      </div>
+      <img src="img/collably-mark-3d.png" alt="Logo-ul Collably în 3D" width="1023" height="738" class="w-full max-w-md mx-auto drop-shadow-[0_30px_60px_rgba(124,92,255,.25)]" loading="lazy" />
+    </div>
+    <div class="max-w-6xl mx-auto px-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
+      <div class="rounded-3xl border border-line bg-panel p-7 flex flex-col">
+        <p class="label text-coral">M1</p>
+        <h3 class="headline text-2xl mt-3">Idei de campanie</h3>
+        <p class="text-white/60 mt-3">Pe fiecare potrivire, un buton îți arată 3 campanii pentru acest creator.</p>
+        <ul class="mt-5 space-y-2 text-sm text-white/80"><li class="flex gap-3"><span class="text-coral">●</span> tip, concept, format, platformă</li><li class="flex gap-3"><span class="text-coral">●</span> de ce se potrivește</li><li class="flex gap-3"><span class="text-coral">●</span> cost în lei, KPI din formulă</li></ul>
+      </div>
+      <div class="rounded-3xl border border-line bg-panel p-7 flex flex-col">
+        <p class="label text-violet">M2</p>
+        <h3 class="headline text-2xl mt-3">Videografi</h3>
+        <p class="text-white/60 mt-3">Uneori ai nevoie de conținut, nu de audiență.</p>
+        <ul class="mt-5 space-y-2 text-sm text-white/80"><li class="flex gap-3"><span class="text-violet">●</span> oraș și rază de deplasare</li><li class="flex gap-3"><span class="text-violet">●</span> specialitate, portofoliu, termen</li><li class="flex gap-3"><span class="text-violet">●</span> scor propriu: locație, preț</li></ul>
+      </div>
+      <div class="rounded-3xl border border-line bg-panel p-7 flex flex-col">
+        <p class="label text-coral">M3</p>
+        <h3 class="headline text-2xl mt-3">Analiza brandului cu AI</h3>
+        <p class="text-white/60 mt-3">Din recenzii și prezența online, un raport care hrănește potrivirea.</p>
+        <ul class="mt-5 space-y-2 text-sm text-white/80"><li class="flex gap-3"><span class="text-coral">●</span> puncte tari și slabe</li><li class="flex gap-3"><span class="text-coral">●</span> prezență online 0–100</li><li class="flex gap-3"><span class="text-coral">●</span> persona clientului</li></ul>
+      </div>
+      <div class="rounded-3xl border border-line bg-panel p-7 flex flex-col">
+        <p class="label text-violet">M4</p>
+        <h3 class="headline text-2xl mt-3">Negociere AI ↔ AI</h3>
+        <p class="text-white/60 mt-3">Agentul brandului și al creatorului schimbă 3 mesaje în 20 de secunde, nu în 3 zile.</p>
+        <ul class="mt-5 space-y-2 text-sm text-white/80"><li class="flex gap-3"><span class="text-violet">●</span> reguli pe nișă</li><li class="flex gap-3"><span class="text-violet">●</span> prețul doar în limitele stăpânului</li><li class="flex gap-3"><span class="text-violet">●</span> la final, omul aprobă</li></ul>
+      </div>
+      <div class="rounded-3xl border border-line bg-panel p-7 flex flex-col">
+        <p class="label text-coral">M5</p>
+        <h3 class="headline text-2xl mt-3">KPI pe colaborare</h3>
+        <p class="text-white/60 mt-3">Rezultate la 24 de ore, 7 zile și 30 de zile.</p>
+        <ul class="mt-5 space-y-2 text-sm text-white/80"><li class="flex gap-3"><span class="text-coral">●</span> cost pe vânzare cu cod de reducere</li><li class="flex gap-3"><span class="text-coral">●</span> cost pe interacțiune</li><li class="flex gap-3"><span class="text-coral">●</span> conținutul rămâne al brandului</li></ul>
+      </div>
+      <div class="rounded-3xl border border-line bg-panel p-7 flex flex-col">
+        <p class="label text-violet">M6</p>
+        <h3 class="headline text-2xl mt-3">Potrivire de stil</h3>
+        <p class="text-white/60 mt-3">ADN-ul brandului lângă ADN-ul conținutului.</p>
+        <ul class="mt-5 space-y-2 text-sm text-white/80"><li class="flex gap-3"><span class="text-violet">●</span> paletă, ton, mesaje</li><li class="flex gap-3"><span class="text-violet">●</span> „Potrivire de stil 87%” pe card</li><li class="flex gap-3"><span class="text-violet">●</span> brief creativ atașat ofertei</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATORI / BRANDURI -->
+  <section class="max-w-6xl mx-auto px-6 pb-24 grid md:grid-cols-2 gap-5">
+    <div id="creatori" class="relative overflow-hidden rounded-3xl p-8 md:p-10 border border-coral/40 bg-gradient-to-b from-coral/15 to-transparent">
+      <p class="label text-coral">Pentru creatori &amp; artiști</p>
+      <h3 class="headline text-3xl md:text-4xl mt-3">Brandurile vin la tine.</h3>
+      <ul class="mt-7 space-y-4 text-white/85">
+        <li class="flex gap-3"><span class="text-coral">●</span> Potriviri după audiența ta reală, nu doar după numărul de followeri</li>
+        <li class="flex gap-3"><span class="text-coral">●</span> Pentru influenceri, muzicieni, DJ, trupe și creatori la început de drum</li>
+        <li class="flex gap-3"><span class="text-coral">●</span> Branduri potrivite pentru tine și briefuri deschise la care aplici direct</li>
+        <li class="flex gap-3"><span class="text-coral">●</span> Sfat de preț de la AI: o plajă în lei, cu explicație</li>
+        <li class="flex gap-3"><span class="text-coral">●</span> Îți păstrezi prețul întreg: comisionul îl plătește brandul</li>
+      </ul>
+      <a href="app.html?rol=creator" class="inline-block mt-9 bg-coral px-7 py-4 rounded-full font-bold">Intră ca creator</a>
+    </div>
+    <div id="branduri" class="relative overflow-hidden rounded-3xl p-8 md:p-10 border border-violet/40 bg-gradient-to-b from-violet/10 to-transparent">
+      <p class="label text-violet">Pentru branduri</p>
+      <h3 class="headline text-3xl md:text-4xl mt-3">Creatorii care îți mișcă cifrele.</h3>
+      <ul class="mt-7 space-y-4 text-white/85">
+        <li class="flex gap-3"><span class="text-violet">●</span> Scrii brief-ul liber și primești o listă scurtă, ordonată</li>
+        <li class="flex gap-3"><span class="text-violet">●</span> Fiecare potrivire vine cu explicația clară „de ce se potrivește”</li>
+        <li class="flex gap-3"><span class="text-violet">●</span> Idei de campanie generate, gata de trimis</li>
+        <li class="flex gap-3"><span class="text-violet">●</span> Plătești în aplicație, banii se eliberează la livrare</li>
+      </ul>
+      <a href="app.html?rol=brand" class="inline-block mt-9 bg-violet text-white px-7 py-4 rounded-full font-bold">Intră ca brand</a>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="border-y border-line bg-panel py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="label text-violet">Impact</p>
+      <div class="grid sm:grid-cols-3 gap-10 mt-8">
+        <div>
+          <p class="headline text-4xl md:text-5xl">3h <span class="text-violet">→</span> 1s</p>
+          <p class="text-white/60 mt-2">timp de căutare a unui creator potrivit</p>
+        </div>
+        <div>
+          <p class="headline text-4xl md:text-5xl">0</p>
+          <p class="text-white/60 mt-2">mesaje la rece: propunerea vine deja scrisă și personalizată</p>
+        </div>
+        <div>
+          <p class="headline text-4xl md:text-5xl">5–5M</p>
+          <p class="text-white/60 mt-2">followeri: funcționează pentru creatori de orice mărime</p>
+        </div>
+      </div>
+      <p class="label text-white/30 text-[10px] mt-8">Estimări interne pentru prototip</p>
+    </div>
+  </section>
+
+  <!-- PLATA (simulată) -->
+  <section id="plata" class="max-w-6xl mx-auto px-6 pt-24">
+    <p class="label text-violet">Plata · simulată în demo</p>
+    <h2 class="headline text-4xl md:text-6xl mt-3 max-w-4xl">Banii se mișcă doar când se livrează.</h2>
+    <p class="text-lg text-white/70 mt-6 max-w-2xl">O revizie inclusă. Banii se eliberează automat la 7 zile după livrare, dacă brandul nu are obiecții.</p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-line mt-12 rounded-3xl overflow-hidden border border-line">
+      <div class="bg-ink p-7"><p class="label text-white/40">01</p><p class="headline text-2xl mt-3">Plătit</p><p class="text-white/60 text-sm mt-2">Brandul plătește oferta.</p></div>
+      <div class="bg-ink p-7"><p class="label text-white/40">02</p><p class="headline text-2xl mt-3">Bani blocați</p><p class="text-white/60 text-sm mt-2">Stau în siguranță la Collably.</p></div>
+      <div class="bg-ink p-7"><p class="label text-white/40">03</p><p class="headline text-2xl mt-3">Livrat</p><p class="text-white/60 text-sm mt-2">Creatorul livrează conținutul.</p></div>
+      <div class="bg-ink p-7"><p class="label text-white/40">04</p><p class="headline text-2xl mt-3 text-coral">Eliberat</p><p class="text-white/60 text-sm mt-2">Creatorul primește banii.</p></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5 mt-5">
+      <div class="rounded-3xl border border-line bg-panel p-7"><p class="label text-white/50">Prețul creatorului</p><p class="headline text-5xl mt-3">1.000 lei</p></div>
+      <div class="rounded-3xl border border-line bg-panel p-7"><p class="label text-white/50">Comision 10% · plătit de brand</p><p class="headline text-5xl mt-3">100 lei</p></div>
+      <div class="rounded-3xl border-2 border-coral bg-panel p-7"><p class="label text-coral">Creatorul primește</p><p class="headline text-5xl mt-3">1.000 lei</p></div>
+    </div>
+  </section>
+
+  <!-- ÎNCREDERE -->
+  <section class="max-w-6xl mx-auto px-6 py-24">
+    <p class="label text-violet">Încredere</p>
+    <h2 class="headline text-4xl md:text-6xl mt-3">Fără cutii negre.</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+      <div class="rounded-3xl border border-line p-6">
+        <p class="headline text-4xl text-violet">01</p>
+        <h3 class="font-bold mt-3">AI care se explică</h3>
+        <p class="text-white/60 text-sm mt-2">Fiecare potrivire vine cu motivele concrete. Vezi exact de ce.</p>
+      </div>
+      <div class="rounded-3xl border border-line p-6">
+        <p class="headline text-4xl text-violet">02</p>
+        <h3 class="font-bold mt-3">AI-ul nu mută bani</h3>
+        <p class="text-white/60 text-sm mt-2">Propune, iar omul aprobă. Nimic nu se trimite fără acordul tău.</p>
+      </div>
+      <div class="rounded-3xl border border-line p-6">
+        <p class="headline text-4xl text-violet">03</p>
+        <h3 class="font-bold mt-3">Date minime</h3>
+        <p class="text-white/60 text-sm mt-2">Răspunzi din click-uri. Nu cerem parole sau date sensibile.</p>
+      </div>
+      <div class="rounded-3xl border border-line p-6">
+        <p class="headline text-4xl text-violet">04</p>
+        <h3 class="font-bold mt-3">Transparent cu AI</h3>
+        <p class="text-white/60 text-sm mt-2">Tot ce e generat de AI e marcat clar ca atare.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREȚURI -->
+  <section id="preturi" class="max-w-6xl mx-auto px-6 pb-24">
+    <p class="label text-violet">Prețuri</p>
+    <h2 class="headline text-4xl md:text-6xl mt-3">Simplu. Plătești când colaborezi.</h2>
+    <div class="grid md:grid-cols-3 gap-5 mt-12">
+      <div class="rounded-3xl border border-line bg-panel p-8 flex flex-col">
+        <p class="label text-coral">Creatori &amp; artiști</p>
+        <p class="headline text-5xl mt-4">0 lei</p>
+        <p class="text-white/60 mt-2">Înscriere gratuită. Îți păstrezi prețul întreg.</p>
+        <ul class="mt-6 space-y-2 text-sm text-white/80 flex-1">
+          <li>✓ Potriviri nelimitate</li><li>✓ Briefuri deschise</li><li>✓ Sfat de preț AI</li>
+        </ul>
+        <a href="app.html?rol=creator" class="mt-8 text-center bg-coral px-6 py-3 rounded-full font-bold">Intră ca creator</a>
+      </div>
+      <div class="rounded-3xl border border-line bg-panel p-8 flex flex-col">
+        <p class="label text-white/60">Brand Start</p>
+        <p class="headline text-5xl mt-4">0 lei</p>
+        <p class="text-white/60 mt-2">Pentru a testa platforma. Comision 10% pe colaborare.</p>
+        <ul class="mt-6 space-y-2 text-sm text-white/80 flex-1">
+          <li>✓ 3 briefuri pe lună</li><li>✓ Potriviri explicate</li><li>✓ Ofertă scrisă de AI</li>
+        </ul>
+        <a href="app.html?rol=brand" class="mt-8 text-center border border-white/30 px-6 py-3 rounded-full font-bold hover:border-white">Începe gratuit</a>
+      </div>
+      <div class="relative rounded-3xl border-2 border-violet bg-panel p-8 flex flex-col">
+        <span class="absolute -top-3 left-8 label text-[10px] bg-violet text-white rounded-full px-3 py-1">Recomandat</span>
+        <p class="label text-violet">Brand Pro</p>
+        <p class="headline text-5xl mt-4">99 lei<span class="text-2xl text-white/50"> / lună</span></p>
+        <p class="text-white/60 mt-2">Pentru branduri și agenții care lucrează constant cu creatori.</p>
+        <ul class="mt-6 space-y-2 text-sm text-white/80 flex-1">
+          <li>✓ Briefuri nelimitate</li><li>✓ Comision redus</li><li>✓ Idei de campanie și KPI</li>
+        </ul>
+        <a href="app.html?rol=brand" class="mt-8 text-center bg-violet text-white px-6 py-3 rounded-full font-bold">Alege Pro</a>
+      </div>
+    </div>
+    <p class="label text-white/30 text-[10px] mt-6">Prețuri orientative pentru prototip</p>
+  </section>
+
+  <!-- ÎNTREBĂRI -->
+  <section id="intrebari" class="max-w-3xl mx-auto px-6 pb-24">
+    <p class="label text-violet">Întrebări</p>
+    <h2 class="headline text-4xl md:text-6xl mt-3">Întrebări frecvente</h2>
+    <div class="mt-10 divide-y divide-line border-y border-line">
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">Cât costă?<span class="plus text-violet text-2xl transition">+</span></summary>
+        <p class="text-white/60 mt-3">Pentru creatori și artiști e gratuit, iar prețul lor rămâne întreg. Brandurile încep gratuit (3 briefuri pe lună) sau aleg Pro, 99 lei pe lună. La fiecare colaborare, brandul plătește un comision de 10% peste prețul creatorului.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">Cum decide AI-ul cine se potrivește?<span class="plus text-violet text-2xl transition">+</span></summary>
+        <p class="text-white/60 mt-3">Lista e ordonată de o formulă clară: întâi engagement-ul, apoi nișa, apoi locația. AI-ul scrie motivele, oferta și sfatul de preț, dar nu schimbă ordinea în ascuns.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">Trebuie să am mulți followeri?<span class="plus text-violet text-2xl transition">+</span></summary>
+        <p class="text-white/60 mt-3">Nu. Multe branduri caută creatori mici, cu o comunitate implicată. Contează potrivirea, nu doar cifra.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">Ce se întâmplă cu banii?<span class="plus text-violet text-2xl transition">+</span></summary>
+        <p class="text-white/60 mt-3">Stau blocați până la livrare. Brandul are o revizie inclusă, iar banii se eliberează automat la 7 zile după livrare, dacă nu are obiecții. În demo, plata e simulată.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">Ce se întâmplă cu datele mele?<span class="plus text-violet text-2xl transition">+</span></summary>
+        <p class="text-white/60 mt-3">Cerem doar ce e nevoie pentru potrivire, fără parole și fără date sensibile. Datele nu sunt vândute și le poți șterge oricând.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">Sunt muzician sau DJ, e și pentru mine?<span class="plus text-violet text-2xl transition">+</span></summary>
+        <p class="text-white/60 mt-3">Da. Artiștii pot găsi branduri pentru lansări, turnee, festivaluri sau conținut sponsorizat.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="start" class="px-4 pb-16">
+    <div class="relative max-w-6xl mx-auto overflow-hidden rounded-[2rem] bg-violet text-white px-8 py-16 md:py-24 text-center">
+      <p class="label text-white/70">Gata de prima colaborare?</p>
+      <h2 class="headline text-5xl md:text-8xl mt-4">Următorul tău<br />brand deal e aici.</h2>
+      <div class="flex flex-wrap justify-center gap-3 mt-10">
+        <a href="app.html?rol=creator" class="bg-ink text-white px-8 py-4 rounded-full font-bold hover:bg-black">Sunt creator / artist</a>
+        <a href="app.html?rol=brand" class="bg-white text-ink px-8 py-4 rounded-full font-bold hover:bg-white/90">Sunt brand</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-line">
+    <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row gap-4 justify-between">
+      <p class="flex items-center gap-2.5 headline text-xl"><svg class="inline-block align-middle" width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg>collably</p>
+      <div class="label text-white/40 text-[10px] md:text-right space-y-1">
+        <p>Construit în 24h la HackStage · București · 2026</p>
+        <p>Potrivirile și propunerile sunt generate cu AI · Toate profilurile afișate sunt fictive</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
