@@ -14,7 +14,7 @@ export function InsightPanel({ businessId }: { businessId: string }) {
   const { state, reload } = useAsync(`insight-${businessId}`, () => api.insight(businessId));
   return (
     <Panel className="flex flex-col gap-6">
-      <h2 className="text-xl font-semibold">Collably a analizat afacerea dumneavoastră</h2>
+      <h2 className="text-xl font-semibold">Pairo a analizat afacerea dumneavoastră</h2>
       {state.status === "loading" && <Loading label="Citim recenziile și prezența online…" />}
       {state.status === "error" && <ErrorState message={state.error} onRetry={reload} />}
       {state.status === "ready" && <InsightBody insight={state.data.insight} />}

@@ -12,7 +12,7 @@ export const SESSION_COOKIE = "scoupl_session";
 const SESSION_DAYS = 7;
 
 /** Passwordless login is allowed only for these fictional demo emails (the seed and the demo buttons). */
-export const DEMO_EMAIL_DOMAIN = "@demo.collably.test";
+export const DEMO_EMAIL_DOMAIN = "@demo.pairo.test";
 export const isDemoEmail = (email: string) => email.toLowerCase().endsWith(DEMO_EMAIL_DOMAIN);
 
 const hash = (token: string) => createHash("sha256").update(token).digest("hex");

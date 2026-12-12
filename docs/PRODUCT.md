@@ -1,4 +1,4 @@
-# Collably — product
+# Pairo — product
 
 > **Every AI and every teammate reads this before building.** The "Product decisions" section is the team's answers to the product questionnaire (12.12.2026). They are binding; changing one needs the team.
 
@@ -41,7 +41,7 @@ Small businesses can't find creators who fit them, and small creators can't find
 
 **Offer and money**
 - After the pitch: an **offer with payment inside the app**, **simulated** (no real money, no card data).
-- Payment steps: **paid → money held → delivered → released**, with **Collably's commission visible** on the offer.
+- Payment steps: **paid → money held → delivered → released**, with **Pairo's commission visible** on the offer.
 - Business model: **commission per collaboration + subscription for businesses**.
 
 **Round 2 (the team, 12.12.2026 — binding, overrides round 1 where they differ)**
@@ -77,7 +77,7 @@ Small businesses can't find creators who fit them, and small creators can't find
 - **Matching:** top 10 + "Vedeți mai mulți"; quick filter chips (city, price, platform, role) re-rank at once; "peste buget" only up to **+50%** over max (`OVER_BUDGET_MAX_RATIO`); score 0–100, coloured; reasons from a template instantly, AI refines them in 1–2 s.
 - **Campaign:** max 5 people, mixed roles; each gets **at least their price**, the rest goes to higher scores (`proposeAllocations`); commission per offer, shown and summed.
 - **AI negotiation:** business agent max **+10% over the allocation**, never over the total budget (`businessAgentMax`); chat bubbles with subject; after 3 rounds "Necesită decizia dvs." + best offer (`stopped` + `bestProposalLei`); creators get a simple agent-settings screen.
-- **Offer and payment:** summary + "Plătiți (simulat)", **no card fields**, commission on its own line "Comision Collably 10%", **no PDF**, **no cancel after payment** (dispute only).
+- **Offer and payment:** summary + "Plătiți (simulat)", **no card fields**, commission on its own line "Comision Pairo 10%", **no PDF**, **no cancel after payment** (dispute only).
 - **KPI:** per collaboration + campaign total (`sumMetrics`); 7-day line chart (views + sales); code NAME + discount (e.g. ANA10), unique; simulated numbers from the formula (estimate ± fixed variation), identical on every run.
 - **Style (M6):** palette extracted from the logo **in the browser** (no server, no AI), editable; card shows % + the business palette next to the creator's; tone sliders the business moves become `manual`; pre-post check = ✓/✗ list + a one-line fix.
 - **Insight (M3):** collapsible panel, open on first visit; 2 personas, editable (matching recalculates).
@@ -88,7 +88,7 @@ Small businesses can't find creators who fit them, and small creators can't find
 - **Process:** `main/` merges whenever a branch is green, at most every hour; Rareș's and Tudor's branches are brought in at every merge if they pass the check (only pieces that fit our stack — no second app). "Done" = works in the demo scenario + test + green check. Build order: core → campaigns → negotiation → KPI → style → pre-post check; cut from the end: pricing, videographer, pre-post check.
 
 ## Design (the team, 12.12.2026 — binding, replaces the light theme)
-"Tot ce construim, construim pe acest design": **Tudor's Collably landing**. Reference prototype (static, outside git): `_landing-local/index.html` (landing + modules, payment, prices in lei) and `app.html` (passwordless login with roles + onboarding, native animations, light mode for reduced motion), `img/` (Blender renders).
+"Tot ce construim, construim pe acest design": **Tudor's Pairo landing**. Reference prototype (static, outside git): `_landing-local/index.html` (landing + modules, payment, prices in lei) and `app.html` (passwordless login with roles + onboarding, native animations, light mode for reduced motion), `img/` (Blender renders).
 - Colours: background ink `#07060B` · panel `#0E0D14` · line `#1E1C26` · accent violet `#7C5CFF` · second accent coral `#FF6B4A` · text cream `#F4F1EA`; grain texture. States keep red / amber / green / blue with icon + text.
 - Fonts: **Outfit** + **JetBrains Mono**, served locally (`@fontsource-variable`, no Google Fonts / CDN).
 - Press animations, Blender 3D assets, focus on UX.

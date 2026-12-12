@@ -1,4 +1,4 @@
-# 3D role icons for Collably login (Tudor's palette): creator (phone), brand (bag), videograf (camera).
+# 3D role icons for Pairo login (Tudor's palette): creator (phone), brand (bag), videograf (camera).
 # Usage: blender -b --factory-startup -P roluri.py -- <out_dir> <size>
 import bpy, math, sys
 

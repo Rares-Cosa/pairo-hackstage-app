@@ -47,6 +47,6 @@ Legend: ✅ done · 🟡 on a branch, not merged · ❌ not started.
 - Product questionnaire rounds 1–2 (the team) → contract v2 and v3; skeleton (12 screens, 13 routes) approved.
 - Market research → `docs/MARKET.md` (CPM reality changed the KPI message to cost per sale).
 - Modules M1–M6 designed and put in the contract; rounds 3b, 12, 13–16, onboarding, 17 and the "50 questions" round → all binding, all in `docs/PRODUCT.md`.
-- Name changed Scoupl → **Collably**; Tudor's design adopted for everything.
-- Three AI workers built `api`, `ui`, `demo` in parallel; `main` merged demo, api (schema, auth, profiles, guards), ui (Collably theme), onboarding and the landing.
+- Name changed Scoupl → **Pairo**; Tudor's design adopted for everything.
+- Three AI workers built `api`, `ui`, `demo` in parallel; `main` merged demo, api (schema, auth, profiles, guards), ui (Pairo theme), onboarding and the landing.
 - Afternoon: command-centre modules M7–M12 designed; `engine` zone opened. Disk full → workers paused.

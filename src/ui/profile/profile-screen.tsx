@@ -56,7 +56,7 @@ export function CreatorProfileScreen({ me, creatorId }: { me: Me; creatorId: str
       </ProfileSection>
       <ProfileSection title="Colaborări și recenzii" aside={<span className="font-mono text-sm tabular-nums text-muted-foreground">{p.collabs.length}</span>}>
         <ReviewBars reviews={p.reviews} />
-        <CollabList collabs={p.collabs} empty="Încă nicio colaborare încheiată prin Collably. Primele rezultate apar aici, cu recenzia firmei." />
+        <CollabList collabs={p.collabs} empty="Încă nicio colaborare încheiată prin Pairo. Primele rezultate apar aici, cu recenzia firmei." />
       </ProfileSection>
       <TrustPanel trust={p.trust} />
       <ProfileSection title="Prețuri și mod de lucru">
@@ -120,7 +120,7 @@ export function BusinessProfileScreen({ me, businessId }: { me: Me; businessId: 
       </ProfileSection>
       <ProfileSection title="Colaborări și recenzii de la creatori" aside={<span className="font-mono text-sm tabular-nums text-muted-foreground">{p.collabs.length}</span>}>
         <ReviewBars reviews={p.reviews} />
-        <CollabList collabs={p.collabs} empty="Încă nicio colaborare încheiată prin Collably." />
+        <CollabList collabs={p.collabs} empty="Încă nicio colaborare încheiată prin Pairo." />
       </ProfileSection>
       <TrustPanel trust={p.trust} />
     </Layout>

@@ -51,7 +51,7 @@ input[type="range"] {
   accent-color: var(--primary);
 }
 
-/* Collably grain: a fixed, static noise layer (no animation, no pointer events). */
+/* Pairo grain: a fixed, static noise layer (no animation, no pointer events). */
 body::before {
   content: "";
   position: fixed;

@@ -91,7 +91,7 @@ export const requestsForBusiness = (state: SwipeState, businessId: string) => st
 
 // ── Storage + React ─────────────────────────────────────────────────────────────
 
-const KEY = "collably-swipe-v2";
+const KEY = "pairo-swipe-v2";
 let memory: SwipeState | null = null;
 const listeners = new Set<() => void>();
 const SERVER_STATE = freshSwipe();

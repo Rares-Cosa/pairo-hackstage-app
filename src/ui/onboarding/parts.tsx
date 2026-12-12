@@ -1,13 +1,13 @@
 "use client";
 /**
- * Building blocks of the onboarding screens, after the approved Collably prototype (_landing-local/app.html):
+ * Building blocks of the onboarding screens, after the approved Pairo prototype (_landing-local/app.html):
  * press = quick squeeze + spring back, chips whose tick grows in, buttons text → dots → tick, steppers.
  * Tokens only (src/ui/styles); motion classes live in src/app/onboarding/onboarding.css.
  */
 import { useId, useState, type ReactNode } from "react";
 import { RO_CITIES, fold } from "./cities";
 
-/** Collably mark: two overlapping circles (the logo keeps its own colours — the allowed exception). */
+/** Pairo mark: two overlapping circles (the logo keeps its own colours — the allowed exception). */
 export function Mark({ size = 24 }: { size?: number }) {
   return (
     <svg width={size * 1.5} height={size} viewBox="0 0 120 80" aria-hidden="true">

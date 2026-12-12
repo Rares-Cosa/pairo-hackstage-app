@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Collably: cum lucrăm (reguli pentru AI-uri și oameni)
+# Pairo: cum lucrăm (reguli pentru AI-uri și oameni)
 
 Regulile de cod, stil, securitate și produs sunt în `AGENTS.md`. Aici: branch-urile și fluxul de lucru. Diagrama: [docs/WORKFLOW.md](docs/WORKFLOW.md).
 

@@ -96,7 +96,7 @@ export function EndScreen({ role, answers, tone, headingRef }: { role: Role; ans
   };
 
   const finish = () => {
-    sessionStorage.removeItem("collably-onboarding");
+    sessionStorage.removeItem("pairo-onboarding");
     router.push(HOME);
   };
 

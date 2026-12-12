@@ -5,7 +5,7 @@
 | Branch | Author | What it is |
 |---|---|---|
 | `main` (e034467, PR #2) | Rareș | Two-sided matching skeleton: `client/` (Vite + React, Supabase auth, questionnaire renderer, matches pages) + `server/` (Express, AI service with match-ranking and pitch prompts, zod schemas) |
-| `landing-page` | Tudor | Collably landing, brand mark, fonts sheet, dashboard design with 6 exported screens |
+| `landing-page` | Tudor | Pairo landing, brand mark, fonts sheet, dashboard design with 6 exported screens |
 | `rares/landing-page` | Rareș | Tudor's landing merged as the home route of his skeleton |
 | `rafael/*` | The team (mirror) | Our branches; `rafael/app` = our `main` |
 

@@ -38,7 +38,7 @@ describe("demo/seed.ts loads through the api seed loader", () => {
     expect(offer?.discountCode).toBe("PASUL-VLAD10");
     expect(offer?.history.map((h) => h.status)).toEqual(["sent", "accepted", "paid_held", "delivered", "released"]);
     expect(listMetrics(db, "of-01").map((m) => m.at)).toEqual(["24h", "7d", "30d"]);
-    const login = db.prepare("SELECT role FROM users WHERE email = ?").get("pasul@demo.collably.test");
+    const login = db.prepare("SELECT role FROM users WHERE email = ?").get("pasul@demo.pairo.test");
     expect(login?.role).toBe("business");
   });
 });

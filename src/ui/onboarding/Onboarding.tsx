@@ -2,7 +2,7 @@
 /**
  * Onboarding (`/onboarding?rol=<rol>`): without an account it starts with "Cine ești?" (role cards + email),
  * then one question per screen, then the end screen.
- * Layout and motion follow the approved Collably prototype (_landing-local/app.html).
+ * Layout and motion follow the approved Pairo prototype (_landing-local/app.html).
  */
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
@@ -20,7 +20,7 @@ import { OTHER_SCREENS } from "./steps-other";
 import type { StepProps, StepScreen, StepScreens } from "./steps-shared";
 
 const SCREENS: StepScreens = { ...CREATOR_SCREENS, ...BUSINESS_SCREENS, ...OTHER_SCREENS };
-const STORE = "collably-onboarding";
+const STORE = "pairo-onboarding";
 
 /**
  * The landing's role links say "brand"; the contract says "business". Only the sign-up roles (influencer,
@@ -205,9 +205,9 @@ function StepView({ screen, props, headingRef, shake }: { screen: StepScreen | u
 function Side() {
   return (
     <aside className="sticky top-0 z-10 hidden h-dvh flex-col justify-between overflow-hidden border-r border-border px-16 py-12 lg:flex">
-      <Link href="/" className="ob-headline inline-flex items-center gap-3 text-xl" aria-label="Collably, prima pagină">
+      <Link href="/" className="ob-headline inline-flex items-center gap-3 text-xl" aria-label="Pairo, prima pagină">
         <Mark />
-        collably
+        pairo
       </Link>
       <div>
         {/* eslint-disable-next-line @next/next/no-img-element -- static asset, exact size known */}

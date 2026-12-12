@@ -1,4 +1,4 @@
-# Collably — prototype: design + functions (echipa)
+# Pairo — prototype: design + functions (echipa)
 
 Static prototype, no server. Open `index.html` in Chrome.
 
@@ -6,7 +6,7 @@ Static prototype, no server. Open `index.html` in Chrome.
 - `index.html` — Tudor's landing + echipa's content: brief → instant matches, modules M1–M6, simulated payment (paid → held → delivered → released, 10% commission paid by the brand), prices in lei (Free 0, Pro 99 lei/month).
 - `app.html` — passwordless login (creator / brand / videographer, magic link simulated or demo account) + onboarding from echipa's decisions 1–6 (notele echipei (în afara repo-ului)): one question per screen, clicks only, computed engagement, price prefilled from the MARKET.md grid, final category + automatic style analysis (M6, AI-marked fields).
 - Motion is native (no library): press with a spring (`linear()` from Open Props), ripple from the touch point, View Transitions between screens, spring progress bar; "Mod ușor" and `prefers-reduced-motion` turn it off.
-- `img/` — 3D renders made in Blender 4.5 (Cycles). Re-render: `blender -b --factory-startup -P blender/collably_mark.py -- img/collably-mark-3d.png 1600 1100` and `blender -b --factory-startup -P blender/roluri.py -- img 720` (then trim to the alpha box).
+- `img/` — 3D renders made in Blender 4.5 (Cycles). Re-render: `blender -b --factory-startup -P blender/pairo_mark.py -- img/pairo-mark-3d.png 1600 1100` and `blender -b --factory-startup -P blender/roluri.py -- img 720` (then trim to the alpha box).
 - `varianta-apple.html` — the earlier light variant on the Apple tokens, kept for comparison (not the chosen direction).
 - Fonts in `fonts/` are Geist (OFL), used only by the Apple variant. Landing and app load Outfit + JetBrains Mono from Google Fonts and Tailwind from its CDN (as in Tudor's original).
 

@@ -74,7 +74,7 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
     <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col px-4 md:px-8">
       {welcome && <LoadingScreen welcome delayMs={0} label="Intrați în cont…" />}
       <header className="flex min-h-16 items-center py-2">
-        <Link href="/" aria-label="Collably, pagina principală">
+        <Link href="/" aria-label="Pairo, pagina principală">
           <BrandMark />
         </Link>
       </header>
@@ -82,7 +82,7 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
         <section className="flex flex-col gap-4">
           <h1 className="text-2xl font-semibold text-balance">Influencerii potriviți pentru afacerea dumneavoastră, în câteva secunde.</h1>
           <p className="text-lg text-muted-foreground">
-            Scrieți ce vă trebuie. Collably găsește influencerii potriviți, explică de ce și negociază oferta pentru dumneavoastră.
+            Scrieți ce vă trebuie. Pairo găsește influencerii potriviți, explică de ce și negociază oferta pentru dumneavoastră.
           </p>
         </section>
 

@@ -4,22 +4,22 @@ import { CONSUMER_LINKS, OPERATOR, SAL_PICTOGRAM, type LegalDoc } from "./types"
 export const TERMS: LegalDoc = {
   title: "Termeni și condiții",
   intro:
-    "Acești termeni stabilesc regulile de folosire a platformei Collably, atât pentru creatori, artiști și videografi, cât și pentru firme și organizatori de evenimente. Prin crearea unui cont, confirmați că i-ați citit și că îi acceptați.",
+    "Acești termeni stabilesc regulile de folosire a platformei Pairo, atât pentru creatori, artiști și videografi, cât și pentru firme și organizatori de evenimente. Prin crearea unui cont, confirmați că i-ați citit și că îi acceptați.",
   sections: [
     {
       id: "operator",
       heading: "1. Cine suntem",
       body: [
-        `Platforma Collably este operată de ${OPERATOR.name}, ${OPERATOR.ids}, cu sediul în ${OPERATOR.address}.`,
+        `Platforma Pairo este operată de ${OPERATOR.name}, ${OPERATOR.ids}, cu sediul în ${OPERATOR.address}.`,
         `Ne puteți scrie oricând la ${OPERATOR.email}.`,
       ],
     },
     {
       id: "serviciu",
-      heading: "2. Ce face Collably",
+      heading: "2. Ce face Pairo",
       body: [
-        "Collably pune în legătură firme și evenimente cu creatori, artiști și videografi pentru colaborări plătite. Platforma recomandă potriviri, ajută la scrierea ofertelor și ține banii până la livrare.",
-        "Collably este un intermediar. Contractul de colaborare se încheie direct între firmă și creator, în momentul în care oferta este acceptată. Collably nu este angajatorul, agentul sau impresarul niciunei părți.",
+        "Pairo pune în legătură firme și evenimente cu creatori, artiști și videografi pentru colaborări plătite. Platforma recomandă potriviri, ajută la scrierea ofertelor și ține banii până la livrare.",
+        "Pairo este un intermediar. Contractul de colaborare se încheie direct între firmă și creator, în momentul în care oferta este acceptată. Pairo nu este angajatorul, agentul sau impresarul niciunei părți.",
       ],
     },
     {
@@ -55,9 +55,9 @@ export const TERMS: LegalDoc = {
       id: "plati",
       heading: "6. Plăți, comision și eliberarea banilor",
       items: [
-        "Firma plătește prețul creatorului plus comisionul Collably: 10% pe planul Start și 7% pe planul Pro. Comisionul apare pe un rând separat înainte de plată.",
-        "Creatorul primește prețul întreg. Collably nu reține nimic din prețul creatorului.",
-        `Plata se face prin ${OPERATOR.payments}. Collably nu stochează datele cardului.`,
+        "Firma plătește prețul creatorului plus comisionul Pairo: 10% pe planul Start și 7% pe planul Pro. Comisionul apare pe un rând separat înainte de plată.",
+        "Creatorul primește prețul întreg. Pairo nu reține nimic din prețul creatorului.",
+        `Plata se face prin ${OPERATOR.payments}. Pairo nu stochează datele cardului.`,
         "Banii rămân blocați până la livrare. Se eliberează când firma confirmă livrarea sau automat la 7 zile după livrare, dacă firma nu a cerut revizia sau nu a deschis o dispută.",
         "După plată, colaborarea nu mai poate fi anulată unilateral. Neînțelegerile se rezolvă prin revizie sau dispută.",
         "În prototipul prezentat la HackStage 2026, plățile sunt simulate și nu se mută bani reali.",
@@ -97,7 +97,7 @@ export const TERMS: LegalDoc = {
       heading: "10. Drepturile asupra conținutului",
       body: [
         "Creatorul păstrează drepturile de autor asupra conținutului său. Firma primește dreptul de folosire stabilit în ofertă (canale, durată, folosire în reclame).",
-        "Prin publicarea profilului, ne permiteți să afișăm informațiile din profil altor utilizatori, doar pentru potriviri și colaborări. Numele Collably, logo-ul și designul aplicației ne aparțin.",
+        "Prin publicarea profilului, ne permiteți să afișăm informațiile din profil altor utilizatori, doar pentru potriviri și colaborări. Numele Pairo, logo-ul și designul aplicației ne aparțin.",
       ],
     },
     {

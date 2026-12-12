@@ -16,8 +16,8 @@ export type ProfileCollab = CollabResult & { partnerName: string; partnerHref: s
 export type ReviewSummary = { average: number | null; count: number; byStars: Record<Stars, number> };
 
 export type TrustLevel = "proven" | "growing" | "new";
-/** `collably` = Collably saw it happen; `declared` = typed in by the profile owner, not checked. */
-export type TrustFact = { text: string; source: "collably" | "declared" };
+/** `pairo` = Pairo saw it happen; `declared` = typed in by the profile owner, not checked. */
+export type TrustFact = { text: string; source: "pairo" | "declared" };
 export type Trust = { level: TrustLevel; facts: TrustFact[] };
 
 type Common = { id: string; name: string; city: string; results: Results; collabs: ProfileCollab[]; reviews: ReviewSummary; trust: Trust };
@@ -54,7 +54,7 @@ export type BusinessProfileView = Common & {
 };
 
 /** The rule shown under the badge. Followers never count: they are declared. */
-export const TRUST_RULE = "Calculat din colaborările încheiate prin Collably și din notele primite după ele, nu din urmăritori.";
+export const TRUST_RULE = "Calculat din colaborările încheiate prin Pairo și din notele primite după ele, nu din urmăritori.";
 export const PROVEN_MIN_COLLABS = 3;
 export const PROVEN_MIN_AVERAGE = 4.5;
 
@@ -95,11 +95,11 @@ export function creatorProfileView(id: string): CreatorProfileView | null {
   const rankIndex = proven.findIndex((r) => r.id === id);
   const repeat = new Set(collabs.map((x) => x.partnerName).filter((n, i, all) => all.indexOf(n) !== i)).size;
   const facts: TrustFact[] = [
-    ...(collabs.length ? [{ text: `${word(collabs.length, "colaborare încheiată", "colaborări încheiate")} prin Collably`, source: "collably" as const }] : []),
-    ...(ratingText(reviews, "firme") ? [{ text: ratingText(reviews, "firme")!, source: "collably" as const }] : []),
-    ...(repeat ? [{ text: `${word(repeat, "firmă a revenit", "firme au revenit")} pentru încă o colaborare`, source: "collably" as const }] : []),
-    ...(collabs.length ? [{ text: "Vânzările sunt numărate cu codul de reducere al fiecărei colaborări", source: "collably" as const }] : []),
-    { text: "Plata stă la Collably până la livrare și se eliberează după verificare", source: "collably" },
+    ...(collabs.length ? [{ text: `${word(collabs.length, "colaborare încheiată", "colaborări încheiate")} prin Pairo`, source: "pairo" as const }] : []),
+    ...(ratingText(reviews, "firme") ? [{ text: ratingText(reviews, "firme")!, source: "pairo" as const }] : []),
+    ...(repeat ? [{ text: `${word(repeat, "firmă a revenit", "firme au revenit")} pentru încă o colaborare`, source: "pairo" as const }] : []),
+    ...(collabs.length ? [{ text: "Vânzările sunt numărate cu codul de reducere al fiecărei colaborări", source: "pairo" as const }] : []),
+    { text: "Plata stă la Pairo până la livrare și se eliberează după verificare", source: "pairo" },
     { text: "Urmăritorii și engagementul sunt declarate de creator", source: "declared" },
   ];
   return {
@@ -127,9 +127,9 @@ export function businessProfileView(id: string): BusinessProfileView | null {
   const basketLei = AVERAGE_BASKET[b.name] ?? null;
   const bestCollab = collabs.reduce<ProfileCollab | null>((best, x) => ((x.roas ?? 0) > (best?.roas ?? 0) ? x : best), null);
   const facts: TrustFact[] = [
-    ...(collabs.length ? [{ text: `${word(collabs.length, "colaborare plătită", "colaborări plătite")} prin Collably, cu ${word(creators.size, "creator", "creatori")}`, source: "collably" as const }] : []),
-    ...(ratingText(reviews, "creatori") ? [{ text: ratingText(reviews, "creatori")!, source: "collably" as const }] : []),
-    { text: "Banii pentru fiecare colaborare stau la Collably până la livrare: creatorul e plătit sigur", source: "collably" },
+    ...(collabs.length ? [{ text: `${word(collabs.length, "colaborare plătită", "colaborări plătite")} prin Pairo, cu ${word(creators.size, "creator", "creatori")}`, source: "pairo" as const }] : []),
+    ...(ratingText(reviews, "creatori") ? [{ text: ratingText(reviews, "creatori")!, source: "pairo" as const }] : []),
+    { text: "Banii pentru fiecare colaborare stau la Pairo până la livrare: creatorul e plătit sigur", source: "pairo" },
     ...(basketLei ? [{ text: `Coșul mediu (${basketLei.toLocaleString("ro-RO")} lei), din care calculăm banii aduși, e declarat de firmă`, source: "declared" as const }] : []),
   ];
   return {

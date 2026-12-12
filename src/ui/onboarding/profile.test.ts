@@ -5,7 +5,7 @@ import { suggestPrice } from "./price";
 import { guessNiche } from "./niche-guess";
 import { buildProfile, categoryOf, nameFromEmail } from "./profile";
 
-const base: Answers = { ...EMPTY_ANSWERS, email: "ana.pop@demo.collably.ro", city: "Botoșani" };
+const base: Answers = { ...EMPTY_ANSWERS, email: "ana.pop@demo.pairo.ro", city: "Botoșani" };
 
 const FILLED: Record<Role, Answers> = {
   creator: {
@@ -153,5 +153,5 @@ describe("prefilled price stays inside the RO grid (docs/MARKET.md)", () => {
 });
 
 it("display name comes from the email", () => {
-  expect(nameFromEmail("ana.pop@demo.collably.ro")).toBe("Ana Pop");
+  expect(nameFromEmail("ana.pop@demo.pairo.ro")).toBe("Ana Pop");
 });

@@ -10,7 +10,7 @@ import { Portrait } from "./portrait";
 import { swipe, useSwipe, type ChatMessage } from "./store";
 import styles from "./chat.module.css";
 
-const OPEN_EVENT = "collably:chat";
+const OPEN_EVENT = "pairo:chat";
 const SELLERS = ["creator", "artist", "videographer"];
 
 /** Opens the dock on one conversation (from a "Mesaj" button anywhere). */

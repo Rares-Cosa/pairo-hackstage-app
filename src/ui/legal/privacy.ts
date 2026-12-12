@@ -4,7 +4,7 @@ import { OPERATOR, type LegalDoc } from "./types";
 export const PRIVACY: LegalDoc = {
   title: "Politica de confidențialitate",
   intro:
-    "Aici explicăm ce date personale prelucrăm când folosiți Collably, de ce le prelucrăm, cât timp le păstrăm și ce drepturi aveți. Prelucrăm doar datele de care avem nevoie pentru potriviri și colaborări. Nu vindem date personale.",
+    "Aici explicăm ce date personale prelucrăm când folosiți Pairo, de ce le prelucrăm, cât timp le păstrăm și ce drepturi aveți. Prelucrăm doar datele de care avem nevoie pentru potriviri și colaborări. Nu vindem date personale.",
   sections: [
     {
       id: "operator",
@@ -91,7 +91,7 @@ export const PRIVACY: LegalDoc = {
     {
       id: "minori",
       heading: "10. Minori",
-      body: ["Collably nu este destinată persoanelor sub 18 ani. Dacă aflăm că un cont aparține unui minor, îl închidem și ștergem datele."],
+      body: ["Pairo nu este destinată persoanelor sub 18 ani. Dacă aflăm că un cont aparține unui minor, îl închidem și ștergem datele."],
     },
     {
       id: "modificari",
