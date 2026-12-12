@@ -10,7 +10,8 @@ import { BUDGET_BANDS } from "@contract/onboarding";
 import { QUICK_CITIES } from "./cities";
 import { BUDGET_LABELS, GOAL_LABELS, METRIC_LABELS, NICHE_LABELS, OFFERING_LABELS, REACH_LABELS } from "./labels";
 import { Chip, CityPicker, Field, Group, TextInput } from "./parts";
-import { AgeGender, HandleRow } from "./steps-creator";
+import { AgeGender } from "./steps-creator";
+import { HandleRow } from "./steps-platforms";
 import { toggle, type StepScreens } from "./steps-shared";
 
 /** Up to 3 profiles next to the site (contract allows 4 socials; Rafael: site + up to 3). */
