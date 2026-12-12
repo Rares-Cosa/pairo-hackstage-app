@@ -88,7 +88,7 @@ src/
   api/                 ← server logic: db.ts, ai.ts, domain code (owner: api)
 db/migrations/         ← NNNN_name.sql, applied in order on startup (owner: api)
 demo/                  ← demo script, seed data marked as demo (owner: demo)
-docs/                  ← PRODUCT.md, DECISIONS.md, AI-TOOLS.md (disclosure list)
+docs/                  ← PRODUCT.md, DECISIONS.md, MARKET.md (sourced figures), AI-TOOLS.md (disclosure list)
 design-rules.json      ← design budget read by the audit scripts
 ```
 

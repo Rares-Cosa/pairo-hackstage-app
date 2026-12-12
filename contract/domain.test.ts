@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CreateProfileRequest, LoginRequest, MatchRequest, ParseBriefResponse } from "./api";
+import { CreateProfileRequest, LoginRequest, MatchRequest, ParseBriefResponse, PriceAdviceRequest } from "./api";
 import { BriefInput, Match } from "./domain";
 
 // Fictional example (hackathon rule: no real people or companies).
@@ -88,6 +88,10 @@ describe("matching and auth", () => {
       missing: ["budget", "platforms"],
     });
     expect(result.success).toBe(true);
+  });
+
+  it("asks for price advice without usage rights by default", () => {
+    expect(PriceAdviceRequest.parse({ deliverable: "reel-short-video" }).usageRights).toBe(false);
   });
 
   it("logs in with email and role only", () => {

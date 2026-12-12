@@ -11,6 +11,13 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — Market figures in `docs/MARKET.md`; price advice knows about usage rights
+- Sourced RO/EU figures for the pitch (✓ seen in source, ~ to verify).
+- Seed prices must stay in the real RO grid (nano 300–750 lei, micro 750–2,250 lei per post).
+- `PriceAdviceRequest.usageRights` + `USAGE_RIGHTS_SURCHARGE` (+30–50%).
+**Vote:** Architect ✅ one constant, one flag · Tester ✅ default tested · Security ✅ no new input risk · Business ✅ real prices make the demo credible · User ✅ creators see what rights are worth · Pitch ✅ sourced numbers for the business score → **6/6**
+**Note:** competitors stay unnamed (Rafael); the "below marketplace fees" line is used only once its figure is verified.
+
 ## 2026-12-12 — Contract v3: Rafael's round 2 (offer terms, revision/dispute, auto-release, reviews, plans, free-text brief)
 - `engagementRate` required (no "unknown" band).
 - `BriefDraft` + `POST /api/briefs/parse`: free text → AI extracts fields, `missing` lists what to ask.

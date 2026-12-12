@@ -103,7 +103,11 @@ export const PitchRequest = z.object({ briefId: z.string(), creatorId: z.string(
 export const PitchResponse = z.object({ pitch: Pitch });
 
 /** POST /api/price-advice — formula range (followers × engagement × deliverable) + AI explanation, for the logged-in creator. */
-export const PriceAdviceRequest = z.object({ deliverable: PriceAdvice.shape.deliverable });
+export const PriceAdviceRequest = z.object({
+  deliverable: PriceAdvice.shape.deliverable,
+  /** Include ad usage rights: the range gets +30–50% (`USAGE_RIGHTS_SURCHARGE`). */
+  usageRights: z.boolean().default(false),
+});
 export const PriceAdviceResponse = z.object({ advice: PriceAdvice });
 
 // ── Offers (simulated payment) ────────────────────────────────────────────────
@@ -139,7 +143,7 @@ export type ExplainResponse = z.infer<typeof ExplainResponse>;
 export type OpportunityResponse = z.infer<typeof OpportunityResponse>;
 export type PitchRequest = z.infer<typeof PitchRequest>;
 export type PitchResponse = z.infer<typeof PitchResponse>;
-export type PriceAdviceRequest = z.infer<typeof PriceAdviceRequest>;
+export type PriceAdviceRequest = z.input<typeof PriceAdviceRequest>;
 export type PriceAdviceResponse = z.infer<typeof PriceAdviceResponse>;
 export type CreateOfferRequest = z.input<typeof CreateOfferRequest>;
 export type OfferList = z.infer<typeof OfferList>;

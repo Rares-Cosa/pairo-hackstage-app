@@ -68,6 +68,9 @@ Small businesses can't find creators who fit them, and small creators can't find
 
 The full screen map, API, data and demo script: the skeleton page (link in `docs/DECISIONS.md`). The exact shapes: `contract/domain.ts`.
 
+## Market
+Figures with sources, pitch lines and the price grid for the seed data: [MARKET.md](MARKET.md). Items marked ~ are verified by hand before the pitch.
+
 ## Team roles
 - **Product + Backend + Pitch:** server, database, AI matching, final pitch (Rafael).
 - **Frontend:** pages, questionnaire screens, dashboard.

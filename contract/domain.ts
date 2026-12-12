@@ -203,6 +203,9 @@ export const Suggestion = z.object({
   resultCount: z.number().int().min(1),
 });
 
+/** Ad usage rights add 30–50% to a creator's price (RO market, docs/MARKET.md). Used by the price advice formula. */
+export const USAGE_RIGHTS_SURCHARGE = { min: 0.3, max: 0.5 } as const;
+
 /** Price advice for a creator: the range comes from a formula (followers × engagement × deliverable), AI explains it. */
 export const PriceAdvice = z.object({
   deliverable: Deliverable,
