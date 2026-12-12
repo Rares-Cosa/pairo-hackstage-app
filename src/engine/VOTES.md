@@ -30,4 +30,16 @@ Not repeated here (already in `src/api/ai-runs.ts`): the 4 s timeout, the input_
 | `moneyChecks` / `canApprove` / `checksSummary` | ✅ same shape as e5's mock, so it is a swap | ✅ 5 tests (budget, under price, booked, AI warning) | ❌→✅ first draft let the AI risk vote block alone: an AI could then hold a payment hostage. Changed: AI = `advisory` warning only, rules keep the veto | ✅ commission counted in the budget | ✅ "3/3 verificări ok" | ✅ | 6/6 after the change |
 | `needsChecks` | ✅ | ✅ | ✅ votes only on money or irreversible actions (Rafael) | ✅ | ✅ no vote noise elsewhere | ✅ | 6/6 |
 
+## M10 — Connector fixtures + analysis (`connectors/fixtures.ts`, `connectors/analysis.ts`, tests `analysis.test.ts`)
+
+Designed only: no OAuth, no live call. The fixtures are FICTIONAL (bz-01 "Pasul Sneakers"), `source: "demo-fixture"`, shaped like the documented responses.
+
+| Function | Arch | Test | Sec | Biz | User | Pitch | Result |
+|---|---|---|---|---|---|---|---|
+| fixtures (GBP, Meta insights, Ad Library, Instagram) | ✅ real shapes, so a real connector swaps in without touching the analysis | ✅ self-consistency test (average, count) | ✅ fictional, no real page or person, nothing fetched | ✅ | ✅ | ✅ "the analysis fills itself" | 6/6 |
+| `reviewStats` | ✅ counts only; the AI summary stays in M3 | ✅ caught "preturi" ⊃ "retur": stems now match at word start | ✅ no AI, so review text cannot inject anything | ✅ | ❌→✅ first draft counted "calitate bună, dar livrarea a durat" as praise for delivery; now judged per clause | ✅ | 6/6 after the change |
+| `adsByRegion` / `misplacedBudget` | ✅ | ✅ | ✅ advice only, never changes ads | ✅ "Bucharest: 900 lei per sale vs 162 average" | ✅ | ✅ | 6/6 |
+| `activeAds` | ✅ | ✅ | ✅ own page only, competitors never shown | ✅ | ✅ | ✅ | 6/6 |
+| `zonePotential` | ✅ uses onboarding `topCities` | ✅ | ✅ | ✅ | ✅ "Iași: 18% of followers, only 2 creators" | ✅ | 6/6 |
+
 Not checked: real-device speed in the browser (the engine runs on the server in `api`).
