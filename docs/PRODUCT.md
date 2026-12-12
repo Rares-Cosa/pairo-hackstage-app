@@ -63,6 +63,23 @@ Small businesses can't find creators who fit them, and small creators can't find
 - Discount code + unique link per collaboration. Pro commission **7%** (confirmed).
 - The demo is presented by two people (one talks, one clicks): problem 30 s → live demo 2 min → money → market.
 
+## Rounds 13–16 (Rafael, 12.12.2026 — binding)
+- **Location:** a local brief also matches a creator from another city when the brief's city is in their `audience.topCities` (top 3), with location points for it. No audience cities → only the creator's own city counts.
+- **Campaign refusal:** if a party declines, AI proposes the next one from the list with the same amount; the business approves the replacement.
+- **Release:** in the demo the business confirms by hand; the 7-day auto-release shows as text with the date.
+- **Tie-break:** equal score and price → more estimated views (followers × reach rate) first.
+- **Design:** electric-blue accent, light theme, coloured initials instead of photos. The match card shows without a click: score + 2 reasons, price + "peste buget", style % + palette, estimated views + engagement.
+- **Modules:** the artist (DJ) has no dashboard of their own (results + offer only); an event is a business's brief. Counter-offers only through the AI agent. The **pre-post check (M6) is in the demo** (caption + cover → AI checks must-say / never-say / ad mark / tone / colours). Notifications: a bell in the app.
+- **Branches and demo:** Rareș and Tudor work in Rareș's repo on their own branches (`rares/*`, `tudor/*`); `main/` brings them in and merges them; `sales379` stays Rafael's only (no invites). The demo runs **locally on the laptop**. **Code freeze 3 hours before the demo**; tag `demo-final` on `main`.
+
+## Onboarding (Rafael, 12.12.2026 — binding)
+Clicks only, one question per screen, under 60 s. Constants: `contract/onboarding.ts`.
+- **Creator (6):** city · platforms + followers (<5k · 5–15k · 15–50k · 50–150k · 150k+) · likes + comments on a usual post (the **rate** is stored = interactions ÷ followers; the band is only a label) · niches (max 3) · **"Cine te urmărește?" (optional, "Sari peste")**: age, mostly women / men / mixed, **the audience's cities (up to 3, the creator's city prefilled)** · deliverables with the price prefilled from the formula.
+- **Business (5):** name + industry · local / national / international (+ city when local) · **at most 2 goals** · budget band (<300 · 300–750 · 750–2,250 · 2,250–5,000 · 5,000+ lei) · typical customer (optional; the same question feeds the M3 persona).
+- **Videographer (5):** city + travel km · what they film · equipment · prices clip / half day / day · delivery days.
+- **End screen:** the computed category — nano <10k · micro 10–100k · mid 100–500k · macro 500k+; community <1% · 1–3% active · 3–6% very active · >6% exceptional; + main niche + city. It also runs **"Analizează automat"** for the style (M6) from the answers (+ the profile link if given, stored only, never fetched in the demo): fields marked `ai` with a confidence, editable any time, never overwriting what the person wrote.
+- Left out of onboarding: bio, display name (from the email), style editing, portfolio.
+
 ## New modules (Rafael, 12.12.2026)
 M1 campaign ideas · M2 videographer · M3 business insight · M4 AI ↔ AI negotiation · M5 collaboration KPI · M6 style match.
 Design, demo build order and cut order: [MODULES.md](MODULES.md). The core flow below comes first.
@@ -98,5 +115,4 @@ Figures with sources, pitch lines and the price grid for the seed data: [MARKET.
 - (Commission and plans: see round 2 above — Free + Pro 99 lei, 10% paid by the business on top.)
 
 ## Still open
-- Accent colour (chosen on the first real screen).
 - Market figures for the pitch (real RO/EU sources, being collected).

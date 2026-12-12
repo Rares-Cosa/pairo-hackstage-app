@@ -85,6 +85,16 @@ export function isDueForAutoRelease(
   return now.getTime() - new Date(deliveredAt).getTime() >= AUTO_RELEASE_DAYS * 24 * 60 * 60 * 1000;
 }
 
+/**
+ * The day money would be released automatically (shown as text: "Se eliberează automat pe 19.12.2026").
+ * In the demo the business confirms by hand; this date is only displayed. Null before delivery.
+ */
+export function autoReleaseDate(offer: { history: { status: OfferStatus; at: string }[] }): string | null {
+  const deliveredAt = offer.history.findLast((step) => step.status === "delivered")?.at;
+  if (!deliveredAt) return null;
+  return new Date(new Date(deliveredAt).getTime() + AUTO_RELEASE_DAYS * 86_400_000).toISOString().slice(0, 10);
+}
+
 /** Commission in whole lei, paid by the business ON TOP of the creator's price. Rate depends on the business plan. */
 export function commissionFor(amount: number, plan: Plan): number {
   return Math.round(amount * PLANS[plan].commissionRate);
@@ -152,6 +162,13 @@ export const Campaign = z.object({
   allocations: z.array(Allocation).min(CAMPAIGN_CREATORS.min).max(CAMPAIGN_CREATORS.max),
   /** Filled when the business approves; empty before. */
   offerIds: z.array(z.string()).max(CAMPAIGN_CREATORS.max),
+  /**
+   * When a party declines (their agent says no), AI proposes the next one from the match list with the SAME amount;
+   * the business approves the replacement (`POST /api/campaigns/[id]/replacements`).
+   */
+  replacements: z
+    .array(z.object({ declinedId: z.string(), suggestedId: z.string(), amountLei: Lei, approved: z.boolean() }))
+    .default([]),
   createdAt: z.iso.datetime(),
 });
 

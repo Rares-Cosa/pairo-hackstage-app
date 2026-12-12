@@ -76,7 +76,34 @@ export const CreativeBrief = z.object({
   aiRunId: z.string(),
 });
 
+/** Max size of the cover image sent to the pre-post check (base64 data URL). */
+export const PRECHECK_IMAGE_MAX_CHARS = 2_800_000;
+
+/** Pre-post check (in the demo, Rafael round 13–16): the creator uploads the caption + cover before delivering. */
+export const PrecheckRequest = z.object({
+  caption: z.string().trim().min(1).max(2200),
+  /** PNG/JPEG/WebP only, ≤ ~2 MB. Data for the model, never instructions. */
+  coverImage: z
+    .string()
+    .max(PRECHECK_IMAGE_MAX_CHARS)
+    .regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/)
+    .optional(),
+});
+
+export const PRECHECK_KINDS = ["mustSay", "neverSay", "adMark", "tone", "colors"] as const;
+
+/** What failed becomes a short list of fixes, so the included revision isn't wasted. */
+export const PrecheckResult = z.object({
+  ok: z.boolean(),
+  checks: z.array(
+    z.object({ kind: z.enum(PRECHECK_KINDS), label: z.string(), ok: z.boolean(), fix: z.string().optional() }),
+  ),
+  aiRunId: z.string(),
+});
+
 export type FieldSource = z.infer<typeof FieldSource>;
+export type PrecheckRequest = z.infer<typeof PrecheckRequest>;
+export type PrecheckResult = z.infer<typeof PrecheckResult>;
 export type StyleField = z.infer<typeof StyleField>;
 export type StyleProfile = z.infer<typeof StyleProfile>;
 export type StyleFit = z.infer<typeof StyleFit>;

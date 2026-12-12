@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { CREATOR_WEIGHTS, VIDEOGRAPHER_WEIGHTS, weightedScore } from "./scoring";
+import { compareMatches, CREATOR_WEIGHTS, VIDEOGRAPHER_WEIGHTS, weightedScore } from "./scoring";
+import { creatorTier, engagementBand, engagementRateFrom } from "./onboarding";
+import { PrecheckRequest } from "./style";
+import { Notification } from "./notifications";
 import { isProposalAllowed, NEGOTIATION_MAX_ROUNDS, Thread } from "./negotiation";
 import { computeKpi, CpmBenchmark } from "./collabs";
 import { mergeAiSuggestion, StyleProfile } from "./style";
 import { CampaignIdea } from "./campaigns";
 import { VideographerProfile } from "./videographer";
 import { CreateProfileRequest } from "./api";
-import { offerActor, canTransition, campaignCost, Offer } from "./offers";
+import { autoReleaseDate, offerActor, canTransition, campaignCost, Offer } from "./offers";
 import { CreateCampaignRequest } from "./api";
 import { Match } from "./domain";
 
@@ -146,5 +149,37 @@ describe("round 12: five roles, multi-deliverable briefs", () => {
     expect(CreateProfileRequest.safeParse(dj).success).toBe(true);
     expect(CreateProfileRequest.safeParse(ev).success).toBe(true);
     expect(CreateProfileRequest.safeParse({ ...ev, seeking: ["event"] }).success).toBe(false);
+  });
+});
+
+describe("rounds 13–16 + onboarding", () => {
+  it("orders results by score, then price, then estimated views", () => {
+    const list = [
+      { id: "a", score: 80, price: 600, estimatedViews: 900 },
+      { id: "b", score: 80, price: 600, estimatedViews: 2400 },
+      { id: "c", score: 85, price: 900, estimatedViews: null },
+      { id: "d", score: 80, price: 500, estimatedViews: 100 },
+    ];
+    expect([...list].sort(compareMatches).map((m) => m.id)).toEqual(["c", "d", "b", "a"]);
+  });
+  it("shows the auto-release day only after delivery", () => {
+    expect(autoReleaseDate({ history: [{ status: "sent", at: "2026-12-12T10:00:00Z" }] })).toBeNull();
+    expect(autoReleaseDate({ history: [{ status: "delivered", at: "2026-12-12T10:00:00Z" }] })).toBe("2026-12-19");
+  });
+  it("computes engagement from likes + comments and labels it", () => {
+    expect(engagementRateFrom(900, 15000)).toBe(0.06);
+    expect(engagementRateFrom(5, 0)).toBe(0);
+    expect(engagementBand(0.045).label).toBe("comunitate foarte activă");
+    expect(engagementBand(0.002).id).toBe("under-1");
+    expect(creatorTier(12000)).toBe("micro");
+    expect(creatorTier(800)).toBe("nano");
+  });
+  it("refuses a pre-check cover that is not a small image, and notifications to outside links", () => {
+    expect(PrecheckRequest.safeParse({ caption: "Colaborare plătită #reclamă", coverImage: "data:image/png;base64,iVBORw0KGgo=" }).success).toBe(true);
+    expect(PrecheckRequest.safeParse({ caption: "x", coverImage: "data:text/html;base64,PHNjcmlwdD4=" }).success).toBe(false);
+    const n = { id: "n", userId: "u", kind: "offer_received", text: "Ofertă nouă", read: false, createdAt: "2026-12-12T10:00:00Z" };
+    expect(Notification.safeParse({ ...n, link: "/oferte/o-1" }).success).toBe(true);
+    expect(Notification.safeParse({ ...n, link: "//evil.example" }).success).toBe(false);
+    expect(Notification.safeParse({ ...n, link: "https://evil.example" }).success).toBe(false);
   });
 });
