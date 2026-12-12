@@ -9,10 +9,11 @@ export function insertBusiness(db: DatabaseSync, userId: string, profile: Busine
   const now = nowIso();
   db.prepare(
     `INSERT INTO businesses (id, user_id, name, industry, reach, city, country, budget_min, budget_max, plan, website,
-       created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       customer_age_range, customer_women_share, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).run(
     profile.id, userId, profile.name, profile.industry, profile.reach, profile.location.city,
-    profile.location.country, profile.budget.min, profile.budget.max, profile.plan, website ?? null, now, now,
+    profile.location.country, profile.budget.min, profile.budget.max, profile.plan, website ?? null,
+    profile.customer?.ageRange ?? null, profile.customer?.womenShare ?? null, now, now,
   );
   const goal = db.prepare("INSERT INTO business_goals (business_id, goal) VALUES (?, ?)");
   for (const g of profile.goals) goal.run(profile.id, g);
@@ -30,6 +31,7 @@ export function getBusiness(db: DatabaseSync, id: string): BusinessProfile | und
     reach: row.reach,
     location: { city: row.city, country: row.country },
     goals: goals.map((g) => g.goal),
+    customer: row.customer_age_range ? { ageRange: row.customer_age_range, womenShare: row.customer_women_share } : undefined,
     budget: { min: row.budget_min, max: row.budget_max },
     plan: row.plan,
   });

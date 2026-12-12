@@ -112,16 +112,19 @@ export async function generateStructured<S extends z.ZodType>(db: DatabaseSync, 
   }
   const aiRunId = newId();
   db.prepare(
-    `INSERT INTO ai_runs (id, prompt_id, model, input_ref, input_hash, source, reason, duration_ms, output, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  ).run(aiRunId, g.promptId, MODEL, g.inputRef ?? null, key, result.source, result.reason, Date.now() - started, result.raw, nowIso());
+    `INSERT INTO ai_runs (id, prompt_id, model, input_ref, input_hash, source, outcome, reason, duration_ms, output, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).run(
+    aiRunId, g.promptId, MODEL, g.inputRef ?? null, key, result.source, result.source === "ai" ? "ok" : "fallback",
+    result.reason, Date.now() - started, result.raw, nowIso(),
+  );
   return { value: result.value, aiRunId, source: result.source };
 }
 
 /** For data generated outside a live call (the seed's stored M3 report): still traceable in ai_runs. */
 export function recordStoredRun(db: DatabaseSync, id: string, promptId: string, inputRef: string): void {
   db.prepare(
-    `INSERT INTO ai_runs (id, prompt_id, model, input_ref, input_hash, source, reason, duration_ms, output, created_at)
-     VALUES (?, ?, 'seed', ?, ?, 'recorded', 'stored in the seed', 0, NULL, ?)`,
+    `INSERT INTO ai_runs (id, prompt_id, model, input_ref, input_hash, source, outcome, reason, duration_ms, output, created_at)
+     VALUES (?, ?, 'seed', ?, ?, 'recorded', 'fallback', 'stored in the seed', 0, NULL, ?)`,
   ).run(id, promptId, inputRef, `${promptId}:seed`, nowIso());
 }

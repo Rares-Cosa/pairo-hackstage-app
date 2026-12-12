@@ -41,7 +41,7 @@ export function migrate(db: DatabaseSync, dir: string = MIGRATIONS_DIR): string[
 export function openDb(file: string = DEFAULT_DB_FILE): DatabaseSync {
   if (file !== ":memory:") mkdirSync(path.dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
-  db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
+  db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;");
   migrate(db);
   return db;
 }
@@ -54,9 +54,13 @@ export function getDb(): DatabaseSync {
   return shared;
 }
 
-/** Runs `work` inside one transaction: all or nothing. */
+/**
+ * Runs `work` inside one write transaction (BEGIN IMMEDIATE: takes the write lock first, so a count + insert can't race).
+ * Inside an open transaction it just runs `work`: repos can be called from the seed loader and from services alike.
+ */
 export function transaction<T>(db: DatabaseSync, work: () => T): T {
-  db.exec("BEGIN");
+  if (db.isTransaction) return work();
+  db.exec("BEGIN IMMEDIATE");
   try {
     const result = work();
     db.exec("COMMIT");

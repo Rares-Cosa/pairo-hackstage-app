@@ -31,11 +31,12 @@ const SQL = readdirSync(DIR)
   .map((f) => readFileSync(path.join(DIR, f), "utf8"))
   .join("\n");
 
-/** The values of `CHECK (<column> IN (...))` inside `CREATE TABLE <table> (...)`. */
+/** The values of `CHECK (<column> IN (...))` in `CREATE TABLE <table> (...)` or an `ALTER TABLE … ADD COLUMN`. */
 function checkList(table: string, column: string): string[] {
   const start = SQL.indexOf(`CREATE TABLE ${table} (`);
   if (start < 0) throw new Error(`no table ${table}`);
-  const body = SQL.slice(start, SQL.indexOf("\n);", start));
+  const added = SQL.match(new RegExp(`ALTER TABLE ${table} ADD COLUMN ${column} [^\\n]*`))?.[0] ?? "";
+  const body = SQL.slice(start, SQL.indexOf("\n);", start)) + added;
   const match = body.match(new RegExp(`CHECK \\(${column} IN \\(([^)]*)\\)\\)`));
   if (!match?.[1]) throw new Error(`no CHECK list for ${table}.${column}`);
   return match[1].split(",").map((v) => v.trim().replace(/^'|'$/g, ""));
@@ -56,6 +57,8 @@ const EXPECTED: Record<string, readonly string[]> = {
   "businesses.industry": NICHES,
   "businesses.reach": REACHES,
   "businesses.plan": PLAN_IDS,
+  "businesses.customer_age_range": AGE_RANGES,
+  "email_skill_rules.niche": NICHES,
   "business_goals.goal": GOALS,
   "artists.kind": ARTIST_KINDS,
   "artist_genres.genre": MUSIC_GENRES,
@@ -92,6 +95,7 @@ const EXPECTED: Record<string, readonly string[]> = {
   "negotiation_messages.intent": NegotiationMessage.shape.intent.options,
   "collab_metrics.checkpoint": METRIC_CHECKPOINTS,
   "notifications.kind": NOTIFICATION_KINDS,
+  "ai_runs.source": ["ai", "recorded", "rule"],
 };
 
 describe("schema CHECK lists equal contract lists", () => {
@@ -112,7 +116,7 @@ describe("schema CHECK lists equal contract lists", () => {
   it("applies cleanly with foreign keys on", () => {
     const db = new DatabaseSync(":memory:");
     db.exec("PRAGMA foreign_keys = ON;");
-    expect(migrate(db, DIR).length).toBeGreaterThanOrEqual(4);
+    expect(migrate(db, DIR).length).toBeGreaterThanOrEqual(6);
     expect(db.prepare("PRAGMA foreign_key_check").all()).toEqual([]);
   });
 });

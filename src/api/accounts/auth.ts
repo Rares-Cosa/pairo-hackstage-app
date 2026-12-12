@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 import { Me, type LoginRequest } from "@contract/api";
 import type { Role } from "@contract/domain";
+import { transaction } from "../db";
 import { AppError, forbidden, unauthorized } from "../errors";
 import { newId, nowIso } from "../ids";
 import { profileIdForUser } from "../profiles";
@@ -17,25 +18,27 @@ function toMe(db: DatabaseSync, user: { id: string; email: string; role: Role })
 
 /** Passwordless demo login: finds or creates the account, opens a session. Returns the raw token for the cookie. */
 export function login(db: DatabaseSync, input: LoginRequest): { me: Me; token: string } {
-  const now = nowIso();
-  let user = db.prepare("SELECT id, email, role FROM users WHERE email = ?").get(input.email) as
-    | { id: string; email: string; role: Role }
-    | undefined;
-  if (user && user.role !== input.role) {
-    throw new AppError(409, "role_mismatch", "Acest email are deja un cont cu alt rol.");
-  }
-  if (!user) {
-    user = { id: newId(), email: input.email, role: input.role };
-    db.prepare("INSERT INTO users (id, email, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)").run(
-      user.id, user.email, user.role, now, now,
+  return transaction(db, () => {
+    const now = nowIso();
+    let user = db.prepare("SELECT id, email, role FROM users WHERE email = ?").get(input.email) as
+      | { id: string; email: string; role: Role }
+      | undefined;
+    if (user && user.role !== input.role) {
+      throw new AppError(409, "role_mismatch", "Acest email are deja un cont cu alt rol.");
+    }
+    if (!user) {
+      user = { id: newId(), email: input.email, role: input.role };
+      db.prepare("INSERT INTO users (id, email, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)").run(
+        user.id, user.email, user.role, now, now,
+      );
+    }
+    const token = randomBytes(32).toString("base64url");
+    const expires = new Date(Date.now() + SESSION_DAYS * 86_400_000).toISOString();
+    db.prepare("INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)").run(
+      hash(token), user.id, now, expires,
     );
-  }
-  const token = randomBytes(32).toString("base64url");
-  const expires = new Date(Date.now() + SESSION_DAYS * 86_400_000).toISOString();
-  db.prepare("INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)").run(
-    hash(token), user.id, now, expires,
-  );
-  return { me: toMe(db, user), token };
+    return { me: toMe(db, user), token };
+  });
 }
 
 function tokenFrom(request: Request): string | null {
