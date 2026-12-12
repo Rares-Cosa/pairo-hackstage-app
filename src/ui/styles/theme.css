@@ -1,5 +1,5 @@
 /* Generat de design-app/scripts/paleta.py — nu edita de mână; regenerează din accent.
-   Accent: #eb6a1c · neutru: rece · format: hex · nivel de contrast: normal · croma stărilor: max
+   Accent: #0A64FF · neutru: rece · format: hex · nivel de contrast: normal · croma stărilor: max
    Perechile X / X-foreground trec WCAG 2.2 AA (verificat cu contrast.py la generare).
    --<stare>-text = textul colorat pe fundal; --<stare>-soft = fundalul insignei/alertei. */
 
@@ -11,7 +11,7 @@
   --card-foreground: #262729;
   --popover: #FFFFFF;
   --popover-foreground: #262729;
-  --primary: #EB6A1C;
+  --primary: #0A64FF;
   --secondary: #EFEFF0;
   --secondary-foreground: #262729;
   --muted: #EFEFF0;
@@ -20,17 +20,17 @@
   --accent-foreground: #262729;
   --border: #D4D6D8;
   --input: #8D9195;
-  --ring: #D67748;
+  --ring: #4F8DFF;
   --sidebar: #F5F6F6;
   --sidebar-foreground: #262729;
-  --sidebar-primary: #EB6A1C;
+  --sidebar-primary: #0A64FF;
   --sidebar-accent: #E9E9EB;
   --sidebar-accent-foreground: #262729;
   --sidebar-border: #D4D6D8;
-  --sidebar-ring: #D67748;
-  --primary-foreground: #0E0C0A;
-  --primary-text: #B34B02;
-  --sidebar-primary-foreground: #0E0C0A;
+  --sidebar-ring: #4F8DFF;
+  --primary-foreground: #FFFFFF;
+  --primary-text: #1E63E2;
+  --sidebar-primary-foreground: #FFFFFF;
   --destructive: #D32E33;
   --destructive-foreground: #FFFFFF;
   --destructive-text: #C03B3A;
@@ -47,11 +47,11 @@
   --info-foreground: #FFFFFF;
   --info-text: #0E70AE;
   --info-soft: #E6F1FB;
-  --chart-1: #EB6A1C;
-  --chart-2: #3392DB;
-  --chart-3: #489E51;
-  --chart-4: #CE6CA4;
-  --chart-5: #A68A00;
+  --chart-1: #0A64FF;
+  --chart-2: #9E8D00;
+  --chart-3: #D66A8C;
+  --chart-4: #009CA6;
+  --chart-5: #AD76CF;
 }
 .dark {
   color-scheme: dark;
@@ -61,7 +61,7 @@
   --card-foreground: #E0E2E5;
   --popover: #161617;
   --popover-foreground: #E0E2E5;
-  --primary: #EB6A1C;
+  --primary: #0A64FF;
   --secondary: #1C1D1D;
   --secondary-foreground: #E0E2E5;
   --muted: #1C1D1D;
@@ -70,17 +70,17 @@
   --accent-foreground: #E0E2E5;
   --border: #313334;
   --input: #5D6165;
-  --ring: #9F450F;
+  --ring: #1F5AC8;
   --sidebar: #161617;
   --sidebar-foreground: #E0E2E5;
-  --sidebar-primary: #EB6A1C;
+  --sidebar-primary: #0A64FF;
   --sidebar-accent: #212223;
   --sidebar-accent-foreground: #E0E2E5;
   --sidebar-border: #313334;
-  --sidebar-ring: #9F450F;
-  --primary-foreground: #0E0C0A;
-  --primary-text: #EA7C44;
-  --sidebar-primary-foreground: #0E0C0A;
+  --sidebar-ring: #1F5AC8;
+  --primary-foreground: #FFFFFF;
+  --primary-text: #5B99FF;
+  --sidebar-primary-foreground: #FFFFFF;
   --destructive: #EA4747;
   --destructive-foreground: #0E0C0A;
   --destructive-text: #F86F68;
@@ -97,9 +97,9 @@
   --info-foreground: #0E0C0A;
   --info-text: #4CA0E2;
   --info-soft: #161E25;
-  --chart-1: #EB6A1C;
-  --chart-2: #0066AC;
-  --chart-3: #147327;
-  --chart-4: #9F417A;
-  --chart-5: #786100;
+  --chart-1: #0A64FF;
+  --chart-2: #726300;
+  --chart-3: #A63F63;
+  --chart-4: #006E76;
+  --chart-5: #824CA2;
 }
