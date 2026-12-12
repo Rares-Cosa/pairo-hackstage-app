@@ -5,7 +5,7 @@ Claude Code reads it through `CLAUDE.md` (which also says who writes where); Cur
 
 ## 1. The product in one line
 
-**Scoupl** — a web app that matches creators with businesses for brand partnerships: both sides answer a short click-based questionnaire, AI finds the best matches, explains why each fits, and drafts the pitch.
+**Collably** — a web app that matches creators with businesses for brand partnerships: both sides answer a short click-based questionnaire, AI finds the best matches, explains why each fits, and drafts the pitch.
 Built for HackStage.ai 2026. Details, roles and the flow: [docs/PRODUCT.md](docs/PRODUCT.md). Backlog: ClickUp → Features & Ideas.
 
 **Read `docs/PRODUCT.md` before building — its "Product decisions" section is Rafael's answers and is binding** (Romanian UI, lei, engagement-first matching, simulated payment, passwordless login).

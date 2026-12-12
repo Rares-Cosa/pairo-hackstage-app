@@ -11,6 +11,10 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — Renamed Scoupl → Collably
+Rafael: "da, redenumește în Collably". Docs, contract comments, package name and demo emails (`@demo.collably.test`) changed on main; `ui` and `api` rename in their zones (titles, brand mark, session cookie, db file). Routes and API unchanged. Older entries below keep the old name as history; applied migrations are not edited.
+**Vote:** decided by Rafael.
+
 ## 2026-12-12 — The 50 questions: contract additions
 `OVER_BUDGET_MAX_RATIO` (+50%) · `proposeAllocations` (each ≥ own price, rest by score, within budget incl. commissions) · `businessAgentMax` (+10%, never over the budget left) · `Thread.bestProposalLei` (status `stopped` = "Necesită decizia dvs.", no new status → no table rebuild) · `sumMetrics` (campaign total) · `MatchRequest` top 10 + filters · `CreatorPublic.pastCollabs` · `ApplyRequest.priceLei` + application draft route · `UpdatePersonasRequest` · `AiRunList` (internal page) · `contract/limits.ts` (10 calls/user/min, 5 USD/day — defaults, Rafael may change).
 **Vote:** Architect ✅ split and limits as pure functions, shared by ui and api · Tester ✅ split, agent max, totals tested · Security ✅ AI limits + daily ceiling; internal page team-only · Business ✅ nobody below their price; commission per offer · User ✅ · Pitch ✅ → **6/6**

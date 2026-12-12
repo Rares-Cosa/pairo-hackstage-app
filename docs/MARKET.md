@@ -36,7 +36,7 @@ Paintings / decor reference: Meta "art & collectibles" CPA **~172 lei** (global 
 **What it means (binding for M5 and the pitch):** at raw CPM a creator costs **3–8× more** than an ad. Never say "cheaper views".
 The collaboration card leads with **cost per sale** (discount code) → **cost per interaction** → **engagement (~3× brands)** → CPM last.
 The argument: the content stays the business's (usage rights) and can be boosted with ads at ~27 lei / 1,000. Creator figures are US/UK; RO is probably lower, but we have no RO micro-creator CPM.
-„O reclamă vă dă afișări. Un creator vă dă oameni care au încredere în el, plus clipul, pe care îl puteți promova apoi cu reclamă. Scoupl vă arată, pentru fiecare colaborare, cât v-a costat o vânzare, nu doar o afișare.”
+„O reclamă vă dă afișări. Un creator vă dă oameni care au încredere în el, plus clipul, pe care îl puteți promova apoi cu reclamă. Collably vă arată, pentru fiecare colaborare, cât v-a costat o vânzare, nu doar o afișare.”
 
 ## Pitch lines (Romanian, as spoken)
 1. „În România, influencer marketingul a ajuns la 121 de milioane de euro, iar 76% din postările sponsorizate vin deja de la creatori sub 50.000 de urmăritori.”

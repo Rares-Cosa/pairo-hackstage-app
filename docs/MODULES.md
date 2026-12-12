@@ -59,7 +59,7 @@ Then, on prepared (seeded) data:
 - New role `videographer`; in offers it is the delivering side (`offerActor`). `Match.partyRole` shows the "Videograf" label.
 
 ## M3 — AI business insight · `contract/insight.ts`
-- When a business creates its profile, Scoupl makes a report that then feeds matching.
+- When a business creates its profile, Collably makes a report that then feeds matching.
 - Inputs in the demo: 20–30 fictional reviews, presence fields in the profile, fictional engagement. Later, with the business's consent: Google Business Profile, Meta/TikTok APIs.
 - Output: 3-line summary · strengths and weaknesses by theme · online presence score 0–100 (formula) · own engagement vs the RO brand average 0.57% · segments · 1–2 personas (fictional name, age, city, platforms, interests, what convinces, what stops them) · recommendation (niches, audience, city, campaign types from M1).
 - Into matching: creators declare their **audience** (dominant age range, share of women, top 3 cities); persona ↔ audience is a score criterion with a clear reason ("audiența lui e 18–24, ca persona «Andrei, student»").

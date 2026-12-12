@@ -1,4 +1,4 @@
-# Scoupl — Brand Partnership Hackaton
+# Collably — Brand Partnership Hackaton
 
 AI that matches creators with brands that fit them, and drafts the pitch.
 

@@ -1,4 +1,4 @@
-# Scoupl — product
+# Collably — product
 
 > **Every AI and every teammate reads this before building.** The "Product decisions" section is Rafael's answers to the product questionnaire (12.12.2026). They are binding; changing one needs Rafael.
 
@@ -41,7 +41,7 @@ Small businesses can't find creators who fit them, and small creators can't find
 
 **Offer and money**
 - After the pitch: an **offer with payment inside the app**, **simulated** (no real money, no card data).
-- Payment steps: **paid → money held → delivered → released**, with **Scoupl's commission visible** on the offer.
+- Payment steps: **paid → money held → delivered → released**, with **Collably's commission visible** on the offer.
 - Business model: **commission per collaboration + subscription for businesses**.
 
 **Round 2 (Rafael, 12.12.2026 — binding, overrides round 1 where they differ)**
