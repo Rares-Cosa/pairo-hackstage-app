@@ -70,6 +70,24 @@ describe("onboarding → POST /api/profiles", () => {
     expect(built.body.audience).toBeUndefined();
   });
 
+  it("creator: the optional 'what I do' text goes into the bio, trimmed; empty is fine", () => {
+    const built = buildProfile("creator", { ...FILLED.creator, bio: "  Recenzii de sneakers în clipuri scurte  " });
+    if (!built.ok || built.body.role !== "creator") throw new Error("expected a creator body");
+    expect(built.body.bio).toBe("Recenzii de sneakers în clipuri scurte");
+    expect(buildProfile("creator", { ...FILLED.creator, bio: "" }).ok).toBe(true);
+    expect(buildProfile("creator", { ...FILLED.creator, bio: "x".repeat(281) }).ok).toBe(false);
+  });
+
+  it("business: its own words for the industry are kept and shown; a listed one is still needed", () => {
+    const answers = { ...FILLED.business, industryText: " Cafenea de specialitate " };
+    const built = buildProfile("business", answers);
+    if (!built.ok || built.body.role !== "business") throw new Error("expected a business body");
+    expect(built.body.industryText).toBe("Cafenea de specialitate");
+    expect(built.body.industry).toBe("sneakers-streetwear");
+    expect(categoryOf("business", answers).facts).toContain("Cafenea de specialitate");
+    expect(missing("company", { ...answers, industry: null }, "business")).toMatch(/cel mai apropiat/);
+  });
+
   it("business: at most 2 goals, the city is always asked", () => {
     expect(missing("reach", { ...FILLED.business, reach: "national", city: "" }, "business")).not.toBeNull();
     expect(buildProfile("business", { ...FILLED.business, goals: ["sales", "awareness", "product-launch"] }).ok).toBe(false);

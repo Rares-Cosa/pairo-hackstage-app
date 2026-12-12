@@ -19,6 +19,7 @@ import {
   ParseBriefResponse,
   StyleFitResponse,
   type CreateCampaignRequest,
+  type SignupRole,
 } from "@contract/api";
 import { Brief, BusinessProfile, CreatorPublic, type BriefInput, type PartyRole, type Role } from "@contract/domain";
 import { Offer, type OfferStatus } from "@contract/offers";
@@ -57,7 +58,7 @@ async function request<S extends z.ZodType>(schema: S, path: string, method = "G
 /** Mock path: same schema, a realistic delay, and the same error type. */
 async function mocked<S extends z.ZodType>(schema: S, delayMs: number, produce: () => unknown): Promise<z.infer<S>> {
   await wait(delayMs);
-  const parsed = schema.safeParse(produce());
+  const parsed = schema.safeParse(await produce());
   if (!parsed.success) throw new ApiClientError("bad_fixture", BAD_RESPONSE_ERROR);
   return parsed.data;
 }
@@ -69,8 +70,13 @@ const PARTY_SCHEMA = { creator: CreatorPublic, videographer: VideographerProfile
 const PARTY_PATH = { creator: "creators", videographer: "videographers", artist: "artists" } as const;
 
 export const api = {
+  /** Demo accounts only: passwordless (the api refuses any other email). */
   login: (email: string, role: Role) =>
     USE_MOCK ? mocked(Me, 300, () => mock.login(email, role)) : post(Me, "/api/auth/login", { email, role }),
+  signIn: (email: string, password: string) =>
+    USE_MOCK ? mocked(Me, 300, () => mock.signIn(email, password)) : post(Me, "/api/auth/login", { email, password }),
+  register: (email: string, password: string, role: SignupRole) =>
+    USE_MOCK ? mocked(Me, 300, () => mock.register(email, password, role)) : post(Me, "/api/auth/register", { email, password, role }),
   me: () => (USE_MOCK ? mocked(Me, 0, mock.me) : request(Me, "/api/me")),
   logout: () => (USE_MOCK ? mocked(z.void(), 0, mock.logout) : request(z.null(), "/api/auth/logout", "POST").then(() => undefined)),
 

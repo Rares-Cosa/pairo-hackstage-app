@@ -5,9 +5,9 @@
  * Layout and motion follow the approved Collably prototype (_landing-local/app.html).
  */
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { SIGNUP_ROLES } from "@contract/api";
 import type { Role } from "@contract/domain";
-import { ROLES } from "@contract/domain";
 import { currentUser } from "./api";
 import { Signup } from "./signup";
 import { EndScreen } from "./EndScreen";
@@ -22,32 +22,16 @@ import type { StepProps, StepScreen, StepScreens } from "./steps-shared";
 const SCREENS: StepScreens = { ...CREATOR_SCREENS, ...BUSINESS_SCREENS, ...OTHER_SCREENS };
 const STORE = "collably-onboarding";
 
-/** The landing's role links say "brand"; the contract says "business". */
+/**
+ * The landing's role links say "brand"; the contract says "business". Only the sign-up roles (influencer,
+ * business) are taken from the link; any other role comes from the logged-in account.
+ */
 export function roleFrom(param: string | undefined): Role | null {
   if (param === "brand") return "business";
-  return (ROLES as readonly string[]).includes(param ?? "") ? (param as Role) : null;
+  return (SIGNUP_ROLES as readonly string[]).includes(param ?? "") ? (param as Role) : null;
 }
 
 export const toneFor = (role: Role): Tone => (role === "creator" || role === "event" ? "coral" : "violet");
-
-const LITE_KEY = "collably-lite";
-const subscribeLite = (onChange: () => void) => {
-  window.addEventListener("collably-lite", onChange);
-  return () => window.removeEventListener("collably-lite", onChange);
-};
-
-/** "Mod ușor": no motion, remembered in the browser (shared with the landing's prototype key). */
-function useLite() {
-  const lite = useSyncExternalStore(subscribeLite, () => localStorage.getItem(LITE_KEY) === "1", () => false);
-  useEffect(() => {
-    document.documentElement.classList.toggle("ob-lite", lite);
-  }, [lite]);
-  const toggleLite = () => {
-    localStorage.setItem(LITE_KEY, lite ? "0" : "1");
-    window.dispatchEvent(new Event("collably-lite"));
-  };
-  return { lite, toggleLite };
-}
 
 export function Onboarding({ roleParam }: { roleParam?: string }) {
   const [role, setRole] = useState<Role | null>(roleFrom(roleParam));
@@ -57,7 +41,6 @@ export function Onboarding({ roleParam }: { roleParam?: string }) {
   const [hintText, setHintText] = useState("");
   const [motion, setMotion] = useState<"fwd" | "back">("fwd");
   const [shake, setShake] = useState(0);
-  const { lite, toggleLite } = useLite();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   // Who is logged in (email → display name); the role comes from ?rol= or, without it, from the account.
@@ -152,9 +135,6 @@ export function Onboarding({ roleParam }: { roleParam?: string }) {
           ) : (
             <span className="flex-1" />
           )}
-          <button type="button" aria-pressed={lite} onClick={toggleLite} className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground" title="Fără animații, pentru calculatoare mai lente">
-            {lite ? "Mod ușor: pornit" : "Mod ușor"}
-          </button>
         </div>
 
         <div className="flex flex-1 items-center justify-center py-8">

@@ -40,6 +40,7 @@ function factsFor(role: Role, a: Answers): [string, string][] {
         ["Urmăritori (cea mai mare platformă)", num(mainFollowers(a))],
         ["Engagement", pct(engagementRate(a))],
         ["Nișe", a.niches.map((n) => NICHE_LABELS[n]).join(", ")],
+        ...(a.bio.trim() ? [["Ce faci", a.bio.trim()] as [string, string]] : []),
         ["Publicul", a.ageRange ? `${a.ageRange} ani · ${gender(a.gender)} · ${a.topCities.join(", ")}` : "sărit"],
         ["De la", prices.length ? lei(Math.min(...prices.map(([, v]) => v))) : "—"],
       ];
@@ -127,7 +128,7 @@ export function EndScreen({ role, answers, tone, headingRef }: { role: Role; ans
             {status.message}
           </p>
           {status.needsLogin ? (
-            <Link href={`/intra?rol=${role}`} className="ob-press inline-flex h-14 items-center rounded-full border border-input px-8 text-base font-bold hover:border-foreground">
+            <Link href="/intra" className="ob-press inline-flex h-14 items-center rounded-full border border-input px-8 text-base font-bold hover:border-foreground">
               Intră în cont
             </Link>
           ) : (

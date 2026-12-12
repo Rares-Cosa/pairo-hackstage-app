@@ -4,15 +4,18 @@
  */
 import type { z } from "zod";
 import type { Brief, PartyRole } from "@contract/domain";
-import type { CampaignResponse, Me } from "@contract/api";
+import type { CampaignResponse, Me, SignupRole } from "@contract/api";
 import type { Offer } from "@contract/offers";
 import type { Notification } from "@contract/notifications";
 import { ApiClientError } from "./api-error";
 import * as fx from "./mock";
 
 export type CampaignState = z.input<typeof CampaignResponse>;
+/** A mock account made at sign-up: only a salted SHA-256 of the password is kept, never the password. */
+export type MockAccount = { userId: string; role: SignupRole; salt: string; hash: string; profileId?: string };
 type State = {
   me: z.input<typeof Me> | null;
+  accounts?: Record<string, MockAccount>;
   briefs: z.input<typeof Brief>[];
   offers: z.input<typeof Offer>[];
   campaigns: CampaignState[];

@@ -73,6 +73,8 @@ function saveMockProfile(role: Role): Result<string> {
   if (!session.me) throw new OnboardingError("Nu ești în cont sau sesiunea a expirat. Intră din nou; răspunsurile rămân.", true);
   const id = mockProfileId(role);
   session.me = { ...session.me, profileId: id };
+  const account = session.accounts?.[session.me.email];
+  if (account) account.profileId = id;
   saveMockSession();
   return { data: id, mock: true };
 }

@@ -142,6 +142,8 @@ export const BusinessProfile = z.object({
   /** "Ce faceți, într-o frază" — one sentence, no long description. */
   bio: z.string().trim().max(120).default(""),
   industry: Niche,
+  /** The industry in the business's own words, when no listed niche fits exactly. Shown only; `industry` drives matching. */
+  industryText: z.string().trim().max(80).default(""),
   /** "Cum vindeți?" ticks; required for new profiles. */
   offerings: z.array(BusinessOffering).max(3).default([]),
   /** Online shop or company page; the only target of /api/track redirects. At least one link is required (`profileInputIssues`). */
