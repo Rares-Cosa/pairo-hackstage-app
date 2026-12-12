@@ -1,7 +1,7 @@
 /** One place for Romanian number formats (Intl ro-RO): 1.234 lei · 12,5 % · 01.12.2026. */
 const integer = new Intl.NumberFormat("ro-RO", { maximumFractionDigits: 0 });
 const decimal = new Intl.NumberFormat("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const percent = new Intl.NumberFormat("ro-RO", { style: "percent", maximumFractionDigits: 1 });
+const percent = new Intl.NumberFormat("ro-RO", { style: "percent", maximumFractionDigits: 2 });
 const date = new Intl.DateTimeFormat("ro-RO", { day: "2-digit", month: "2-digit", year: "numeric" });
 const time = new Intl.DateTimeFormat("ro-RO", { hour: "2-digit", minute: "2-digit" });
 

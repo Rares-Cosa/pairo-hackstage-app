@@ -2,7 +2,6 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { PASSWORD_MIN, SIGNUP_ROLES, type Me, type SignupRole } from "@contract/api";
-import type { Role } from "@contract/domain";
 import { api } from "../api-client";
 import { ApiClientError, errorMessage } from "../api-error";
 import { DEMO_ACCOUNTS, type DemoAccount } from "../demo-accounts";
@@ -10,17 +9,13 @@ import { Icon } from "../icons";
 import { Button } from "../components/button";
 import { ErrorState } from "../components/states";
 import { BrandMark } from "../components/brand-mark";
-
-/** Sign-up offers only these two; the other roles live in the demo seed. */
-const SIGNUP_LABEL: Record<SignupRole, { title: string; line: string }> = {
-  creator: { title: "Influencer", line: "Creați conținut și vreți colaborări plătite" },
-  business: { title: "Business", line: "Căutați influenceri pentru firma dumneavoastră" },
-};
+import { RolePicker } from "../onboarding/role-picker";
 
 type Mode = "signin" | "signup";
 type FieldErrors = { email?: string; password?: string };
 
-const homeFor = (role: Role) => (role === "business" ? "/afacere" : "/oferte");
+/** Every role lands on the command centre (M7); it renders the right home per role. */
+const HOME = "/centru";
 
 /** `/intra`: sign in with email + password, or create an account (influencer or business) → the questionnaire. */
 export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) {
@@ -39,7 +34,7 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
     setError(null);
     try {
       const me = await attempt();
-      router.push(me.profileId ? homeFor(me.role) : `/onboarding?rol=${me.role}`);
+      router.push(me.profileId ? HOME : `/onboarding?rol=${me.role}`);
     } catch (failure) {
       // An email that already has an account: switch to sign-in and keep what was typed.
       if (failure instanceof ApiClientError && failure.code === "email_taken") setMode("signin");
@@ -96,20 +91,7 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
           {mode === "signup" && (
             <fieldset className="flex flex-col gap-2">
               <legend className="pb-2 text-sm font-medium">Sunteți</legend>
-              <div className="grid grid-cols-2 gap-2">
-                {SIGNUP_ROLES.map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    aria-pressed={role === item}
-                    onClick={() => setRole(item)}
-                    className={`flex flex-col items-start gap-1 rounded-md border p-4 text-left ${role === item ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:bg-muted"}`}
-                  >
-                    <span className="text-base font-semibold">{SIGNUP_LABEL[item].title}</span>
-                    <span className={`text-sm ${role === item ? "text-primary-foreground" : "text-muted-foreground"}`}>{SIGNUP_LABEL[item].line}</span>
-                  </button>
-                ))}
-              </div>
+              <RolePicker roles={SIGNUP_ROLES} value={role} onChange={setRole} label="Sunteți" />
             </fieldset>
           )}
 

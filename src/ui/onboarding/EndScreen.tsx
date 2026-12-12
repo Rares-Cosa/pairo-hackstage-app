@@ -26,7 +26,8 @@ import { AlertIcon, Button, type Tone } from "./parts";
 import { buildProfile, categoryOf, engagementRate } from "./profile";
 
 /** Where each role lands after onboarding (the app's pages, branch app-design-functions). */
-export const homeFor = (role: Role) => (role === "business" ? "/afacere" : "/oferte");
+/** Every role lands on its command centre: /centru picks the right screen for the role. */
+const HOME = "/centru";
 
 type Save = { state: "saving" } | { state: "saved"; id: string; mock: boolean } | { state: "error"; message: string; needsLogin?: boolean };
 
@@ -96,7 +97,7 @@ export function EndScreen({ role, answers, tone, headingRef }: { role: Role; ans
 
   const finish = () => {
     sessionStorage.removeItem("collably-onboarding");
-    router.push(homeFor(role));
+    router.push(HOME);
   };
 
   return (
@@ -126,7 +127,7 @@ export function EndScreen({ role, answers, tone, headingRef }: { role: Role; ans
             {status.message}
           </p>
           {status.needsLogin ? (
-            <Link href={`/intra?rol=${role}`} className="ob-press inline-flex h-14 items-center rounded-full border border-input px-8 text-base font-bold hover:border-foreground">
+            <Link href="/intra" className="ob-press inline-flex h-14 items-center rounded-full border border-input px-8 text-base font-bold hover:border-foreground">
               Intră în cont
             </Link>
           ) : (

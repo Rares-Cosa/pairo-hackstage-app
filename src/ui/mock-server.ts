@@ -58,7 +58,7 @@ export async function signIn(email: string, password: string) {
   if (!account || account.hash !== (await digest(password, account.salt))) {
     throw new ApiClientError("invalid_credentials", "Email sau parolă greșită.");
   }
-  state.me = { userId: account.userId, email: key, role: account.role, profileId: null };
+  state.me = { userId: account.userId, email: key, role: account.role, profileId: account.profileId ?? null };
   save();
   return state.me;
 }

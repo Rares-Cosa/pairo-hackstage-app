@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { migrate } from "./db";
 
 function migrationsDir(files: Record<string, string>): string {
-  const dir = mkdtempSync(path.join(tmpdir(), "scoupl-migrations-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "collably-migrations-"));
   for (const [name, sql] of Object.entries(files)) writeFileSync(path.join(dir, name), sql);
   return dir;
 }

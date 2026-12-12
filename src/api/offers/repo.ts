@@ -77,15 +77,7 @@ export function listOffersFor(db: DatabaseSync, profileId: string): Offer[] {
   return rows.map((row) => toOffer(db, row));
 }
 
-export function listOffersByIds(db: DatabaseSync, ids: string[]): Offer[] {
-  return ids.map((id) => getOffer(db, id)).filter((o): o is Offer => o !== undefined);
-}
-
 export function offerBySlug(db: DatabaseSync, slug: string): { id: string; businessId: string } | undefined {
   const row = db.prepare("SELECT id, business_id FROM offers WHERE tracking_slug = ?").get(slug);
   return row ? { id: String(row.id), businessId: String(row.business_id) } : undefined;
-}
-
-export function offersDueCheck(db: DatabaseSync): string[] {
-  return db.prepare("SELECT id FROM offers WHERE status = 'delivered'").all().map((r) => String(r.id));
 }

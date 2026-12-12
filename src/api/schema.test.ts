@@ -96,6 +96,7 @@ const EXPECTED: Record<string, readonly string[]> = {
   "collab_metrics.checkpoint": METRIC_CHECKPOINTS,
   "notifications.kind": NOTIFICATION_KINDS,
   "ai_runs.source": ["ai", "recorded", "rule"],
+  "ai_runs.recording_kind": ["api", "claude-prepared"],
 };
 
 describe("schema CHECK lists equal contract lists", () => {
@@ -116,7 +117,7 @@ describe("schema CHECK lists equal contract lists", () => {
   it("applies cleanly with foreign keys on", () => {
     const db = new DatabaseSync(":memory:");
     db.exec("PRAGMA foreign_keys = ON;");
-    expect(migrate(db, DIR).length).toBeGreaterThanOrEqual(6);
+    expect(migrate(db, DIR).length).toBeGreaterThanOrEqual(7);
     expect(db.prepare("PRAGMA foreign_key_check").all()).toEqual([]);
   });
 });

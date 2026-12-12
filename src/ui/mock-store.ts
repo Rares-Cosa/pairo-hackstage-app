@@ -12,7 +12,7 @@ import * as fx from "./mock";
 
 export type CampaignState = z.input<typeof CampaignResponse>;
 /** A mock account made at sign-up: only a salted SHA-256 of the password is kept, never the password. */
-export type MockAccount = { userId: string; role: SignupRole; salt: string; hash: string };
+export type MockAccount = { userId: string; role: SignupRole; salt: string; hash: string; profileId?: string };
 type State = {
   me: z.input<typeof Me> | null;
   accounts?: Record<string, MockAccount>;

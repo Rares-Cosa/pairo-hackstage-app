@@ -1,6 +1,7 @@
 "use client";
 /**
- * Onboarding after login (`/onboarding?rol=<rol>`): one question per screen, then the end screen.
+ * Onboarding (`/onboarding?rol=<rol>`): without an account it starts with "Cine ești?" (role cards + email),
+ * then one question per screen, then the end screen.
  * Layout and motion follow the approved Collably prototype (_landing-local/app.html).
  */
 import Link from "next/link";
@@ -8,6 +9,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type Re
 import { SIGNUP_ROLES } from "@contract/api";
 import type { Role } from "@contract/domain";
 import { currentUser } from "./api";
+import { Signup } from "./signup";
 import { EndScreen } from "./EndScreen";
 import { EMPTY_ANSWERS, STEPS, missing, type Answers } from "./flow";
 import { ROLE_LABELS } from "./labels";
@@ -161,7 +163,17 @@ export function Onboarding({ roleParam }: { roleParam?: string }) {
         <div className="flex flex-1 items-center justify-center py-8">
           <section key={`${phase}-${index}`} className={`w-full max-w-xl ${motion === "fwd" ? "ob-in" : "ob-in-back"}`} aria-live="polite">
             {phase === "loading" && <p className="text-muted-foreground">Se încarcă…</p>}
-            {phase === "nobody" && <Nobody />}
+            {phase === "nobody" && (
+              <Signup
+                initialRole={role}
+                onSignedIn={(me) => {
+                  setAnswers((prev) => ({ ...prev, email: me.email }));
+                  setRole(me.role);
+                  setIndex(0);
+                  setPhase("questions");
+                }}
+              />
+            )}
             {phase === "questions" && role && step && (
               <>
                 <p className="ob-label">
@@ -245,14 +257,3 @@ function Side() {
   );
 }
 
-function Nobody() {
-  return (
-    <div>
-      <h1 className="ob-headline text-2xl">Intră întâi în cont</h1>
-      <p className="mt-3 text-base text-muted-foreground">Alege rolul și emailul; durează câteva secunde, fără parolă.</p>
-      <Link href="/intra" className="ob-press mt-8 inline-flex h-14 items-center rounded-full bg-primary px-8 text-base font-bold text-primary-foreground">
-        Intră în Collably →
-      </Link>
-    </div>
-  );
-}

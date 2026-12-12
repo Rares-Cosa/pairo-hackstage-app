@@ -12,11 +12,17 @@ import { ButtonLink } from "./button";
 import { Loading } from "./states";
 
 const BUSINESS_NAV = [
+  { href: "/centru", label: "Centru" },
   { href: "/afacere", label: "Acasă" },
   { href: "/brief", label: "Brief nou" },
   { href: "/oferte", label: "Oferte" },
+  { href: "/ce-face", label: "Ce face Collably" },
 ];
-const PARTY_NAV = [{ href: "/oferte", label: "Oferte" }];
+const PARTY_NAV = [
+  { href: "/centru", label: "Centru" },
+  { href: "/oferte", label: "Oferte" },
+  { href: "/ce-face", label: "Ce face Collably" },
+];
 
 /** Header + session for every signed-in screen. Children get the logged-in user. */
 export function AppShell({ children }: { children: (me: Me) => ReactNode }) {
