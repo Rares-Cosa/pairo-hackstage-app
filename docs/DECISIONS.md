@@ -225,5 +225,9 @@ Weights: **engagement 40 · niche 25 · location 15 · rating 10 · platform 10*
 **Why:** three people with different AI tools need one source of truth, so the code stays consistent.
 **Vote:** proposed — to be confirmed by the team.
 
+## 2026-12-12 — The ANPC SAL pictogram stays on the legal pages
+**Why:** Romanian law asks online sellers to show it and link to the alternative dispute resolution platform. It is a public authority's sign, not a company's brand or a partner logo, so it does not break the "no real brands" hackathon rule. It also shows the jury the legal side is covered.
+**Vote:** decided by the team (12.12). File: `public/legal/anpc-sal.png`, listed in `docs/AI-TOOLS.md`.
+
 ## Open
 - [ ] Hosting for the demo
