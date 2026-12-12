@@ -23,6 +23,7 @@ import { METRIC_CHECKPOINTS } from "@contract/collabs";
 import { NOTIFICATION_KINDS } from "@contract/notifications";
 import { CONTENT_STYLES, StyleProfile, TONE_AXES } from "@contract/style";
 import { migrate } from "./db";
+import { BUSINESS_OFFERINGS, COLLAB_TERMS, SUCCESS_METRICS } from "@contract/profile";
 
 const DIR = path.join(process.cwd(), "db", "migrations");
 const SQL = readdirSync(DIR)
@@ -97,6 +98,10 @@ const EXPECTED: Record<string, readonly string[]> = {
   "notifications.kind": NOTIFICATION_KINDS,
   "ai_runs.source": ["ai", "recorded", "rule"],
   "ai_runs.recording_kind": ["api", "claude-prepared"],
+  "businesses.success_metric": SUCCESS_METRICS,
+  "business_offerings.offering": BUSINESS_OFFERINGS,
+  "business_socials.platform": PLATFORMS,
+  "creator_collab_terms.term": COLLAB_TERMS,
 };
 
 describe("schema CHECK lists equal contract lists", () => {
