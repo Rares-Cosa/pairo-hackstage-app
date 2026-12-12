@@ -3,6 +3,7 @@
  * FICTIONAL data from demo/ (mock mode). KPI ratios come from contract/collabs.ts, the "best value" set from the engine.
  */
 import { computeKpi } from "@contract/collabs";
+import { METRIC_FOCUS } from "@contract/profile";
 import { OVER_BUDGET_MAX_RATIO, type Brief, type BusinessProfile, type Deliverable, type Niche, type Platform } from "@contract/domain";
 import { paretoFrontier } from "@/engine/math";
 import { ARTISTS, BRIEFS, BUSINESSES, CREATORS, VIDEOGRAPHERS } from "../../../demo/seed";
@@ -148,7 +149,8 @@ export function trackRecord(creatorId: string): { collabs: CollabResult[]; resul
   return { collabs, results: totals(collabs) };
 }
 
-export type CreatorRow = { id: string; name: string; city: string; niches: Niche[]; followers: number; engagementRate: number; results: Results; collabs: CollabResult[]; bestValue: boolean };
+/** `handles`: one per platform, biggest audience first (demo handles end in `_demo`: shown as text, never as links). */
+export type CreatorRow = { id: string; name: string; city: string; niches: Niche[]; followers: number; engagementRate: number; handles: { platform: Platform; handle: string }[]; results: Results; collabs: CollabResult[]; bestValue: boolean };
 export const CREATOR_SORTS = ["roas", "revenue", "sales", "costPerSale", "followers"] as const;
 export type CreatorSort = (typeof CREATOR_SORTS)[number];
 
@@ -171,7 +173,8 @@ export function creatorRows(sort: CreatorSort = "roas", niche?: Niche, withoutRe
     if (collabs.length === 0 && !withoutResults) return [];
     const followers = c.platforms.reduce((t, p) => t + p.followers, 0);
     const engagementRate = Math.max(...c.platforms.map((p) => p.engagementRate));
-    return [{ id: c.id, name: c.displayName, city: c.location.city, niches: c.niches, followers, engagementRate, results, collabs, bestValue: false }];
+    const handles = [...c.platforms].sort((a, b) => b.followers - a.followers).flatMap((p) => (p.handle ? [{ platform: p.platform, handle: p.handle }] : []));
+    return [{ id: c.id, name: c.displayName, city: c.location.city, niches: c.niches, followers, engagementRate, handles, results, collabs, bestValue: false }];
   });
   const proven = rows.filter((r) => r.results.collabs > 0);
   const frontier = new Set(paretoFrontier(proven.map((r) => ({ id: r.id, score: r.results.roas ?? 0, priceLei: r.results.costLei / r.results.collabs }))));
@@ -189,3 +192,9 @@ export function recommendedCreators(businessId: string, limit = 3): CreatorRow[]
 }
 
 export const creatorName = (id: string) => CREATORS.find((c) => c.id === id)?.displayName ?? ARTISTS.find((a) => a.id === id)?.displayName ?? VIDEOGRAPHERS.find((v) => v.id === id)?.displayName ?? id;
+
+/** What the business counts as a result (its `successMetric`, M5 order): views-first businesses see views, the rest money back per leu. */
+export function resultFocus(businessId: string): "views" | "roas" {
+  const metric = businessById(businessId)?.successMetric;
+  return metric && METRIC_FOCUS[metric] === "views" ? "views" : "roas";
+}

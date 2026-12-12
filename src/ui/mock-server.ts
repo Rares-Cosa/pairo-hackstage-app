@@ -9,7 +9,7 @@ import { canTransition, offerActor, type OfferStatus } from "@contract/offers";
 import { mergeAiSuggestion, StyleProfile, type PrecheckRequest } from "@contract/style";
 import { CollabMetrics, computeKpi } from "@contract/collabs";
 import { ApiClientError } from "./api-error";
-import { DEMO_ACCOUNTS } from "./demo-accounts";
+import { DEMO_ACCOUNTS, isDemoEmail } from "./demo-accounts";
 import { OFFER_STATUS_LABEL } from "./labels";
 import * as fx from "./mock";
 import { creatorIdeas, parseBriefText, precheck as runPrecheck, videographerIdeas } from "./mock-ai";
@@ -18,9 +18,13 @@ import { load, nameOf, newId, notFound, notify, requireMe, save } from "./mock-s
 export { party, reset } from "./mock-store";
 export { approveCampaign, approveReplacement, campaign, createCampaign, negotiateCampaign } from "./mock-campaign";
 
+/** Passwordless login, as the api: demo addresses only, and never with another role than the seeded account's. */
 export function login(email: string, role: Role) {
-  const account = DEMO_ACCOUNTS.find((item) => item.email === email.toLowerCase());
-  const me = { userId: account?.profileId ?? newId("u"), email, role, profileId: account?.profileId ?? null };
+  const key = email.trim().toLowerCase();
+  if (!isDemoEmail(key)) throw new ApiClientError("password_required", "Introduceți parola.");
+  const account = DEMO_ACCOUNTS.find((item) => item.email === key);
+  if (account && account.role !== role) throw new ApiClientError("role_mismatch", "Acest email are deja un cont cu alt rol.");
+  const me = { userId: account?.profileId ?? newId("u"), email: key, role, profileId: account?.profileId ?? null };
   load().me = me;
   save();
   return me;
@@ -37,7 +41,7 @@ async function digest(password: string, salt: string): Promise<string> {
 
 export async function register(email: string, password: string, role: SignupRole) {
   const key = email.trim().toLowerCase();
-  if (key.endsWith("@demo.collably.test")) {
+  if (isDemoEmail(key)) {
     throw new ApiClientError("demo_email", "Adresele demo nu pot primi cont nou. Folosiți emailul dumneavoastră.");
   }
   const state = load();
