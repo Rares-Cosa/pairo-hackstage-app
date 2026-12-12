@@ -11,6 +11,10 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — Build order for the demo confirmed
+Core path first (seed → login → brief → instant matches → offer → simulated payment), then on prepared data: **M1 → M4 → M5 → M6 → M3 static → M2 seed + label**. Every AI route has a rule-based fallback so the demo runs without network or key.
+**Vote:** decided by Rafael (after the module vote below).
+
 ## 2026-12-12 — Modules M1–M6 in `contract/` (campaigns, videographer, insight, AI negotiation, KPI, style)
 Rafael's six new modules, designed in `docs/MODULES.md`. Contract only (shapes + 4 shared rules, 14 tests); nothing built yet.
 - **M1** `campaigns.ts` · **M2** `videographer.ts` + role `videographer` + `Match.partyRole` + `offerActor` · **M3** `insight.ts` + optional `CreatorProfile.audience` · **M4** `negotiation.ts` (`isProposalAllowed`, max 3 messages) · **M5** `collabs.ts` (`computeKpi`, sourced benchmarks only) · **M6** `style.ts` (`mergeAiSuggestion`) · weights `scoring.ts` (`weightedScore`) · 14 routes in `api.ts`.
