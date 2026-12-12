@@ -4,7 +4,7 @@
  * press = quick squeeze + spring back, chips whose tick grows in, buttons text → dots → tick, steppers.
  * Tokens only (src/ui/styles); motion classes live in src/app/onboarding/onboarding.css.
  */
-import { useId, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { RO_CITIES, fold } from "./cities";
 
 /** Collably mark: two overlapping circles (the logo keeps its own colours — the allowed exception). */
@@ -83,16 +83,23 @@ export function Button({ children, onClick, variant = "violet", state = "idle", 
 
 type ChipProps = { selected: boolean; onClick: () => void; children: ReactNode; tone?: Tone };
 
-/** A pill answer. The tick grows in when chosen; the chip pops once. */
+/**
+ * A pill answer. The tick grows in when chosen; the chip pops once, only when the person picks it: a chip already
+ * chosen (going back, answers restored) shows up still, so a new screen never looks like it is shaking.
+ */
 export function Chip({ selected, onClick, children, tone = "violet" }: ChipProps) {
+  const [picked, setPicked] = useState(false);
   const on = tone === "coral" ? "border-highlight bg-highlight text-primary-foreground" : "border-primary bg-primary text-primary-foreground";
   return (
     <button
       type="button"
       aria-pressed={selected}
-      onClick={onClick}
+      onClick={() => {
+        setPicked(!selected);
+        onClick();
+      }}
       className={`ob-press ob-chip inline-flex h-12 items-center gap-2 rounded-full border px-4 text-sm font-medium ${
-        selected ? `${on} ob-pop` : "border-border bg-card text-foreground hover:border-input"
+        selected ? `${on}${picked ? " ob-pop" : ""}` : "border-border bg-card text-foreground hover:border-input"
       }`}
     >
       <span className="ob-chip-tick inline-flex overflow-hidden" data-on={selected}>
