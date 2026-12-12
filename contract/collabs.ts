@@ -27,7 +27,13 @@ export const CollabMetrics = z.object({
 
 /** Null when the divisor is 0 (nothing to divide by yet). */
 export const CollabKpi = z.object({
+  /** Interactions ÷ reach: how the post performed with people who saw it. */
   engagementRate: z.number().nonnegative().nullable(),
+  /**
+   * Interactions ÷ the creator's followers: the SAME basis as the market figures in docs/MARKET.md
+   * (creators 1.71% vs brands 0.57%). Compare only this one with them, never `engagementRate`.
+   */
+  engagementPerFollower: z.number().nonnegative().nullable(),
   cpm: z.number().nonnegative().nullable(),
   cpe: z.number().nonnegative().nullable(),
   costPerSale: z.number().nonnegative().nullable(),
@@ -43,11 +49,14 @@ export const CpmBenchmark = z.object({
 
 const ratio = (top: number, bottom: number) => (bottom > 0 ? Math.round((top / bottom) * 100) / 100 : null);
 
-/** cost = what the business paid the creator, in lei (commission excluded). */
-export function computeKpi(costLei: number, m: CollabMetrics): CollabKpi {
+const share = (top: number, bottom: number) => (bottom > 0 ? Math.round((top / bottom) * 10000) / 10000 : null);
+
+/** cost = what the business paid the creator, in lei (commission excluded); followers = the creator's on that platform. */
+export function computeKpi(costLei: number, m: CollabMetrics, followers: number): CollabKpi {
   const engagements = m.likes + m.comments + m.shares + m.saves;
   return {
-    engagementRate: m.reach > 0 ? Math.round((engagements / m.reach) * 10000) / 10000 : null,
+    engagementRate: share(engagements, m.reach),
+    engagementPerFollower: share(engagements, followers),
     cpm: ratio(costLei * 1000, m.views),
     cpe: ratio(costLei, engagements),
     costPerSale: ratio(costLei, m.codeSales),

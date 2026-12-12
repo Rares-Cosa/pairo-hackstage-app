@@ -53,3 +53,21 @@ export function getDb(): DatabaseSync {
   shared ??= openDb();
   return shared;
 }
+
+/** Runs `work` inside one transaction: all or nothing. */
+export function transaction<T>(db: DatabaseSync, work: () => T): T {
+  db.exec("BEGIN");
+  try {
+    const result = work();
+    db.exec("COMMIT");
+    return result;
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
+}
+
+/** Replaces the shared connection (tests and the demo reset use an in-memory or fresh database). */
+export function setDb(db: DatabaseSync): void {
+  shared = db;
+}

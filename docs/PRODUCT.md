@@ -68,9 +68,22 @@ Small businesses can't find creators who fit them, and small creators can't find
 - **Campaign refusal:** if a party declines, AI proposes the next one from the list with the same amount; the business approves the replacement.
 - **Release:** in the demo the business confirms by hand; the 7-day auto-release shows as text with the date.
 - **Tie-break:** equal score and price → more estimated views (followers × reach rate) first.
-- **Design:** electric-blue accent, light theme, coloured initials instead of photos. The match card shows without a click: score + 2 reasons, price + "peste buget", style % + palette, estimated views + engagement.
+- **Design:** ~~electric-blue accent, light theme~~ → replaced, see "Design" below. Coloured initials instead of photos. The match card shows without a click: score + 2 reasons, price + "peste buget", style % + palette, estimated views + engagement.
 - **Modules:** the artist (DJ) has no dashboard of their own (results + offer only); an event is a business's brief. Counter-offers only through the AI agent. The **pre-post check (M6) is in the demo** (caption + cover → AI checks must-say / never-say / ad mark / tone / colours). Notifications: a bell in the app.
 - **Branches and demo:** Rareș and Tudor work in Rareș's repo on their own branches (`rares/*`, `tudor/*`); `main/` brings them in and merges them; `sales379` stays Rafael's only (no invites). The demo runs **locally on the laptop**. **Code freeze 3 hours before the demo**; tag `demo-final` on `main`.
+
+## Design (Rafael, 12.12.2026 — binding, replaces the light theme)
+"Tot ce construim, construim pe acest design": **Tudor's Collably landing**. Reference prototype (static, outside git): `_landing-local/index.html` (landing + modules, payment, prices in lei) and `app.html` (passwordless login with roles + onboarding, native animations, light mode for reduced motion), `img/` (Blender renders).
+- Colours: background ink `#07060B` · panel `#0E0D14` · line `#1E1C26` · accent violet `#7C5CFF` · second accent coral `#FF6B4A` · text cream `#F4F1EA`; grain texture. States keep red / amber / green / blue with icon + text.
+- Fonts: **Outfit** + **JetBrains Mono**, served locally (`@fontsource-variable`, no Google Fonts / CDN).
+- Press animations, Blender 3D assets, focus on UX.
+- From the landing we do **not** take: invented figures ("3h → 30s", "78% din audiență"), budgets in €, real brand names.
+
+## Round 17 — the presentation (Rafael, 12.12.2026 — binding)
+- **Presenters:** Rafael talks, Rareș clicks.
+- **Plan B (required in `api` and `demo`):** the demo scenario's AI answers are **saved beforehand** (brief parse, reasons, campaign ideas, the 4 negotiation threads, pre-post check). If the AI does not answer within **4 s**, the saved answer is served, without a visible break. Condition (vote): the saved answers are **real outputs recorded from the same code path** (a cache), never hand-written, and we never claim they are generated live if asked. Plus a phone hotspot as a network backup.
+- **First line of the pitch:** „76% din postările sponsorizate vin de la creatori sub 50.000 de urmăritori. Dar nimeni nu-i găsește.” (the 76% is sourced in `docs/MARKET.md`).
+- **The close, what we ask for:** a pilot in Bacău — 100 creators and 20 businesses in 30 days.
 
 ## Onboarding (Rafael, 12.12.2026 — binding)
 Clicks only, one question per screen, under 60 s. Constants: `contract/onboarding.ts`.

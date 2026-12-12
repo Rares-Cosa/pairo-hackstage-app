@@ -11,6 +11,16 @@ Newest on top. One entry per decision. Format:
 
 ---
 
+## 2026-12-12 — The app is built on Tudor's Collably design (dark, violet + coral, Outfit + JetBrains Mono)
+Rafael: "tot ce construim, construim pe acest design". Replaces the light theme + electric blue from rounds 13–16. Details in `docs/PRODUCT.md` → "Design"; exception written in `design-rules.json` → `exceptii.design_aprobat`.
+New dependencies: `@fontsource-variable/outfit` 5.3.0 and `@fontsource-variable/jetbrains-mono` 5.3.0 (exact, published 19.07.2026, OFL-1.1, local files, both include latin-ext with ș ț).
+**Vote:** Architect ✅ tokens regenerated in one place (`src/ui/styles`), components untouched · Tester ✅ fonts local, no network on stage · Security ✅ no CDN, pinned, licence OK · Business ✅ · User ✅ contrast checked on the dark panels (cream on ink) by the `ui` chat with `contrast.py` · Pitch ✅ one look across landing and app → **6/6**
+**Conditions:** coral is never a state colour; no invented figures, € budgets or real brands from the landing.
+
+## 2026-12-12 — Plan B for the live demo: recorded AI answers after a 4 s timeout
+Rafael (round 17). The demo scenario's AI calls fall back silently to answers recorded beforehand.
+**Vote:** Architect ✅ one cache keyed by route + input hash, used only for the seeded demo inputs · Tester ✅ the demo cannot stall on the network; test the 4 s path · Security ✅ the recorded file holds fictional data only, no keys · Business ✅ · User ✅ no visible wait · Pitch ✅ *with a condition*: the recordings must be real Claude outputs from the same code path, never hand-written, and nobody claims "live" if the jury asks — otherwise it misleads the jury → **6/6 with the condition**
+
 ## 2026-12-12 — Rounds 13–16 + onboarding: card fields, tie-break, replacement, pre-post check, bell, onboarding bands
 Rafael's decisions (rounds 13–16, onboarding and audience cities, via the research chats), summarised in `docs/PRODUCT.md`.
 Contract: `Match.engagementRate / estimatedViews / styleScore / palette` (card without a click, defaults so old data parses) · `compareMatches` (score → price → views) · `autoReleaseDate` · `Campaign.replacements` + `POST /api/campaigns/[id]/replacements` · `PrecheckRequest/Result` + `POST /api/offers/[id]/precheck` · `notifications.ts` + `GET /api/notifications` · `contract/onboarding.ts` (follower, engagement, tier and budget bands, `engagementRateFrom`) · `BusinessProfile.goals` max 2 · `Audience.topCities` default [] · `AnalyzeStyleRequest.profileUrl`.
