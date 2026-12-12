@@ -1,5 +1,5 @@
 /**
- * The KPI tiles of "Buget și rezultate", named as in the KPI dictionary (src/ui/profile/kpi-dictionary.ts).
+ * The KPI tiles of "Buget și rezultate", named as in the KPI dictionary (kpi-dictionary.ts).
  * Cost = what the creator was paid, commission excluded (as contract/collabs.ts → computeKpi); the commission sits in
  * the budget bar. The first tile is what the business said it measures (its `successMetric` → METRIC_FOCUS).
  */
@@ -7,7 +7,7 @@ import { computeKpi, type CollabMetrics } from "@contract/collabs";
 import type { METRIC_FOCUS } from "@contract/profile";
 import { formatLei, formatLeiPrecise, formatNumber, formatPercent } from "../format";
 import { AD_COST_PER_SALE_LEI } from "./business-data";
-import { ENGAGEMENT_BRANDS, ENGAGEMENT_CREATORS, KPI_DICTIONARY, META_RO_CPM_LEI, REELS_CPM } from "../profile/kpi-dictionary";
+import { ENGAGEMENT_BRANDS, ENGAGEMENT_CREATORS, KPI_DICTIONARY, META_RO_CPM_LEI, REELS_CPM } from "./kpi-dictionary";
 import type { Kpi } from "./types";
 
 export type Focus = (typeof METRIC_FOCUS)[keyof typeof METRIC_FOCUS];

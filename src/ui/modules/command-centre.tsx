@@ -80,7 +80,7 @@ export function BusinessCentre() {
   ];
   return (
     <div className="flex flex-col gap-8">
-      <Header hello="Centrul de comandă" title={BUSINESS.name} action={<ButtonLink href="/brief">Brief nou</ButtonLink>} />
+      <Header hello="Centrul de comandă" title={BUSINESS.name} action={<span className="flex flex-wrap gap-2"><ButtonLink href="/afacere" variant="secondary">Analiza afacerii</ButtonLink><ButtonLink href="/brief">Brief nou</ButtonLink></span>} />
       <div className="grid items-start gap-8 lg:grid-cols-2">
         <BusinessRequests businessId={BUSINESS.id} />
         <BusinessRecommended businessId={BUSINESS.id} />

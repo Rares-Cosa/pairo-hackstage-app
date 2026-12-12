@@ -4,7 +4,7 @@
  * Benchmarks only from docs/MARKET.md, each with its source. Cost = what the business paid the creator,
  * commission excluded (contract/collabs.ts → computeKpi); the commission is shown apart, with the budget.
  */
-import { AD_COST_PER_SALE_LEI } from "../modules/business-data";
+import { AD_COST_PER_SALE_LEI } from "./business-data";
 
 /** Meta / Facebook ads CPM in Romania (Lebesgue 2026). */
 export const META_RO_CPM_LEI = 27;

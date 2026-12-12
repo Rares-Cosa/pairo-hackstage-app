@@ -15,7 +15,7 @@ import { businessById, creatorName, opportunitiesFor, recommendedCreators, selle
 import { RoasBadge } from "../swipe/parts";
 import { Portrait } from "../swipe/portrait";
 import { openChat } from "../swipe/chat";
-import { profileHrefFor } from "../profile/profile-data";
+import { profileHref } from "./profile-link";
 import { chatKey, requestsForBusiness, requestsForSeller, swipe, useSwipe, type SwipeRequest } from "../swipe/store";
 import { SectionTitle } from "./parts";
 
@@ -60,7 +60,7 @@ export function BusinessRequests({ businessId }: { businessId: string }) {
               <div className="flex items-center gap-4">
                 <Face id={r.creatorId} name={creatorName(r.creatorId)} />
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <Link href={profileHrefFor(r.creatorId)} className="font-semibold underline-offset-4 hover:underline">{creatorName(r.creatorId)}</Link>
+                  <Link href={profileHref(r.creatorId)} className="font-semibold underline-offset-4 hover:underline">{creatorName(r.creatorId)}</Link>
                   <span className="text-sm text-muted-foreground">{DELIVERABLE_LABEL[r.deliverable]} · <span className="font-mono tabular-nums">{formatLei(r.priceLei)}</span></span>
                 </div>
                 {r.status !== "pending" && <StateBadge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</StateBadge>}
@@ -99,7 +99,7 @@ export function BusinessRecommended({ businessId }: { businessId: string }) {
               <div className="flex flex-wrap items-start gap-4">
                 <Face id={row.id} name={row.name} />
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <Link href={profileHrefFor(row.id)} className="font-semibold underline-offset-4 hover:underline">{row.name}</Link>
+                  <Link href={profileHref(row.id)} className="font-semibold underline-offset-4 hover:underline">{row.name}</Link>
                   <span className="text-sm text-muted-foreground">{row.city} · {row.niches.map((n) => NICHE_LABEL[n]).join(", ")} · {formatNumber(row.followers)} urmăritori</span>
                   <span className="text-sm">
                     {formatNumber(row.results.sales)} vânzări în {row.results.collabs} colaborări
@@ -133,7 +133,7 @@ export function CreatorRequests({ me }: { me: Me }) {
             <li key={r.id} className="flex flex-wrap items-center gap-4 py-3">
               <Face id={r.businessId} name={businessById(r.businessId)?.name ?? "Firmă"} />
               <div className="flex min-w-0 flex-1 flex-col">
-                <Link href={profileHrefFor(r.businessId)} className="font-semibold underline-offset-4 hover:underline">{businessById(r.businessId)?.name ?? "Firmă"}</Link>
+                <Link href={profileHref(r.businessId)} className="font-semibold underline-offset-4 hover:underline">{businessById(r.businessId)?.name ?? "Firmă"}</Link>
                 <span className="text-sm text-muted-foreground">{DELIVERABLE_LABEL[r.deliverable]} · <span className="font-mono tabular-nums">{formatLei(r.priceLei)}</span></span>
               </div>
               <StateBadge tone={STATUS[r.status].tone}>{r.status === "pending" ? "Trimisă" : STATUS[r.status].label}</StateBadge>
@@ -171,7 +171,7 @@ export function CreatorRecommended({ me }: { me: Me }) {
               <div className="flex flex-wrap items-start gap-4">
                 <Face id={o.business.id} name={o.business.name} />
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <Link href={profileHrefFor(o.business.id)} className="font-semibold underline-offset-4 hover:underline">{o.business.name}</Link>
+                  <Link href={profileHref(o.business.id)} className="font-semibold underline-offset-4 hover:underline">{o.business.name}</Link>
                   <span className="text-sm text-muted-foreground">{o.business.location.city} · {NICHE_LABEL[o.business.industry]}</span>
                   <span className="text-sm">{DELIVERABLE_LABEL[o.deliverable]} · <span className="font-mono tabular-nums">{formatLei(o.priceLei)}</span> · potrivire {o.score}</span>
                 </div>

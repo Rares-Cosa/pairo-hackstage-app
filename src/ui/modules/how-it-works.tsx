@@ -5,7 +5,7 @@ import { AUTO_RELEASE_DAYS, INCLUDED_REVISIONS } from "@contract/offers";
 import { Panel } from "../components/states";
 import { formatLei, formatPercent } from "../format";
 import { Icon } from "../icons";
-import { KPI_DICTIONARY, KPI_IDS } from "../profile/kpi-dictionary";
+import { KPI_DICTIONARY, KPI_IDS } from "./kpi-dictionary";
 
 const ROLE_STEPS: { title: string; steps: [string, string][] }[] = [
   {
@@ -24,7 +24,6 @@ const ROLE_STEPS: { title: string; steps: [string, string][] }[] = [
       ["Vedeți firmele potrivite și aplicați", "/afaceri"],
       ["Primiți oferte, livrați, încasați", "/oferte"],
       ["Vedeți câștigurile și rezultatele", "/centru"],
-      ["Profil public cu prețurile și rezultatele voastre", "/profil"],
     ],
   },
 ];

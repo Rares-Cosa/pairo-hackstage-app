@@ -13,7 +13,7 @@ import { BUSINESSES } from "../../../demo/seed";
 import { AVERAGE_BASKET } from "../../../demo/seed-swipe";
 import { interactionsOf, resultTiles } from "./results-tiles";
 import type { Kpi } from "./types";
-import { ENGAGEMENT_BRANDS, ENGAGEMENT_CREATORS, REELS_CPM } from "../profile/kpi-dictionary";
+import { ENGAGEMENT_BRANDS, ENGAGEMENT_CREATORS, REELS_CPM } from "./kpi-dictionary";
 
 const HELD: Offer["status"][] = ["paid_held", "delivered", "revision_requested"];
 

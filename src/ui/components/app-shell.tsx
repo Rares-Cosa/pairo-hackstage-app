@@ -17,21 +17,21 @@ type NavItem = { href: string; label: string; also?: string[] };
 
 const BUSINESS_NAV: NavItem[] = [
   { href: "/centru", label: "Acasă" },
-  { href: "/creatori", label: "Creatori", also: ["/profil/creator/"] },
+  { href: "/creatori", label: "Creatori" },
   { href: "/cereri", label: "Cereri" },
   { href: "/oferte", label: "Oferte", also: ["/brief", "/potriviri", "/campanie", "/colaborari"] },
 ];
 const PARTY_NAV: NavItem[] = [
   { href: "/centru", label: "Acasă" },
-  { href: "/afaceri", label: "Afaceri", also: ["/profil/afacere/"] },
+  { href: "/afaceri", label: "Afaceri" },
   { href: "/oferte", label: "Oferte", also: ["/colaborari"] },
 ];
 const HELP: NavItem = { href: "/ce-face", label: "Cum funcționează" };
 
 /** The logged-in account's own public profile ("Profil" in the menu); null for roles without one. */
 export function ownProfileHref(me: Me): string | null {
-  if (me.role === "business") return `/profil/afacere/${me.profileId ?? "bz-01"}`;
-  if (me.role === "creator") return `/profil/creator/${me.profileId ?? "cr-01"}`;
+  if (me.role === "business") return `/afaceri/${me.profileId ?? "bz-01"}`;
+  if (me.role === "creator") return `/creatori/${me.profileId ?? "cr-01"}`;
   return null;
 }
 
