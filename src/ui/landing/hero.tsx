@@ -98,8 +98,6 @@ export function Hero() {
             </span>
             <LogoMark className="h-2.5 w-4" />
             <span>Creatori × Firme</span>
-            <LogoMark className="h-2.5 w-4" />
-            <span>România</span>
           </div>
           <h1 className="landing-display mt-6">
             <span className="block">Creatorul potrivit.</span>

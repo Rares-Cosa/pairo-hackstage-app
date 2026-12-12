@@ -107,9 +107,10 @@ export function LineUp() {
                   />
                   <div className="landing-lineup-shade absolute inset-0" />
                   <span className="landing-eyebrow absolute top-4 right-4 rounded-full bg-background/70 px-3 py-1 text-foreground">{profile.role}</span>
-                  <div className="landing-lineup-text absolute inset-x-0 bottom-0 p-5">
-                    <p className="text-xl font-bold">{profile.name}</p>
-                    <p className="landing-eyebrow mt-1 text-foreground/70">{profile.detail}</p>
+                  <div className="landing-lineup-text absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5">
+                    <p className="truncate text-xl font-bold">{profile.name}</p>
+                    <p className="landing-eyebrow truncate text-foreground/80">{profile.kind}</p>
+                    <p className="landing-eyebrow truncate text-foreground/60">{profile.reach}</p>
                   </div>
                 </div>
               </li>

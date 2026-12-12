@@ -4,6 +4,7 @@
  */
 import { ARTISTS, BUSINESS, CREATORS, MATCHES, SEED_BRIEFS } from "../mock";
 import { NICHE_LABEL, PLATFORM_LABEL } from "../labels";
+import type { Niche, Platform } from "@contract/domain";
 import { formatLei, formatNumber } from "../format";
 import { ARTIST_KIND_LABELS, GENRE_LABELS } from "../onboarding/labels";
 
@@ -46,32 +47,35 @@ export const HERO = (() => {
   };
 })();
 
-export type ShowcaseProfile = { id: string; name: string; role: string; detail: string; clip: string };
+export type ShowcaseProfile = { id: string; name: string; role: string; kind: string; reach: string; clip: string };
 
 /**
  * The line-up on the landing: four FICTIONAL profiles from the demo seed, picked to fit the four Pexels clips
- * (a singer, a DJ, a gamer, a cook). DJ Albastru is the artist of the live demo brief.
+ * (a singer, a DJ, a gamer, a cook). `name` renames a profile on the landing only; `niche` picks the niche shown.
  */
-const SHOWCASE_PICKS = [
+const SHOWCASE_PICKS: { id: string; clip: string; name?: string; niche?: Niche }[] = [
   { id: "ar-03", clip: "/landing/lineup/clip-1" },
-  { id: "ar-01", clip: "/landing/lineup/clip-2" },
-  { id: "cr-19", clip: "/landing/lineup/clip-3" },
-  { id: "cr-04", clip: "/landing/lineup/clip-4" },
+  { id: "ar-01", clip: "/landing/lineup/clip-2", name: "DJ Kosmo" },
+  { id: "cr-19", clip: "/landing/lineup/clip-3", niche: "gaming" },
+  { id: "cr-04", clip: "/landing/lineup/clip-4", niche: "food-drinks" },
 ];
 
-function showcaseProfile(id: string, clip: string): ShowcaseProfile | null {
+type Presence = { platform: Platform; followers: number };
+const topReach = (platforms: Presence[]) => {
+  const top = [...platforms].sort((a, b) => b.followers - a.followers)[0];
+  return top ? `${PLATFORM_LABEL[top.platform]} ${formatNumber(top.followers)}` : "";
+};
+
+function showcaseProfile({ id, clip, name, niche }: (typeof SHOWCASE_PICKS)[number]): ShowcaseProfile | null {
   const artist = ARTISTS.find((item) => item.id === id);
   if (artist) {
-    const top = [...artist.platforms].sort((a, b) => b.followers - a.followers)[0];
-    const detail = [ARTIST_KIND_LABELS[artist.kind], artist.genres.map((genre) => GENRE_LABELS[genre]).join(", "), top ? `${PLATFORM_LABEL[top.platform]} ${formatNumber(top.followers)}` : null]
-      .filter(Boolean)
-      .join(" · ");
-    return { id, name: artist.displayName, role: "Artist", detail, clip };
+    const genres = artist.genres.map((genre) => GENRE_LABELS[genre]).join(", ");
+    return { id, name: name ?? artist.displayName, role: "Artist", kind: `${ARTIST_KIND_LABELS[artist.kind]} · ${genres}`, reach: topReach(artist.platforms), clip };
   }
-  const creator = creatorProfile(id, 0);
-  return creator ? { id, name: creator.name, role: "Creator", detail: creator.detail, clip } : null;
+  const creator = CREATORS.find((item) => item.id === id);
+  if (!creator) return null;
+  const shown = niche && creator.niches.includes(niche) ? niche : creator.niches[0];
+  return { id, name: name ?? creator.displayName, role: "Creator", kind: shown ? NICHE_LABEL[shown] : "", reach: topReach(creator.platforms), clip };
 }
 
-export const SHOWCASE: ShowcaseProfile[] = SHOWCASE_PICKS.map((pick) => showcaseProfile(pick.id, pick.clip)).filter(
-  (profile): profile is ShowcaseProfile => profile !== null,
-);
+export const SHOWCASE: ShowcaseProfile[] = SHOWCASE_PICKS.map(showcaseProfile).filter((profile): profile is ShowcaseProfile => profile !== null);
