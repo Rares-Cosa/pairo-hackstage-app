@@ -11,7 +11,7 @@ import { toggle, type StepScreens } from "./steps-shared";
 export const BUSINESS_SCREENS: StepScreens = {
   company: {
     title: () => "Ce vinde firma ta?",
-    line: () => "Numele firmei și domeniul. Dacă nu-l găsești exact, îl scrii tu.",
+    line: () => "Numele firmei și domeniul.",
     Body: ({ a, set, tone }) => (
       <div>
         <Field id="company" label="Numele firmei">
@@ -19,14 +19,21 @@ export const BUSINESS_SCREENS: StepScreens = {
         </Field>
         <Group label="Domeniul">
           {NICHES.map((n) => (
-            <Chip key={n} tone={tone} selected={a.industry === n} onClick={() => set({ industry: n })}>
+            <Chip key={n} tone={tone} selected={!a.industryOther && a.industry === n} onClick={() => set({ industry: n, industryOther: false })}>
               {NICHE_LABELS[n]}
             </Chip>
           ))}
+          <Chip tone={tone} selected={a.industryOther} onClick={() => set({ industry: null, industryOther: true })}>
+            Altceva
+          </Chip>
         </Group>
-        <Field id="industry-text" label="Nu e exact în listă? Scrie domeniul tău">
-          <TextInput id="industry-text" value={a.industryText} onChange={(industryText) => set({ industryText })} placeholder="ex. Cafenea de specialitate" maxLength={80} />
-        </Field>
+        {a.industryOther && (
+          <div className="ob-enter">
+            <Field id="industry-text" label="Ce domeniu?">
+              <TextInput id="industry-text" value={a.industryText} onChange={(industryText) => set({ industryText })} placeholder="ex. Cafenea de specialitate" maxLength={80} />
+            </Field>
+          </div>
+        )}
       </div>
     ),
   },
