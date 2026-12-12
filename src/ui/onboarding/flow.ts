@@ -103,7 +103,8 @@ export type Answers = {
   socials: Partial<Record<Platform, string>>;
   successMetric: SuccessMetric | null;
   industry: Niche | null;
-  /** Business: its industry typed in, when the list has no exact fit (the listed one is still asked, for matching). */
+  /** Business: "Altceva" picked instead of a listed industry; then `industryText` is required. */
+  industryOther: boolean;
   industryText: string;
   reach: Reach | null;
   goals: Goal[];
@@ -141,6 +142,7 @@ export const EMPTY_ANSWERS: Answers = {
   socials: {},
   successMetric: null,
   industry: null,
+  industryOther: false,
   industryText: "",
   reach: null,
   goals: [],
@@ -221,7 +223,8 @@ export function missing(id: StepId, a: Answers, role: Role): string | null {
       return priced(a, ARTIST_DELIVERABLES).length > 0 ? null : "Alege ce poți oferi.";
     case "company":
       if (!a.companyName.trim()) return "Scrie numele firmei.";
-      if (!a.industry) return a.industryText.trim() ? "Alege și cel mai apropiat domeniu din listă: după el te potrivim." : "Alege domeniul.";
+      if (a.industryOther && !a.industryText.trim()) return "Scrie domeniul firmei.";
+      if (!a.industryOther && !a.industry) return "Alege domeniul.";
       return a.offerings.length > 0 ? null : "Bifează cum vinzi.";
     case "reach":
       if (!a.reach) return "Alege unde sunt clienții.";
