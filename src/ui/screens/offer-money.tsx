@@ -96,12 +96,14 @@ export function OfferTracking({ offer }: { offer: Offer }) {
 
 function Copyable({ label, value, copied, onCopy }: { label: string; value: string; copied: boolean; onCopy: (text: string) => void }) {
   return (
-    <div className="flex flex-wrap items-center gap-4">
-      <span className="w-32 text-sm text-muted-foreground">{label}</span>
-      <code className="flex-1 truncate rounded-md bg-muted px-3 py-2 font-mono text-base">{value}</code>
-      <button type="button" onClick={() => onCopy(value)} className="h-11 rounded-full border border-border px-4 text-base hover:bg-muted">
-        {copied ? "Copiat" : "Copiați"}
-      </button>
+    <div className="flex flex-col gap-2">
+      <span className="text-sm text-muted-foreground">{label}</span>
+      <div className="flex items-center gap-2">
+        <code className="min-w-0 flex-1 rounded-md bg-muted px-3 py-2 font-mono text-base break-all">{value}</code>
+        <button type="button" onClick={() => onCopy(value)} className="h-11 rounded-full border border-border px-4 text-base hover:bg-muted">
+          {copied ? "Copiat" : "Copiați"}
+        </button>
+      </div>
     </div>
   );
 }
