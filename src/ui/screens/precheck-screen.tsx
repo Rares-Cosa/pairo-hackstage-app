@@ -37,7 +37,7 @@ function PrecheckBody({ offerId }: { offerId: string }) {
   if (offer.state.status === "loading") return <Loading label="Se încarcă oferta…" />;
   if (offer.state.status === "error") return <ErrorState message={offer.state.error} onRetry={offer.reload} />;
   const code = offer.state.data.discountCode ?? "codul colaborării";
-  const example = `Colecția de iarnă a ajuns la Pasul Sneakers! Perechi originale, direct din magazinul din Bacău. Cu codul ${code} aveți 10% reducere la lansare, sâmbătă, 19 decembrie.`;
+  const example = `Colecția de iarnă a ajuns la Pasul Sneakers! Perechi originale, direct din magazinul din Botoșani. Cu codul ${code} aveți 10% reducere la lansare, sâmbătă, 19 decembrie.`;
 
   const pick = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];

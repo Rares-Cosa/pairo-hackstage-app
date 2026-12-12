@@ -1,5 +1,5 @@
 "use client";
-/** The chat dock: a round button bottom-left; it opens a glass panel over 3/4 of the screen. Mock mode, fictional replies. */
+/** The chat dock: a round button bottom-right; it opens a glass panel over 3/4 of the screen. Mock mode, fictional replies. */
 import { useEffect, useRef, useState } from "react";
 import type { Me } from "@contract/api";
 import { Icon } from "../icons";
@@ -10,7 +10,7 @@ import { Portrait } from "./portrait";
 import { swipe, useSwipe, type ChatMessage } from "./store";
 import styles from "./chat.module.css";
 
-const OPEN_EVENT = "collably:chat";
+const OPEN_EVENT = "pairo:chat";
 const SELLERS = ["creator", "artist", "videographer"];
 
 /** Opens the dock on one conversation (from a "Mesaj" button anywhere). */
@@ -125,20 +125,21 @@ export function ChatDock({ me }: { me: Me }) {
           type="button"
           onClick={() => setOpen(true)}
           aria-label={`Mesaje${waiting ? `, ${waiting} noi` : ""}`}
-          className={`${styles.launcher} fixed bottom-6 left-6 z-30 inline-flex h-14 items-center gap-3 rounded-full border border-border bg-card px-5 shadow-lg`}
+          className={`${styles.launcher} fixed bottom-6 right-6 z-30 inline-flex h-14 items-center gap-3 rounded-full bg-primary px-5 text-primary-foreground`}
         >
+          {waiting > 0 && <span aria-hidden="true" className={styles.ring} />}
           <span aria-hidden="true" className="relative inline-flex h-5 w-8">
-            <span className={`${styles.dotA} absolute left-0 size-5 rounded-full bg-primary`} />
-            <span className={`${styles.dotB} absolute left-3 size-5 rounded-full bg-highlight opacity-90`} />
+            <span className={`${styles.dotA} absolute left-0 size-5 rounded-full bg-primary-foreground`} />
+            <span className={`${styles.dotB} absolute left-3 size-5 rounded-full bg-highlight`} />
           </span>
           <span className="text-base font-medium">Mesaje</span>
-          {waiting > 0 && <span className="rounded-full bg-primary px-2 font-mono text-sm text-primary-foreground tabular-nums">{waiting}</span>}
+          {waiting > 0 && <span className="rounded-full bg-primary-foreground px-2 font-mono text-sm text-primary tabular-nums">{waiting}</span>}
         </button>
       )}
       {open && !closing && <span aria-hidden="true" className={styles.burst} />}
       {open && (
         <section role="dialog" aria-label="Mesaje" className={`${styles.panel} ${closing ? styles.closing : ""}`}>
-          <header className="flex items-center gap-3 border-b border-border px-5 py-3">
+          <header className={`${styles.head} flex items-center gap-3 border-b border-border px-5 py-3`}>
             <span aria-hidden="true" className="relative inline-flex h-5 w-8">
               <span className="absolute left-0 size-5 rounded-full bg-primary" />
               <span className="absolute left-3 size-5 rounded-full bg-highlight opacity-90" />
@@ -158,7 +159,7 @@ export function ChatDock({ me }: { me: Me }) {
                     <button
                       type="button"
                       onClick={() => setActive(c.key)}
-                      className={`flex w-full items-center gap-3 rounded-md p-3 text-left ${c.key === active ? "bg-muted" : "hover:bg-muted"}`}
+                      className={`flex w-full items-center gap-3 rounded-md p-3 text-left ${c.key === active ? styles.active : "hover:bg-muted"}`}
                     >
                       <Portrait id={c.otherId} name={c.otherName} className="size-11 shrink-0 rounded-full" textClass="text-sm" />
                       <span className="flex min-w-0 flex-col">

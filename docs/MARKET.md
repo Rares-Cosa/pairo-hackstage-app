@@ -36,14 +36,14 @@ Paintings / decor reference: Meta "art & collectibles" CPA **~172 lei** (global 
 **What it means (binding for M5 and the pitch):** at raw CPM a creator costs **3–8× more** than an ad. Never say "cheaper views".
 The collaboration card leads with **cost per sale** (discount code) → **cost per interaction** → **engagement (~3× brands)** → CPM last.
 The argument: the content stays the business's (usage rights) and can be boosted with ads at ~27 lei / 1,000. Creator figures are US/UK; RO is probably lower, but we have no RO micro-creator CPM.
-„O reclamă vă dă afișări. Un creator vă dă oameni care au încredere în el, plus clipul, pe care îl puteți promova apoi cu reclamă. Collably vă arată, pentru fiecare colaborare, cât v-a costat o vânzare, nu doar o afișare.”
+„O reclamă vă dă afișări. Un creator vă dă oameni care au încredere în el, plus clipul, pe care îl puteți promova apoi cu reclamă. Pairo vă arată, pentru fiecare colaborare, cât v-a costat o vânzare, nu doar o afișare.”
 
 ## Pitch lines (Romanian, as spoken)
 1. „În România, influencer marketingul a ajuns la 121 de milioane de euro, iar 76% din postările sponsorizate vin deja de la creatori sub 50.000 de urmăritori.”
 2. „Avem peste 324.000 de conturi de creatori și un milion de IMM-uri (26 de milioane în UE). O postare micro costă 150–450 €, un preț pe care și-l permite orice afacere mică.”
 3. „Creatorii au de 3 ori engagement-ul brandurilor, iar peste jumătate dintre marketeri vor mai mult nano și micro.”
 
-**Commission argument (checked 12.12, competitors never named — Rafael):** on the business side we are *not* cheaper (10% is the usual brand fee). The difference is the creator side: **we take nothing from the creator**. Say:
+**Commission argument (checked 12.12, competitors never named — the team):** on the business side we are *not* cheaper (10% is the usual brand fee). The difference is the creator side: **we take nothing from the creator**. Say:
 „La noi, creatorul primește tot prețul lui. Comisionul de 10% îl plătește firma, o singură dată, nu din ambele părți.”
 Do **not** say "cheaper than other platforms" and do not quote the ~15% creator fee: it is not confirmed by a primary source.
 

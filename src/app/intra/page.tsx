@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SIGNUP_ROLES } from "@contract/api";
 import { LoginScreen } from "@/ui/screens/login-screen";
 
-export const metadata: Metadata = { title: "Intră în cont · Collably" };
+export const metadata: Metadata = { title: "Intră în cont · Pairo" };
 
 /**
  * Sign in or create an account. The landing's CTAs link here with ?rol=<role> ("brand" is an alias for business):

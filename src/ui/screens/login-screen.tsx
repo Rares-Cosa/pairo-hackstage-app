@@ -9,6 +9,8 @@ import { Icon } from "../icons";
 import { Button } from "../components/button";
 import { ErrorState } from "../components/states";
 import { BrandMark } from "../components/brand-mark";
+import { LoadingScreen, WELCOME_MIN_MS } from "../components/loading-screen";
+import { demoRoleFor, isDemoEmail } from "../demo-accounts";
 import { RolePicker } from "../onboarding/role-picker";
 
 type Mode = "signin" | "signup";
@@ -28,13 +30,18 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [welcome, setWelcome] = useState(false);
 
   const enter = async (key: string, attempt: () => Promise<Me>) => {
     setBusy(key);
     setError(null);
     try {
       const me = await attempt();
-      router.push(me.profileId ? HOME : `/onboarding?rol=${me.role}`);
+      const next = me.profileId ? HOME : `/onboarding?rol=${me.role}`;
+      // Entering the account: the loader with the quote, long enough to read it, while the next page loads.
+      router.prefetch(next);
+      setWelcome(true);
+      setTimeout(() => router.push(next), WELCOME_MIN_MS);
     } catch (failure) {
       // An email that already has an account: switch to sign-in and keep what was typed.
       if (failure instanceof ApiClientError && failure.code === "email_taken") setMode("signin");
@@ -54,17 +61,20 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
     const address = email.trim();
     const problems: FieldErrors = {
       email: /^\S+@\S+\.\S+$/.test(address) ? undefined : "Introduceți o adresă de email, de exemplu nume@firma.ro.",
-      password: passwordProblem(mode, password),
+      // Demo addresses open without a password, exactly as on the api (signin only; sign-up refuses them).
+      password: mode === "signin" && isDemoEmail(address) ? undefined : passwordProblem(mode, password),
     };
     setFieldErrors(problems);
     if (problems.email || problems.password) return;
+    if (mode === "signin" && isDemoEmail(address)) return void enter("form", () => api.login(address.toLowerCase(), demoRoleFor(address)));
     void enter("form", () => (mode === "signup" ? api.register(address, password, role) : api.signIn(address, password)));
   };
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col px-4 md:px-8">
+      {welcome && <LoadingScreen welcome delayMs={0} label="Intrați în cont…" />}
       <header className="flex min-h-16 items-center py-2">
-        <Link href="/" aria-label="Collably, pagina principală">
+        <Link href="/" aria-label="Pairo, pagina principală">
           <BrandMark />
         </Link>
       </header>
@@ -72,7 +82,7 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
         <section className="flex flex-col gap-4">
           <h1 className="text-2xl font-semibold text-balance">Influencerii potriviți pentru afacerea dumneavoastră, în câteva secunde.</h1>
           <p className="text-lg text-muted-foreground">
-            Scrieți ce vă trebuie. Collably găsește influencerii potriviți, explică de ce și negociază oferta pentru dumneavoastră.
+            Scrieți ce vă trebuie. Pairo găsește influencerii potriviți, explică de ce și negociază oferta pentru dumneavoastră.
           </p>
         </section>
 

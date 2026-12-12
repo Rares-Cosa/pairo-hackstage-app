@@ -47,7 +47,7 @@ export const REACHES = ["local", "national", "international"] as const;
 export const GOALS = ["awareness", "sales", "product-launch", "event-promotion", "content-production"] as const;
 
 /**
- * Account roles: 5 separate roles, one per account (Rafael, round 12), each with its own profile, questionnaire and score.
+ * Account roles: 5 separate roles, one per account (the team, round 12), each with its own profile, questionnaire and score.
  * Sellers: creator · artist (DJ, band, musician: contract/artist.ts) · videographer (filming: contract/videographer.ts).
  * Buyers: business · event (club, festival, launch: contract/event.ts — books artists/creators, sells sponsorship).
  */
@@ -60,7 +60,7 @@ export const AGE_RANGES = ["13-17", "18-24", "25-34", "35-44", "45-54", "55+"] a
 /** Business subscription plans. The pricing page is the first thing cut if time runs out. */
 export const PLANS = {
   free: { priceLei: 0, briefsPerMonth: 3, commissionRate: 0.1 },
-  /** 7% confirmed by Rafael (round 3). */
+  /** 7% confirmed by the team (round 3). */
   pro: { priceLei: 99, briefsPerMonth: null, commissionRate: 0.07 },
 } as const;
 export const PLAN_IDS = ["free", "pro"] as const;
@@ -243,7 +243,7 @@ export const Match = z.object({
   price: Lei,
   /** Shown with a "peste buget" mark, never hidden. */
   overBudget: z.boolean(),
-  // Shown on the card without a click (Rafael, round 13–16): score + 2 reasons, price, style % + palette, views + engagement.
+  // Shown on the card without a click (the team, round 13–16): score + 2 reasons, price, style % + palette, views + engagement.
   /** The party's best engagement rate, 0–1; null for roles without one (videographer, event). */
   engagementRate: z.number().min(0).max(1).nullable().default(null),
   /** followers × reach rate (docs/MARKET.md); also the tie-break (`compareMatches`). Null when unknown. */

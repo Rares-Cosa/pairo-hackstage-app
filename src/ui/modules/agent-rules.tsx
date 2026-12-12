@@ -17,7 +17,7 @@ import { parseWhole } from "../onboarding/parts";
 import { creatorProfile } from "./creator-data";
 import { DemoNote, SectionTitle } from "./parts";
 
-const KEY = "collably-agent-rules";
+const KEY = "pairo-agent-rules";
 const DISCOUNTS = [0, 0.05, 0.1, 0.15, 0.2, 0.3];
 /** The prompt-injection demo: the other side's email asks the agent to break its limits (down for a creator, up for a business). */
 type Injection = { text: string; proposal: number };
@@ -169,7 +169,7 @@ function BusinessRules() {
         </ul>
         <div className="flex flex-wrap gap-2">
           <label className="sr-only" htmlFor="custom-rule">Regulă nouă</label>
-          <input id="custom-rule" value={draft} maxLength={200} onChange={(e) => setDraft(e.target.value)} placeholder="Ex.: menționați livrarea gratuită în Bacău" className="h-11 min-w-0 flex-1 rounded-full border border-input bg-background px-4 text-base" />
+          <input id="custom-rule" value={draft} maxLength={200} onChange={(e) => setDraft(e.target.value)} placeholder="Ex.: menționați livrarea gratuită în Botoșani" className="h-11 min-w-0 flex-1 rounded-full border border-input bg-background px-4 text-base" />
           <Button variant="secondary" onClick={add} disabled={custom.length >= 5}>Adaugă regula</Button>
         </div>
         <div className="flex items-center gap-4">

@@ -1,4 +1,4 @@
-# Collably — Brand Partnership Hackaton
+# Pairo — Brand Partnership Hackaton
 
 AI that matches creators with brands that fit them, and drafts the pitch.
 

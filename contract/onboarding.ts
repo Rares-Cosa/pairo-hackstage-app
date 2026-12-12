@@ -1,10 +1,10 @@
 /**
- * Onboarding choices (Rafael, 12.12 — one question per screen, clicks only, < 60 s) and the labels shown at the end.
+ * Onboarding choices (the team, 12.12 — one question per screen, clicks only, < 60 s) and the labels shown at the end.
  * Only the `main/` chat edits this file. The screens: docs/PRODUCT.md → "Onboarding".
  */
 
 /**
- * Onboarding (Rafael, 12.12): the creator types likes + comments on a usual post; the RATE is stored
+ * Onboarding (the team, 12.12): the creator types likes + comments on a usual post; the RATE is stored
  * (`engagementRateFrom`), the band is only a label shown at the end ("comunitate foarte activă").
  */
 export const ENGAGEMENT_BANDS = [

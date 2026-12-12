@@ -41,7 +41,7 @@ function profileName(db: DatabaseSync, id: string): string {
   const row = db.prepare(
     "SELECT display_name AS n FROM creators WHERE id = ?1 UNION ALL SELECT display_name FROM artists WHERE id = ?1 UNION ALL SELECT display_name FROM videographers WHERE id = ?1 UNION ALL SELECT name FROM businesses WHERE id = ?1 UNION ALL SELECT name FROM events WHERE id = ?1",
   ).get(id);
-  return row ? String(row.n) : "Collably";
+  return row ? String(row.n) : "Pairo";
 }
 
 type NewOffer = z.infer<typeof OfferInput> & { campaignId?: string | null };

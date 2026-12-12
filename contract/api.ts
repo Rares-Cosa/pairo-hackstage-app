@@ -254,7 +254,7 @@ export const CpmCalculatorResponse = z.object({
 export const UpdateStyleRequest = StyleProfile.omit({ ownerType: true, ownerId: true, fieldSources: true, confidence: true });
 /**
  * M6 POST /api/style/[ownerType]/[id]/analyze — AI fills only empty or `ai` fields (`mergeAiSuggestion`) → StyleProfile.
- * Called automatically at the end of onboarding (Rafael, 12.12), from the answers (niche, platforms, deliverables,
+ * Called automatically at the end of onboarding (the team, 12.12), from the answers (niche, platforms, deliverables,
  * audience), so no new profile has 0 on style. `profileUrl` is stored as text only: in the demo it is NEVER fetched
  * (fictional data rule; no server-side requests to user-given URLs).
  */

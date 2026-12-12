@@ -12,7 +12,7 @@ import { BriefFields, missingFields } from "./brief-fields";
 
 /** FICTIONAL example brief for the live demo (one click fills it): the seed's br-01 text. */
 const EXAMPLE =
-  "Lansăm colecția de iarnă în magazin, sâmbătă, 19 decembrie. Vrem 3 reeluri pe Instagram și TikTok, cu creatori din Bacău, cu cod de reducere, și un DJ house pentru seara de lansare. Buget total: 3.000 lei.";
+  "Lansăm colecția de iarnă în magazin, sâmbătă, 19 decembrie. Vrem 3 reeluri pe Instagram și TikTok, cu creatori din Botoșani, cu cod de reducere, și un DJ house pentru seara de lansare. Buget total: 3.000 lei.";
 
 export function BriefScreen() {
   return <AppShell>{() => <BriefFlow />}</AppShell>;

@@ -9,7 +9,7 @@ export type { CampaignPick, Confidence, DataSource, Interval, SensitivityStep } 
 import type { AgentVote } from "@/engine/checks";
 import type { Confidence, DataSource } from "@/engine/math";
 
-/** M12: one entry of the FEATURES registry ("i" buttons, "Ce face Collably"). */
+/** M12: one entry of the FEATURES registry ("i" buttons, "Ce face Pairo"). */
 export type Feature = {
   id: string;
   name: string;

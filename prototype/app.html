@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Collably — intră în cont</title>
-<link rel="icon" href="brand/collably-mark.svg" type="image/svg+xml">
+<title>Pairo — intră în cont</title>
+<link rel="icon" href="brand/pairo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Designul lui Tudor (landing Collably): ink / panel / line, violet + coral, Outfit + JetBrains Mono, grain. */
+/* Designul lui Tudor (landing Pairo): ink / panel / line, violet + coral, Outfit + JetBrains Mono, grain. */
 :root {
   --ink: #07060B; --panel: #0E0D14; --panel-2: #13121B; --line: #1E1C26;
   --violet: #7C5CFF; --coral: #FF6B4A; --cream: #F4F1EA;
@@ -186,11 +186,11 @@ html.lite *, html.lite *::before, html.lite *::after { animation: none !importan
 <div class="spot"></div>
 <div class="shell">
   <aside class="side">
-    <a class="logo" href="index.html" aria-label="Collably, înapoi la prima pagină">
-      <svg width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg>collably
+    <a class="logo" href="index.html" aria-label="Pairo, înapoi la prima pagină">
+      <svg width="36" height="24" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#7C5CFF"/><circle cx="80" cy="40" r="40" fill="#FF6B4A"/><path d="M60 5.36 A40 40 0 0 1 60 74.64 A40 40 0 0 1 60 5.36 Z" fill="#F4F1EA"/></svg>pairo
     </a>
     <div>
-      <img class="mark3d" src="img/collably-mark-3d.png" alt="" width="1023" height="738">
+      <img class="mark3d" src="img/pairo-mark-3d.png" alt="" width="1023" height="738">
       <h1 class="headline">Creatorul potrivit.<br>Brandul potrivit.<br><span>În câteva secunde.</span></h1>
       <p class="lead">Fără parolă. Alegi cine ești, răspunzi din câteva clicuri și primești primele potriviri.</p>
     </div>
@@ -216,8 +216,8 @@ html.lite *, html.lite *::before, html.lite *::after { animation: none !importan
 
 <script>
 /* ════════════════════════════════════════════════════════════════════════
-   Collably — login fără parolă + onboarding (prototip static, fără server).
-   Întrebările: documente/2026-12-12 Collably onboarding - intrebari.md (deciziile 1–6).
+   Pairo — login fără parolă + onboarding (prototip static, fără server).
+   Întrebările: notele echipei (în afara repo-ului) (deciziile 1–6).
    ════════════════════════════════════════════════════════════════════════ */
 const $ = (s, r = document) => r.querySelector(s);
 const screen = $("#screen");
@@ -236,9 +236,9 @@ document.addEventListener("pointerdown", e => {
 
 /* Mod ușor, ținut minte */
 const liteBtn = $("#lite");
-function setLite(on) { document.documentElement.classList.toggle("lite", on); liteBtn.setAttribute("aria-pressed", on); liteBtn.textContent = on ? "Mod ușor: pornit" : "Mod ușor"; try { localStorage.setItem("collably-lite", on ? "1" : "0"); } catch (_) {} }
+function setLite(on) { document.documentElement.classList.toggle("lite", on); liteBtn.setAttribute("aria-pressed", on); liteBtn.textContent = on ? "Mod ușor: pornit" : "Mod ușor"; try { localStorage.setItem("pairo-lite", on ? "1" : "0"); } catch (_) {} }
 liteBtn.onclick = () => setLite(!document.documentElement.classList.contains("lite"));
-try { if (localStorage.getItem("collably-lite") === "1") setLite(true); } catch (_) {}
+try { if (localStorage.getItem("pairo-lite") === "1") setLite(true); } catch (_) {}
 
 /* Schimbarea ecranului: View Transitions când există, altfel direct */
 function go(render, back = false) {
@@ -250,7 +250,7 @@ function go(render, back = false) {
 /* ── Date ─────────────────────────────────────────────────────────────── */
 const NICHES = { "fashion": "Modă", "sneakers-streetwear": "Sneakers & streetwear", "beauty": "Beauty", "fitness": "Fitness", "food-drinks": "Food & drinks",
   "travel": "Travel", "tech": "Tech", "gaming": "Gaming", "music": "Muzică", "art-design": "Artă & design", "home-living": "Casă", "parenting": "Parenting", "local-life": "Viață locală" };
-const CITIES = ["București", "Cluj-Napoca", "Iași", "Timișoara", "Constanța", "Brașov", "Bacău", "Oradea", "Sibiu", "Craiova"];
+const CITIES = ["București", "Cluj-Napoca", "Iași", "Timișoara", "Constanța", "Brașov", "Botoșani", "Oradea", "Sibiu", "Craiova"];
 const PLATFORMS = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
 const FOLLOWERS = [["<5k", 3000], ["5–15k", 10000], ["15–50k", 30000], ["50–150k", 90000], ["150k+", 250000]];
 const AGES = ["13-17", "18-24", "25-34", "35-44", "45-54", "55+"];
@@ -261,9 +261,9 @@ const BUDGETS = [["sub 300 lei", 0, 300], ["300–750 lei", 300, 750], ["750–2
 const SPECIALTIES = { product: "Produs", event: "Eveniment", "brand-film": "Film de brand", "ad-clips": "Clipuri de reclamă" };
 const EQUIP = { phone: "Telefon", camera: "Cameră", "pro-drone": "Pro + dronă" };
 const ROLE_INFO = {
-  creator: { name: "Creator", img: "img/rol-creator.png", desc: "Influencer, UGC, conținut", demo: "ioana.cooks@demo.collably.ro" },
-  business: { name: "Brand", img: "img/rol-brand.png", desc: "Firmă care caută creatori", demo: "cafenea.aroma@demo.collably.ro" },
-  videographer: { name: "Videograf", img: "img/rol-videograf.png", desc: "Filmezi pentru branduri", demo: "andrei.film@demo.collably.ro" },
+  creator: { name: "Creator", img: "img/rol-creator.png", desc: "Influencer, UGC, conținut", demo: "ioana.cooks@demo.pairo.ro" },
+  business: { name: "Brand", img: "img/rol-brand.png", desc: "Firmă care caută creatori", demo: "cafenea.aroma@demo.pairo.ro" },
+  videographer: { name: "Videograf", img: "img/rol-videograf.png", desc: "Filmezi pentru branduri", demo: "andrei.film@demo.pairo.ro" },
 };
 const lei = n => n.toLocaleString("ro-RO") + " lei";
 
@@ -292,7 +292,7 @@ function chrome(onboarding) {
 function renderLogin() {
   chrome(false);
   screen.innerHTML = `
-    <p class="label">Intră în Collably</p>
+    <p class="label">Intră în Pairo</p>
     <h2 class="headline" style="margin-top:10px">Cine ești?</h2>
     <p class="sub">Alege rolul. Contul e fără parolă: primești un link pe email sau intri direct cu un cont demo.</p>
     <div class="roles" role="radiogroup" aria-label="Rolul tău">
