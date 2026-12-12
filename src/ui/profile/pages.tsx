@@ -8,13 +8,22 @@ import { Loading } from "../components/states";
 import { BusinessProfileScreen } from "./business-profile";
 import { CreatorProfileScreen } from "./creator-profile";
 
-export const CreatorProfileRoute = ({ id }: { id: string }) => <AppShell>{(me) => <CreatorProfileScreen id={id} me={me} />}</AppShell>;
-export const BusinessProfileRoute = ({ id }: { id: string }) => <AppShell>{(me) => <BusinessProfileScreen id={id} me={me} />}</AppShell>;
+export const CreatorProfileRoute = ({ id }: { id: string }) => (
+  <AppShell>{(me) => <CreatorProfileScreen id={id} me={me} />}</AppShell>
+);
+export const BusinessProfileRoute = ({ id }: { id: string }) => (
+  <AppShell>{(me) => <BusinessProfileScreen id={id} me={me} />}</AppShell>
+);
 
 function GoToOwn({ me }: { me: Me }) {
   const router = useRouter();
-  useEffect(() => router.replace(ownProfileHref(me) ?? "/centru"), [me, router]);
+  useEffect(
+    () => router.replace(ownProfileHref(me) ?? "/centru"),
+    [me, router],
+  );
   return <Loading label="Se deschide profilul…" />;
 }
 
-export const OwnProfileRoute = () => <AppShell>{(me) => <GoToOwn me={me} />}</AppShell>;
+export const OwnProfileRoute = () => (
+  <AppShell>{(me) => <GoToOwn me={me} />}</AppShell>
+);
