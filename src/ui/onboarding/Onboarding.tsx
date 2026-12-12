@@ -4,7 +4,7 @@
  * Layout and motion follow the approved Collably prototype (_landing-local/app.html).
  */
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import type { Role } from "@contract/domain";
 import { ROLES } from "@contract/domain";
 import { currentUser } from "./api";
@@ -15,7 +15,7 @@ import { Button, Mark, type Tone } from "./parts";
 import { BUSINESS_SCREENS } from "./steps-business";
 import { CREATOR_SCREENS } from "./steps-creator";
 import { OTHER_SCREENS } from "./steps-other";
-import type { StepScreens } from "./steps-shared";
+import type { StepProps, StepScreen, StepScreens } from "./steps-shared";
 
 const SCREENS: StepScreens = { ...CREATOR_SCREENS, ...BUSINESS_SCREENS, ...OTHER_SCREENS };
 const STORE = "collably-onboarding";
@@ -164,13 +164,7 @@ export function Onboarding({ roleParam }: { roleParam?: string }) {
                 <p className="ob-label">
                   {ROLE_LABELS[role].title} · întrebarea {index + 1}
                 </p>
-                <h1 ref={headingRef} tabIndex={-1} className="ob-headline mt-3 text-2xl outline-none">
-                  {SCREENS[step.id]?.title({ a: answers, set, role, tone, hint: setHintText })}
-                </h1>
-                <p className="mt-3 text-base text-muted-foreground">{SCREENS[step.id]?.line?.({ a: answers, set, role, tone, hint: setHintText })}</p>
-                <div key={shake} className={shake ? "ob-shake" : undefined}>
-                  {SCREENS[step.id]?.Body({ a: answers, set, role, tone, hint: setHintText })}
-                </div>
+                <StepView screen={SCREENS[step.id]} props={{ a: answers, set, role, tone, hint: setHintText }} headingRef={headingRef} shake={shake} />
                 <p className="mt-3 min-h-5 text-sm text-muted-foreground" role="status">
                   {hintText}
                 </p>
@@ -193,6 +187,23 @@ export function Onboarding({ roleParam }: { roleParam?: string }) {
         </div>
       </main>
     </div>
+  );
+}
+
+/** One question: title, line and the body rendered as a component (its hooks belong to it, not to the page). */
+function StepView({ screen, props, headingRef, shake }: { screen: StepScreen | undefined; props: StepProps; headingRef: RefObject<HTMLHeadingElement | null>; shake: number }) {
+  if (!screen) return null;
+  const Body = screen.Body;
+  return (
+    <>
+      <h1 ref={headingRef} tabIndex={-1} className="ob-headline mt-3 text-2xl outline-none">
+        {screen.title(props)}
+      </h1>
+      <p className="mt-3 text-base text-muted-foreground">{screen.line?.(props)}</p>
+      <div key={shake} className={shake ? "ob-shake" : undefined}>
+        <Body {...props} />
+      </div>
+    </>
   );
 }
 
