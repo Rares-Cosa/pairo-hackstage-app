@@ -185,10 +185,10 @@ describe("rounds 13–16 + onboarding", () => {
 });
 
 describe("business typical customer", () => {
-  it("keeps the optional typical customer from onboarding", () => {
-    const b = { role: "business", name: "Pasul Sneakers", industry: "sneakers-streetwear", reach: "local", location: { city: "Bacău", country: "RO" }, goals: ["sales"], budget: { min: 750, max: 2250 } };
+  it("keeps the typical customer from onboarding; a new business must give it", () => {
+    const b = { role: "business", name: "Pasul Sneakers", industry: "sneakers-streetwear", reach: "local", location: { city: "Bacău", country: "RO" }, goals: ["sales"], budget: { min: 750, max: 2250 }, website: "https://pasul.example", offerings: ["physical-store"], successMetric: "code-sales" };
     expect(CreateProfileRequest.parse({ ...b, customer: { ageRange: "18-24", womenShare: 0.5 } })).toMatchObject({ customer: { ageRange: "18-24" } });
-    expect(CreateProfileRequest.safeParse(b).success).toBe(true);
+    expect(CreateProfileRequest.safeParse(b).success).toBe(false);
   });
 });
 

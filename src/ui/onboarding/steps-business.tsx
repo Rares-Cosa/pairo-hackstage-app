@@ -1,22 +1,49 @@
 "use client";
-/** Business screens (Rafael, 12.12): company · reach (+ city, always) · goals (max 2) · budget · typical customer (optional). */
-import { GOALS, NICHES, REACHES } from "@contract/domain";
+/**
+ * Business screens (Rafael, 12.12): company (+ one sentence, how you sell) · where customers find you (site / profiles,
+ * at least one) · reach (+ city, always) · goals (max 2) · how you measure the result · budget · typical customer.
+ * Links are only stored and shown, never opened or fetched.
+ */
+import { GOALS, NICHES, REACHES, type Platform } from "@contract/domain";
+import { BUSINESS_OFFERINGS, SUCCESS_METRICS } from "@contract/profile";
 import { BUDGET_BANDS } from "@contract/onboarding";
 import { QUICK_CITIES } from "./cities";
-import { BUDGET_LABELS, GOAL_LABELS, NICHE_LABELS, REACH_LABELS } from "./labels";
+import { BUDGET_LABELS, GOAL_LABELS, METRIC_LABELS, NICHE_LABELS, OFFERING_LABELS, REACH_LABELS } from "./labels";
 import { Chip, CityPicker, Field, Group, TextInput } from "./parts";
-import { AgeGender } from "./steps-creator";
+import { AgeGender, HandleRow } from "./steps-creator";
 import { toggle, type StepScreens } from "./steps-shared";
+
+/** Up to 3 profiles next to the site (contract allows 4 socials; Rafael: site + up to 3). */
+const SOCIAL_PLATFORMS: Platform[] = ["instagram", "tiktok", "facebook"];
 
 export const BUSINESS_SCREENS: StepScreens = {
   company: {
     title: () => "Ce vinde firma ta?",
-    line: () => "Numele firmei și domeniul. Dacă nu-l găsești exact, îl scrii tu.",
-    Body: ({ a, set, tone }) => (
+    line: () => "Numele, domeniul și cum vinzi. Dacă domeniul nu e exact în listă, îl scrii tu.",
+    Body: ({ a, set, tone, hint }) => (
       <div>
         <Field id="company" label="Numele firmei">
           <TextInput id="company" value={a.companyName} onChange={(companyName) => set({ companyName })} placeholder="ex. Sneakers Corner" autoComplete="organization" />
         </Field>
+        <Field id="bio" label="Ce faci, într-o frază (opțional)">
+          <TextInput id="bio" value={a.bio} onChange={(bio) => set({ bio: bio.slice(0, 120) })} placeholder="ex. Sneakers și streetwear în centrul Bacăului" />
+        </Field>
+        <Group label="Cum vinzi? (până la 3)">
+          {BUSINESS_OFFERINGS.map((o) => (
+            <Chip
+              key={o}
+              tone={tone}
+              selected={a.offerings.includes(o)}
+              onClick={() => {
+                const { next, full } = toggle(a.offerings, o, 3);
+                if (full) return hint("Maximum 3. Scoate una ca să alegi alta.");
+                set({ offerings: next });
+              }}
+            >
+              {OFFERING_LABELS[o]}
+            </Chip>
+          ))}
+        </Group>
         <Group label="Domeniul">
           {NICHES.map((n) => (
             <Chip key={n} tone={tone} selected={a.industry === n} onClick={() => set({ industry: n })}>
@@ -27,6 +54,22 @@ export const BUSINESS_SCREENS: StepScreens = {
         <Field id="industry-text" label="Nu e exact în listă? Scrie domeniul tău">
           <TextInput id="industry-text" value={a.industryText} onChange={(industryText) => set({ industryText })} placeholder="ex. Cafenea de specialitate" maxLength={80} />
         </Field>
+      </div>
+    ),
+  },
+  links: {
+    title: () => "Unde te găsesc clienții?",
+    line: () => "Site-ul sau cel puțin un profil. Creatorii îl pun în clip; noi nu deschidem linkul.",
+    Body: ({ a, set }) => (
+      <div>
+        <Field id="website" label="Magazin online sau pagina firmei">
+          <TextInput id="website" value={a.website} onChange={(website) => set({ website })} placeholder="ex. pasul.ro" autoComplete="url" />
+        </Field>
+        <div className="mt-6">
+          {SOCIAL_PLATFORMS.map((p) => (
+            <HandleRow key={p} platform={p} optional value={a.socials[p] ?? ""} onChange={(text) => set({ socials: { ...a.socials, [p]: text } })} />
+          ))}
+        </div>
       </div>
     ),
   },
@@ -74,6 +117,19 @@ export const BUSINESS_SCREENS: StepScreens = {
       </div>
     ),
   },
+  metric: {
+    title: () => "Cum măsori rezultatul?",
+    line: () => "Una singură. Rezultatele și campania optimă se ordonează după ea.",
+    Body: ({ a, set, tone }) => (
+      <div className="mt-6 flex flex-wrap gap-2">
+        {SUCCESS_METRICS.map((m) => (
+          <Chip key={m} tone={tone} selected={a.successMetric === m} onClick={() => set({ successMetric: m })}>
+            {METRIC_LABELS[m]}
+          </Chip>
+        ))}
+      </div>
+    ),
+  },
   budget: {
     title: () => "Cât investești într-o colaborare?",
     line: () => "Benzile urmează prețurile reale din România. Creatorii peste buget apar și ei, marcați.",
@@ -89,7 +145,7 @@ export const BUSINESS_SCREENS: StepScreens = {
   },
   customer: {
     title: () => "Cine e clientul tău tipic?",
-    line: () => "Opțional. Îl potrivim cu publicul creatorilor.",
+    line: () => "Îl potrivim cu publicul creatorilor.",
     Body: AgeGender,
   },
 };
