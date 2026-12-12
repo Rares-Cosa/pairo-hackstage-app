@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "../icons";
 import { Button } from "./button";
+import { LoadingScreen } from "./loading-screen";
 
 export type Tone = "success" | "warning" | "danger" | "info" | "neutral";
 
@@ -30,13 +31,9 @@ export function StateBadge({ tone, children, icon }: { tone: Tone; children: Rea
   );
 }
 
+/** Any wait: the full-screen Collably loader (appears after 300 ms, so fast loads show nothing). */
 export function Loading({ label }: { label: string }) {
-  return (
-    <div role="status" className="flex items-center gap-2 py-6 text-base text-muted-foreground">
-      <Icon name="loader" size={20} className="animate-spin" />
-      {label}
-    </div>
-  );
+  return <LoadingScreen label={label} />;
 }
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {

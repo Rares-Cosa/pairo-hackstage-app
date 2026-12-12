@@ -8,6 +8,7 @@ import { Icon } from "../icons";
 import { Button } from "../components/button";
 import { ErrorState } from "../components/states";
 import { BrandMark } from "../components/brand-mark";
+import { LoadingScreen, WELCOME_MIN_MS } from "../components/loading-screen";
 import { RolePicker } from "../onboarding/role-picker";
 
 type Mode = "signin" | "signup";
@@ -27,13 +28,18 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [welcome, setWelcome] = useState(false);
 
   const enter = async (key: string, attempt: () => Promise<Me>) => {
     setBusy(key);
     setError(null);
     try {
       const me = await attempt();
-      router.push(me.profileId ? HOME : `/onboarding?rol=${me.role}`);
+      const next = me.profileId ? HOME : `/onboarding?rol=${me.role}`;
+      // Entering the account: the loader with the quote, long enough to read it, while the next page loads.
+      router.prefetch(next);
+      setWelcome(true);
+      setTimeout(() => router.push(next), WELCOME_MIN_MS);
     } catch (failure) {
       // An email that already has an account: switch to sign-in and keep what was typed.
       if (failure instanceof ApiClientError && failure.code === "email_taken") setMode("signin");
@@ -62,6 +68,7 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
 
   return (
     <main className="mx-auto grid min-h-dvh w-full max-w-6xl items-center gap-12 px-4 py-12 md:grid-cols-2 md:px-8">
+      {welcome && <LoadingScreen welcome delayMs={0} label="Intrați în cont…" />}
       <section className="flex flex-col gap-4">
         <BrandMark />
         <h1 className="text-2xl font-semibold text-balance">Influencerii potriviți pentru afacerea dumneavoastră, în câteva secunde.</h1>
