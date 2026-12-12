@@ -15,6 +15,7 @@ import { businessResults, creatorResults } from "./results-data";
 import { ResultsWidget } from "./results-widget";
 import { businessRows, creatorRows } from "./directory-data";
 import { Directory } from "./directory";
+import { BusinessRecommended, BusinessRequests, CreatorRecommended, CreatorRequests } from "./home-widgets";
 import { canApprove, checksSummary } from "@/engine/checks";
 import { DemoNote, SectionTitle, VoiceCard } from "./parts";
 import type { AgentNote, TodayAction } from "./types";
@@ -80,6 +81,10 @@ export function BusinessCentre() {
   return (
     <div className="flex flex-col gap-8">
       <Header hello="Centrul de comandă" title={BUSINESS.name} action={<ButtonLink href="/brief">Brief nou</ButtonLink>} />
+      <div className="grid gap-8 lg:grid-cols-2">
+        <BusinessRequests businessId={BUSINESS.id} />
+        <BusinessRecommended businessId={BUSINESS.id} />
+      </div>
       <ResultsWidget results={results} role="business" />
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="flex flex-col gap-8 lg:col-span-2">
@@ -107,6 +112,10 @@ export function CreatorCentre({ me }: { me: Me }) {
     <div className="flex flex-col gap-8">
       <Header hello="Centrul de comandă" title={data.creator?.displayName ?? "Creator"} action={<ButtonLink href="/oferte" variant="secondary">Ofertele mele</ButtonLink>} />
       {data.isDemo && <DemoNote>Contul nou nu are încă oferte: vedeți centrul unui creator demo (date fictive).</DemoNote>}
+      <div className="grid gap-8 lg:grid-cols-2">
+        <CreatorRequests me={me} />
+        <CreatorRecommended me={me} />
+      </div>
       <ResultsWidget results={results} role="creator" />
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2"><Today actions={data.today} /></div>
