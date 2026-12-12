@@ -169,7 +169,7 @@ function BusinessRules() {
         </ul>
         <div className="flex flex-wrap gap-2">
           <label className="sr-only" htmlFor="custom-rule">Regulă nouă</label>
-          <input id="custom-rule" value={draft} maxLength={200} onChange={(e) => setDraft(e.target.value)} placeholder="Ex.: menționați livrarea gratuită în Bacău" className="h-11 min-w-0 flex-1 rounded-full border border-input bg-background px-4 text-base" />
+          <input id="custom-rule" value={draft} maxLength={200} onChange={(e) => setDraft(e.target.value)} placeholder="Ex.: menționați livrarea gratuită în Botoșani" className="h-11 min-w-0 flex-1 rounded-full border border-input bg-background px-4 text-base" />
           <Button variant="secondary" onClick={add} disabled={custom.length >= 5}>Adaugă regula</Button>
         </div>
         <div className="flex items-center gap-4">

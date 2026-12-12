@@ -108,7 +108,7 @@ describe("M1 and M2 shapes", () => {
     expect(CampaignIdea.safeParse(idea).success).toBe(true);
   });
   it("a videographer signs up through the same profile route and acts as the delivering side", () => {
-    const v = { role: "videographer", displayName: "Studio Test", location: { city: "Bacău", country: "ro" }, travelRadiusKm: 50, specialties: ["product"], equipment: "camera", prices: { perClip: 400, halfDay: 900, fullDay: 1600 }, deliveryDays: 5 };
+    const v = { role: "videographer", displayName: "Studio Test", location: { city: "Botoșani", country: "ro" }, travelRadiusKm: 50, specialties: ["product"], equipment: "camera", prices: { perClip: 400, halfDay: 900, fullDay: 1600 }, deliveryDays: 5 };
     expect(CreateProfileRequest.safeParse(v).success).toBe(true);
     expect(VideographerProfile.omit({ id: true }).parse(v).portfolio).toEqual([]);
     const offer = { businessId: "bz-01", creatorId: "vg-01" };
@@ -137,15 +137,15 @@ describe("multi-creator campaign + tracking", () => {
   it("old offers without code or link still parse; bad codes are refused", () => {
     const base = { ...offer, briefId: "b", id: "o", businessId: "bz", commission: 60, businessTotal: 660, status: "sent", history: [{ status: "sent", at: "2026-12-12T10:00:00Z", by: "business" }] };
     expect(Offer.parse(base).discountCode).toBeNull();
-    expect(Offer.safeParse({ ...base, discountCode: "BACAU-ANA10", trackingSlug: "ana-x7k2" }).success).toBe(true);
+    expect(Offer.safeParse({ ...base, discountCode: "BOTOSANI-ANA10", trackingSlug: "ana-x7k2" }).success).toBe(true);
     expect(Offer.safeParse({ ...base, discountCode: "cod mic" }).success).toBe(false);
   });
 });
 
 describe("round 12: five roles, multi-deliverable briefs", () => {
   it("an artist and an event sign up through the profile route", () => {
-    const dj = { role: "artist", displayName: "DJ Test", kind: "dj", genres: ["house"], location: { city: "Bacău", country: "RO" }, travelRadiusKm: 100, deliverables: [{ deliverable: "live-set", priceFrom: 1500 }, { deliverable: "appearance", priceFrom: 800 }] };
-    const ev = { role: "event", name: "Lansare test", kind: "launch", date: "2026-12-20", location: { city: "Bacău", country: "RO" }, expectedAudience: 150, niches: ["sneakers-streetwear"], seeking: ["artist", "creator"] };
+    const dj = { role: "artist", displayName: "DJ Test", kind: "dj", genres: ["house"], location: { city: "Botoșani", country: "RO" }, travelRadiusKm: 100, deliverables: [{ deliverable: "live-set", priceFrom: 1500 }, { deliverable: "appearance", priceFrom: 800 }] };
+    const ev = { role: "event", name: "Lansare test", kind: "launch", date: "2026-12-20", location: { city: "Botoșani", country: "RO" }, expectedAudience: 150, niches: ["sneakers-streetwear"], seeking: ["artist", "creator"] };
     expect(CreateProfileRequest.safeParse(dj).success).toBe(true);
     expect(CreateProfileRequest.safeParse(ev).success).toBe(true);
     expect(CreateProfileRequest.safeParse({ ...ev, seeking: ["event"] }).success).toBe(false);
@@ -186,7 +186,7 @@ describe("rounds 13–16 + onboarding", () => {
 
 describe("business typical customer", () => {
   it("keeps the typical customer from onboarding; a new business must give it", () => {
-    const b = { role: "business", name: "Pasul Sneakers", industry: "sneakers-streetwear", reach: "local", location: { city: "Bacău", country: "RO" }, goals: ["sales"], budget: { min: 750, max: 2250 }, website: "https://pasul.example", offerings: ["physical-store"], successMetric: "code-sales" };
+    const b = { role: "business", name: "Pasul Sneakers", industry: "sneakers-streetwear", reach: "local", location: { city: "Botoșani", country: "RO" }, goals: ["sales"], budget: { min: 750, max: 2250 }, website: "https://pasul.example", offerings: ["physical-store"], successMetric: "code-sales" };
     expect(CreateProfileRequest.parse({ ...b, customer: { ageRange: "18-24", womenShare: 0.5 } })).toMatchObject({ customer: { ageRange: "18-24" } });
     expect(CreateProfileRequest.safeParse(b).success).toBe(false);
   });

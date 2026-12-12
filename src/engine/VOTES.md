@@ -28,7 +28,7 @@ Not repeated here (already in `src/api/ai-runs.ts`): the 4 s timeout, the input_
 | `aiGate` | ✅ enforces `AI_LIMITS` (nobody did before) | ✅ 4 tests | ✅ payments can never reach a model; 429 above 10/min | ✅ $5/day ceiling | ✅ Romanian message; rule answers with no visible break | ✅ | 6/6 |
 | `todayActions` | ✅ generic, so e5's actions can use it as they are | ✅ | ✅ | ✅ money first | ✅ at most 3 | ✅ | 6/6 |
 | `moneyChecks` / `canApprove` / `checksSummary` | ✅ same shape as e5's mock, so it is a swap | ✅ 5 tests (budget, under price, booked, AI warning) | ❌→✅ first draft let the AI risk vote block alone: an AI could then hold a payment hostage. Changed: AI = `advisory` warning only, rules keep the veto | ✅ commission counted in the budget | ✅ "3/3 verificări ok" | ✅ | 6/6 after the change |
-| `needsChecks` | ✅ | ✅ | ✅ votes only on money or irreversible actions (Rafael) | ✅ | ✅ no vote noise elsewhere | ✅ | 6/6 |
+| `needsChecks` | ✅ | ✅ | ✅ votes only on money or irreversible actions (the team) | ✅ | ✅ no vote noise elsewhere | ✅ | 6/6 |
 
 ## M10 — Connector fixtures + analysis (`connectors/fixtures.ts`, `connectors/analysis.ts`, tests `analysis.test.ts`)
 

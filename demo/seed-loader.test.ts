@@ -31,7 +31,7 @@ describe("demo/seed.ts loads through the api seed loader", () => {
     const db = openDb(":memory:");
     resetDemo(db, DEMO_SEED);
     expect(getBusiness(db, "bz-01")?.name).toBe("Pasul Sneakers");
-    expect(getCreator(db, "cr-22")?.audience?.topCities).toContain("Bacău");
+    expect(getCreator(db, "cr-22")?.audience?.topCities).toContain("Botoșani");
     expect(getArtist(db, "ar-01")?.deliverables.find((d) => d.deliverable === "live-set")?.priceFrom).toBe(1500);
     expect(getBrief(db, "br-01")?.deliverables).toEqual(["reel-short-video", "live-set"]);
     const offer = getOffer(db, "of-01");

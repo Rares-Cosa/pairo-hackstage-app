@@ -12,31 +12,31 @@ export const FIXTURE_SEED: SeedData = {
   businesses: [
     {
       id: "bz-01", role: "business", name: "Atelier Talpa (fictiv)", industry: "sneakers-streetwear", reach: "local",
-      location: RO("Bacău"), goals: ["sales", "product-launch"], budget: { min: 300, max: 900 }, plan: "free",
+      location: RO("Botoșani"), goals: ["sales", "product-launch"], budget: { min: 300, max: 900 }, plan: "free",
       email: "demo-firma@demo.collably.test", website: "https://atelier-talpa.example",
     },
   ],
   events: [
     {
       id: "ev-01", role: "event", name: "Lansare de iarnă (fictiv)", kind: "launch", date: "2026-12-20",
-      location: RO("Bacău"), expectedAudience: 150, niches: ["sneakers-streetwear"], seeking: ["artist", "creator"],
+      location: RO("Botoșani"), expectedAudience: 150, niches: ["sneakers-streetwear"], seeking: ["artist", "creator"],
       sponsorPackages: [{ name: "Partener", priceLei: 1200, includes: ["Logo pe afiș", "Stand la intrare"] }],
     },
   ],
   creators: [
     {
-      id: "cr-01", role: "creator", displayName: "Ana Pași", location: RO("Bacău"), niches: ["sneakers-streetwear", "fashion"],
+      id: "cr-01", role: "creator", displayName: "Ana Pași", location: RO("Botoșani"), niches: ["sneakers-streetwear", "fashion"],
       platforms: [ig(15000, 0.045), tt(9000, 0.08)],
       deliverables: [{ deliverable: "reel-short-video", priceFrom: 650 }, { deliverable: "post", priceFrom: 500 }],
-      audience: { ageRange: "18-24", womenShare: 0.55, topCities: ["Bacău", "Iași"] },
+      audience: { ageRange: "18-24", womenShare: 0.55, topCities: ["Botoșani", "Iași"] },
       email: "demo-creator@demo.collably.test",
     },
     {
-      id: "cr-02", role: "creator", displayName: "Radu Străzi", location: RO("Bacău"), niches: ["sneakers-streetwear"],
+      id: "cr-02", role: "creator", displayName: "Radu Străzi", location: RO("Botoșani"), niches: ["sneakers-streetwear"],
       platforms: [ig(8000, 0.02)], deliverables: [{ deliverable: "reel-short-video", priceFrom: 400 }],
     },
     {
-      id: "cr-03", role: "creator", displayName: "Ioana Look", location: RO("Bacău"), niches: ["fashion", "beauty"],
+      id: "cr-03", role: "creator", displayName: "Ioana Look", location: RO("Botoșani"), niches: ["fashion", "beauty"],
       platforms: [ig(42000, 0.045)], deliverables: [{ deliverable: "reel-short-video", priceFrom: 1400 }],
     },
     {
@@ -51,7 +51,7 @@ export const FIXTURE_SEED: SeedData = {
   artists: [
     {
       id: "ar-01", role: "artist", displayName: "DJ Nord (fictiv)", kind: "dj", genres: ["house", "hip-hop"],
-      location: RO("Bacău"), travelRadiusKm: 150, deliverables: [{ deliverable: "live-set", priceFrom: 700 }],
+      location: RO("Botoșani"), travelRadiusKm: 150, deliverables: [{ deliverable: "live-set", priceFrom: 700 }],
       bookedDates: ["2026-12-31"], platforms: [{ platform: "instagram", followers: 6000 }],
     },
     {
@@ -61,16 +61,16 @@ export const FIXTURE_SEED: SeedData = {
   ],
   videographers: [
     {
-      id: "vg-01", role: "videographer", displayName: "Cadru Bun (fictiv)", location: RO("Bacău"), travelRadiusKm: 80,
+      id: "vg-01", role: "videographer", displayName: "Cadru Bun (fictiv)", location: RO("Botoșani"), travelRadiusKm: 80,
       specialties: ["product", "ad-clips"], equipment: "camera", prices: { perClip: 600, halfDay: 900, fullDay: 1600 },
       deliveryDays: 5, niches: ["sneakers-streetwear"],
     },
   ],
   briefs: [
     {
-      id: "br-01", businessId: "bz-01", idea: "Lansăm colecția de iarnă și vrem reels în Bacău plus un DJ la lansare.",
+      id: "br-01", businessId: "bz-01", idea: "Lansăm colecția de iarnă și vrem reels în Botoșani plus un DJ la lansare.",
       niche: "sneakers-streetwear", deliverables: ["reel-short-video", "live-set"], seeking: ["creator", "artist"],
-      platforms: ["instagram", "tiktok"], budget: { min: 300, max: 900 }, reach: "local", location: RO("Bacău"),
+      platforms: ["instagram", "tiktok"], budget: { min: 300, max: 900 }, reach: "local", location: RO("Botoșani"),
       isPublic: true, createdAt: "2026-12-01T09:00:00.000Z",
     },
   ],

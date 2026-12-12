@@ -1,5 +1,5 @@
 /**
- * M10 — connector fixtures. FICTIONAL demo data for bz-01 "Pasul Sneakers" (Bacău), shaped like the documented API
+ * M10 — connector fixtures. FICTIONAL demo data for bz-01 "Pasul Sneakers" (Botoșani), shaped like the documented API
  * responses so the real connector (owner's OAuth, read only) can replace them without touching the analysis:
  *   Google Business Profile  accounts/{a}/locations/{l}/reviews
  *   Meta Marketing API       act_{id}/insights?level=campaign&breakdowns=region   (numbers come back as strings)
@@ -43,7 +43,7 @@ export const GBP_REVIEWS: FixtureEnvelope<"google-business-profile", GbpReviewsR
   response: {
     reviews: [
       review(1, "Andrei M.", "FIVE", "Personal foarte amabil, m-au ajutat să găsesc mărimea potrivită.", "2026-11-28", "Mulțumim, te mai așteptăm!"),
-      review(2, "Ioana P.", "FIVE", "Modele noi în fiecare lună și prețuri corecte pentru Bacău.", "2026-11-20"),
+      review(2, "Ioana P.", "FIVE", "Modele noi în fiecare lună și prețuri corecte pentru Botoșani.", "2026-11-20"),
       review(3, "Radu T.", "TWO", "Nu aveau mărimea mea la modelul din vitrină, am așteptat două săptămâni.", "2026-11-15", "Ne pare rău, am mărit stocul pe mărimile mari."),
       review(4, "Bianca S.", "FOUR", "Calitate bună, dar livrarea la comanda online a durat 5 zile.", "2026-11-09"),
       review(5, "Mihai C.", "FIVE", "Au curățat gratuit perechea veche, foarte amabili.", "2026-10-30"),
@@ -95,7 +95,7 @@ export const META_INSIGHTS: FixtureEnvelope<"meta-marketing", MetaInsightsRespon
   fetchedAt: "2026-12-12T08:00:00Z",
   response: {
     data: [
-      row("Bacău County", 41_000, 18_500, 820, 615, 9),
+      row("Botoșani County", 41_000, 18_500, 820, 615, 9),
       row("Iași County", 22_000, 11_200, 520, 260, 3),
       row("Neamț County", 9_500, 5_100, 190, 120, 2),
       row("Bucharest", 30_000, 16_800, 900, 240, 1),
@@ -127,9 +127,9 @@ export const AD_LIBRARY: FixtureEnvelope<"meta-ad-library", AdLibraryResponse> =
   fetchedAt: "2026-12-12T08:00:00Z",
   response: {
     data: [
-      { id: "demo-ad-1", page_id: "demo-page-0001", page_name: "Pasul Sneakers (demo)", ad_delivery_start_time: "2026-11-01", ad_creative_bodies: ["Colecția de iarnă a ajuns în Bacău."], publisher_platforms: ["facebook", "instagram"], eu_total_reach: 21_400, target_ages: ["18", "34"], target_gender: "All", target_locations: [{ name: "Bacău", type: "city", excluded: false }, { name: "Iași", type: "city", excluded: false }] },
+      { id: "demo-ad-1", page_id: "demo-page-0001", page_name: "Pasul Sneakers (demo)", ad_delivery_start_time: "2026-11-01", ad_creative_bodies: ["Colecția de iarnă a ajuns în Botoșani."], publisher_platforms: ["facebook", "instagram"], eu_total_reach: 21_400, target_ages: ["18", "34"], target_gender: "All", target_locations: [{ name: "Botoșani", type: "city", excluded: false }, { name: "Iași", type: "city", excluded: false }] },
       { id: "demo-ad-2", page_id: "demo-page-0001", page_name: "Pasul Sneakers (demo)", ad_delivery_start_time: "2026-11-01", ad_creative_bodies: ["Livrare în toată țara."], publisher_platforms: ["instagram"], eu_total_reach: 16_800, target_ages: ["18", "44"], target_gender: "All", target_locations: [{ name: "Romania", type: "country", excluded: false }] },
-      { id: "demo-ad-3", page_id: "demo-page-0001", page_name: "Pasul Sneakers (demo)", ad_delivery_start_time: "2026-09-10", ad_delivery_stop_time: "2026-10-10", ad_creative_bodies: ["Reduceri de toamnă."], publisher_platforms: ["facebook"], eu_total_reach: 9_300, target_ages: ["25", "54"], target_gender: "All", target_locations: [{ name: "Bacău", type: "city", excluded: false }] },
+      { id: "demo-ad-3", page_id: "demo-page-0001", page_name: "Pasul Sneakers (demo)", ad_delivery_start_time: "2026-09-10", ad_delivery_stop_time: "2026-10-10", ad_creative_bodies: ["Reduceri de toamnă."], publisher_platforms: ["facebook"], eu_total_reach: 9_300, target_ages: ["25", "54"], target_gender: "All", target_locations: [{ name: "Botoșani", type: "city", excluded: false }] },
     ],
   },
 };
@@ -167,9 +167,9 @@ export const INSTAGRAM: FixtureEnvelope<"instagram", IgResponse> = {
               {
                 dimension_keys: ["city"],
                 results: [
-                  { dimension_values: ["Bacău, Bacău County"], value: 3_150 },
+                  { dimension_values: ["Botoșani, Botoșani County"], value: 3_150 },
                   { dimension_values: ["Iași, Iași County"], value: 960 },
-                  { dimension_values: ["Onești, Bacău County"], value: 520 },
+                  { dimension_values: ["Dorohoi, Botoșani County"], value: 520 },
                   { dimension_values: ["Piatra Neamț, Neamț County"], value: 410 },
                   { dimension_values: ["Bucharest, Bucharest"], value: 290 },
                 ],

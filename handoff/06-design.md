@@ -1,6 +1,6 @@
 # 06 — Design
 
-**Rafael: "Tot ce construim, construim pe acest design"** — everything is built on **Tudor's Collably design** (adopted 6/6; it replaced an earlier light theme with an electric-blue accent).
+**The team: "Tot ce construim, construim pe acest design"** — everything is built on **Tudor's Collably design** (adopted 6/6; it replaced an earlier light theme with an electric-blue accent).
 
 ## The look
 - Colours: background ink `#07060B` · panel `#0E0D14` · line `#1E1C26` · accent violet `#7C5CFF` · second accent coral `#FF6B4A` · text cream `#F4F1EA` · subtle grain texture.
@@ -24,5 +24,5 @@
 - Animations: `transform` / `opacity` only, 150 / 250 / 400 ms, respect `prefers-reduced-motion`.
 
 ## Taken from the landing — and not taken
-Not taken: invented figures ("3h → 30s", "78% din audiență"), budgets in €, real brand names, Twitch. Every figure shown comes from `docs/MARKET.md`; money in lei; the business is fictional ("Pasul Sneakers", Bacău); copy uses "dumneavoastră".
+Not taken: invented figures ("3h → 30s", "78% din audiență"), budgets in €, real brand names, Twitch. Every figure shown comes from `docs/MARKET.md`; money in lei; the business is fictional ("Pasul Sneakers", Botoșani); copy uses "dumneavoastră".
 The match card shows without a click: score + 2 reasons, price + "peste buget", style % + palette, estimated views + engagement. Small creators are the point — never feature only big accounts.

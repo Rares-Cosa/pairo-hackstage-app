@@ -9,7 +9,7 @@ type BriefInput = Omit<Brief, "id" | "createdAt">;
 const base: BriefInput = {
   businessId: "bz-01", idea: "Reels pentru colecția nouă, filmate local.", niche: "sneakers-streetwear",
   deliverables: ["reel-short-video"], seeking: ["creator"], platforms: ["instagram", "tiktok"],
-  budget: { min: 300, max: 900 }, reach: "local", location: { city: "Bacău", country: "RO" }, isPublic: true,
+  budget: { min: 300, max: 900 }, reach: "local", location: { city: "Botoșani", country: "RO" }, isPublic: true,
 };
 function run(overrides: Partial<BriefInput>) {
   const db = seededDb();

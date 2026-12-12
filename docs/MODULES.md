@@ -1,6 +1,6 @@
-# Modules M1–M6 (Rafael's ideas, 12.12.2026)
+# Modules M1–M6 (the team's ideas, 12.12.2026)
 
-Designed by the research chat with Rafael; source (Romanian): iCloud `documente/hackaton-scoupl-module-noi-2026-12-12.md`.
+Designed by the research chat with the team; source (Romanian): the team's working notes (outside the repo).
 The exact shapes are in `contract/` (one file per module). The vote: `docs/DECISIONS.md`.
 
 **Rules for every module**
@@ -23,7 +23,7 @@ Free brief ──► extraction ──► [Matching] ◄── creators + [M2 vi
                simulated payment ─► delivery ─► [M5 KPI] ──► review + future score
 ```
 
-## Also in the demo (Rafael, round 3b)
+## Also in the demo (the team, round 3b)
 - **Discount code + unique link per collaboration** (`Offer.discountCode`, `trackingSlug`): the business sees the sales and clicks each creator brought (simulated numbers in the demo). Feeds M5 cost per sale.
 - **Campaign with 3–5 creators** (`Campaign`): one brief, one offer and one held payment per creator.
 - **Everything runs for real** in the demo (no static screens for style, email AI or KPI); only M3 stays generated once in the seed.
@@ -100,14 +100,14 @@ Engagement stays first (binding). A criterion with no data (no style profile, no
 - **Modules own their tables** and are the only ones writing them; others call their functions in `src/api/<module>/`.
   1 accounts · 2 profiles · 3 brand & style (M3 + M6) · 4 briefs & matching · 5 campaigns (M1) · 6 AI negotiation (M4) · 7 offers & payments (simulated) · 8 collaborations & KPI (M5) · 9 reviews · 10 shared AI layer (`ai_runs`, `embeddings`).
 - **Database:** text ids · lei as integers · ISO UTC times · `created_at`/`updated_at` everywhere · `CHECK` lists identical to `contract/` (add a test that compares them) · foreign keys + indexes on what we search (city, niche, role, status) · no JSON for anything searched or computed (JSON only for raw AI output and `field_sources`) · offer state changes through `offer_events` · every AI text has an `ai_run_id` · numbered migrations, seed separate from schema · no real personal data.
-- **Schema proposal:** iCloud `documente/hackaton-scoupl-0001_schema.sql` (40 tables, tested on Node 26). The `api` chat decides whether to take it whole or in parts, and checks it against `contract/` as voted here.
-- **Embeddings:** Rafael chose a **local multilingual model** (no key, no cost, nothing sent out). Table `embeddings(owner_type, owner_id, kind, model, dim, vector BLOB, text_hash)` with `UNIQUE(owner_type, owner_id, kind, model)`; recomputed only when `text_hash` changes. Cosine in code (~40 profiles); `sqlite-vec` only past a few thousand. The package is picked by `api`, pinned, approved by `main` and listed in `AI-TOOLS.md`. The vector only *helps* the score; if the model fails to load, style fit runs on the explicit fields alone.
+- **Schema proposal:** the team's working notes (outside the repo) (40 tables, tested on Node 26). The `api` chat decides whether to take it whole or in parts, and checks it against `contract/` as voted here.
+- **Embeddings:** the team chose a **local multilingual model** (no key, no cost, nothing sent out). Table `embeddings(owner_type, owner_id, kind, model, dim, vector BLOB, text_hash)` with `UNIQUE(owner_type, owner_id, kind, model)`; recomputed only when `text_hash` changes. Cosine in code (~40 profiles); `sqlite-vec` only past a few thousand. The package is picked by `api`, pinned, approved by `main` and listed in `AI-TOOLS.md`. The vector only *helps* the score; if the model fails to load, style fit runs on the explicit fields alone.
 
 ---
 
-# Part two: M7–M12 (Rafael, 12.12.2026 — "a light, useful command centre, AI everywhere, efficient")
+# Part two: M7–M12 (the team, 12.12.2026 — "a light, useful command centre, AI everywhere, efficient")
 
-Source (Romanian): iCloud `documente/hackaton-scoupl-module-noi-2026-12-12.md` → "Partea a doua".
+Source (Romanian): the team's working notes (outside the repo).
 **In by tomorrow:** M7 + M8 (light) + M9 + M12. M10 is designed only (demo runs on fixtures with the exact API shapes). M11 is a locked "Pro · în curând" card.
 **Owners:** M8, M9, M10 fixtures and the M12 texts → `engine` (`src/engine/`, pure library); `api` wires them into routes and the `events` table; `ui` builds M7, M11 and the "i" buttons from M12.
 

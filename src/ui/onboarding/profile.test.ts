@@ -4,7 +4,7 @@ import { EMPTY_ANSWERS, STEPS, missing, type Answers } from "./flow";
 import { suggestPrice } from "./price";
 import { buildProfile, categoryOf, nameFromEmail } from "./profile";
 
-const base: Answers = { ...EMPTY_ANSWERS, email: "ana.pop@demo.collably.ro", city: "Bacău" };
+const base: Answers = { ...EMPTY_ANSWERS, email: "ana.pop@demo.collably.ro", city: "Botoșani" };
 
 const FILLED: Record<Role, Answers> = {
   creator: {
@@ -15,7 +15,7 @@ const FILLED: Record<Role, Answers> = {
     niches: ["sneakers-streetwear"],
     ageRange: "18-24",
     gender: "mixed",
-    topCities: ["Bacău", "Iași"],
+    topCities: ["Botoșani", "Iași"],
     prices: { post: 820, "reel-short-video": 1_000 },
   },
   business: {
@@ -60,7 +60,7 @@ describe("onboarding → POST /api/profiles", () => {
     expect(built.body.platforms[0]?.engagementRate).toBe(0.04);
     expect(categoryOf("creator", FILLED.creator)).toEqual({
       title: "Micro-creator",
-      facts: ["comunitate foarte activă", "Sneakers și streetwear", "Bacău"],
+      facts: ["comunitate foarte activă", "Sneakers și streetwear", "Botoșani"],
     });
   });
 

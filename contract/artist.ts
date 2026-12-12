@@ -1,6 +1,6 @@
 /**
  * Artist role (DJ, band, solo musician): booked for live sets, product placement, jingles, appearances.
- * Only the `main/` chat edits this file. Rafael, round 12: a separate role with its own questionnaire and score.
+ * Only the `main/` chat edits this file. The team, round 12: a separate role with its own questionnaire and score.
  */
 import { z } from "zod";
 import { DeliverablePrice, Location, Platform } from "./domain";

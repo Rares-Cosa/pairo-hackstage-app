@@ -1,4 +1,4 @@
-# Scoupl: răspunsurile lui Rafael la chestionar (12.12.2026)
+# Scoupl: răspunsurile echipei la chestionar (12.12.2026)
 
 ## Hackatonul
 - Jurizarea: **inovație/idee** + **business/piață**.
@@ -30,7 +30,7 @@
 
 ### Diferențiere (puncte la „idee”)
 - Toate patru: **creatori mici și locali**, **brief → rezultat instant**, **AI explică de ce**, **bani blocați = încredere**.
-- Scenariul demo: **magazin local de sneakers din Bacău**.
+- Scenariul demo: **magazin local de sneakers din Botoșani**.
 - Concurenții: nu contează, nu-i pomenim.
 
 ### Bani (puncte la „business”)
@@ -91,7 +91,7 @@
 3. „Creatorii au de 3 ori engagement-ul brandurilor, iar peste jumătate dintre marketeri vor mai mult nano și micro.”
 
 **Pentru datele de test:** prețurile creatorilor fictivi trebuie să stea în grila reală (nano 300–750 lei, micro 750–2.250 lei pe postare; reel-ul puțin peste). Altfel juriul observă.
-**Pentru business:** în pitch spunem doar „sub comisioanele obișnuite ale marketplace-urilor”, fără nume (Rafael: concurenții nu se pomenesc), și numai după ce cifra ~15% + 5–10% e verificată de mână. Copia oficială e în repo: docs/MARKET.md (a84d070).
+**Pentru business:** în pitch spunem doar „sub comisioanele obișnuite ale marketplace-urilor”, fără nume (echipa: concurenții nu se pomenesc), și numai după ce cifra ~15% + 5–10% e verificată de mână. Copia oficială e în repo: docs/MARKET.md (a84d070).
 
 ## Runda 3 (chatul a9, ~11:40–12:00)
 Detaliile sunt în `hackaton-collably-chestionar-runda3-2026-12-12.md`. Pe scurt:
@@ -99,11 +99,11 @@ Detaliile sunt în `hackaton-collably-chestionar-runda3-2026-12-12.md`. Pe scurt
 - Intră **artiștii** (muzicieni, DJ, trupe) și **evenimentele**, cu 4 livrabile noi (set live, product placement, jingle, apariție) și 4 perechi (firmă → creator/artist, eveniment → artiști + creatori, firmă → eveniment, creator ↔ creator).
 - Rezultatele vin prin **cod de reducere + link unic** pe fiecare colaborare (cifre simulate în demo).
 - **Campanie cu 3–5 creatori**: AI-ul împarte bugetul, firma ajustează.
-- Scenariul: **sneakers Bacău + DJ la lansare**. Lansarea pe piață: oraș cu oraș, întâi Bacău.
+- Scenariul: **sneakers Botoșani + DJ la lansare**. Lansarea pe piață: oraș cu oraș, întâi Botoșani.
 - Comision Pro: **7%** (confirmat).
 
 ## Runda 3b (chatul 2a, ~12:30), ÎNLOCUIEȘTE runda 3 unde se contrazic
-Rafael a fost întrebat explicit despre contradicții și a ales:
+Echipa a fost întrebat explicit despre contradicții și a ales:
 - **În demo merg PE BUNE toate modulele:** M1 campanii, M4 email AI ↔ AI, M5 KPI, M6 potrivirea de stil. Plus nucleul și cele 3 vedete din runda 3 (campanii pe card, cod de reducere, campanie cu 3–5 creatori). **Nu mai sunt ecrane statice** pentru stil, email și KPI.
 - **Scorul are 7 criterii: engagement 30 · nișă 20 · stil 15 · locație 15 · persona 10 · recenzii 5 · platformă 5.** Stilul și persona intră în scor (nu mai sunt doar etichete). Varianta simplă 50/30/20 din runda 3 e anulată.
 - **Videograful** apare în rezultate, cu etichetă (3–4 în date).
@@ -130,7 +130,7 @@ Rafael a fost întrebat explicit despre contradicții și a ales:
 - **Cardul de match arată fără clic:** scorul + 2 motive · prețul + „peste buget” · potrivirea de stil % + paleta · vizualizările estimate + engagement.
 
 ### Branch-uri și lucru în echipă
-- **Rareș și Tudor lucrează în repo-ul lui Rareș, pe branch-uri proprii** (ex. `rares/ui`, `tudor/landing`). Chatul `main/` le aduce și le unește. **Repo-ul nostru (sales379) rămâne doar al lui Rafael.**
+- **Rareș și Tudor lucrează în repo-ul lui Rareș, pe branch-uri proprii** (ex. `rares/ui`, `tudor/landing`). Chatul `main/` le aduce și le unește. **Repo-ul nostru de lucru rămâne privat.**
 - **Demo-ul rulează local, de pe laptop** (SQLite, fără deploy). Hotspot de rezervă pentru apelurile AI.
 - **Codul se îngheață cu 3 ore înainte de demo**, pentru 5–6 repetiții.
 - Versiunea finală: **tagul `demo-final` pe main**.
@@ -141,16 +141,16 @@ Rafael a fost întrebat explicit despre contradicții și a ales:
 - **Verificarea postării înainte de publicare (M6) intră ÎN DEMO**: creatorul încarcă textul și coperta, AI-ul bifează mesajele obligatorii, interdicțiile, marcajul de publicitate, tonul și culorile.
 - **Notificări:** clopoțel în aplicație, fără emailuri reale.
 
-### Onboarding (Rafael, ~13:20)
+### Onboarding (echipa, ~13:20)
 - Ecranul **„public” (opțional)** întreabă și **„orașele publicului tău (până la 3)”**, cu orașul creatorului precompletat. Datele intră în `audience.topCities` și alimentează regula din runda 13 (brief local → creator din alt oraș, dacă orașul e în top 3).
 - Fallback: creatorul care sare peste ecran e potrivit local doar după orașul lui.
-- **Stilul la utilizatorii noi** (Rafael, prin chatul a9): la finalul onboarding-ului, „Analizează automat” completează stilul din răspunsuri (nișă, platforme, livrabile, public) + link-ul profilului, dacă există. Câmpurile sunt marcate `ai`, cu grad de încredere, și editabile. Niciun profil nou nu are 0 la stil.
+- **Stilul la utilizatorii noi** (echipa, prin chatul a9): la finalul onboarding-ului, „Analizează automat” completează stilul din răspunsuri (nișă, platforme, livrabile, public) + link-ul profilului, dacă există. Câmpurile sunt marcate `ai`, cu grad de încredere, și editabile. Niciun profil nou nu are 0 la stil.
 
 ## Runda 17 (chatul 2a, ~13:40): prezentarea
-- **Prezentatorii: Rafael vorbește, Rareș dă clic.**
+- **Prezentatorii: echipa vorbește, Rareș dă clic.**
 - **Planul B:** răspunsurile AI pentru scenariul demo sunt **salvate dinainte**. Dacă AI-ul nu răspunde în 4 s, apare răspunsul pregătit, fără să se observe. (Plus hotspot.)
 - **Prima frază:** „76% din postările sponsorizate vin de la creatori sub 50.000 de urmăritori. Dar nimeni nu-i găsește.” (cifra MOCAPP + HypeAuditor 2026 ✓)
-- **Încheierea, ce cerem:** **pilot în Bacău: 100 de creatori și 20 de firme în 30 de zile.**
+- **Încheierea, ce cerem:** **pilot în Botoșani: 100 de creatori și 20 de firme în 30 de zile.**
 
 ## Runda mare: 50 de întrebări despre aplicație (chatul 2a, ~14:00). Toate pe varianta recomandată.
 
@@ -213,7 +213,7 @@ Rafael a fost întrebat explicit despre contradicții și a ales:
 40. **30 creatori, 10 firme, 4 artiști, 4 videografi, 2 evenimente** + 1 campanie încheiată cu KPI.
 41. **Nume românești inventate + handle**, verificat că nu sunt conturi reale cunoscute.
 42. Resetarea demo-ului: **scurtătură de tastatură ascunsă**, doar în modul demo.
-43. Orașe: **majoritatea Bacău** + Iași, București, Cluj.
+43. Orașe: **majoritatea Botoșani** + Iași, București, Cluj.
 
 **Securitate și calitate**
 44. Limită AI **pe utilizator pe minut + plafon zilnic de cost.**
@@ -222,11 +222,11 @@ Rafael a fost întrebat explicit despre contradicții și a ales:
 
 **Branch-uri și proces**
 47. `main/` unește **ori de câte ori un branch e verde, maxim la 1 oră.**
-48. **Branch-urile lui Rareș și Tudor se aduc la fiecare unire**, dacă trec verificarea (nu mai e nevoie de cererea lui Rafael).
+48. **Branch-urile lui Rareș și Tudor se aduc la fiecare unire**, dacă trec verificarea (nu mai e nevoie de cererea echipei).
 49. „Gata” = **merge în scenariul demo + test + verificare verde.**
 50. Dacă diseară nu sunt gata toate modulele: **ordinea de construcție votată + tăieri pe listă.** Ordinea: nucleu → campanii → negociere → KPI → stil → verificare. Se taie de la coadă: prețuri, videograf, verificare.
 
-## Rolul lui Rafael (cu Claude)
+## Rolul echipei (cu Claude)
 Backend, AI, pitch, funcționalități, module, logică, use case-uri.
 
 ## Ce nu se potrivește cu contractul de acum (îl schimbă chatul main/)

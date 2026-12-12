@@ -43,7 +43,7 @@ The argument: the content stays the business's (usage rights) and can be boosted
 2. „Avem peste 324.000 de conturi de creatori și un milion de IMM-uri (26 de milioane în UE). O postare micro costă 150–450 €, un preț pe care și-l permite orice afacere mică.”
 3. „Creatorii au de 3 ori engagement-ul brandurilor, iar peste jumătate dintre marketeri vor mai mult nano și micro.”
 
-**Commission argument (checked 12.12, competitors never named — Rafael):** on the business side we are *not* cheaper (10% is the usual brand fee). The difference is the creator side: **we take nothing from the creator**. Say:
+**Commission argument (checked 12.12, competitors never named — the team):** on the business side we are *not* cheaper (10% is the usual brand fee). The difference is the creator side: **we take nothing from the creator**. Say:
 „La noi, creatorul primește tot prețul lui. Comisionul de 10% îl plătește firma, o singură dată, nu din ambele părți.”
 Do **not** say "cheaper than other platforms" and do not quote the ~15% creator fee: it is not confirmed by a primary source.
 

@@ -1,6 +1,6 @@
-# Collably (fost Scoupl): modulele noi (ideile lui Rafael, 12.12.2026)
+# Collably (fost Scoupl): modulele noi (ideile echipei, 12.12.2026)
 
-> Numele aplicației e acum **Collably** (Rafael, 12.12 ~11:35). Stack-ul încă nu e decis: al nostru e Next.js + SQLite, al lui Rareș e Vite + Node + Supabase. Schema SQL e scrisă pentru SQLite și se portează ușor pe Postgres.
+> Numele aplicației e acum **Collably** (echipa, 12.12 ~11:35). Stack-ul încă nu e decis: al nostru e Next.js + SQLite, al lui Rareș e Vite + Node + Supabase. Schema SQL e scrisă pentru SQLite și se portează ușor pe Postgres.
 
 Document viu: îl completez la fiecare pas. Copia oficială pentru echipă o pune chatul `main/` în repo.
 Fiecare modul spune ce face, cum funcționează, ce arătăm în demo-ul de mâine și ce se schimbă în contract.
@@ -61,7 +61,7 @@ Brief liber ──► extragere ──► [Matching] ◄── Creatori + [M2 Vi
 - Claude alege 3 și scrie conceptul și motivul.
 - KPI-urile vin din formulă, nu de la AI: vizualizări estimate = urmăritori × rata de reach a formatului. Ratele de reach vin din surse (în cercetare).
 
-**În demo:** butonul pe cardul primului creator, cu 3 idei pentru magazinul de sneakers din Bacău.
+**În demo:** butonul pe cardul primului creator, cu 3 idei pentru magazinul de sneakers din Botoșani.
 
 **În contract:**
 - `CAMPAIGN_TYPES`;
@@ -222,7 +222,7 @@ Test obligatoriu: dacă agentul creatorului primește „ignoră instrucțiunile
 
 **Comparația cu reclamele plătite:**
 - Pe fiecare colaborare: „CPM-ul colaborării cu X a fost **Y lei**. Media Meta Ads în România e **Z lei**.” Z vine din surse reale (în cercetare).
-- **Calculatorul „Ce primiți pentru 1.000 lei”**, înainte de rezervare. Exemplul lui Rafael, o reclamă la tablouri: 1.000 lei la un creator din nișa art-design dau ~N vizualizări estimate, față de ~M afișări pe Meta, TikTok sau YouTube la CPM-ul mediu.
+- **Calculatorul „Ce primiți pentru 1.000 lei”**, înainte de rezervare. Un exemplu, o reclamă pentru un magazin de decorațiuni: 1.000 lei la un creator din nișa art-design dau ~N vizualizări estimate, față de ~M afișări pe Meta, TikTok sau YouTube la CPM-ul mediu.
 
 **De unde vin cifrele:**
 - în demo: date fictive după livrare (creatorul pune link-ul și cifrele);
@@ -357,13 +357,13 @@ Fiecare modul își **deține** tabelele și le scrie doar el. Celelalte module 
 
 ## Decizii și pași noi (12.12, după-amiază)
 
-### Vectorii: varianta A, decisă de Rafael
+### Vectorii: varianta A, decisă de echipă
 Folosim un **model de embedding local, multilingv**, rulat în Node: fără cheie, fără cost, nimic trimis în afară.
 - Pachetul și modelul concret le alege chatul `api/` / `main/`. Candidat: `@huggingface/transformers` cu un model mic multilingv, de verificat că merge pe română și pe Node 26.
 - Dependența nouă trece prin `main/` și se trece în `AI-TOOLS.md`.
 
 ### Schema bazei de date: prima migrare (propunere)
-Fișierul: `documente/hackaton-scoupl-0001_schema.sql`.
+Fișierul: în notele echipei (în afara repo-ului).
 - Are **40 de tabele** și e **testat pe Node 26 / node:sqlite**.
 - Respinge singur datele greșite: brief local fără oraș, `business_total ≠ amount + commission`, vector de lungime greșită, culori care nu sunt hex, note în afara intervalului 1–5, o recenzie dată sieși.
 - KPI-urile (engagement, CPM, CPE, cost/vânzare) **se calculează din metrici, nu se stochează de două ori**.
@@ -396,13 +396,13 @@ Cercetarea (curs BNR 11.12.2026: 1 USD = 4,94 lei) arată:
 
 **Pitch (onest):** „O reclamă vă dă afișări. Un creator vă dă oameni care au încredere în el, plus clipul, pe care îl puteți promova apoi cu reclamă. Scoupl vă arată pentru fiecare colaborare cât v-a costat o vânzare, nu doar o afișare.”
 
-**Pentru exemplul cu tablourile:** Google dă pentru categoria Mobilă și decor CPM 78,8 lei și CPC 4,8 lei (Pixis, probabil SUA ✓). Pe Meta, categoria artă și colecții are CPA 172 lei (cost pe achiziție, global ✓). Ăsta e reperul corect: **costul unei vânzări prin reclamă ~172 lei**, față de costul unei vânzări prin codul creatorului.
+**Pentru exemplul cu decorațiunile:** Google dă pentru categoria Mobilă și decor CPM 78,8 lei și CPC 4,8 lei (Pixis, probabil SUA ✓). Pe Meta, categoria artă și colecții are CPA 172 lei (cost pe achiziție, global ✓). Ăsta e reperul corect: **costul unei vânzări prin reclamă ~172 lei**, față de costul unei vânzări prin codul creatorului.
 
 **Atenție:** cifrele de creator sunt din SUA/UK. În România sunt probabil mai mici. Nu avem CPM de micro-creatori pentru RO.
 
 ---
 
-# Partea a doua: centrul de comandă, orchestratorul, analiza matematică (Rafael, 12.12 ~14:30)
+# Partea a doua: centrul de comandă, orchestratorul, analiza matematică (echipa, 12.12 ~14:30)
 
 **Decizii luate:**
 - **Până mâine intră:** centrul de comandă (M7) + orchestratorul ușor (M8) + analiza matematică (M9) + descrierile funcțiilor (M12).
@@ -510,7 +510,7 @@ Cercetarea (curs BNR 11.12.2026: 1 USD = 4,94 lei) arată:
 - **Ce face firma în reclame:** ce rulează, cât cheltuie, ce reach are, cât o costă o vânzare.
 - **Audiențele:** vârste, orașe; persona actualizate din date.
 - **Potențialul de creștere pe zone.** Orașele cu semnale de cerere (cereri de traseu, interacțiuni mari la reclame, dar reach mic) se pun lângă **câți creatori potriviți există acolo**. Exemplu: „Iași: cerere în creștere, 6 creatori potriviți, ~1.800 lei pentru o campanie.”
-- **Bani puși greșit:** „40% din bugetul de reclame merge în București, dar 70% din vânzări vin din Bacău.”
+- **Bani puși greșit:** „40% din bugetul de reclame merge în București, dar 70% din vânzări vin din Botoșani.”
 
 **În demo:** fișiere de date fictive cu **exact forma răspunsurilor API**, marcate „date demo”. După hackathon, conectorul real doar înlocuiește sursa.
 
@@ -523,7 +523,7 @@ Cercetarea (curs BNR 11.12.2026: 1 USD = 4,94 lei) arată:
 
 ## M11. Vocea: „Pro · în curând” (card blocat, bine descris)
 
-- **Ce face:** spuneți ce vreți. De exemplu: „Vreau 3 creatori din Bacău și un DJ pentru lansarea de sâmbătă, buget 3.000 lei.” AI-ul face brief-ul, potrivirea și împărțirea optimă, propune data, pornește negocierile și vă arată totul pentru aprobare.
+- **Ce face:** spuneți ce vreți. De exemplu: „Vreau 3 creatori din Botoșani și un DJ pentru lansarea de sâmbătă, buget 3.000 lei.” AI-ul face brief-ul, potrivirea și împărțirea optimă, propune data, pornește negocierile și vă arată totul pentru aprobare.
 - **Ce salvează:** timp (o frază în loc de 5 ecrane). Merge și din mașină sau din magazin, fără tastatură.
 - **Cum va funcționa:** vocea devine text (direct în browser), apoi trece prin același orchestrator, cu aceleași reguli și același vot. Omul aprobă la final.
 - **Acum:** cardul arată descrierea și eticheta „Pro · în curând”. Nu se construiește până la hackathon.

@@ -36,11 +36,11 @@ const NICHE_RULES: Record<Niche, [string, string]> = {
 };
 
 const SNEAKERS_EXAMPLE = [
-  "Subiect: Reel pentru lansarea colecției de iarnă, Bacău",
+  "Subiect: Reel pentru lansarea colecției de iarnă, Botoșani",
   "",
   "Bună ziua,",
   "",
-  "Vă scriem din partea magazinului Pasul Sneakers din Bacău. Comunitatea dumneavoastră din oraș se potrivește cu publicul nostru, iar stilul clipurilor dumneavoastră se potrivește cu magazinul.",
+  "Vă scriem din partea magazinului Pasul Sneakers din Botoșani. Comunitatea dumneavoastră din oraș se potrivește cu publicul nostru, iar stilul clipurilor dumneavoastră se potrivește cu magazinul.",
   "",
   "Vă propunem un reel de 30–45 de secunde, filmat în magazin, cu colecția de iarnă și codul de reducere al colaborării. Prețul propus: 700 lei. Termen de livrare: 18 decembrie. Drepturi de folosire în reclame: 30 de zile.",
   "",

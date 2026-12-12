@@ -10,7 +10,7 @@ const localSneakerBrief = {
   platforms: ["instagram"],
   budget: { min: 700, max: 1800 },
   reach: "local",
-  location: { city: "Bacău", country: "ro" },
+  location: { city: "Botoșani", country: "ro" },
 };
 
 describe("brief", () => {
@@ -38,7 +38,7 @@ describe("profiles", () => {
     const result = CreateProfileRequest.safeParse({
       role: "creator",
       displayName: "Creator Fictiv",
-      location: { city: "Bacău", country: "RO" },
+      location: { city: "Botoșani", country: "RO" },
       platforms: [{ platform: "instagram", handle: "creator.fictiv", followers: 15000, engagementRate: 0.045 }],
       niches: ["sneakers-streetwear", "local-life"],
       deliverables: [{ deliverable: "reel-short-video", priceFrom: 600 }],
@@ -50,7 +50,7 @@ describe("profiles", () => {
     const result = CreateProfileRequest.safeParse({
       role: "creator",
       displayName: "Creator Fictiv",
-      location: { city: "Bacău", country: "RO" },
+      location: { city: "Botoșani", country: "RO" },
       platforms: [{ platform: "instagram", followers: 15000 }],
       niches: ["local-life"],
       deliverables: [{ deliverable: "post", priceFrom: 300 }],
@@ -75,7 +75,7 @@ describe("matching and auth", () => {
       name: "Magazin Fictiv",
       industry: "sneakers-streetwear",
       reach: "local",
-      location: { city: "Bacău", country: "RO" },
+      location: { city: "Botoșani", country: "RO" },
       goals: ["product-launch"],
       budget: { min: 700, max: 1800 },
       website: "https://magazin-fictiv.example",
