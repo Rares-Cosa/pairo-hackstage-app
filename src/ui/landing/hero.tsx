@@ -17,7 +17,7 @@ const NAV = [
 export function LandingNav() {
   return (
     <header className="fixed inset-x-0 top-4 z-50 px-4">
-      <nav aria-label="Meniu" className="landing-glass mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full border border-border px-5">
+      <nav aria-label="Meniu" className="landing-nav-glass mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full border px-5">
         <Link href="/" aria-label="Pagina principală">
           <Logo />
         </Link>

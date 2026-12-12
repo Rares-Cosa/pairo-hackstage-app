@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { LINE_UP } from "./demo-match";
+import { SHOWCASE } from "./demo-match";
 import { Eyebrow, Heading, LogoMark, Section } from "./parts";
 
 const NICHES = ["Muzică", "Modă", "Sneakers", "Gaming", "Viață locală", "Frumusețe", "Mâncare", "TikTok", "Instagram", "YouTube", "Lansări", "Evenimente"];
@@ -23,9 +23,6 @@ export function NicheStrip() {
     </div>
   );
 }
-
-/** Stock clips from Pexels (free licence), cut to 6 s and served locally; one per line-up card. Illustrative only. */
-const LINE_UP_CLIPS = ["/landing/lineup/clip-1", "/landing/lineup/clip-2", "/landing/lineup/clip-3", "/landing/lineup/clip-4"];
 
 /** Sourced figures only (docs/MARKET.md). */
 const PROBLEM = [
@@ -83,12 +80,12 @@ export function LineUp() {
     <div className="border-t border-border py-24">
       <Section>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <Heading eyebrow="Brief-ul demo · lansarea de iarnă">Line-up-ul tău de colaborări</Heading>
+          <Heading eyebrow="Creatori și artiști din demo">Line-up-ul tău de colaborări</Heading>
           <Eyebrow tone="muted">Profiluri demo · fictive · video ilustrativ: Pexels</Eyebrow>
         </div>
         <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {LINE_UP.map((profile, index) => {
-            const clip = LINE_UP_CLIPS[index % LINE_UP_CLIPS.length];
+          {SHOWCASE.map((profile, index) => {
+            const clip = profile.clip;
             return (
               <li
                 key={profile.id}
@@ -109,7 +106,7 @@ export function LineUp() {
                     aria-hidden="true"
                   />
                   <div className="landing-lineup-shade absolute inset-0" />
-                  <span className="landing-lineup-text absolute top-4 right-4 text-2xl font-bold">{profile.score}%</span>
+                  <span className="landing-eyebrow absolute top-4 right-4 rounded-full bg-background/70 px-3 py-1 text-foreground">{profile.role}</span>
                   <div className="landing-lineup-text absolute inset-x-0 bottom-0 p-5">
                     <p className="text-xl font-bold">{profile.name}</p>
                     <p className="landing-eyebrow mt-1 text-foreground/70">{profile.detail}</p>

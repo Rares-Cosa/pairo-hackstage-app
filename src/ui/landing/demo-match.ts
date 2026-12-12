@@ -2,9 +2,10 @@
  * What the landing shows as an example: the live demo brief (br-01) and its ranked matches, taken from the same
  * FICTIONAL demo data as the app's mock mode (src/ui/mock.ts → demo/seed.ts). Nothing here is a claim about real people.
  */
-import { BUSINESS, CREATORS, MATCHES, SEED_BRIEFS } from "../mock";
+import { ARTISTS, BUSINESS, CREATORS, MATCHES, SEED_BRIEFS } from "../mock";
 import { NICHE_LABEL, PLATFORM_LABEL } from "../labels";
 import { formatLei, formatNumber } from "../format";
+import { ARTIST_KIND_LABELS, GENRE_LABELS } from "../onboarding/labels";
 
 export type LandingProfile = { id: string; name: string; initials: string; detail: string; score: number };
 
@@ -45,8 +46,32 @@ export const HERO = (() => {
   };
 })();
 
-/** The next four matches, for the line-up. */
-export const LINE_UP: LandingProfile[] = creatorMatches
-  .slice(0, 4)
-  .map((match) => creatorProfile(match.creatorId, match.score))
-  .filter((profile): profile is LandingProfile => profile !== null);
+export type ShowcaseProfile = { id: string; name: string; role: string; detail: string; clip: string };
+
+/**
+ * The line-up on the landing: four FICTIONAL profiles from the demo seed, picked to fit the four Pexels clips
+ * (a singer, a DJ, a gamer, a cook). DJ Albastru is the artist of the live demo brief.
+ */
+const SHOWCASE_PICKS = [
+  { id: "ar-03", clip: "/landing/lineup/clip-1" },
+  { id: "ar-01", clip: "/landing/lineup/clip-2" },
+  { id: "cr-19", clip: "/landing/lineup/clip-3" },
+  { id: "cr-04", clip: "/landing/lineup/clip-4" },
+];
+
+function showcaseProfile(id: string, clip: string): ShowcaseProfile | null {
+  const artist = ARTISTS.find((item) => item.id === id);
+  if (artist) {
+    const top = [...artist.platforms].sort((a, b) => b.followers - a.followers)[0];
+    const detail = [ARTIST_KIND_LABELS[artist.kind], artist.genres.map((genre) => GENRE_LABELS[genre]).join(", "), top ? `${PLATFORM_LABEL[top.platform]} ${formatNumber(top.followers)}` : null]
+      .filter(Boolean)
+      .join(" · ");
+    return { id, name: artist.displayName, role: "Artist", detail, clip };
+  }
+  const creator = creatorProfile(id, 0);
+  return creator ? { id, name: creator.name, role: "Creator", detail: creator.detail, clip } : null;
+}
+
+export const SHOWCASE: ShowcaseProfile[] = SHOWCASE_PICKS.map((pick) => showcaseProfile(pick.id, pick.clip)).filter(
+  (profile): profile is ShowcaseProfile => profile !== null,
+);
