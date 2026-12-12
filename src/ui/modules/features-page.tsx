@@ -10,7 +10,7 @@ export function FeaturesPage() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold">Ce face Collably</h1>
+        <h1 className="text-2xl font-semibold">Ce face Collably</h1>
         <p className="text-base text-muted-foreground">Fiecare funcție: ce face, cum și ce câștigați. În demo, datele sunt fictive.</p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
@@ -37,7 +37,7 @@ export function VoicePage() {
   return (
     <div className="flex max-w-2xl flex-col gap-4">
       <StateBadge tone="neutral" icon="lock">Pro · în curând</StateBadge>
-      <h1 className="text-3xl font-semibold">Voce</h1>
+      <h1 className="text-2xl font-semibold">Voce</h1>
       <p className="text-base">Întrebați asistentul cu vocea, din mers: „cât am cheltuit luna asta?” sau „care colaborare a adus cele mai multe vânzări?”.</p>
       <p className="text-base text-muted-foreground">Va fi disponibil în planul Pro. Până atunci, asistentul din centrul de comandă răspunde în scris.</p>
     </div>

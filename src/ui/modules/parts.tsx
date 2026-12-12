@@ -100,11 +100,11 @@ export function VoiceCard() {
       <span className="inline-flex size-11 items-center justify-center rounded-full bg-muted text-muted-foreground">
         <Icon name="lock" size={20} />
       </span>
-      <span className="flex flex-1 flex-col">
+      <span className="flex flex-1 flex-col items-start gap-1">
         <span className="font-semibold">Voce</span>
         <span className="text-sm text-muted-foreground">Vorbiți cu asistentul în loc să scrieți.</span>
+        <StateBadge tone="neutral" icon="lock">Pro · în curând</StateBadge>
       </span>
-      <StateBadge tone="neutral" icon="lock">Pro · în curând</StateBadge>
     </Link>
   );
 }

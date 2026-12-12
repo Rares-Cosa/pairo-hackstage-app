@@ -44,7 +44,7 @@ export function Assistant({ items }: { items: QA[] }) {
       </div>
       <form onSubmit={submit} className="flex gap-2">
         <label className="sr-only" htmlFor="assistant-q">Întrebarea</label>
-        <input id="assistant-q" value={text} onChange={(e) => setText(e.target.value)} placeholder="Întrebați ceva despre cont" className="h-11 min-w-0 flex-1 rounded-full border border-input bg-background px-4 text-base" />
+        <input id="assistant-q" value={text} onChange={(e) => setText(e.target.value)} placeholder="Întrebarea voastră" className="h-11 min-w-0 flex-1 rounded-full border border-input bg-background px-4 text-base" />
         <Button type="submit" variant="secondary">Întrebați</Button>
       </form>
       <p className="text-sm text-muted-foreground">Demo: răspunsurile vin din datele contului, după reguli, fără AI.</p>

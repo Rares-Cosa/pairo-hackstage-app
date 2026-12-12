@@ -183,7 +183,7 @@ function BusinessRules() {
 export function AgentRules({ me }: { me: Me }) {
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="text-3xl font-semibold">Agentul vostru AI</h1>
+      <h1 className="text-2xl font-semibold">Agentul vostru AI</h1>
       {me.role === "business" ? <BusinessRules /> : <CreatorRules me={me} />}
       <DemoNote>Date fictive (demo). Limitele se salvează doar în această filă.</DemoNote>
     </div>

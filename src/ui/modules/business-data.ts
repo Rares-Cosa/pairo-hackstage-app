@@ -3,7 +3,7 @@
  * math (computeKpi, campaignCost, commissionFor, proposeAllocations), with its provenance.
  */
 import { computeKpi } from "@contract/collabs";
-import { commissionFor, proposeAllocations, type Offer } from "@contract/offers";
+import { campaignCost, commissionFor, proposeAllocations, type Offer } from "@contract/offers";
 import { formatLei, formatLeiPrecise, formatNumber } from "../format";
 import { load } from "../mock-store";
 import { ARTISTS, BUSINESS, CREATORS, DEMO_LAUNCH_DATE, FINISHED_METRICS, MATCHES, SEED_BRIEFS, VIDEOGRAPHERS } from "../mock";
@@ -37,7 +37,8 @@ export const CANDIDATES: Candidate[] = MATCHES.filter((m) => !m.overBudget).map(
   city: partyCity(m.creatorId),
 }));
 
-export type Optimum = { pick: CampaignPick | null; steps: SensitivityStep[]; bestValueIds: string[]; parties: VoteParty[]; budgetLei: number };
+/** `totalLei` = the split amounts + commissions (what the business would pay), ≤ budget; `pick.costLei` = prices only. */
+export type Optimum = { pick: CampaignPick | null; steps: SensitivityStep[]; bestValueIds: string[]; parties: VoteParty[]; budgetLei: number; totalLei: number };
 
 export function launchOptimum(): Optimum {
   const budgetLei = LAUNCH_BRIEF?.budget.max ?? 0;
@@ -58,6 +59,7 @@ export function launchOptimum(): Optimum {
     bestValueIds: paretoFrontier(CANDIDATES.map((c) => ({ id: c.id, score: c.score, priceLei: c.priceLei }))),
     parties,
     budgetLei,
+    totalLei: campaignCost(parties.map((p) => ({ amountLei: p.amountLei })), plan),
   };
 }
 
@@ -75,9 +77,9 @@ export function businessKpis(): Kpi[] {
   return [
     {
       id: "budget",
-      label: "Buget ținut / cheltuit",
-      value: `${formatLei(held)} / ${formatLei(spent)}`,
-      detail: "Ținut până la livrare · eliberat",
+      label: "Buget cheltuit",
+      value: formatLei(spent),
+      detail: `Cheltuit · ${formatLei(held)} ținuți până la livrare`,
       provenance: { formula: "Σ (preț + comision) pe ofertele plătite", inputs: [{ label: "Oferte plătite, nelivrate", value: String(offers.filter((o) => HELD.includes(o.status)).length), source: "measured" }, { label: "Oferte eliberate", value: String(released.length), source: "measured" }, { label: "Comision (plan gratuit)", value: "10 %", source: "declared" }], confidence: "high" },
     },
     {
@@ -109,7 +111,7 @@ export function businessToday(optimum: Optimum): TodayAction[] {
   const campaign = state.campaigns.find((c) => c.campaign.businessId === BUSINESS.id);
   const actions: TodayAction[] = [];
   if (campaign) actions.push({ id: "campaign", title: "Campania de lansare așteaptă decizia voastră", why: "Agenții au negociat; voi aprobați sau nu.", href: `/campanie/${campaign.campaign.id}`, cta: "Deschideți campania" });
-  else if (optimum.pick) actions.push({ id: "launch", title: `Echipa pentru lansarea din ${DEMO_LAUNCH_DATE.split("-").reverse().join(".")}`, why: `${optimum.pick.ids.length} profiluri, ${formatNumber(optimum.pick.value)} vizualizări estimate, ${formatLei(optimum.pick.costLei)} cu comisionul.`, href: "#campania-optima", cta: "Vedeți propunerea", votes: campaignVotes(optimum.parties, optimum.budgetLei, BUSINESS.plan ?? "free", DEMO_LAUNCH_DATE) });
+  else if (optimum.pick) actions.push({ id: "launch", title: `Echipa pentru lansarea din ${DEMO_LAUNCH_DATE.split("-").reverse().join(".")}`, why: `${optimum.pick.ids.length} profiluri, ${formatNumber(optimum.pick.value)} vizualizări estimate, ${formatLei(optimum.totalLei)} cu comisionul.`, href: "#campania-optima", cta: "Vedeți propunerea", votes: campaignVotes(optimum.parties, optimum.budgetLei, BUSINESS.plan ?? "free", DEMO_LAUNCH_DATE) });
   const released = state.offers.find((o) => o.businessId === BUSINESS.id && o.status === "released");
   if (released) actions.push({ id: "results", title: `Ce a adus colaborarea cu ${partyName(released.creatorId)}`, why: "Vânzări cu codul și costul pe vânzare, la 30 de zile.", href: `/colaborari/${released.id}`, cta: "Vedeți rezultatele" });
   actions.push({ id: "limits", title: "Verificați limita agentului vostru", why: "Agentul nu propune niciodată peste ea.", href: "/centru/agenti", cta: "Deschideți limitele" });

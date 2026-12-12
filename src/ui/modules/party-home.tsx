@@ -94,7 +94,7 @@ export function PartyHome({ role, me }: { role: PartyRoleHome; me: Me }) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
           <StateBadge tone="info" icon="users">{ROLE_BADGE[role]}</StateBadge>
-          <h1 className="text-3xl font-semibold">{home.title}</h1>
+          <h1 className="text-2xl font-semibold">{home.title}</h1>
           <span className="text-base text-muted-foreground">{home.subtitle}</span>
         </div>
         <ButtonLink href="/oferte" variant="secondary">Ofertele mele</ButtonLink>

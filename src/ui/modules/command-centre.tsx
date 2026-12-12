@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useMemo } from "react";
 import type { Me } from "@contract/api";
 import { ButtonLink } from "../components/button";
-import { Panel } from "../components/states";
+import { Panel, StateBadge } from "../components/states";
 import { formatLei, formatNumber } from "../format";
 import { BUSINESS, FINISHED_METRICS } from "../mock";
 import { Assistant, type QA } from "./assistant";
 import { businessFeed, businessKpis, businessToday, launchOptimum, partyName } from "./business-data";
 import { creatorData } from "./creator-data";
-import { OptimumCard, VoteList } from "./optimum-card";
+import { OptimumCard } from "./optimum-card";
+import { votesPass } from "./votes";
 import { DemoNote, KpiTile, SectionTitle, VoiceCard } from "./parts";
 import type { AgentNote, Kpi, TodayAction } from "./types";
 
@@ -23,7 +24,7 @@ function Today({ actions }: { actions: TodayAction[] }) {
           <li key={a.id} className="flex flex-col gap-2 border-b border-border pb-4 last:border-0 last:pb-0">
             <span className="text-lg font-semibold">{a.title}</span>
             <span className="text-base text-muted-foreground">{a.why}</span>
-            {a.votes && <VoteList votes={a.votes} />}
+            {a.votes && <span className="self-start"><StateBadge tone={votesPass(a.votes) ? "success" : "danger"}>{`${a.votes.filter((v) => v.ok).length}/${a.votes.length} verificări ok`}</StateBadge></span>}
             <Link href={a.href} className="self-start text-base font-medium text-primary underline-offset-4 hover:underline">{a.cta}</Link>
           </li>
         ))}
@@ -57,7 +58,7 @@ function Header({ hello, title, action }: { hello: string; title: string; action
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="flex flex-col gap-1">
         <span className="text-base text-muted-foreground">{hello}</span>
-        <h1 className="text-3xl font-semibold">{title}</h1>
+        <h1 className="text-2xl font-semibold">{title}</h1>
       </div>
       {action}
     </div>
@@ -72,7 +73,7 @@ export function BusinessCentre() {
   const votes = today.find((t) => t.votes)?.votes ?? [];
   const last = FINISHED_METRICS[FINISHED_METRICS.length - 1];
   const qa: QA[] = [
-    { question: "Cât am cheltuit?", keywords: ["cheltuit", "buget", "bani"], answer: `${kpis[0]?.value ?? "–"} (ținut până la livrare / eliberat), comisionul inclus.` },
+    { question: "Cât am cheltuit?", keywords: ["cheltuit", "buget", "bani"], answer: `${kpis[0]?.value ?? "–"} cheltuiți, comisionul inclus; ${kpis[0]?.detail.split("· ")[1] ?? ""}.` },
     { question: "Ce a adus colaborarea?", keywords: ["vanzari", "rezultat", "colaborare"], answer: `${formatNumber(last?.codeSales ?? 0)} vânzări cu codul în 30 de zile, ${kpis[2]?.value ?? "–"} pe vânzare.` },
     { question: "Ce fac cu +200 lei?", keywords: ["200", "buget mai mare", "in plus"], answer: optimum.steps[0] && optimum.steps[0].extraValue > 0 ? `+${formatNumber(optimum.steps[0].extraValue)} vizualizări estimate cu echipa ${optimum.steps[0].pick?.ids.map(partyName).join(", ")}.` : "Cu 200 lei în plus echipa optimă rămâne aceeași." },
   ];

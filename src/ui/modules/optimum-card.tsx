@@ -73,7 +73,7 @@ export function OptimumCard({ optimum, votes }: { optimum: Optimum; votes: Agent
             ))}
           </ul>
           <div className="flex flex-wrap gap-6 text-sm">
-            <span>Total cu comisionul: <span className="font-mono tabular-nums">{formatLei(pick.costLei)}</span></span>
+            <span>Total cu comisionul: <span className="font-mono tabular-nums">{formatLei(optimum.totalLei)}</span></span>
             <span>Vizualizări estimate: <span className="font-mono tabular-nums">~{formatNumber(pick.value)}</span></span>
           </div>
           <ul className="flex flex-col gap-1 text-sm text-muted-foreground">

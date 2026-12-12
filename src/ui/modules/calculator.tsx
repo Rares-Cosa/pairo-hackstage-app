@@ -29,7 +29,7 @@ export function Calculator() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold">Ce primiți pentru {formatLei(lei)}</h1>
+        <h1 className="text-2xl font-semibold">Ce primiți pentru {formatLei(lei)}</h1>
         <label className="flex items-center gap-3 text-base">
           Suma
           <input inputMode="numeric" value={text} onChange={(e) => setText(e.target.value)} className="h-11 w-36 rounded-full border border-input bg-background px-4 font-mono tabular-nums" />
@@ -39,14 +39,14 @@ export function Calculator() {
       <div className="grid gap-8 md:grid-cols-2">
         <Panel className="flex flex-col gap-3">
           <SectionTitle>Reclamă plătită</SectionTitle>
-          <span className="font-mono text-3xl font-semibold tabular-nums">~{formatNumber(views(lei, SOURCES.metaCpm.lei))}</span>
+          <span className="font-mono text-2xl font-semibold tabular-nums">~{formatNumber(views(lei, SOURCES.metaCpm.lei))}</span>
           <span className="text-base text-muted-foreground">afișări, la ~{formatLei(SOURCES.metaCpm.lei)} pe 1.000</span>
           <Source label={SOURCES.metaCpm.label} url={SOURCES.metaCpm.url} />
           <p className="text-base">Primiți afișări. Când bugetul se termină, nu rămâne nimic.</p>
         </Panel>
         <Panel className="flex flex-col gap-3">
           <SectionTitle featureId="m5">Creator</SectionTitle>
-          <span className="font-mono text-3xl font-semibold tabular-nums">{formatNumber(views(lei, SOURCES.reelsCpm.high))}–{formatNumber(views(lei, SOURCES.reelsCpm.low))}</span>
+          <span className="font-mono text-2xl font-semibold tabular-nums">{formatNumber(views(lei, SOURCES.reelsCpm.high))}–{formatNumber(views(lei, SOURCES.reelsCpm.low))}</span>
           <span className="text-base text-muted-foreground">vizualizări, la {formatLei(SOURCES.reelsCpm.low)}–{formatLei(SOURCES.reelsCpm.high)} pe 1.000</span>
           <Source label={SOURCES.reelsCpm.label} url={SOURCES.reelsCpm.url} />
           <ul className="flex list-disc flex-col gap-1 pl-6 text-base">
