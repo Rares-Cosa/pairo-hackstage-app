@@ -31,6 +31,7 @@ import { CreatorAgentRules, BusinessAgentRules, EmailSkill, Thread } from "./neg
 import { CollabKpi, CollabMetrics, CpmBenchmark } from "./collabs";
 import { CreativeBrief, PrecheckRequest as PrecheckRequestSchema, PrecheckResult, StyleFit, StyleProfile } from "./style";
 import { Notification } from "./notifications";
+import { profileInputIssues } from "./profile";
 
 /** GET /api/health */
 export type HealthResponse = { ok: true; migrations: number };
@@ -57,13 +58,18 @@ export const ChangePlanRequest = z.object({ plan: Plan });
 // ── Profiles ──────────────────────────────────────────────────────────────────
 
 /** POST /api/profiles — save the questionnaire answers for the logged-in user. */
-export const CreateProfileRequest = z.discriminatedUnion("role", [
-  CreatorProfile.omit({ id: true }),
-  BusinessProfile.omit({ id: true }),
-  VideographerProfile.omit({ id: true }),
-  ArtistProfile.omit({ id: true }),
-  EventProfile.omit({ id: true }),
-]);
+export const CreateProfileRequest = z
+  .discriminatedUnion("role", [
+    CreatorProfile.omit({ id: true }),
+    BusinessProfile.omit({ id: true }),
+    VideographerProfile.omit({ id: true }),
+    ArtistProfile.omit({ id: true }),
+    EventProfile.omit({ id: true }),
+  ])
+  /** New profiles are strict: a handle on every creator platform; a business gives a link, ticks, its metric and customer. */
+  .superRefine((input, ctx) => {
+    for (const issue of profileInputIssues(input)) ctx.addIssue({ code: "custom", path: issue.path.split("."), message: issue.message });
+  });
 export const CreateProfileResponse = z.object({ id: z.string() });
 /** GET /api/creators/[id] → CreatorPublic (profile + rating). GET /api/videographers/[id] → VideographerProfile. */
 

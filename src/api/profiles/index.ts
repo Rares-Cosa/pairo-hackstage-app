@@ -37,12 +37,12 @@ export function profileIdForUser(db: DatabaseSync, userId: string, role: Role): 
 export type NewProfile = z.infer<typeof CreateProfileRequest> & { id: string };
 
 /** Saves any role's profile. Caller validates the input and wraps it in a transaction. */
-export function insertProfile(db: DatabaseSync, userId: string, profile: NewProfile, website?: string): void {
+export function insertProfile(db: DatabaseSync, userId: string, profile: NewProfile): void {
   switch (profile.role) {
     case "creator":
       return insertCreator(db, userId, profile);
     case "business":
-      return insertBusiness(db, userId, profile, website);
+      return insertBusiness(db, userId, profile);
     case "videographer":
       return insertVideographer(db, userId, profile);
     case "artist":
