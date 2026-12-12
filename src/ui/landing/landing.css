@@ -78,6 +78,86 @@
   transform: translateY(-8px) scale(1.04);
 }
 
+/* Glow that travels around the profile cards (Tudor's landing). `--glow` is a theme colour, `--glow-delay` staggers the cards. */
+@property --landing-glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.landing-glow-card {
+  position: relative;
+  isolation: isolate;
+}
+.landing-glow-card::before,
+.landing-glow-card::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--landing-glow-angle), transparent 0deg, var(--glow) 50deg, var(--foreground) 70deg, var(--glow) 90deg, transparent 150deg, transparent 360deg);
+  animation: landing-glow-spin 4s linear var(--glow-delay, 0s) infinite;
+}
+.landing-glow-card::before {
+  z-index: 2;
+  padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.landing-glow-card::after {
+  z-index: -1;
+  filter: blur(16px);
+  opacity: 0.55;
+}
+@keyframes landing-glow-spin {
+  to {
+    --landing-glow-angle: 360deg;
+  }
+}
+
+/* Approved by Rafael for the landing only (12.12): the niche band scrolls, the hero cards float,
+   the brief types itself and the "AI" dot pulses, as in Tudor's original landing. All stop with reduced motion. */
+.landing-marquee {
+  display: flex;
+  width: max-content;
+  animation: landing-marquee 30s linear infinite;
+}
+@keyframes landing-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.landing-float {
+  animation: landing-float 6s ease-in-out infinite;
+}
+.landing-float-2 {
+  animation: landing-float 6s ease-in-out 2s infinite;
+}
+@keyframes landing-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.landing-typing::after {
+  content: "▍";
+  color: var(--primary-text);
+  animation: landing-blink 1s steps(1) infinite;
+}
+@keyframes landing-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.landing-pulse {
+  animation: landing-pulse 2s ease-in-out infinite;
+}
+@keyframes landing-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
 /* Entrance: once, on load (hero) or when the block scrolls into view (CSS only, no JS on scroll). */
 @keyframes landing-rise {
   from {
@@ -116,8 +196,18 @@
 @media (prefers-reduced-motion: reduce) {
   .landing-rise,
   .landing-rise-2,
-  .landing-reveal {
+  .landing-reveal,
+  .landing-glow-card::before,
+  .landing-glow-card::after,
+  .landing-marquee,
+  .landing-float,
+  .landing-float-2,
+  .landing-typing::after,
+  .landing-pulse {
     animation: none;
+  }
+  .landing-typing::after {
+    content: none;
   }
   .landing-press:active,
   .landing-role:hover img {

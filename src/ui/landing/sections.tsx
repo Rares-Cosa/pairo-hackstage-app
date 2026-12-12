@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { LINE_UP } from "./demo-match";
 import { Eyebrow, Heading, LogoMark, Section } from "./parts";
 
@@ -6,15 +7,19 @@ const NICHES = ["Muzică", "Modă", "Sneakers", "Gaming", "Viață locală", "Fr
 
 export function NicheStrip() {
   return (
-    <div className="border-y border-border bg-card py-5">
-      <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 text-xl font-bold md:text-2xl">
-        {NICHES.map((niche, index) => (
-          <li key={niche} className="flex items-center gap-6">
-            {index > 0 && <LogoMark className="h-4 w-6" />}
-            {niche}
-          </li>
+    <div className="overflow-hidden border-y border-border bg-card py-5">
+      <div className="landing-marquee">
+        {[0, 1].map((copy) => (
+          <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center gap-6 pr-6 text-xl font-bold md:text-2xl">
+            {NICHES.map((niche) => (
+              <li key={niche} className="flex items-center gap-6 whitespace-nowrap">
+                {niche}
+                <LogoMark className="h-4 w-6" />
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
@@ -80,14 +85,20 @@ export function LineUp() {
         </div>
         <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {LINE_UP.map((profile, index) => (
-            <li key={profile.id} className="landing-reveal group relative aspect-square overflow-hidden rounded-lg border border-border bg-card sm:aspect-photo lg:aspect-square">
-              <span className={`landing-display absolute inset-0 flex items-center justify-center opacity-20 transition-transform duration-400 group-hover:scale-110 ${index % 2 ? "text-primary-text" : "text-highlight"}`}>
-                {profile.initials}
-              </span>
-              <span className="absolute top-4 right-4 text-2xl font-bold">{profile.score}</span>
-              <div className="absolute inset-x-0 bottom-0 bg-background/70 p-4">
-                <p className="text-xl font-bold">{profile.name}</p>
-                <p className="landing-eyebrow mt-1 text-muted-foreground">{profile.detail}</p>
+            <li
+              key={profile.id}
+              className="landing-reveal landing-glow-card group aspect-square rounded-lg sm:aspect-photo lg:aspect-square"
+              style={{ "--glow": index % 2 ? "var(--primary)" : "var(--highlight)", "--glow-delay": `${-index}s` } as CSSProperties}
+            >
+              <div className="absolute inset-0 overflow-hidden rounded-lg border border-border bg-card">
+                <span className={`landing-display absolute inset-0 flex items-center justify-center opacity-20 transition-transform duration-400 group-hover:scale-110 ${index % 2 ? "text-primary-text" : "text-highlight"}`}>
+                  {profile.initials}
+                </span>
+                <span className="absolute top-4 right-4 text-2xl font-bold">{profile.score}</span>
+                <div className="absolute inset-x-0 bottom-0 bg-background/70 p-4">
+                  <p className="text-xl font-bold">{profile.name}</p>
+                  <p className="landing-eyebrow mt-1 text-muted-foreground">{profile.detail}</p>
+                </div>
               </div>
             </li>
           ))}
