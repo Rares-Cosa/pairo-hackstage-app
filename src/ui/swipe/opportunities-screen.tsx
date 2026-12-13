@@ -1,5 +1,6 @@
 "use client";
 /** /afaceri — a seller sees the businesses that fit, applies in one tap, and follows the answers. */
+import Link from "next/link";
 import { useState } from "react";
 import type { Me } from "@contract/api";
 import { Button } from "../components/button";
@@ -27,7 +28,7 @@ function OpportunityCard({ o, onApply, onPass }: { o: Opportunity; onApply: () =
       <div className="flex items-start gap-4">
         <Avatar name={o.business.name} />
         <div className="flex min-w-0 flex-1 flex-col">
-          <h2 className="text-lg font-semibold">{o.business.name}</h2>
+          <h2 className="text-lg font-semibold"><Link href={`/afaceri/${o.business.id}`} className="underline-offset-4 hover:underline">{o.business.name}</Link></h2>
           <span className="text-sm text-muted-foreground">{o.business.location.city} · {NICHE_LABELS[o.business.industry]}</span>
         </div>
         <span className="flex flex-col items-end">
@@ -62,7 +63,7 @@ function RequestRow({ r }: { r: SwipeRequest }) {
     <li className="flex flex-wrap items-center gap-4 border-b border-border pb-4 last:border-0 last:pb-0">
       <Avatar name={business?.name ?? "?"} />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-base font-semibold">{business?.name}</span>
+        <span className="text-base font-semibold">{business ? <Link href={`/afaceri/${business.id}`} className="underline-offset-4 hover:underline">{business.name}</Link> : null}</span>
         <span className="text-sm text-muted-foreground">
           {DELIVERABLE_LABELS[r.deliverable]} · <span className="font-mono tabular-nums">{formatLei(r.priceLei)}</span> · {formatDate(r.createdAt)}
         </span>

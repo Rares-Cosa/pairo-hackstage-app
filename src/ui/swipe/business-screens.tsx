@@ -1,13 +1,15 @@
 "use client";
 /** /cereri (accept or decline who applied) and /creatori (who brought what, relative to cost) — the business side. */
+import Link from "next/link";
 import { useState } from "react";
 import type { Me } from "@contract/api";
 import { Button } from "../components/button";
-import { Avatar, EmptyState, Panel, StateBadge } from "../components/states";
+import { EmptyState, Panel, StateBadge } from "../components/states";
 import { formatLei, formatNumber, formatPercent } from "../format";
 import { DELIVERABLE_LABELS, NICHE_LABELS } from "../onboarding/labels";
 import { briefById, businessById, sellerById, trackRecord } from "./logic";
 import { openChat } from "./chat";
+import { Portrait } from "./portrait";
 import { CollabHistory, FOOTNOTE, ResultsGrid, Tabs } from "./parts";
 import { chatKey, requestsForBusiness, swipe, useSwipe, type SwipeRequest } from "./store";
 
@@ -21,9 +23,9 @@ function RequestCard({ r, businessId }: { r: SwipeRequest; businessId: string })
   return (
     <Panel className="flex flex-col gap-4">
       <div className="flex items-start gap-4">
-        <Avatar name={seller.name} />
+        <Portrait id={seller.id} name={seller.name} className="size-12 shrink-0 rounded-full" textClass="text-base" />
         <div className="flex min-w-0 flex-1 flex-col">
-          <h2 className="text-lg font-semibold">{seller.name}</h2>
+          <h2 className="text-lg font-semibold">{seller.role === "creator" ? <Link href={`/creatori/${seller.id}`} className="underline-offset-4 hover:underline">{seller.name}</Link> : seller.name}</h2>
           <span className="text-sm text-muted-foreground">{seller.city} · {seller.niches.slice(0, 2).map((n) => NICHE_LABELS[n]).join(", ")}</span>
           {seller.followers > 0 && (
             <span className="text-sm text-muted-foreground">
