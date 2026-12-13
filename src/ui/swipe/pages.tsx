@@ -11,7 +11,7 @@ import { OpportunitiesScreen } from "./opportunities-screen";
 const SELLERS: Me["role"][] = ["creator", "artist", "videographer"];
 
 const WrongRole = ({ forBusiness }: { forBusiness: boolean }) => (
-  <EmptyState title={forBusiness ? "Pagina e pentru firme." : "Pagina e pentru creatori, artiști și videografi."} action={<ButtonLink href="/centru">Mergeți la Centru</ButtonLink>} />
+  <EmptyState title={forBusiness ? "Pagina e pentru firme." : "Pagina e pentru creatori, artiști și videografi."} action={<ButtonLink href="/centru">Mergeți la pagina Acasă</ButtonLink>} />
 );
 
 export const OpportunitiesRoute = () => <AppShell>{(me) => (SELLERS.includes(me.role) ? <OpportunitiesScreen me={me} /> : <WrongRole forBusiness={false} />)}</AppShell>;
