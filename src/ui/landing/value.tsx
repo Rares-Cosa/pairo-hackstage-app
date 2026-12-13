@@ -64,7 +64,7 @@ export function Value() {
         <ol className="mt-6 grid gap-6 md:grid-cols-3">
           {INSTANT.map((text, index) => (
             <li key={text} className="flex gap-4">
-              <span className="font-mono text-2xl font-bold text-highlight tabular-nums">0{index + 1}</span>
+              <span className="font-mono text-2xl font-bold text-highlight tabular-nums">{index + 1}</span>
               <span className="text-base">{text}</span>
             </li>
           ))}
