@@ -5,8 +5,9 @@
  */
 import type { Audience, Brief, BudgetRange, Deliverable, Goal, Niche, Plan, Platform, Reach } from "@contract/domain";
 import { commissionFor } from "@contract/offers";
+import type { BusinessInsight } from "@contract/insight";
 import type { BusinessOffering, CollabTerm, SuccessMetric } from "@contract/profile";
-import { BUSINESSES, CREATORS } from "../../../demo/seed";
+import { BUSINESSES, BUSINESS_INSIGHTS, CREATORS, SHOP_REVIEWS } from "../../../demo/seed";
 import { COLLAB_REVIEWS } from "../../../demo/seed-reviews";
 import { AVERAGE_BASKET, PAST_COLLABS } from "../../../demo/seed-swipe";
 import { OPEN_BRIEFS, collabResult, creatorName, creatorRows, totals, type CollabResult, type Results } from "../swipe/logic";
@@ -72,6 +73,9 @@ export type BusinessProfileView = Common & {
   averagePaidLei: number | null;
   bestCollab: ProfileCollab | null;
   openBriefs: Brief[];
+  /** M3 analysis of the business (FICTIONAL reviews); shown only to the business itself. */
+  insight: BusinessInsight | null;
+  shopReviews: number;
 };
 
 /** The rule shown under the badge. Followers never count: they are declared. */
@@ -179,6 +183,8 @@ export function businessProfileView(id: string): BusinessProfileView | null {
     website: b.website ?? null, socials: b.socials.map((s) => ({ platform: s.platform, handle: s.handle })), customer: b.customer ?? null,
     basketLei, results, collabs, reviews, creatorsWorkedWith: creators.size, bestCollab,
     averagePaidLei: collabs.length ? Math.round(results.costLei / collabs.length) : null,
+    insight: BUSINESS_INSIGHTS.find((x) => x.businessId === id) ?? null,
+    shopReviews: SHOP_REVIEWS.filter((x) => x.businessId === id).length,
     openBriefs: OPEN_BRIEFS.filter((x) => x.businessId === id).sort((x, y) => y.createdAt.localeCompare(x.createdAt)),
     trust: { level: trustLevel(collabs.length, reviews.average), facts },
   };

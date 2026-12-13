@@ -15,7 +15,8 @@ import { openChat } from "../swipe/chat";
 import { businessById } from "../swipe/logic";
 import { Chip } from "../swipe/parts";
 import { chatKey, swipe } from "../swipe/store";
-import { Fact, PlainStats, ProfileSection, ReviewQuotes, SafeList, type SafeLine } from "./profile-parts";
+import { OwnerInsight } from "./profile-insight";
+import { Fact, LIFT, PlainStats, ProfileSection, ReviewQuotes, SafeList, type SafeLine } from "./profile-parts";
 import { ProfileIdentity } from "./profile-identity";
 import { businessProfileView, creatorProfileView, type CreatorProfileView, type ProfileOffer } from "./profile-data";
 
@@ -70,7 +71,7 @@ function OfferRow({ offer, p, first, chat }: { offer: ProfileOffer; p: CreatorPr
     openChat(chat);
   };
   return (
-    <li className="flex flex-col gap-4 rounded-md bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+    <li className={`flex flex-col gap-4 rounded-md border border-transparent bg-card p-4 hover:border-primary/40 sm:flex-row sm:items-center sm:justify-between sm:p-5 ${LIFT}`}>
       <div className="flex min-w-0 flex-col gap-1">
         <span className="text-lg font-semibold">{OFFER_TITLES[offer.deliverable] ?? label}</span>
         {p.collabs.length > 0 && <span className="text-base text-muted-foreground">{pastLine(offer, p)}</span>}
@@ -159,6 +160,7 @@ export function BusinessProfileScreen({ me, businessId }: { me: Me; businessId: 
   if (!p) return <NotFound what="firma" href="/afaceri" />;
   const seller = SELLERS.includes(me.role) && me.profileId ? me.profileId : null;
   const industry = p.industryText || NICHE_LABELS[p.industry];
+  const owner = me.role === "business" && (me.profileId && businessById(me.profileId) ? me.profileId : DEMO_BUSINESS) === p.id;
   const lines: SafeLine[] = p.trust.facts.map((f) => ({ text: f.text, declared: f.source === "declared" }));
   return (
     <Layout
@@ -186,7 +188,7 @@ export function BusinessProfileScreen({ me, businessId }: { me: Me; businessId: 
           <h2 className="text-lg font-semibold">Ce caută acum</h2>
           <ul className="flex flex-col gap-3">
             {p.openBriefs.map((b) => (
-              <li key={b.id} className="flex flex-col gap-3 rounded-md bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+              <li key={b.id} className={`flex flex-col gap-3 rounded-md border border-transparent bg-card p-4 hover:border-primary/40 sm:flex-row sm:items-center sm:justify-between ${LIFT}`}>
                 <span className="flex min-w-0 flex-col gap-1">
                   <span className="text-base font-medium">{b.idea}</span>
                   <span className="text-sm text-muted-foreground">
@@ -211,6 +213,7 @@ export function BusinessProfileScreen({ me, businessId }: { me: Me; businessId: 
           {p.customer && <Fact label="Clientul tipic">{AGE_LABELS[p.customer.ageRange]} ani</Fact>}
         </dl>
       </ProfileSection>
+      {owner && p.insight && <OwnerInsight insight={p.insight} reviews={p.shopReviews} />}
       <ReviewQuotes title="Ce spun creatorii" collabs={p.collabs} empty="Încă nicio recenzie de la creatori." />
       <SafeList lines={lines} />
     </Layout>

@@ -7,6 +7,9 @@ import { Icon } from "../icons";
 import { DELIVERABLE_LABELS } from "../onboarding/labels";
 import type { ProfileCollab, ReviewSummary, TrustLevel } from "./profile-data";
 
+/** The app's card hover: a 4 px lift on the compositor (150 ms), none with reduced motion; the border lights up with the accent. */
+export const LIFT = "transition-transform duration-150 ease-out motion-safe:hover:-translate-y-1";
+
 const decimal = (n: number) => n.toFixed(1).replace(".", ",");
 const formatMonth = (iso: string) => new Intl.DateTimeFormat("ro-RO", { month: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
@@ -101,7 +104,7 @@ export function ReviewQuotes({ title, collabs, empty }: { title: string; collabs
         <ul className="grid gap-4 md:grid-cols-2">
           {withReview.map((c) => (
             <li key={c.id}>
-              <figure className="flex h-full flex-col gap-2 rounded-md bg-muted p-4">
+              <figure className={`flex h-full flex-col gap-2 rounded-md border border-transparent bg-muted p-4 hover:border-primary/40 ${LIFT}`}>
                 <StarRow stars={c.review!.stars} />
                 <blockquote className="text-base">„{c.review!.text}”</blockquote>
                 <figcaption className="text-sm text-muted-foreground">

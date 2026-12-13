@@ -77,4 +77,11 @@ describe("public profile", () => {
     expect(pasul.openBriefs.length).toBeGreaterThan(0);
     expect(pasul.openBriefs.every((b) => b.businessId === "bz-01" && b.isPublic)).toBe(true);
   });
+
+  it("business analysis: only seeded for the demo business, with its shop reviews counted", () => {
+    const pasul = businessProfileView("bz-01")!;
+    expect(pasul.insight?.businessId).toBe("bz-01");
+    expect(pasul.shopReviews).toBeGreaterThan(0);
+    expect(businessProfileView("bz-06")!.insight).toBeNull();
+  });
 });
