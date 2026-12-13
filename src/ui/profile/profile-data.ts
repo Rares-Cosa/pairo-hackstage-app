@@ -3,12 +3,13 @@
  * results and "best value" from src/ui/swipe/logic.ts, past collaborations + their reviews from demo/ (FICTIONAL),
  * the profile fields from the contract. Nothing here is invented: trust is a rule over these facts, shown on the page.
  */
-import type { Audience, BudgetRange, Deliverable, Goal, Niche, Platform, Reach } from "@contract/domain";
+import type { Audience, Brief, BudgetRange, Deliverable, Goal, Niche, Plan, Platform, Reach } from "@contract/domain";
+import { commissionFor } from "@contract/offers";
 import type { BusinessOffering, CollabTerm, SuccessMetric } from "@contract/profile";
 import { BUSINESSES, CREATORS } from "../../../demo/seed";
 import { COLLAB_REVIEWS } from "../../../demo/seed-reviews";
 import { AVERAGE_BASKET, PAST_COLLABS } from "../../../demo/seed-swipe";
-import { collabResult, creatorName, creatorRows, totals, type CollabResult, type Results } from "../swipe/logic";
+import { OPEN_BRIEFS, collabResult, creatorName, creatorRows, totals, type CollabResult, type Results } from "../swipe/logic";
 
 export type Stars = 1 | 2 | 3 | 4 | 5;
 export type ProfileReview = { stars: Stars; text: string; author: string };
@@ -20,6 +21,18 @@ export type TrustLevel = "proven" | "growing" | "new";
 export type TrustFact = { text: string; source: "pairo" | "declared" };
 export type Trust = { level: TrustLevel; facts: TrustFact[] };
 
+/**
+ * One thing a business can buy from the creator: the final price (creator + Pairo commission, paid by the business)
+ * and what the same deliverable brought on average in past collaborations. An average from the past, never a promise.
+ */
+export type ProfileOffer = {
+  deliverable: Deliverable;
+  priceLei: number;
+  commissionLei: number;
+  totalLei: number;
+  past: { collabs: number; views: number; sales: number } | null;
+};
+
 type Common = { id: string; name: string; city: string; results: Results; collabs: ProfileCollab[]; reviews: ReviewSummary; trust: Trust };
 
 export type CreatorProfileView = Common & {
@@ -30,6 +43,11 @@ export type CreatorProfileView = Common & {
   website: string | null;
   audience: Audience | null;
   prices: { deliverable: Deliverable; priceFrom: number }[];
+  offers: ProfileOffer[];
+  /** Average views per collaboration over all deliverables; null without collaborations. */
+  averageViews: number | null;
+  /** Collaborations where the business got back more than it paid. */
+  profitable: number;
   terms: CollabTerm[];
   /** On the Pareto frontier of return per leu against price; rank by return per leu among creators with results. */
   bestValue: { onFrontier: boolean; rank: number | null; of: number };
@@ -50,7 +68,10 @@ export type BusinessProfileView = Common & {
   customer: { ageRange: Audience["ageRange"]; womenShare: number } | null;
   basketLei: number | null;
   creatorsWorkedWith: number;
+  /** Average paid to a creator per collaboration (commission excluded); null without collaborations. */
+  averagePaidLei: number | null;
   bestCollab: ProfileCollab | null;
+  openBriefs: Brief[];
 };
 
 /** The rule shown under the badge. Followers never count: they are declared. */
@@ -70,13 +91,30 @@ export function summarize(stars: Stars[]): ReviewSummary {
   return { average, count: stars.length, byStars };
 }
 
+/** "În jur de 5.200": averages are rounded to the hundred, so they never look more exact than they are. */
+const roundViews = (n: number) => Math.round(n / 100) * 100;
+const average = (values: number[]) => values.reduce((t, v) => t + v, 0) / values.length;
+
+/** Deliverables with past results first (the proof a business looks for), then the rest by price. */
+export function offersFor(prices: { deliverable: Deliverable; priceFrom: number }[], collabs: CollabResult[], plan: Plan): ProfileOffer[] {
+  const offers = prices.map(({ deliverable, priceFrom }): ProfileOffer => {
+    const same = collabs.filter((c) => c.deliverable === deliverable);
+    const commissionLei = commissionFor(priceFrom, plan);
+    return {
+      deliverable, priceLei: priceFrom, commissionLei, totalLei: priceFrom + commissionLei,
+      past: same.length ? { collabs: same.length, views: roundViews(average(same.map((c) => c.views))), sales: Math.round(average(same.map((c) => c.codeSales))) } : null,
+    };
+  });
+  return offers.sort((a, b) => Number(b.past !== null) - Number(a.past !== null) || a.priceLei - b.priceLei);
+}
+
 const businessIdByName = new Map(BUSINESSES.map((b) => [b.name, b.id]));
 const newestFirst = (a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date);
 const word = (n: number, one: string, many: string) => (n === 1 ? `o ${one}` : `${n} ${many}`);
 const ratingText = (r: ReviewSummary, from: string) =>
   r.average === null ? null : `Nota ${r.average.toFixed(1).replace(".", ",")} din ${word(r.count, "recenzie", "recenzii")} lăsate de ${from} după colaborare`;
 
-export function creatorProfileView(id: string): CreatorProfileView | null {
+export function creatorProfileView(id: string, plan: Plan = "free"): CreatorProfileView | null {
   const c = CREATORS.find((x) => x.id === id);
   if (!c) return null;
   const collabs: ProfileCollab[] = PAST_COLLABS.filter((p) => p.creatorId === id).sort(newestFirst).map((p) => {
@@ -91,6 +129,7 @@ export function creatorProfileView(id: string): CreatorProfileView | null {
   });
   const results = totals(collabs);
   const reviews = summarize(collabs.flatMap((x) => (x.review ? [x.review.stars] : [])));
+  const prices = [...c.deliverables].sort((a, b) => a.priceFrom - b.priceFrom);
   const proven = creatorRows("roas");
   const rankIndex = proven.findIndex((r) => r.id === id);
   const repeat = new Set(collabs.map((x) => x.partnerName).filter((n, i, all) => all.indexOf(n) !== i)).size;
@@ -106,7 +145,9 @@ export function creatorProfileView(id: string): CreatorProfileView | null {
     kind: "creator", id, name: c.displayName, city: c.location.city, niches: c.niches, bio: c.bio,
     accounts: [...c.platforms].sort((a, b) => b.followers - a.followers).map((p) => ({ platform: p.platform, handle: p.handle ?? null, followers: p.followers, engagementRate: p.engagementRate })),
     website: c.website ?? null, audience: c.audience ?? null,
-    prices: [...c.deliverables].sort((a, b) => a.priceFrom - b.priceFrom), terms: c.collabTerms,
+    prices, terms: c.collabTerms, offers: offersFor(prices, collabs, plan),
+    averageViews: collabs.length ? roundViews(average(collabs.map((x) => x.views))) : null,
+    profitable: collabs.filter((x) => x.roas !== null && x.roas > 1).length,
     results, collabs, reviews,
     trust: { level: trustLevel(collabs.length, reviews.average), facts },
     bestValue: { onFrontier: proven[rankIndex]?.bestValue ?? false, rank: rankIndex >= 0 ? rankIndex + 1 : null, of: proven.length },
@@ -137,6 +178,8 @@ export function businessProfileView(id: string): BusinessProfileView | null {
     offerings: b.offerings, reach: b.reach, goals: b.goals, successMetric: b.successMetric ?? null, budget: b.budget,
     website: b.website ?? null, socials: b.socials.map((s) => ({ platform: s.platform, handle: s.handle })), customer: b.customer ?? null,
     basketLei, results, collabs, reviews, creatorsWorkedWith: creators.size, bestCollab,
+    averagePaidLei: collabs.length ? Math.round(results.costLei / collabs.length) : null,
+    openBriefs: OPEN_BRIEFS.filter((x) => x.businessId === id).sort((x, y) => y.createdAt.localeCompare(x.createdAt)),
     trust: { level: trustLevel(collabs.length, reviews.average), facts },
   };
 }

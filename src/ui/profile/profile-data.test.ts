@@ -58,4 +58,23 @@ describe("public profile", () => {
     expect(trustLevel(0, null)).toBe("new");
     expect(summarize([5, 4, 4])).toEqual({ average: 4.3, count: 3, byStars: { 1: 0, 2: 0, 3: 0, 4: 2, 5: 1 } });
   });
+
+  it("offers: final price = creator + commission, past averages per deliverable, proven ones first", () => {
+    const bianca = creatorProfileView("cr-02", "free")!;
+    expect(bianca.offers.map((o) => o.deliverable).slice(0, 2)).toEqual(["ugc", "reel-short-video"]);
+    const reel = bianca.offers.find((o) => o.deliverable === "reel-short-video")!;
+    expect(reel).toMatchObject({ priceLei: 700, commissionLei: 70, totalLei: 770, past: { collabs: 1, views: 5_200, sales: 11 } });
+    expect(bianca.offers.find((o) => o.deliverable === "post")?.past).toBeNull();
+    expect(bianca.averageViews).toBe(3_500);
+    expect(bianca.profitable).toBe(2);
+    expect(creatorProfileView("cr-02", "pro")!.offers.find((o) => o.deliverable === "reel-short-video")?.commissionLei).toBe(49);
+    expect(creatorProfileView("cr-06")!.offers.every((o) => o.past === null)).toBe(true);
+  });
+
+  it("business: average paid per collaboration and its open briefs", () => {
+    const pasul = businessProfileView("bz-01")!;
+    expect(pasul.averagePaidLei).toBe(Math.round(pasul.results.costLei / pasul.collabs.length));
+    expect(pasul.openBriefs.length).toBeGreaterThan(0);
+    expect(pasul.openBriefs.every((b) => b.businessId === "bz-01" && b.isPublic)).toBe(true);
+  });
 });

@@ -1,15 +1,14 @@
 "use client";
-/** Pieces of the public profile: stars, the review summary, the trust panel and the collaborations with their reviews. */
+/** Pieces of the public profile: stars, the trust badge, plain numbers, review quotes and "De ce e sigur". */
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { StateBadge, type Tone } from "../components/states";
 import { Icon } from "../icons";
-import { formatDate, formatLei, formatNumber } from "../format";
-import { DELIVERABLE_LABELS, PLATFORM_LABELS } from "../onboarding/labels";
-import { RoasBadge } from "../swipe/parts";
-import { TRUST_RULE, type ProfileCollab, type ReviewSummary, type Stars, type Trust, type TrustLevel } from "./profile-data";
+import { DELIVERABLE_LABELS } from "../onboarding/labels";
+import type { ProfileCollab, ReviewSummary, TrustLevel } from "./profile-data";
 
 const decimal = (n: number) => n.toFixed(1).replace(".", ",");
+const formatMonth = (iso: string) => new Intl.DateTimeFormat("ro-RO", { month: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
 export function ProfileSection({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
   return (
@@ -45,100 +44,80 @@ export function RatingLine({ reviews }: { reviews: ReviewSummary }) {
   );
 }
 
-/** Big average + one bar per star level (share of all reviews). */
-export function ReviewBars({ reviews }: { reviews: ReviewSummary }) {
-  if (reviews.average === null) return null;
-  return (
-    <div className="flex items-center gap-6">
-      <div className="flex flex-col items-start gap-1">
-        <span className="font-mono text-2xl font-semibold tabular-nums">{decimal(reviews.average)}</span>
-        <StarRow stars={reviews.average} />
-      </div>
-      <ul className="flex flex-1 flex-col gap-1" aria-label="Note pe stele">
-        {([5, 4, 3, 2, 1] as Stars[]).map((s) => (
-          <li key={s} className="flex items-center gap-2 text-sm">
-            <span className="w-4 font-mono tabular-nums text-muted-foreground">{s}</span>
-            <span className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
-              <span className="block h-full origin-left rounded-full bg-highlight" style={{ transform: `scaleX(${reviews.byStars[s] / reviews.count})` }} />
-            </span>
-            <span className="w-4 text-right font-mono tabular-nums text-muted-foreground">{reviews.byStars[s]}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-const TRUST: Record<TrustLevel, { tone: Tone; label: string; line: string }> = {
-  proven: { tone: "success", label: "Încredere ridicată", line: "Cel puțin 3 colaborări încheiate și nota medie de minimum 4,5." },
-  growing: { tone: "info", label: "Încredere în creștere", line: "Are colaborări încheiate; nivelul crește cu fiecare colaborare bine notată." },
-  new: { tone: "neutral", label: "Nou pe Pairo", line: "Încă nicio colaborare încheiată. Plata rămâne oricum la Pairo până la livrare." },
+const TRUST: Record<TrustLevel, { tone: Tone; label: string }> = {
+  proven: { tone: "success", label: "Încredere ridicată" },
+  growing: { tone: "info", label: "Încredere în creștere" },
+  new: { tone: "neutral", label: "Nou pe Pairo" },
 };
 
 export const TrustBadge = ({ level }: { level: TrustLevel }) => (
   <StateBadge tone={TRUST[level].tone} icon={level === "new" ? "info" : "check"}>{TRUST[level].label}</StateBadge>
 );
 
-export function TrustPanel({ trust }: { trust: Trust }) {
+/** One line of "De ce e sigur": a check when Pairo saw it, an info mark + "declarat" when the owner typed it in. */
+export type SafeLine = { text: string; declared?: boolean };
+
+export function SafeList({ lines }: { lines: SafeLine[] }) {
   return (
-    <ProfileSection title="De ce puteți avea încredere" aside={<TrustBadge level={trust.level} />}>
-      <p className="text-base text-muted-foreground">{TRUST[trust.level].line}</p>
+    <ProfileSection title="De ce e sigur">
       <ul className="flex flex-col gap-2">
-        {trust.facts.map((f) => (
-          <li key={f.text} className="flex items-start gap-2 text-base">
-            <Icon name={f.source === "pairo" ? "check" : "info"} size={20} className={f.source === "pairo" ? "text-success-text" : "text-muted-foreground"} />
-            <span className={f.source === "declared" ? "text-muted-foreground" : undefined}>
-              {f.text}
-              {f.source === "declared" && <span className="ml-2 rounded-full border border-border px-2 text-sm">declarat</span>}
+        {lines.map((l) => (
+          <li key={l.text} className="flex items-start gap-2 text-base">
+            <Icon name={l.declared ? "info" : "check"} size={20} className={l.declared ? "text-muted-foreground" : "text-success-text"} />
+            <span className={l.declared ? "text-muted-foreground" : undefined}>
+              {l.text}
+              {l.declared && <span className="ml-2 rounded-full border border-border px-2 text-sm">declarat</span>}
             </span>
           </li>
         ))}
       </ul>
-      <p className="text-sm text-muted-foreground">{TRUST_RULE}</p>
     </ProfileSection>
   );
 }
 
-function Partner({ collab }: { collab: ProfileCollab }) {
-  if (!collab.partnerHref) return <span className="text-base font-medium">{collab.partnerName}</span>;
+/** Three plain numbers side by side (stacked on the phone): the big value, then what it means in words. */
+export function PlainStats({ items }: { items: { value: string; label: string; good?: boolean }[] }) {
+  if (items.length === 0) return null;
   return (
-    <Link href={collab.partnerHref} className="text-base font-medium underline-offset-4 hover:text-primary-text hover:underline">
-      {collab.partnerName}
-    </Link>
+    <section className="grid rounded-lg border border-border bg-card sm:grid-cols-3">
+      {items.map((it) => (
+        <div key={it.label} className="flex items-baseline gap-3 border-t border-border p-4 first:border-t-0 sm:flex-col sm:gap-1 sm:border-t-0 sm:border-l sm:p-6 sm:first:border-l-0">
+          <span className={`whitespace-nowrap font-mono text-2xl font-semibold tabular-nums sm:text-3xl ${it.good ? "text-success-text" : ""}`}>{it.value}</span>
+          <span className="text-base text-muted-foreground">{it.label}</span>
+        </div>
+      ))}
+    </section>
   );
 }
 
-/** Each collaboration: with whom, what, money in against money paid, and what the other side wrote afterwards. */
-export function CollabList({ collabs, empty }: { collabs: ProfileCollab[]; empty: string }) {
-  if (collabs.length === 0) return <p className="text-base text-muted-foreground">{empty}</p>;
+/** What the other side wrote after each collaboration, as quotes; the author links to their profile when there is one. */
+export function ReviewQuotes({ title, collabs, empty }: { title: string; collabs: ProfileCollab[]; empty: string }) {
+  const withReview = collabs.filter((c) => c.review);
   return (
-    <ul className="flex flex-col">
-      {collabs.map((c) => (
-        <li key={c.id} className="flex flex-col gap-2 border-b border-border py-4 first:pt-0 last:border-0 last:pb-0">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <span className="flex flex-col">
-              <Partner collab={c} />
-              <span className="text-sm text-muted-foreground">
-                {DELIVERABLE_LABELS[c.deliverable]} · {PLATFORM_LABELS[c.platform]} · {formatDate(c.date)}
-              </span>
-            </span>
-            <RoasBadge roas={c.roas} />
-          </div>
-          <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-            <span className="font-mono tabular-nums text-foreground">{formatLei(c.costLei)} → {formatLei(c.revenueLei)}</span>
-            <span className="font-mono tabular-nums">{formatNumber(c.codeSales)} vânzări</span>
-            <span className="font-mono tabular-nums">{formatNumber(c.views)} vizualizări</span>
-          </p>
-          {c.review && (
-            <figure className="flex flex-col gap-1 rounded-md bg-muted px-4 py-3">
-              <StarRow stars={c.review.stars} />
-              <blockquote className="text-base">„{c.review.text}”</blockquote>
-              <figcaption className="text-sm text-muted-foreground">{c.review.author}</figcaption>
-            </figure>
-          )}
-        </li>
-      ))}
-    </ul>
+    <ProfileSection title={title}>
+      {withReview.length === 0 ? (
+        <p className="text-base text-muted-foreground">{empty}</p>
+      ) : (
+        <ul className="grid gap-4 md:grid-cols-2">
+          {withReview.map((c) => (
+            <li key={c.id}>
+              <figure className="flex h-full flex-col gap-2 rounded-md bg-muted p-4">
+                <StarRow stars={c.review!.stars} />
+                <blockquote className="text-base">„{c.review!.text}”</blockquote>
+                <figcaption className="text-sm text-muted-foreground">
+                  {c.partnerHref ? (
+                    <Link href={c.partnerHref} className="underline-offset-4 hover:text-primary-text hover:underline">{c.partnerName}</Link>
+                  ) : (
+                    c.partnerName
+                  )}{" "}
+                  · {DELIVERABLE_LABELS[c.deliverable]}, {formatMonth(c.date)}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
+    </ProfileSection>
   );
 }
 
