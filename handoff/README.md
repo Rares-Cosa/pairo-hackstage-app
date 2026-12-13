@@ -3,7 +3,7 @@
 This folder explains **everything the team's side has built for Pairo so far** (12.12.2026), sorted by category, so an AI that has never seen this repo can work on it correctly.
 It is documentation only: no code here changes the app.
 
-Where you are: branch `rafael/handoff` in `Rares-Cosa/hackstage-app`. It is a copy of our `main` (mirrored as `rafael/app`) plus this `handoff/` folder.
+Where you are: branch `rafa/handoff` in `Rares-Cosa/hackstage-app`. It is a copy of our `main` (mirrored as `rafa/app`) plus this `handoff/` folder.
 
 ## Read in this order
 

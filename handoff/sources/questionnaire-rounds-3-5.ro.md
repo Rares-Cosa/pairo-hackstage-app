@@ -6,7 +6,7 @@ Continuă `hackaton-scoupl-chestionar-2026-12-12.md` (rundele 1–2). Răspunsur
 
 ## Decizii date direct în chat
 - **Numele aplicației: Pairo** (nu Scoupl).
-- **Repo-ul echipei: `Rares-Cosa/hackstage-app` (privat), dar NU pe `main`.** Branch-urile noastre sunt oglindite automat acolo ca `rafael/app`, `rafael/ui`, `rafael/api`, `rafael/demo`.
+- **Repo-ul echipei: `Rares-Cosa/hackstage-app` (privat), dar NU pe `main`.** Branch-urile noastre sunt oglindite automat acolo ca `rafa/app`, `rafa/ui`, `rafa/api`, `rafa/demo`.
 
 ## Runda 3
 | Întrebare | Decizia |

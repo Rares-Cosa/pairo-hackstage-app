@@ -1,12 +1,12 @@
 # 03 — Status by branch and by feature (12.12.2026, evening)
 
-Branch names below are ours; in Rareș's repo each one appears as `rafael/<name>` (our `main` appears as **`rafael/app`**). The mirror is pushed automatically every ~2 minutes, without force.
+Branch names below are ours; in Rareș's repo each one appears as `rafa/<name>` (our `main` appears as **`rafa/app`**). The mirror is pushed automatically every ~2 minutes, without force.
 
 ## Branches
 
-| Branch (yours: `rafael/…`) | State | What it holds |
+| Branch (yours: `rafa/…`) | State | What it holds |
 |---|---|---|
-| `main` → `rafael/app` | **integrated, green** (last recorded: typecheck + lint clean, 164 tests) | Contract v3 + modules M1–M12 shapes, docs, schema 0001–0006, seed, passwordless login, onboarding (5 roles), landing at `/`, login at `/intra`, business home `/afacere`, brief `/brief`, matches `/potriviri/[briefId]` |
+| `main` → `rafa/app` | **integrated, green** (last recorded: typecheck + lint clean, 164 tests) | Contract v3 + modules M1–M12 shapes, docs, schema 0001–0006, seed, passwordless login, onboarding (5 roles), landing at `/`, login at `/intra`, business home `/afacere`, brief `/brief`, matches `/potriviri/[briefId]` |
 | `api` | 4 commits **not yet merged** into main | `POST /api/matches` (instant matching for 4 roles + style fit), offers (create/list/status), reviews, tracking link `/api/track/[slug]`, notifications, `/api/style/fit`, Plan B recording kinds, migration 0007 |
 | `ui` | 4 commits not yet merged + 3 uncommitted files | Campaign screen (AI budget split, parallel AI threads, approve all), offers list, offer with simulated payment steps, pre-post check, collaboration KPI card (cost per sale first) + 7-day chart; signed-out users → `/intra` |
 | `onboarding` | 1 commit not yet merged | Onboarding follows the app's mock switch |
@@ -14,7 +14,7 @@ Branch names below are ours; in Rareș's repo each one appears as `rafael/<name>
 | `app-design-functions` | merged into main | Tudor's landing rebuilt in React at `/`, `/intra` login, `prototype/` (static design, Blender renders + scripts) |
 | `engine` | started, nothing committed | `src/engine/` for M8 orchestrator, M9 maths, M10 fixtures, M12 texts |
 | `preview`, `asamblare` | **local previews only — do not build on them** | Everything merged together just to look at it locally (port 3005). Not a source of truth |
-| `handoff` → `rafael/handoff` | this folder | Documentation for your AI |
+| `handoff` → `rafa/handoff` | this folder | Documentation for your AI |
 
 **Why work paused:** the team's laptop disk filled up mid-afternoon; the `api`, `ui` and `demo` workers stopped cleanly, each with a report. Nothing was lost. They resume from `main`.
 

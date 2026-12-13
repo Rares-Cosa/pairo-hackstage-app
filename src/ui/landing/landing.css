@@ -126,7 +126,7 @@
   }
 }
 
-/* Approved by Rafael for the landing only (12.12): the niche band scrolls, the hero cards float,
+/* Approved by the team for the landing only (12.12): the niche band scrolls, the hero cards float,
    the brief types itself and the "AI" dot pulses, as in Tudor's original landing. All stop with reduced motion. */
 .landing-marquee {
   display: flex;
