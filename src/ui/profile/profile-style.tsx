@@ -9,6 +9,8 @@ import { Icon } from "../icons";
 import { ProfileSection } from "./profile-parts";
 import type { CreatorStyle } from "./profile-data";
 
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 function FitBox({ fit, businessName }: { fit: StyleFit; businessName: string }) {
   return (
     <div className="flex flex-col gap-2 rounded-md bg-primary/5 p-4">
@@ -49,7 +51,7 @@ export function StyleSection({ style, fit, businessName }: { style: CreatorStyle
       {style.toneWords.length > 0 && (
         <div className="flex flex-wrap gap-2">{style.toneWords.map((w) => <Chip key={w}>{w}</Chip>)}</div>
       )}
-      {style.content.length > 0 && <p className="text-base text-muted-foreground">{style.content.join(" · ")}</p>}
+      {style.content.length > 0 && <p className="text-base text-muted-foreground">{capitalize(style.content.join(" · "))}</p>}
       {style.description && <blockquote className="text-base">„{style.description}”</blockquote>}
     </ProfileSection>
   );
