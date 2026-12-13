@@ -58,7 +58,7 @@ function pastLine(o: ProfileOffer, p: CreatorProfileView): ReactNode {
     );
   }
   if (p.averageViews !== null) return <>Încă nu a făcut asta prin Pairo. Media pe colaborare: <Num>{formatNumber(p.averageViews)}</Num> de vizualizări</>;
-  return "Încă nicio colaborare prin Pairo: primele rezultate apar aici.";
+  return null;
 }
 
 /** "Vreau asta": the business writes to the creator with the exact offer, then the chat opens on that conversation. */
@@ -73,7 +73,7 @@ function OfferRow({ offer, p, first, chat }: { offer: ProfileOffer; p: CreatorPr
     <li className="flex flex-col gap-4 rounded-md bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
       <div className="flex min-w-0 flex-col gap-1">
         <span className="text-lg font-semibold">{OFFER_TITLES[offer.deliverable] ?? label}</span>
-        <span className="text-base text-muted-foreground">{pastLine(offer, p)}</span>
+        {p.collabs.length > 0 && <span className="text-base text-muted-foreground">{pastLine(offer, p)}</span>}
       </div>
       <div className="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
         <span className="flex flex-col sm:items-end">
@@ -126,12 +126,18 @@ export function CreatorProfileScreen({ me, creatorId }: { me: Me; creatorId: str
       <section className="flex flex-col gap-4 rounded-lg border border-primary/30 bg-primary/5 p-4 sm:p-8">
         <div className="flex flex-col gap-1">
           <h2 className="text-2xl font-semibold">Ce primiți pentru banii voștri</h2>
-          <p className="text-base text-muted-foreground">Prețul final și ce a adus {firstName(p.name)} la colaborările de până acum.</p>
+          <p className="text-base text-muted-foreground">
+            {p.collabs.length > 0
+              ? `Prețul final și ce a adus ${firstName(p.name)} la colaborările de până acum.`
+              : `Prețul final. ${firstName(p.name)} e nou pe Pairo: rezultatele apar aici după prima colaborare.`}
+          </p>
         </div>
         <ul className="flex flex-col gap-3">
           {p.offers.map((o, i) => <OfferRow key={o.deliverable} offer={o} p={p} first={i === 0} chat={chat} />)}
         </ul>
-        <p className="text-sm text-muted-foreground">Sunt rezultate din trecut, nu o garanție. Banii stau la Pairo și ajung la creator doar după ce primiți clipul.</p>
+        <p className="text-sm text-muted-foreground">
+          {p.collabs.length > 0 && "Sunt rezultate din trecut, nu o garanție. "}Banii stau la Pairo și ajung la creator doar după ce primiți clipul.
+        </p>
       </section>
       {r.collabs > 0 && (
         <PlainStats
