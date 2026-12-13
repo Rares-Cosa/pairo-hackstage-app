@@ -7,7 +7,8 @@ import { Button } from "../components/button";
 import { EmptyState, Panel, StateBadge } from "../components/states";
 import { formatLei, formatNumber, formatPercent } from "../format";
 import { DELIVERABLE_LABELS, NICHE_LABELS } from "../onboarding/labels";
-import { briefById, businessById, sellerById, trackRecord } from "./logic";
+import { briefById, businessById, creatorRowById, sellerById, trackRecord } from "./logic";
+import { AdVersus } from "./ad-versus";
 import { openChat } from "./chat";
 import { Portrait } from "./portrait";
 import { CollabHistory, FOOTNOTE, ResultsGrid, Tabs } from "./parts";
@@ -20,6 +21,7 @@ function RequestCard({ r, businessId }: { r: SwipeRequest; businessId: string })
   const seller = sellerById(r.creatorId);
   const { collabs, results } = trackRecord(r.creatorId);
   const brief = briefById(r.briefId);
+  const creatorRow = seller.role === "creator" ? creatorRowById(r.creatorId) : undefined;
   return (
     <Panel className="flex flex-col gap-4">
       <div className="flex items-start gap-4">
@@ -41,6 +43,7 @@ function RequestCard({ r, businessId }: { r: SwipeRequest; businessId: string })
       {brief && <p className="truncate text-sm text-muted-foreground">Pentru: {brief.idea}</p>}
       <ResultsGrid results={results} />
       <CollabHistory collabs={collabs} />
+      {creatorRow && <AdVersus row={creatorRow} niche={businessById(businessId)?.industry ?? "local-life"} />}
       {r.status === "pending" ? (
         <div className="flex gap-2 border-t border-border pt-4">
           <Button variant="secondary" onClick={() => swipe.decide(r.id, businessId, "declined")} className="flex-1 sm:flex-none">Refuz</Button>

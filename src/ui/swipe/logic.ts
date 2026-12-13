@@ -184,6 +184,9 @@ export function creatorRows(sort: CreatorSort = "roas", niche?: Niche, withoutRe
     .sort((a, b) => Number(b.results.collabs > 0) - Number(a.results.collabs > 0) || key(b) - key(a));
 }
 
+/** One creator's row (results, handles, engagement), or undefined for an unknown id. */
+export const creatorRowById = (id: string): CreatorRow | undefined => creatorRows("roas", undefined, true).find((r) => r.id === id);
+
 /** Creators a business would see first: its niche, best value and ROAS first. */
 export function recommendedCreators(businessId: string, limit = 3): CreatorRow[] {
   const niche = businessById(businessId)?.industry;
