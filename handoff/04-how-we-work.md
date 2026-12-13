@@ -32,7 +32,7 @@ The team answers questionnaires in rounds (1, 2, 3, 3b, 12, 13–16, onboarding,
 
 ## Your branches and our branches
 - Rareș and Tudor work **in Rareș's repo on their own branches**: `rares/*`, `tudor/*`.
-- Our branches are mirrored there as `rafael/*`. **Do not commit or push to `rafael/*`** — the mirror would be rejected and our work would stop syncing. To build on our work, branch from `rafael/app`: `git checkout -b rares/<topic> origin/rafael/app`.
+- Our branches are mirrored there as `rafa/*`. **Do not commit or push to `rafa/*`** — the mirror would be rejected and our work would stop syncing. To build on our work, branch from `rafa/app`: `git checkout -b rares/<topic> origin/rafa/app`.
 - Our `main` brings your branches in at its merges **only as pieces that fit Next.js + SQLite and pass `npm run check`** — never a second app (see file 07).
 - The team's earlier working repo stays private; nobody else is invited. Rareș's repo is where the team meets.
 

@@ -95,7 +95,7 @@
 
 ## Runda 3 (chatul a9, ~11:40–12:00)
 Detaliile sunt în `hackaton-pairo-chestionar-runda3-2026-12-12.md`. Pe scurt:
-- **Numele: Pairo.** Stack-ul: **al nostru** (Next.js + SQLite). Repo-ul echipei: Rares-Cosa/hackstage-app, branch-urile `rafael/*`.
+- **Numele: Pairo.** Stack-ul: **al nostru** (Next.js + SQLite). Repo-ul echipei: Rares-Cosa/hackstage-app, branch-urile `rafa/*`.
 - Intră **artiștii** (muzicieni, DJ, trupe) și **evenimentele**, cu 4 livrabile noi (set live, product placement, jingle, apariție) și 4 perechi (firmă → creator/artist, eveniment → artiști + creatori, firmă → eveniment, creator ↔ creator).
 - Rezultatele vin prin **cod de reducere + link unic** pe fiecare colaborare (cifre simulate în demo).
 - **Campanie cu 3–5 creatori**: AI-ul împarte bugetul, firma ajustează.
