@@ -6,7 +6,7 @@ import { NICHE_LABELS } from "../onboarding/labels";
 import { COMPARE_BUDGET_LEI, compareWithAd } from "./ad-compare";
 import type { CreatorRow } from "./logic";
 
-const times = (n: number) => `×${n.toLocaleString("ro-RO", { maximumFractionDigits: 1 })}`;
+export const times = (n: number) => `×${n.toLocaleString("ro-RO", { maximumFractionDigits: 1 })}`;
 
 /** One line for the card: how many more people react than to an ad. Hidden when the creator is not ahead. */
 export function EngagementVsAd({ row, niche }: { row: CreatorRow; niche: Niche }) {

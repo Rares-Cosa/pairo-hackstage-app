@@ -196,8 +196,11 @@ export function recommendedCreators(businessId: string, limit = 3): CreatorRow[]
 
 export const creatorName = (id: string) => CREATORS.find((c) => c.id === id)?.displayName ?? ARTISTS.find((a) => a.id === id)?.displayName ?? VIDEOGRAPHERS.find((v) => v.id === id)?.displayName ?? id;
 
-/** What the business counts as a result (its `successMetric`, M5 order): views-first businesses see views, the rest money back per leu. */
-export function resultFocus(businessId: string): "views" | "roas" {
+export type ResultFocus = "views" | "engagement" | "roas";
+
+/** What the business counts as a result (its `successMetric`, M5 order): views, engagement (new followers), or money back per leu. */
+export function resultFocus(businessId: string): ResultFocus {
   const metric = businessById(businessId)?.successMetric;
-  return metric && METRIC_FOCUS[metric] === "views" ? "views" : "roas";
+  const focus = metric ? METRIC_FOCUS[metric] : undefined;
+  return focus === "views" ? "views" : focus === "engagements" ? "engagement" : "roas";
 }

@@ -9,9 +9,10 @@ import { Icon } from "../icons";
 import { formatPercent } from "../format";
 import { NICHE_LABELS, PLATFORM_LABELS } from "../onboarding/labels";
 import { openChat } from "./chat";
-import { businessById, creatorRows, resultFocus, type CreatorRow, type CreatorSort } from "./logic";
+import { businessById, creatorRows, resultFocus, type CreatorRow, type CreatorSort, type ResultFocus } from "./logic";
 import { CollabHistory, collabWord, FOOTNOTE, ResultsGrid, Tabs } from "./parts";
-import { AdVersus, EngagementVsAd } from "./ad-versus";
+import { AdVersus, EngagementVsAd, times } from "./ad-versus";
+import { compareWithAd } from "./ad-compare";
 import { Portrait } from "./portrait";
 import { chatKey, swipe, useSwipe } from "./store";
 import styles from "./influencers.module.css";
@@ -25,6 +26,13 @@ const SORTS: { id: CreatorSort; label: string }[] = [
 
 const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(".", ",").replace(",0", "")}k` : String(n));
 const perLeu = (r: CreatorRow) => (r.results.roas === null ? "–" : r.results.roas.toFixed(1).replace(".", ","));
+
+/** The card's third number: what this business measures. */
+function FocusNumber({ row, focus, niche }: { row: CreatorRow; focus: ResultFocus; niche: Niche }) {
+  if (focus === "views") return <Number3 label="vizualizări" value={row.results.collabs ? compact(row.results.views) : "–"} />;
+  if (focus === "engagement") return <Number3 label="vs reclamă" value={times(compareWithAd(row, niche).engagementTimes)} />;
+  return <Number3 label="lei la 1 leu" value={perLeu(row)} />;
+}
 
 function Number3({ label, value }: { label: string; value: string }) {
   return (
@@ -53,7 +61,7 @@ function Actions({ row, businessId, interested, onRefuse }: { row: CreatorRow; b
   );
 }
 
-function Card({ row, businessId, focus, niche, interested, onOpen }: { row: CreatorRow; businessId: string; focus: "views" | "roas"; niche: Niche; interested: boolean; onOpen: () => void }) {
+function Card({ row, businessId, focus, niche, interested, onOpen }: { row: CreatorRow; businessId: string; focus: ResultFocus; niche: Niche; interested: boolean; onOpen: () => void }) {
   const main = row.handles[0];
   const [leaving, setLeaving] = useState(false);
   const refuse = () => {
@@ -77,9 +85,9 @@ function Card({ row, businessId, focus, niche, interested, onOpen }: { row: Crea
         <div className="grid grid-cols-3 gap-2">
           <Number3 label="urmăritori" value={compact(row.followers)} />
           <Number3 label="engagement" value={formatPercent(row.engagementRate)} />
-          {focus === "views" ? <Number3 label="vizualizări" value={row.results.collabs ? compact(row.results.views) : "–"} /> : <Number3 label="lei la 1 leu" value={perLeu(row)} />}
+          <FocusNumber row={row} focus={focus} niche={niche} />
         </div>
-        <EngagementVsAd row={row} niche={niche} />
+        {focus !== "engagement" && <EngagementVsAd row={row} niche={niche} />}
         <Actions row={row} businessId={businessId} interested={interested} onRefuse={refuse} />
       </div>
     </article>

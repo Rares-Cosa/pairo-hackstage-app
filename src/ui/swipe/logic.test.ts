@@ -90,6 +90,7 @@ describe("requests", () => {
     expect(rows.every((r) => r.handles.length > 0 && r.handles.every((h) => h.handle.endsWith("_demo")))).toBe(true);
     expect(resultFocus("bz-01")).toBe("roas");
     expect(resultFocus("bz-06")).toBe("views");
+    expect(resultFocus("bz-09")).toBe("engagement");
     expect(resultFocus("nobody")).toBe("roas");
   });
 });
