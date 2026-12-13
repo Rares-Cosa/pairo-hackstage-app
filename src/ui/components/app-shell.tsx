@@ -39,7 +39,7 @@ export function ownProfileHref(me: Me): string | null {
 function menuFor(me: Me): NavItem[] {
   const base = me.role === "business" ? BUSINESS_NAV : PARTY_NAV.filter((item) => me.role !== "event" || item.href !== "/afaceri");
   const own = ownProfileHref(me);
-  return [...base, ...(own ? [{ href: own, label: "Profil", also: me.role === "business" ? ["/afacere"] : [] }] : []), HELP];
+  return [...base, ...(own ? [{ href: own, label: "Profil" }] : []), HELP];
 }
 
 /** Active = this page or one of its sub-pages; another party's profile counts under the list it came from. */
