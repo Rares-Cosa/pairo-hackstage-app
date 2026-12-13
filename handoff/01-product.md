@@ -3,7 +3,7 @@
 Full, binding text: [`docs/PRODUCT.md`](../docs/PRODUCT.md). Modules: [`docs/MODULES.md`](../docs/MODULES.md). This page is the summary; if it ever disagrees with those files, they win.
 
 ## What it is
-**Collably** connects small businesses, events, creators, artists (DJ, band) and videographers for paid collaborations. AI finds who fits, proposes the campaign, and the money stays held until delivery. Market: Romania. Hackathon: HackStage.ai 2026, theme "Entertainment 2.0", Brand Partnerships. The jury scores **innovation/idea** and **business/market**.
+**Pairo** connects small businesses, events, creators, artists (DJ, band) and videographers for paid collaborations. AI finds who fits, proposes the campaign, and the money stays held until delivery. Market: Romania. Hackathon: HackStage.ai 2026, theme "Entertainment 2.0", Brand Partnerships. The jury scores **innovation/idea** and **business/market**.
 
 ## The problem
 Small businesses can't find creators who fit them; small creators can't find businesses. Pitch opener (sourced in `docs/MARKET.md`): „76% din postările sponsorizate vin de la creatori sub 50.000 de urmăritori. Dar nimeni nu-i găsește.”

@@ -54,12 +54,12 @@ export function OfferMoney({ offer }: { offer: Offer }) {
       <h2 className="text-xl font-semibold">Plata, simulată</h2>
       <dl className="flex flex-col gap-2 text-base">
         <Row label="Prețul creatorului (primește integral)" value={formatLei(offer.amount)} />
-        <Row label="Comisionul Collably, plătit de firmă" value={formatLei(offer.commission)} />
+        <Row label="Comisionul Pairo, plătit de firmă" value={formatLei(offer.commission)} />
         <Row label="Total plătit de firmă" value={formatLei(offer.businessTotal)} strong />
       </dl>
       {(offer.status === "paid_held" || offer.status === "delivered" || offer.status === "revision_requested") && (
         <p className="flex items-center gap-2 rounded-md bg-info-soft p-4 text-base text-info-text">
-          <Icon name="lock" /> Banii sunt blocați la Collably până confirmați livrarea.
+          <Icon name="lock" /> Banii sunt blocați la Pairo până confirmați livrarea.
         </p>
       )}
       {releaseOn && <p className="text-base text-muted-foreground">Se eliberează automat pe {formatDate(releaseOn)}, dacă nu aveți obiecții.</p>}

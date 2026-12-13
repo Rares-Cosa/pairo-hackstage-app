@@ -1,4 +1,4 @@
-# Collably — onboarding: întrebările (propunere 12.12.2026)
+# Pairo — onboarding: întrebările (propunere 12.12.2026)
 
 Regula: o întrebare rămâne doar dacă schimbă potrivirea (scorul) sau oferta. Doar clicuri, un ecran = o întrebare, sub 60 s.
 Toate câmpurile există deja în `contract/domain.ts` și `contract/videographer.ts` — nu trebuie schimbat contractul.

@@ -1,10 +1,10 @@
-# Collably: modulele, funcțiile și cazurile de folosire (v3.0, 12.12.2026, după rundele 3b, 12, 13–16 și onboarding)
+# Pairo: modulele, funcțiile și cazurile de folosire (v3.0, 12.12.2026, după rundele 3b, 12, 13–16 și onboarding)
 
 > **Runda 3b (echipa, ~12:30):** toate modulele din demo merg PE BUNE (fără ecrane statice la stil, email, KPI); scorul are 7 criterii (30/20/15/15/10/5/5). Runda 12: analiza afacerii (L) e **pregătită în seed**; **5 roluri separate**; campania = fire de negociere AI în paralel, aprobate odată; demo-ul îl prezintă **doi oameni**.
 
 **Ce e:** platforma care leagă firmele mici, evenimentele, creatorii și artiștii locali pentru colaborări plătite. AI-ul găsește cine se potrivește, propune campania, iar banii stau blocați până la livrare. HackStage.ai 2026, tema „Entertainment 2.0”, secțiunea Brand Partnerships.
 
-**Surse (toate deciziile echipei sunt obligatorii):** chestionarul, rundele 1–2 (`hackaton-scoupl-chestionar-2026-12-12.md`) și rundele 3–5 (`hackaton-collably-chestionar-runda3-2026-12-12.md`) · modulele noi ale chatului 2a (`hackaton-scoupl-module-noi-2026-12-12.md`) · contractul v3 + `docs/MARKET.md` din repo · ClickUp „Features & Ideas” · pagina lui Tudor (`landing-page`) și scheletul lui Rareș (`feat/initial-skeleton`).
+**Surse (toate deciziile echipei sunt obligatorii):** chestionarul, rundele 1–2 (`hackaton-scoupl-chestionar-2026-12-12.md`) și rundele 3–5 (`hackaton-pairo-chestionar-runda3-2026-12-12.md`) · modulele noi ale chatului 2a (`hackaton-scoupl-module-noi-2026-12-12.md`) · contractul v3 + `docs/MARKET.md` din repo · ClickUp „Features & Ideas” · pagina lui Tudor (`landing-page`) și scheletul lui Rareș (`feat/initial-skeleton`).
 **Înlocuiește** `hackaton-scoupl-module-2026-12-12.md` (v1).
 
 **Cum se citește starea fiecărei funcții:**
@@ -23,7 +23,7 @@
 | **Creator** | influencer mic/micro, local | colaborări plătite, constante | postări, reels, UGC, video |
 | **Artist** | DJ, trupă, muzician | booking-uri, bani, vizibilitate | set live, product placement, jingle, apariții |
 | **Videograf** | producție video (rol din M2, 2a) | proiecte de filmare | filmare, montaj (scor fără engagement) |
-| **Collably** (platforma) | — | comision + abonament | potrivire, încredere (bani blocați), AI |
+| **Pairo** (platforma) | — | comision + abonament | potrivire, încredere (bani blocați), AI |
 
 Un **cont** are un singur rol. **Cele 5 roluri sunt separate** (creator, artist, videograf, firmă, eveniment): fiecare are profilul, chestionarul și scorul lui (decizia echipei, runda 12).
 
@@ -172,7 +172,7 @@ Toate patru folosesc **același motor**: brief → potrivire → ofertă → pla
 |---|---|---|
 | I1 | **Plătește** (simulat) → banii apar „blocați” | 🟢 |
 | I2 | Banda de stare: plătit → blocat → livrat → eliberat | 🟢 |
-| I3 | **Comisionul la vedere:** „Preț creator 700 lei · comision Collably 10% = 70 lei · plătiți 770 lei · creatorul primește 700 lei” (Pro: 7%) | 🟢 |
+| I3 | **Comisionul la vedere:** „Preț creator 700 lei · comision Pairo 10% = 70 lei · plătiți 770 lei · creatorul primește 700 lei” (Pro: 7%) | 🟢 |
 | I4 | Mesajul „Plată simulată, demo” pe ecran; **fără câmpuri de card, fără PDF, fără anulare după plată** | 🟢 |
 | I5 | Plată reală, facturare, contract între părți | ⚪ |
 **Regulă:** nicăieri date de card; toți banii sunt în lei întregi.
@@ -189,7 +189,7 @@ Toate patru folosesc **același motor**: brief → potrivire → ofertă → pla
 ### K. ⭐ Rezultate: cod de reducere + link unic
 | ID | Funcție | Stare |
 |---|---|---|
-| K1 | La acceptarea ofertei se generează automat un **cod de reducere unic** (ex. `ANA10`) și un **link unic** (`collably.ro/r/abc123`) | 🟢 |
+| K1 | La acceptarea ofertei se generează automat un **cod de reducere unic** (ex. `ANA10`) și un **link unic** (`pairo.ro/r/abc123`) | 🟢 |
 | K2 | Panoul de rezultate pe colaborare: clickuri, comenzi, încasări (lei), **cost pe vânzare** | 🟢 cifre simulate, marcate „simulat” |
 | K3 | Însumarea pe campanie + comparația „care creator a adus cel mai mult” | 🟢 |
 | K4 | Pentru artiști/evenimente: bilete sau intrări aduse prin link | 🟡 |
@@ -198,7 +198,7 @@ Toate patru folosesc **același motor**: brief → potrivire → ofertă → pla
 **Mesajul pentru juriu (2a, cifre reale):** la CPM brut, creatorul e **mai scump** decât reclama Meta, așa că **nu** vindem pe CPM, ci pe **cost pe vânzare** (codul de reducere) și pe **conținutul refolosibil** (dreptul de folosire).
 
 ### L. Analiza AI a afacerii (2a/M3) — 🟢 pregătită în seed, **panou pliabil cu 2 persona editabile**
-Panoul „Collably a analizat afacerea dvs.”: recenzii, prezență online, segmente, persona clientului; în demo e un text pregătit pentru „Pasul Sneakers”. În produs, doar cu acordul firmei.
+Panoul „Pairo a analizat afacerea dvs.”: recenzii, prezență online, segmente, persona clientului; în demo e un text pregătit pentru „Pasul Sneakers”. În produs, doar cu acordul firmei.
 
 ### M. Potrivirea de stil, „ADN-ul brandului” (2a/M6) — 🟢
 **Paleta se extrage din logo, în browser**; cardul cu paleta, cele 6 axe de ton ca **slidere editabile** și butonul „Analizează automat” (completează doar câmpurile goale sau marcate `ai`, cu grad de încredere); pe match apare „Potrivire de stil 87%”, care intră în scor cu 15%. **Toți ~40 de utilizatori fictivi au nevoie de un profil de stil în date.**
@@ -224,7 +224,7 @@ AI-ul firmei și AI-ul creatorului **negociază singuri** (skill-uri pe cele 13 
 | P4 | Venituri viitoare: promovarea profilului, analiza afacerii ca serviciu, legătura cu magazinele online | ⚪ |
 
 ### Q. Prima pagină, demo, pitch
-- Prima pagină (pornind de la cea a lui Tudor, cu corecturile): numele Collably, două butoane, **fără cifre inventate** („3h → 30s” și „78% din audiență” se scot), **prețuri în lei**, fără nume de branduri reale („Volt Energy” se înlocuiește).
+- Prima pagină (pornind de la cea a lui Tudor, cu corecturile): numele Pairo, două butoane, **fără cifre inventate** („3h → 30s” și „78% din audiență” se scot), **prețuri în lei**, fără nume de branduri reale („Volt Energy” se înlocuiește).
 - Cifrele din pitch: doar din `docs/MARKET.md` (✓).
 
 ---
@@ -255,8 +255,8 @@ Detaliile sunt în `hackaton-scoupl-module-noi-2026-12-12.md`, „Partea a doua�
 
 | Timp | Ce se vede | Module |
 |---|---|---|
-| 0:00 | Problema, într-o frază: firmele mici nu găsesc creatori, iar creatorii mici nu găsesc firme. Prima pagină Collably. | Q |
-| 0:15 | „Intră ca firmă” → panoul, cu „Collably a analizat afacerea dvs.” (o privire) | A, L |
+| 0:00 | Problema, într-o frază: firmele mici nu găsesc creatori, iar creatorii mici nu găsesc firme. Prima pagină Pairo. | Q |
+| 0:15 | „Intră ca firmă” → panoul, cu „Pairo a analizat afacerea dvs.” (o privire) | A, L |
 | 0:25 | **Brief liber** → „citesc brief-ul…” → câmpurile se completează → **matchuri instant**: creatori din Botoșani primii, unul marcat „peste buget”, DJ-ul la „Pentru eveniment”, un videograf etichetat, „Potrivire de stil 87%” | C, D, E, M |
 | 1:00 | Cardul Anei → **„Ce campanii puteți face”** → 3 idei → „Unboxing + cod de reducere” | F ⭐ |
 | 1:25 | Bifează 3 creatori + DJ → **AI-ul împarte bugetul**, firma mută un slider → „Trimite tuturor” → 4 fire **AI ↔ AI** în paralel (max 3 mesaje fiecare) → „Aprobați toate” | G ⭐, N |
@@ -278,13 +278,13 @@ Detaliile sunt în `hackaton-scoupl-module-noi-2026-12-12.md`, „Partea a doua�
 - **Unire:** `main/` aduce branch-urile lui Rareș și Tudor la fiecare unire, dacă trec verificarea (fără să mai aștepte cererea echipei).
 - **Repo:** Rareș și Tudor lucrează în repo-ul lui Rareș pe branch-urile lor (`rares/*`, `tudor/*`); `main/` le unește.
 - **Demo:** rulează local pe laptop; **codul se îngheață cu 3 ore înainte**, apoi tag-ul `demo-final`.
-- **Design (echipa, 12.12, după runda 16, ÎNLOCUIEȘTE tema luminoasă):** **designul lui Tudor din landing-ul Collably**: fundal ink #07060B, panel #0E0D14, linii #1E1C26, violet #7C5CFF + coral #FF6B4A, cream #F4F1EA, grain; Outfit + JetBrains Mono (servite local); animații la apăsare, asset-uri 3D din Blender, accent pe UX. Prototip: `~/brand-partnership-hackaton/_landing-local/` (index.html, app.html, img/). Avatare cu inițiale.
+- **Design (echipa, 12.12, după runda 16, ÎNLOCUIEȘTE tema luminoasă):** **designul lui Tudor din landing-ul Pairo**: fundal ink #07060B, panel #0E0D14, linii #1E1C26, violet #7C5CFF + coral #FF6B4A, cream #F4F1EA, grain; Outfit + JetBrains Mono (servite local); animații la apăsare, asset-uri 3D din Blender, accent pe UX. Prototip: `~/brand-partnership-hackaton/_landing-local/` (index.html, app.html, img/). Avatare cu inițiale.
 
 ## 7. Ce se schimbă în contract (le face chatul `main/`)
-Lista e în `hackaton-collably-chestionar-runda3-2026-12-12.md`, secțiunea „Ce schimbă în contract”: rolurile `artist`/`event`, cele 4 livrabile noi, `Campaign` + alocări, `promoCode`/`trackingLink`/`OfferResults`, sponsorizarea, scorul 50/30/20, Pro 7%. Plus din acest document: disponibilitatea artistului la dată (D2), raza de deplasare (B3).
+Lista e în `hackaton-pairo-chestionar-runda3-2026-12-12.md`, secțiunea „Ce schimbă în contract”: rolurile `artist`/`event`, cele 4 livrabile noi, `Campaign` + alocări, `promoCode`/`trackingLink`/`OfferResults`, sponsorizarea, scorul 50/30/20, Pro 7%. Plus din acest document: disponibilitatea artistului la dată (D2), raza de deplasare (B3).
 
 ## 8. Ce mai e deschis
 2. **Riscul de timp:** cu toate modulele live, mâine e foarte strâns; rezervele pregătite (E4, firul N) sunt obligatorii.
 3. **Împărțirea muncii:** cine face UI-ul (Rareș, Tudor), cine face API-ul și demo-ul, pe noul schelet.
-4. **Redenumirea Scoupl → Collably** în repo (chatul `main/`).
+4. **Redenumirea Scoupl → Pairo** în repo (chatul `main/`).
 5. **Unirea cu munca lui Rareș și a lui Tudor:** ce opțiuni din chestionarul lui Rareș preluăm; pagina lui Tudor, cu corecturile de mai sus.

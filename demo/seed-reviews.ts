@@ -91,7 +91,7 @@ export const COLLAB_REVIEWS: Record<string, CollabReview> = {
   },
   "pc-27": {
     aboutCreator: [4, "Reel profesionist. Vânzările au acoperit costul, fără să-l depășească mult."],
-    aboutBusiness: [5, "Comunicare clară și plată sigură prin Collably."],
+    aboutBusiness: [5, "Comunicare clară și plată sigură prin Pairo."],
   },
   "pc-28": {
     aboutCreator: [4, "Imagini foarte bune, dar rezervările vin greu din clipuri, chiar și bune."],

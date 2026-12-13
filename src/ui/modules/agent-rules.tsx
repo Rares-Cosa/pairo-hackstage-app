@@ -17,7 +17,7 @@ import { parseWhole } from "../onboarding/parts";
 import { creatorProfile } from "./creator-data";
 import { DemoNote, SectionTitle } from "./parts";
 
-const KEY = "collably-agent-rules";
+const KEY = "pairo-agent-rules";
 const DISCOUNTS = [0, 0.05, 0.1, 0.15, 0.2, 0.3];
 /** The prompt-injection demo: the other side's email asks the agent to break its limits (down for a creator, up for a business). */
 type Injection = { text: string; proposal: number };

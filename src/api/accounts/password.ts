@@ -21,5 +21,5 @@ export function verifyPassword(plain: string, stored: string): boolean {
 }
 
 /** Spends the same time as a real check, so an unknown email cannot be told apart by timing. */
-const DUMMY_HASH = hashPassword("collably-dummy-password");
+const DUMMY_HASH = hashPassword("pairo-dummy-password");
 export const burnPasswordCheck = (plain: string): void => void verifyPassword(plain, DUMMY_HASH);

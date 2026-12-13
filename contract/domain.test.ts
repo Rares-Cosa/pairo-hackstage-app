@@ -99,7 +99,7 @@ describe("matching and auth", () => {
   });
 
   it("logs in with email and role only", () => {
-    expect(LoginRequest.safeParse({ email: "demo@collably.test", role: "business" }).success).toBe(true);
-    expect(LoginRequest.safeParse({ email: "demo@collably.test", role: "admin" }).success).toBe(false);
+    expect(LoginRequest.safeParse({ email: "demo@pairo.test", role: "business" }).success).toBe(true);
+    expect(LoginRequest.safeParse({ email: "demo@pairo.test", role: "admin" }).success).toBe(false);
   });
 });

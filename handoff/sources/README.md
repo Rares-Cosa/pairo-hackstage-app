@@ -15,4 +15,4 @@ Written on 12.12.2026 by the team's research chats while the team answered the p
 | `schema-proposal-0001.sql` | 40-table SQLite schema proposal (the real migrations are in `db/migrations/`) |
 | `app-skeleton.ro.html` | The approved skeleton: 12 screens, 13 routes, 7 tables, 3-minute demo (open in a browser) |
 
-Names: "Scoupl" is the old name of Collably.
+Names: "Scoupl" is the old name of Pairo.

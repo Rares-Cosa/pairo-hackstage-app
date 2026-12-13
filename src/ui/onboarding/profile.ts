@@ -8,6 +8,7 @@ import { BUDGET_BANDS, creatorTier, engagementBand, engagementRateFrom } from "@
 import { parseHandle } from "@contract/profile";
 import { ARTIST_DELIVERABLES, CREATOR_DELIVERABLES, cleanSocials, cleanWebsite, mainFollowers, type Answers } from "./flow";
 import { BUDGET_LABELS, GENDER_CHOICES, NICHE_LABELS, REACH_LABELS, TIER_LABELS } from "./labels";
+import { guessNiche } from "./niche-guess";
 
 const RO = (city: string) => ({ city: city.trim(), country: "RO" });
 
@@ -56,8 +57,8 @@ function bodyFor(role: Role, a: Answers): unknown {
         role,
         name: a.companyName.trim(),
         bio: a.bio.trim(),
-        industry: a.industry,
-        industryText: a.industryText,
+        industry: a.industryOther ? guessNiche(a.industryText) : a.industry,
+        industryText: a.industryOther ? a.industryText : "",
         offerings: a.offerings,
         website: cleanWebsite(a.website) || undefined,
         socials: cleanSocials(a),
@@ -120,7 +121,8 @@ export type Category = { title: string; facts: string[] };
 /** What the end screen says about the person: computed, never asked. */
 export function categoryOf(role: Role, a: Answers): Category {
   const niche = a.niches[0] ?? a.industry;
-  const nicheLabel = (role === "business" && a.industryText.trim()) || (niche ? NICHE_LABELS[niche] : null);
+  const ownWords = role === "business" && a.industryOther ? a.industryText.trim() : "";
+  const nicheLabel = ownWords || (niche ? NICHE_LABELS[niche] : null);
   const city = a.city.trim();
   if (role === "creator") {
     const followers = mainFollowers(a);

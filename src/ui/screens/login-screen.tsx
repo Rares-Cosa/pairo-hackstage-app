@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { PASSWORD_MIN, SIGNUP_ROLES, type Me, type SignupRole } from "@contract/api";
@@ -70,90 +71,101 @@ export function LoginScreen({ initialRole }: { initialRole?: SignupRole } = {}) 
   };
 
   return (
-    <main className="mx-auto grid min-h-dvh w-full max-w-6xl items-center gap-12 px-4 py-12 md:grid-cols-2 md:px-8">
+    <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col px-4 md:px-8">
       {welcome && <LoadingScreen welcome delayMs={0} label="Intrați în cont…" />}
-      <section className="flex flex-col gap-4">
-        <BrandMark />
-        <h1 className="text-2xl font-semibold text-balance">Influencerii potriviți pentru afacerea dumneavoastră, în câteva secunde.</h1>
-        <p className="text-lg text-muted-foreground">
-          Scrieți ce vă trebuie. Collably găsește influencerii potriviți, explică de ce și negociază oferta pentru dumneavoastră.
-        </p>
-      </section>
+      <header className="flex min-h-16 items-center py-2">
+        <Link href="/" aria-label="Pairo, pagina principală">
+          <BrandMark />
+        </Link>
+      </header>
+      <main className="grid flex-1 items-center gap-12 pt-4 pb-12 md:grid-cols-2">
+        <section className="flex flex-col gap-4">
+          <h1 className="text-2xl font-semibold text-balance">Influencerii potriviți pentru afacerea dumneavoastră, în câteva secunde.</h1>
+          <p className="text-lg text-muted-foreground">
+            Scrieți ce vă trebuie. Pairo găsește influencerii potriviți, explică de ce și negociază oferta pentru dumneavoastră.
+          </p>
+        </section>
 
-      <section className="flex flex-col gap-6 rounded-lg border border-border bg-card p-6">
-        <div role="tablist" aria-label="Alegeți" className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
-          {(["signin", "signup"] as const).map((item) => (
-            <button
-              key={item}
-              type="button"
-              role="tab"
-              aria-selected={mode === item}
-              onClick={() => switchMode(item)}
-              className={`h-11 rounded-full text-base font-medium ${mode === item ? "bg-card text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-            >
-              {item === "signin" ? "Intră în cont" : "Cont nou"}
-            </button>
-          ))}
-        </div>
-
-        <form noValidate onSubmit={submit} className="flex flex-col gap-4">
-          {mode === "signup" && (
-            <fieldset className="flex flex-col gap-2">
-              <legend className="pb-2 text-sm font-medium">Sunteți</legend>
-              <RolePicker roles={SIGNUP_ROLES} value={role} onChange={setRole} label="Sunteți" />
-            </fieldset>
-          )}
-
-          <Field id="email" label="Email" error={fieldErrors.email}>
-            <input
-              id="email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              aria-invalid={fieldErrors.email !== undefined}
-              aria-describedby={fieldErrors.email ? "email-error" : undefined}
-              className="h-11 rounded-md border border-input bg-card px-4 text-base"
-              placeholder="nume@firma.ro"
-            />
-          </Field>
-
-          <Field id="password" label="Parolă" error={fieldErrors.password} hint={mode === "signup" ? `Cel puțin ${PASSWORD_MIN} caractere.` : undefined}>
-            <div className="relative">
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                autoComplete={mode === "signup" ? "new-password" : "current-password"}
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                aria-invalid={fieldErrors.password !== undefined}
-                aria-describedby={fieldErrors.password ? "password-error" : mode === "signup" ? "password-hint" : undefined}
-                className="h-11 w-full rounded-md border border-input bg-card pr-24 pl-4 text-base"
-              />
+        <section className="flex flex-col gap-6 rounded-lg border border-border bg-card p-6">
+          <div role="tablist" aria-label="Alegeți" className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
+            {(["signin", "signup"] as const).map((item) => (
               <button
+                key={item}
                 type="button"
-                aria-pressed={showPassword}
-                onClick={() => setShowPassword((shown) => !shown)}
-                className="absolute top-0 right-0 h-11 px-4 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                role="tab"
+                aria-selected={mode === item}
+                onClick={() => switchMode(item)}
+                className={`h-11 rounded-full text-base font-medium ${mode === item ? "bg-card text-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
-                {showPassword ? "Ascunde" : "Arată"}
+                {item === "signin" ? "Intră în cont" : "Cont nou"}
               </button>
-            </div>
-          </Field>
+            ))}
+          </div>
 
-          <Button type="submit" busy={busy === "form"} busyLabel={mode === "signup" ? "Se creează contul…" : "Se intră…"}>
-            {mode === "signup" ? "Creați contul" : "Intrați în cont"}
-          </Button>
-          {mode === "signup" && (
+          <form noValidate onSubmit={submit} className="flex flex-col gap-4">
+            {mode === "signup" && (
+              <fieldset className="flex flex-col gap-2">
+                <legend className="pb-2 text-sm font-medium">Sunteți</legend>
+                <RolePicker roles={SIGNUP_ROLES} value={role} onChange={setRole} label="Sunteți" />
+              </fieldset>
+            )}
+
+            <Field id="email" label="Email" error={fieldErrors.email}>
+              <input
+                id="email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                aria-invalid={fieldErrors.email !== undefined}
+                aria-describedby={fieldErrors.email ? "email-error" : undefined}
+                className="h-11 rounded-md border border-input bg-card px-4 text-base"
+                placeholder="nume@firma.ro"
+              />
+            </Field>
+
+            <Field id="password" label="Parolă" error={fieldErrors.password} hint={mode === "signup" ? `Cel puțin ${PASSWORD_MIN} caractere.` : undefined}>
+              <div className="relative">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  aria-invalid={fieldErrors.password !== undefined}
+                  aria-describedby={fieldErrors.password ? "password-error" : mode === "signup" ? "password-hint" : undefined}
+                  className="h-11 w-full rounded-md border border-input bg-card pr-24 pl-4 text-base"
+                />
+                <button
+                  type="button"
+                  aria-pressed={showPassword}
+                  onClick={() => setShowPassword((shown) => !shown)}
+                  className="absolute top-0 right-0 h-11 px-4 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                >
+                  {showPassword ? "Ascunde" : "Arată"}
+                </button>
+              </div>
+            </Field>
+
+            <Button type="submit" busy={busy === "form"} busyLabel={mode === "signup" ? "Se creează contul…" : "Se intră…"}>
+              {mode === "signup" ? "Creați contul" : "Intrați în cont"}
+            </Button>
             <p className="text-sm text-muted-foreground">
-              Urmează câteva întrebări despre {role === "creator" ? "conținutul și audiența dumneavoastră" : "firma dumneavoastră"}, din clicuri, sub un minut.
+              Continuând, sunteți de acord cu{" "}
+              <Link href="/termeni" className="underline underline-offset-4 hover:text-foreground">Termenii și condițiile</Link> și confirmați că ați citit{" "}
+              <Link href="/confidentialitate" className="underline underline-offset-4 hover:text-foreground">Politica de confidențialitate</Link>.
             </p>
-          )}
-        </form>
-        {error && <ErrorState message={error} />}
+            {mode === "signup" && (
+              <p className="text-sm text-muted-foreground">
+                Urmează câteva întrebări despre {role === "creator" ? "conținutul și audiența dumneavoastră" : "firma dumneavoastră"}, din clicuri, sub un minut.
+              </p>
+            )}
+          </form>
+          {error && <ErrorState message={error} />}
 
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
   );
 }
 

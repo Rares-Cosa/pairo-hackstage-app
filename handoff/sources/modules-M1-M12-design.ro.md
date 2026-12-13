@@ -1,6 +1,6 @@
-# Collably (fost Scoupl): modulele noi (ideile echipei, 12.12.2026)
+# Pairo (fost Scoupl): modulele noi (ideile echipei, 12.12.2026)
 
-> Numele aplicației e acum **Collably** (echipa, 12.12 ~11:35). Stack-ul încă nu e decis: al nostru e Next.js + SQLite, al lui Rareș e Vite + Node + Supabase. Schema SQL e scrisă pentru SQLite și se portează ușor pe Postgres.
+> Numele aplicației e acum **Pairo** (echipa, 12.12 ~11:35). Stack-ul încă nu e decis: al nostru e Next.js + SQLite, al lui Rareș e Vite + Node + Supabase. Schema SQL e scrisă pentru SQLite și se portează ușor pe Postgres.
 
 Document viu: îl completez la fiecare pas. Copia oficială pentru echipă o pune chatul `main/` în repo.
 Fiecare modul spune ce face, cum funcționează, ce arătăm în demo-ul de mâine și ce se schimbă în contract.
@@ -542,7 +542,7 @@ Cercetarea (curs BNR 11.12.2026: 1 USD = 4,94 lei) arată:
 
 **Unde apare:**
 - butonul „i” de pe fiecare modul;
-- pagina „Ce face Collably”;
+- pagina „Ce face Pairo”;
 - cardurile Pro blocate;
 - sfaturile din onboarding.
 

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Collably",
+  title: "Pairo",
   description: "Creatori, artiști și videografi potriviți pentru afacerea dumneavoastră, cu ofertă și plată simulată în aplicație.",
 };
 

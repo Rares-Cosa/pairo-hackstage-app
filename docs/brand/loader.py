@@ -1,4 +1,4 @@
-"""Collably loader — two clear glass discs (violet + coral), light from above, one light sweep, rims that breathe.
+"""Pairo loader — two clear glass discs (violet + coral), light from above, one light sweep, rims that breathe.
 Seamless 3 s loop (90 frames @ 30 fps), rendered on black for `mix-blend-mode: screen` in the app.
 Run: blender -b -P loader.py -- <out_dir> <size> <samples> [frame]
 """
@@ -51,7 +51,7 @@ def smoother(t):
     return t * t * t * (t * (6 * t - 15) + 10)
 
 
-# The story, 3 s: apart (just touching) → glide together into the Collably mark → "click" (overlap lights up, glint
+# The story, 3 s: apart (just touching) → glide together into the Pairo mark → "click" (overlap lights up, glint
 # passes) → hold → part a little → loop. Velocity is zero at the seam, so the loop has no jump.
 JOIN_END, PART_START = 0.36, 0.80
 APART, TOGETHER = 0.5, 0.3

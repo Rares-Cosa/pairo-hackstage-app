@@ -31,7 +31,7 @@ export function StateBadge({ tone, children, icon }: { tone: Tone; children: Rea
   );
 }
 
-/** Any wait: the full-screen Collably loader (appears after 300 ms, so fast loads show nothing). */
+/** Any wait: the full-screen Pairo loader (appears after 300 ms, so fast loads show nothing). */
 export function Loading({ label }: { label: string }) {
   return <LoadingScreen label={label} />;
 }

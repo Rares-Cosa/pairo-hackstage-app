@@ -1,9 +1,9 @@
-# Collably mark in 3D: two glossy spheres (violet + coral) whose intersection lens is cream,
-# as in Tudor's logo (brand/collably-mark.svg). Transparent background, PNG.
+# Pairo mark in 3D: two glossy spheres (violet + coral) whose intersection lens is cream,
+# as in Tudor's logo (brand/pairo-mark.svg). Transparent background, PNG.
 import bpy, math, sys
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-out = argv[0] if argv else "/tmp/collably-mark-3d.png"
+out = argv[0] if argv else "/tmp/pairo-mark-3d.png"
 W, H = (int(argv[1]), int(argv[2])) if len(argv) > 2 else (1600, 1100)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)

@@ -1,6 +1,6 @@
 "use client";
 /**
- * Full-screen loader: the Collably mark as two clear glass discs (rendered in Blender, 3 s seamless loop) over the
+ * Full-screen loader: the Pairo mark as two clear glass discs (rendered in Blender, 3 s seamless loop) over the
  * page, frosted. The video is rendered on black and composited with `mix-blend-mode: screen`, so black disappears in
  * every browser (Safari included) without an alpha channel.
  * - shows only after `delayMs` (no flash on fast loads); the word above the mark is in the brand colours (crisp
@@ -17,7 +17,7 @@ import styles from "./loading-screen.module.css";
 /** One loop (3 s) + time to finish reading the quote. */
 export const WELCOME_MIN_MS = 3_600;
 
-/** Collably's own line (no author: it is ours). Violet = the business disc, coral = the creator disc. */
+/** Pairo's own line (no author: it is ours). Violet = the business disc, coral = the creator disc. */
 function WelcomeQuote({ className }: { className: string }) {
   return (
     <p className={className}>

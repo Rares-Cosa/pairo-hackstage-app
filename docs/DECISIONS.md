@@ -5,10 +5,10 @@ Newest on top. One entry per decision. Format:
 ```
 ## 2026-12-12 — Public profile for creators and businesses (/creatori/[id], /afaceri/[id])
 
-Rafael: a real public profile in the site's tone. It shows past collaborations, results, reviews, number of collaborations, trust and best value for money, built from the functions that already exist.
+The team: a real public profile in the site's tone. It shows past collaborations, results, reviews, number of collaborations, trust and best value for money, built from the functions that already exist.
 - **Data, not a new model:** a pure view-model in `src/ui/profile/`, built from `trackRecord`/`totals`/`creatorRows` (results and the Pareto "best value"), `PAST_COLLABS`, the profile fields and the labels. No contract or db change; the api endpoints (`pastCollabs`, a business profile, a review list) come later as their own PR.
 - **Reviews are consistent:** each past collaboration gets one fictional review from the business (and, for seeded businesses, one from the creator) in `demo/seed-reviews.ts`. `CREATOR_RATINGS` is computed from them, so "4,8 from 3 reviews" always matches "3 collaborations". Creators without collaborations have no rating.
-- **Trust = facts, not an invented score:** a level computed by a rule shown on the page (collaborations finished through Collably + average rating; follower counts are labelled "declared"). Money held until delivery is stated as how Collably works.
+- **Trust = facts, not an invented score:** a level computed by a rule shown on the page (collaborations finished through Pairo + average rating; follower counts are labelled "declared"). Money held until delivery is stated as how Pairo works.
 **Vote 6/6.**
 - Architect: reuses the existing logic; one view-model per side.
 - Tester: unit tests on the view-model and on the rating/review consistency.
@@ -19,7 +19,7 @@ Rafael: a real public profile in the site's tone. It shows past collaborations, 
 
 ## 2026-12-12 — Password login (Rareș's branch) + brute-force limit
 
-The team (questionnaire with 2a): password-only login, no demo buttons; 2 roles at sign-up. Passwords: scrypt with a per-password salt, timing-safe check, never logged or returned. Demo accounts (@demo.collably.test) open without a password; an account that has a password never opens without it.
+The team (questionnaire with 2a): password-only login, no demo buttons; 2 roles at sign-up. Passwords: scrypt with a per-password salt, timing-safe check, never logged or returned. Demo accounts (@demo.pairo.test) open without a password; an account that has a password never opens without it.
 
 Added before merge (Security condition): a limit of 5 login tries per address + account and 30 per address in 15 minutes, plus 10 sign-ups per address per hour → 429 with a Romanian message; a successful login clears the account window. In memory (one process in the demo).
 Noted, accepted for the demo: /register answers 409 for an existing email (it reveals that the account exists).
@@ -59,21 +59,21 @@ Vote 6/6:
 ---
 
 ## 2026-12-12 — Businesses can type their industry (branch `rares`, waiting for the team's OK)
-**Why:** Rareș: at "Ce vinde firma ta?" a business must be able to write its own industry, not only pick from the list. The typed text is display only; the listed `industry` stays required because matching uses it.
-Contract: `BusinessProfile.industryText` (trimmed, max 80, default ""). Migration `0009_business_industry_text.sql` (`businesses.industry_text`, default ''). Onboarding: a text field under the industry chips; with text but no chip it asks for the closest listed one.
-**Vote:** Architect ✅ one optional field, no change to matching · Tester ✅ contract, onboarding and save/read tests · Security ✅ plain text, length-capped by the contract and the DB, rendered as text · Business ✅ · User ✅ nobody is stuck when their field is missing from the list · Pitch ✅ → **6/6**
-**Alternatives rejected:** free text instead of the list (matching needs a listed niche); an "Altceva" niche (changes matching and the creators' list too).
+**Why:** Rareș: at "Ce vinde firma ta?" a business must be able to write its own industry, not only pick from the list. The last chip is "Altceva": it opens a text field and the business can go on without a listed industry.
+Contract: `BusinessProfile.industryText` (trimmed, max 80, default ""). Migration `0009_business_industry_text.sql` (`businesses.industry_text`, default ''). `industry` stays a listed niche in the contract and the DB (NOT NULL; changing that needs a `businesses` rebuild): with "Altceva" the onboarding stores the closest niche guessed from the typed words (`src/ui/onboarding/niche-guess.ts`, fallback "Viața din oraș"). Server matching does not read `industry` today; the typed text is what the end screen shows.
+**Vote:** Architect ✅ one optional field, no table rebuild, no change to matching · Tester ✅ contract, onboarding and save/read tests · Security ✅ plain text, length-capped by the contract and the DB, rendered as text · Business ✅ · User ✅ nobody is stuck when their field is missing from the list · Pitch ✅ → **6/6**
+**Alternatives rejected:** `industry` nullable or an `other` value (rebuild of `businesses`, whose DROP cascades with foreign keys on); an "Altceva" niche for everyone (changes the creators' list and the matching niches too).
 
 ## 2026-12-12 — Sign-up with email + password, only influencer and business (branch `rares`, waiting for the team's OK)
 **Why:** Rareș wants real accounts at `/intra`: "Cont nou" offers only Influencer (`creator`) and Business, each followed by its existing onboarding questions (6 and 5). Changes the "login without a password" decision in `docs/PRODUCT.md` for new accounts; the team decides in the PR.
 Contract: `SIGNUP_ROLES`, `SignupRole`, `Password` (8–128), `RegisterRequest` + `POST /api/auth/register`, `LoginRequest` = password login **or** demo login. Migration `0008_user_passwords.sql` (`users.password_hash`, nullable; 0008 because the `rafa` branch holds 0007). Demo buttons and the other roles in the seed stay as they are.
-**Vote:** Architect ✅ one login route, one session code path (`openSession`), the other roles untouched in the seed · Tester ✅ 8 new tests (hash, register, wrong password, duplicate email, password account refused without password, roles and length) · Security ✅ *with conditions*: scrypt with a random salt, constant-time compare, one message and the same timing for unknown email and wrong password, passwordless only for `@demo.collably.test`, a demo email cannot register, mock mode keeps only a salted SHA-256 in `sessionStorage`; **not done:** rate limiting on login (the 10/min AI limit does not cover it) · Business ✅ real accounts make the business-subscription story credible · User ✅ two clear choices, one form · Pitch ✅ the demo buttons still open in one click → **6/6**
+**Vote:** Architect ✅ one login route, one session code path (`openSession`), the other roles untouched in the seed · Tester ✅ 8 new tests (hash, register, wrong password, duplicate email, password account refused without password, roles and length) · Security ✅ *with conditions*: scrypt with a random salt, constant-time compare, one message and the same timing for unknown email and wrong password, passwordless only for `@demo.pairo.test`, a demo email cannot register, mock mode keeps only a salted SHA-256 in `sessionStorage`; **not done:** rate limiting on login (the 10/min AI limit does not cover it) · Business ✅ real accounts make the business-subscription story credible · User ✅ two clear choices, one form · Pitch ✅ the demo buttons still open in one click → **6/6**
 The team's second part, in `docs/MODULES.md`. In by tomorrow: M7 + M8 light + M9 + M12; M10 designed only (fixtures with the exact API shapes, fictional data); M11 a locked card. Built in a separate `engine` worktree (chat 2a) as a pure library; contract types come to `main/` as a proposal, voted before they land.
 **Vote (module level):** Architect ✅ engine as a pure library, fixed routing table, reuses `weightedScore` / `proposeAllocations` / `computeKpi` · Tester ✅ pure functions, each tested; exact optimisation is deterministic · Security ✅ *with conditions*: payments agent = rules only; votes only advise, the human approves money; connectors read-only via owner OAuth, **no real data or live calls in the demo**; cost ceiling + depth 2 · Business ✅ "3/3 verificări ok" is advice, never a commitment · User ✅ every number explains itself ("De unde vine") · Pitch ❌ → ✅ risk: the core path is not finished yet; accepted only with the rule that M7–M12 never delay the core path (cut order unchanged) → **6/6 with the condition**
 Agent votes at run time (the team): only for money or irreversible actions.
 
-## 2026-12-12 — Renamed Scoupl → Collably
-The team: "da, redenumește în Collably". Docs, contract comments, package name and demo emails (`@demo.collably.test`) changed on main; `ui` and `api` rename in their zones (titles, brand mark, session cookie, db file). Routes and API unchanged. Older entries below keep the old name as history; applied migrations are not edited.
+## 2026-12-12 — Renamed Scoupl → Pairo
+The team: "da, redenumește în Pairo". Docs, contract comments, package name and demo emails (`@demo.pairo.test`) changed on main; `ui` and `api` rename in their zones (titles, brand mark, session cookie, db file). Routes and API unchanged. Older entries below keep the old name as history; applied migrations are not edited.
 **Vote:** decided by the team.
 
 ## 2026-12-12 — The 50 questions: contract additions
@@ -85,7 +85,7 @@ The team: "da, redenumește în Collably". Docs, contract comments, package name
 The team: "rulăm după pe API și cheie; momentan face cum este cu Claude". Until the key is added, the demo scenario's AI answers are written by Claude (the `api` agent) following the same prompts, validated by the contract schemas, stored as recorded answers with `source: "claude-prepared"`. With the key, the recorder overwrites them with real API outputs. Other inputs use the rule-based fallbacks.
 **Honesty (Pitch condition, unchanged):** if asked, say the scenario answers were prepared with Claude beforehand; never claim they were generated live.
 
-## 2026-12-12 — The app is built on Tudor's Collably design (dark, violet + coral, Outfit + JetBrains Mono)
+## 2026-12-12 — The app is built on Tudor's Pairo design (dark, violet + coral, Outfit + JetBrains Mono)
 The team: "tot ce construim, construim pe acest design". Replaces the light theme + electric blue from rounds 13–16. Details in `docs/PRODUCT.md` → "Design"; exception written in `design-rules.json` → `exceptii.design_aprobat`.
 New dependencies: `@fontsource-variable/outfit` 5.3.0 and `@fontsource-variable/jetbrains-mono` 5.3.0 (exact, published 19.07.2026, OFL-1.1, local files, both include latin-ext with ș ț).
 **Vote:** Architect ✅ tokens regenerated in one place (`src/ui/styles`), components untouched · Tester ✅ fonts local, no network on stage · Security ✅ no CDN, pinned, licence OK · Business ✅ · User ✅ contrast checked on the dark panels (cream on ink) by the `ui` chat with `contrast.py` · Pitch ✅ one look across landing and app → **6/6**
@@ -224,6 +224,10 @@ Weights: **engagement 40 · niche 25 · location 15 · rating 10 · platform 10*
 ## 2026-12-12 — Shared rules for humans and AIs in `AGENTS.md`
 **Why:** three people with different AI tools need one source of truth, so the code stays consistent.
 **Vote:** proposed — to be confirmed by the team.
+
+## 2026-12-12 — The ANPC SAL pictogram stays on the legal pages
+**Why:** Romanian law asks online sellers to show it and link to the alternative dispute resolution platform. It is a public authority's sign, not a company's brand or a partner logo, so it does not break the "no real brands" hackathon rule. It also shows the jury the legal side is covered.
+**Vote:** decided by the team (12.12). File: `public/legal/anpc-sal.png`, listed in `docs/AI-TOOLS.md`.
 
 ## Open
 - [ ] Hosting for the demo

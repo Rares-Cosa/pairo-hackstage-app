@@ -72,7 +72,7 @@ export function ReviewBars({ reviews }: { reviews: ReviewSummary }) {
 const TRUST: Record<TrustLevel, { tone: Tone; label: string; line: string }> = {
   proven: { tone: "success", label: "Încredere ridicată", line: "Cel puțin 3 colaborări încheiate și nota medie de minimum 4,5." },
   growing: { tone: "info", label: "Încredere în creștere", line: "Are colaborări încheiate; nivelul crește cu fiecare colaborare bine notată." },
-  new: { tone: "neutral", label: "Nou pe Collably", line: "Încă nicio colaborare încheiată. Plata rămâne oricum la Collably până la livrare." },
+  new: { tone: "neutral", label: "Nou pe Pairo", line: "Încă nicio colaborare încheiată. Plata rămâne oricum la Pairo până la livrare." },
 };
 
 export const TrustBadge = ({ level }: { level: TrustLevel }) => (
@@ -86,7 +86,7 @@ export function TrustPanel({ trust }: { trust: Trust }) {
       <ul className="flex flex-col gap-2">
         {trust.facts.map((f) => (
           <li key={f.text} className="flex items-start gap-2 text-base">
-            <Icon name={f.source === "collably" ? "check" : "info"} size={20} className={f.source === "collably" ? "text-success-text" : "text-muted-foreground"} />
+            <Icon name={f.source === "pairo" ? "check" : "info"} size={20} className={f.source === "pairo" ? "text-success-text" : "text-muted-foreground"} />
             <span className={f.source === "declared" ? "text-muted-foreground" : undefined}>
               {f.text}
               {f.source === "declared" && <span className="ml-2 rounded-full border border-border px-2 text-sm">declarat</span>}

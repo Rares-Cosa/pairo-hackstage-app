@@ -22,7 +22,7 @@ type State = {
   notifications: z.input<typeof Notification>[];
 };
 
-const KEY = "collably-mock-v4";
+const KEY = "pairo-mock-v4";
 let memory: State | null = null;
 
 function fresh(me: State["me"]): State {

@@ -1,4 +1,4 @@
-/* Collably loader. Tokens only (src/ui/styles/theme.css); motion: opacity only, 250 ms in; quote at 0.9 s in welcome mode.
+/* Pairo loader. Tokens only (src/ui/styles/theme.css); motion: opacity only, 250 ms in; quote at 0.9 s in welcome mode.
    Glass and mark are siblings at body level (see loading-screen.tsx), z-index 50/51 = the overlay layer. */
 .glass {
   position: fixed;

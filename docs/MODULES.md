@@ -59,7 +59,7 @@ Then, on prepared (seeded) data:
 - New role `videographer`; in offers it is the delivering side (`offerActor`). `Match.partyRole` shows the "Videograf" label.
 
 ## M3 — AI business insight · `contract/insight.ts`
-- When a business creates its profile, Collably makes a report that then feeds matching.
+- When a business creates its profile, Pairo makes a report that then feeds matching.
 - Inputs in the demo: 20–30 fictional reviews, presence fields in the profile, fictional engagement. Later, with the business's consent: Google Business Profile, Meta/TikTok APIs.
 - Output: 3-line summary · strengths and weaknesses by theme · online presence score 0–100 (formula) · own engagement vs the RO brand average 0.57% · segments · 1–2 personas (fictional name, age, city, platforms, interests, what convinces, what stops them) · recommendation (niches, audience, city, campaign types from M1).
 - Into matching: creators declare their **audience** (dominant age range, share of women, top 3 cities); persona ↔ audience is a score criterion with a clear reason ("audiența lui e 18–24, ca persona «Andrei, student»").
@@ -137,6 +137,6 @@ Google Business Profile, Meta Marketing API, Meta Ad Library, Instagram business
 Only the locked card + its description ("Pro · în curând").
 
 ## M12 — FEATURES registry (in `contract/`)
-Name, what it does, how, what it saves (time / money / image / risk), plan, status. Used by the "i" buttons, the "Ce face Collably" page and the Pro cards. **"What it saves" figures come only from a calculation or from `docs/MARKET.md`.**
+Name, what it does, how, what it saves (time / money / image / risk), plan, status. Used by the "i" buttons, the "Ce face Pairo" page and the Pro cards. **"What it saves" figures come only from a calculation or from `docs/MARKET.md`.**
 
 **Cut order stays as voted:** core → campaigns → negotiation → KPI → style → pre-post check; cut from the end. M7–M12 come after the core path works end to end.

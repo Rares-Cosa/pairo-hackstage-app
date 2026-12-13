@@ -1,5 +1,5 @@
 "use client";
-/** M12 "Ce face Collably": the FEATURES registry as one page. */
+/** M12 "Ce face Pairo": the FEATURES registry as one page. */
 import { Panel, StateBadge } from "../components/states";
 import { FEATURES } from "./features";
 import { STATUS_LABEL } from "./parts";
@@ -10,7 +10,7 @@ export function FeaturesPage() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">Ce face Collably</h1>
+        <h1 className="text-2xl font-semibold">Ce face Pairo</h1>
         <p className="text-base text-muted-foreground">Fiecare funcție: ce face, cum și ce câștigați. În demo, datele sunt fictive.</p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">

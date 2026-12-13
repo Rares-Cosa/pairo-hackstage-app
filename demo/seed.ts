@@ -209,9 +209,9 @@ export const BUSINESS_AGENT_RULES = z.record(z.string(), BusinessAgentRules).par
 
 /** Business (the live demo), the creator who uploads the pre-post check (cr-02), the creator of the finished collaboration. The artist has no dashboard. */
 export const DEMO_ACCOUNTS = [
-  { ...LoginRequest.parse({ email: "pasul@demo.collably.test", role: "business" }), profileId: "bz-01", label: "Pasul Sneakers (magazin de sneakers, Botoșani)" },
-  { ...LoginRequest.parse({ email: "bianca.toma@demo.collably.test", role: "creator" }), profileId: "cr-02", label: "Bianca Toma (creator, Botoșani)" },
-  { ...LoginRequest.parse({ email: "vlad.mocanu@demo.collably.test", role: "creator" }), profileId: "cr-01", label: "Vlad Mocanu (creator, Botoșani)" },
+  { ...LoginRequest.parse({ email: "pasul@demo.pairo.test", role: "business" }), profileId: "bz-01", label: "Pasul Sneakers (magazin de sneakers, Botoșani)" },
+  { ...LoginRequest.parse({ email: "bianca.toma@demo.pairo.test", role: "creator" }), profileId: "cr-02", label: "Bianca Toma (creator, Botoșani)" },
+  { ...LoginRequest.parse({ email: "vlad.mocanu@demo.pairo.test", role: "creator" }), profileId: "cr-01", label: "Vlad Mocanu (creator, Botoșani)" },
 ];
 
 // ── What `POST /api/demo/reset` loads (src/api/seed.ts → loadSeed) ────────────

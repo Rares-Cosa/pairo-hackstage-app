@@ -160,6 +160,6 @@ Transversal (în toate modulele): interfață în **română**, prețuri în **l
 
 ## De decis de echipÄ
 1. Comisionul la Pro (provizoriu 7%; Gratuit 10% și Pro 99 lei sunt deja în contractul v3).
-2. Numele aplicației: **Scoupl** (repo-ul nostru) sau **Collably** (pagina lui Tudor din 12.12, 11:25).
+2. Numele aplicației: **Scoupl** (repo-ul nostru) sau **Pairo** (pagina lui Tudor din 12.12, 11:25).
 3. Ponderile scorului (propunere: 50 / 30 / 20).
 4. Cine construiește ce: echipa (backend, AI, logică, pitch), Rareș și Tudor (interfață, design?).
