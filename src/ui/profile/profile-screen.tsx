@@ -16,6 +16,7 @@ import { businessById } from "../swipe/logic";
 import { Chip } from "../swipe/parts";
 import { chatKey, swipe } from "../swipe/store";
 import { OwnerInsight } from "./profile-insight";
+import { StyleSection } from "./profile-style";
 import { Fact, LIFT, PlainStats, ProfileSection, ReviewQuotes, SafeList, type SafeLine } from "./profile-parts";
 import { ProfileIdentity } from "./profile-identity";
 import { businessProfileView, creatorProfileView, type CreatorProfileView, type ProfileOffer } from "./profile-data";
@@ -150,6 +151,13 @@ export function CreatorProfileScreen({ me, creatorId }: { me: Me; creatorId: str
         />
       )}
       <ReviewQuotes title="Ce spun firmele" collabs={p.collabs} empty="Încă nicio recenzie: apare aici după prima colaborare." />
+      {p.style && (
+        <StyleSection
+          style={p.style}
+          fit={viewerBusiness === DEMO_BUSINESS ? p.styleFit : null}
+          businessName={viewerBusiness ? (businessById(viewerBusiness)?.name ?? null) : null}
+        />
+      )}
       <SafeList lines={creatorSafeLines(p)} />
     </Layout>
   );

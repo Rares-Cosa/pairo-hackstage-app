@@ -6,8 +6,11 @@
 import type { Audience, Brief, BudgetRange, Deliverable, Goal, Niche, Plan, Platform, Reach } from "@contract/domain";
 import { commissionFor } from "@contract/offers";
 import type { BusinessInsight } from "@contract/insight";
+import { TONE_AXES, type StyleFit } from "@contract/style";
+import { TONE_AXIS_LABEL } from "../labels";
+import { STYLE_FITS } from "../mock";
 import type { BusinessOffering, CollabTerm, SuccessMetric } from "@contract/profile";
-import { BUSINESSES, BUSINESS_INSIGHTS, CREATORS, SHOP_REVIEWS } from "../../../demo/seed";
+import { BUSINESSES, BUSINESS_INSIGHTS, CREATORS, SHOP_REVIEWS, STYLE_PROFILES } from "../../../demo/seed";
 import { COLLAB_REVIEWS } from "../../../demo/seed-reviews";
 import { AVERAGE_BASKET, PAST_COLLABS } from "../../../demo/seed-swipe";
 import { OPEN_BRIEFS, collabResult, creatorName, creatorRows, totals, type CollabResult, type Results } from "../swipe/logic";
@@ -34,6 +37,27 @@ export type ProfileOffer = {
   past: { collabs: number; views: number; sales: number } | null;
 };
 
+export type CreatorStyle = { palette: string[]; toneWords: string[]; content: string[]; description: string | null };
+
+const CONTENT_STYLE_WORDS = { "raw-ugc": "UGC natural", "cinematic-product": "produs filmat cinematic", tutorial: "tutorial", humor: "umor", story: "poveste", aesthetic: "estetic" } as const;
+const MUSIC_WORDS = { trend: "muzică de trend", ambient: "muzică ambientală", none: "fără muzică" } as const;
+
+/** Only the clear ends of each 1–5 tone axis become words (≤ 2 → first word, ≥ 4 → second); the middle says nothing. */
+export function creatorStyle(ownerId: string): CreatorStyle | null {
+  const s = STYLE_PROFILES.find((x) => x.ownerId === ownerId);
+  if (!s) return null;
+  const toneWords = TONE_AXES.flatMap((axis) => {
+    const v = s.tone?.[axis];
+    if (v === undefined || v === 3) return [];
+    return [TONE_AXIS_LABEL[axis][v <= 2 ? 0 : 1]];
+  });
+  const c = s.content;
+  const content = c
+    ? [...c.styles.map((x) => CONTENT_STYLE_WORDS[x]), c.pace === "fast" ? "ritm rapid" : "ritm lent", ...(c.faceOnCamera ? ["apare în cadru"] : []), ...(c.onScreenText ? ["text pe ecran"] : []), MUSIC_WORDS[c.music]]
+    : [];
+  return { palette: s.palette ?? [], toneWords, content, description: s.description ?? null };
+}
+
 type Common = { id: string; name: string; city: string; results: Results; collabs: ProfileCollab[]; reviews: ReviewSummary; trust: Trust };
 
 export type CreatorProfileView = Common & {
@@ -49,6 +73,10 @@ export type CreatorProfileView = Common & {
   averageViews: number | null;
   /** Collaborations where the business got back more than it paid. */
   profitable: number;
+  /** M6 content DNA in plain words; null when the creator has no style profile. */
+  style: CreatorStyle | null;
+  /** M6 style fit against the demo business (bz-01, src/ui/mock.ts); shown only to that business. */
+  styleFit: StyleFit | null;
   terms: CollabTerm[];
   /** On the Pareto frontier of return per leu against price; rank by return per leu among creators with results. */
   bestValue: { onFrontier: boolean; rank: number | null; of: number };
@@ -152,6 +180,8 @@ export function creatorProfileView(id: string, plan: Plan = "free"): CreatorProf
     prices, terms: c.collabTerms, offers: offersFor(prices, collabs, plan),
     averageViews: collabs.length ? roundViews(average(collabs.map((x) => x.views))) : null,
     profitable: collabs.filter((x) => x.roas !== null && x.roas > 1).length,
+    style: creatorStyle(id),
+    styleFit: STYLE_FITS[id] ? { ...STYLE_FITS[id] } : null,
     results, collabs, reviews,
     trust: { level: trustLevel(collabs.length, reviews.average), facts },
     bestValue: { onFrontier: proven[rankIndex]?.bestValue ?? false, rank: rankIndex >= 0 ? rankIndex + 1 : null, of: proven.length },

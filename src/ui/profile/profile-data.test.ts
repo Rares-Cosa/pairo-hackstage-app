@@ -84,4 +84,13 @@ describe("public profile", () => {
     expect(pasul.shopReviews).toBeGreaterThan(0);
     expect(businessProfileView("bz-06")!.insight).toBeNull();
   });
+
+  it("creator style: tone words only at the clear ends, fit only where the demo business has one", () => {
+    const bianca = creatorProfileView("cr-02")!;
+    expect(bianca.style?.palette.length).toBeGreaterThanOrEqual(3);
+    expect(bianca.style?.content.length).toBeGreaterThan(0);
+    expect(bianca.styleFit?.score).toBe(86);
+    expect(creatorProfileView("cr-06")!.style).toBeNull();
+    expect(creatorProfileView("cr-10")!.styleFit).toBeNull();
+  });
 });
