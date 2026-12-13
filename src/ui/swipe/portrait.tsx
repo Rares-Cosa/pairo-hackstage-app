@@ -2,7 +2,7 @@
  * A person's or a business's picture. FICTIONAL portraits live in public/demo/portraits/<id>.webp and are listed in
  * PORTRAITS (AI-generated, disclosed in docs/AI-TOOLS.md); without one, a calm monogram in a brand tone.
  */
-const PORTRAITS = new Set<string>(["cr-02", "cr-05", "cr-06", "cr-09"]);
+const PORTRAITS = new Set<string>(["cr-02", "cr-03", "cr-04", "cr-05", "cr-06", "cr-07", "cr-09", "cr-16"]);
 
 /** True when a real (fictional, AI-made) photo exists; without one a layout can use a small monogram instead. */
 export const hasPortrait = (id: string) => PORTRAITS.has(id);
